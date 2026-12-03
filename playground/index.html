@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open World · خبر بعدی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#182f2c;font:16px/1.8 Tahoma,sans-serif}
+header,main{max-width:860px;margin:auto;padding:18px 22px}header{border-bottom:1px solid #b6bdb0;display:flex;justify-content:space-between;align-items:center}header b{font:700 19px Georgia;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,47px);line-height:1.45;margin:22px 0 8px}h2{font-size:21px;margin:0 0 12px}
+section,details{padding:18px;margin:14px 0;background:#fffdf6;border:1px solid #c9cdbf;border-radius:10px}
+button,input,select{font:inherit;border:1px solid #aeb8ac;border-radius:6px;padding:8px;max-width:100%}button{background:#145548;color:white;cursor:pointer;padding:9px 16px}button:disabled{opacity:.55}
+label{display:grid;gap:4px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+p{margin:5px 0 12px}summary{cursor:pointer;font-weight:bold}#error{color:#8f292b}small{color:#495d55}
+ol{padding-inline-start:24px}li{margin:8px 0}#compareOut{white-space:pre-line} [hidden]{display:none!important}
+</style>
+<header><b lang="en">OPEN WORLD</b><span>اتاق سناریو</span></header>
+<main><h1>اگر مدیرعامل ان‌ویدیا استعفا دهد؟</h1>
+<p>سناریوی فرضی · سه دور تا روز هفتم. به‌عنوان عضو هیئت‌مدیره می‌توانی رأی‌گیری بخواهی یا منتظر بمانی.</p>
+<p role="alert" id="error"></p>
+<section id="setup"><h2>فرض‌های شروع</h2><div class="grid" id="cards"></div><label>حدس تو برای روز هفتم چیست؟<select id="guess"><option value="unsure">هنوز مطمئن نیستم</option><option value="yes">جانشین دائمی معرفی می‌شود</option><option value="no">هنوز جانشین دائمی معرفی نشده</option></select></label><button id="start">شروع بازی</button></section>
+<div id="game" hidden>
+<label>شاخهٔ بازی<select id="branches"></select></label>
+<section><small id="day"></small><h2 id="event"></h2><p id="why"></p><p id="assumptions"></p>
+<div id="moves"><button id="observe">یک دور جلو</button> <button id="vote">درخواست رأی‌گیری</button></div><b id="result"></b></section>
+<details open><summary>اگر یک فرض عوض می‌شد؟</summary><div class="grid">
+<label>از پایان کدام دور؟<select id="when"></select></label><label>کدام فرض؟<select id="factor"></select></label>
+<label>مقدار تازه<select id="value"></select></label></div><button id="fork">ساخت شاخه</button></details>
+<section id="comparison" hidden><h2>مقایسه با شاخهٔ مادر</h2><p id="compareOut"></p></section>
+<details><summary>مسیر تصمیم‌ها و شواهد</summary><ol id="timeline"></ol>
+<label>شاهد تازه<input id="note" maxlength="1500"></label><label>منبع<input id="source" maxlength="1500"></label><button id="evidence">ثبت شاهد در این دور</button></details>
+<button id="new">شروع بازی دیگری</button></div></main>
+<script type="module">
+const el=id=>document.getElementById(id);
+let seq=0, rules, game;
+let saved=JSON.parse(localStorage.getItem('ow.play.ids')||'[]');
+function option(select,value,label){select.add(new Option(label,value))}
+async function rpc(method,params,notify=false){
+  const payload={jsonrpc:'2.0',method,params};
+  if(!notify)payload.id=++seq;
+  const response=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream','MCP-Protocol-Version':version},body:JSON.stringify(payload)});
+  if(!response.ok)throw Error('ارتباط با سرور برقرار نشد ('+response.status+').');
+  if(notify)return;
+  const msg=await response.json();
+  if(msg.error)throw Error(msg.error.message);
+  return msg.result;
+}
+let version='2025-03-26';
+async function call(name,args={}){
+  const r=await rpc('tools/call',{name,arguments:args});
+  if(r.isError)throw Error(r.content[0].text);
+  return JSON.parse(r.content[0].text);
+}
+function optionsForFork(){
+  const k=el('factor').value;const turn=Number(el('when').value);el('value').replaceChildren();
+  rules.cards[k][1].forEach((label,i)=>{if(game.history[turn].cards[k]!==i)option(el('value'),i,label)});
+}
+async function show(data){
+  game=data;
+  if(!saved.some(x=>x.id===game.id))saved.push({id:game.id,label:(game.parent?'شاخه':'بازی')+' '+(saved.length+1)});
+  localStorage.setItem('ow.play.ids',JSON.stringify(saved));localStorage.setItem('ow.play.last',game.id);
+  el('setup').hidden=true;el('game').hidden=false;el('branches').replaceChildren();
+  saved.forEach(s=>option(el('branches'),s.id,s.label));el('branches').value=game.id;
+  const last=game.history.at(-1), finished=last.turn===3;
+  el('day').textContent='روز '+last.day+' از ۷ · '+rules.status[last.status];
+  el('event').textContent=last.event;el('why').textContent=last.why;
+  el('assumptions').textContent=Object.entries(last.cards).map(([k,v])=>rules.cards[k][1][v]).join(' · ');
+  el('moves').hidden=finished;el('result').textContent=finished?(last.status==='permanent'?'تا پایان هفته جانشین دائمی معرفی شد.':'تا پایان هفته جانشین دائمی معرفی نشد.'):'';
+  if(finished && ['yes','no'].includes(game.prediction))el('result').textContent+=(game.prediction==='yes')===(last.status==='permanent')?' حدس آغازین تو با این شاخه هم‌خوان بود.':' این شاخه با حدس آغازین تو فرق داشت.';
+  el('when').replaceChildren();el('timeline').replaceChildren();
+  for(const s of game.history){
+    if(s.turn<3)option(el('when'),s.turn,'دور '+s.turn+' · روز '+s.day);
+    const li=document.createElement('li');
+    li.textContent='روز '+s.day+' · '+s.event+' '+s.evidence.map(e=>e.note+' ('+e.source+')').join(' / ');
+    el('timeline').append(li);
+  }
+  el('when').value=Math.min(last.turn,2);optionsForFork();
+  el('comparison').hidden=!game.parent;
+  if(game.parent){
+    const c=await call('compare_branches',{left:game.parent,right:game.id});
+    const lines=c.rows.filter(r=>r.turn>=game.fork_turn).map(r=>'روز '+r.day+' · مادر: '+rules.status[r.status[0]]+' / این شاخه: '+rules.status[r.status[1]]);
+    const split=c.rows[game.fork_turn];
+    const changed=Object.entries(split.factors).map(([k,[a,b]])=>rules.cards[k][0]+': '+rules.cards[k][1][a]+' ← '+rules.cards[k][1][b]);
+    el('compareOut').textContent=[...changed,...lines,c.first_status_difference===null?'تا آخرین دور مشترک، نتیجهٔ انتصاب یکسان است.':'اولین تفاوت در نتیجهٔ انتصاب: دور '+c.first_status_difference,
+      c.turns[0]!==c.turns[1]?'برای مقایسهٔ دور بعد، شاخهٔ عقب‌تر را جلو ببر.':''].filter(Boolean).join('\n');
+  }
+}
+function bind(id,event,fn){el(id).addEventListener(event,async()=>{
+  document.querySelector('main').inert=true;el('error').textContent='';
+  try{await fn()}catch(err){el('error').textContent=err.message}finally{document.querySelector('main').inert=false}
+})}
+async function init(){
+  const hello=await rpc('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'open-world-web',version:'1'}});
+  version=hello.protocolVersion;await rpc('notifications/initialized',{},true);
+  rules=await call('scenario_rules');
+  for(const [k,[label,choices]] of Object.entries(rules.cards)){
+    const field=document.createElement('label'),select=document.createElement('select');
+    field.textContent=label;select.id=k;choices.forEach((v,i)=>option(select,i,v));
+    select.value=k==='handover'?0:1;field.append(select);el('cards').append(field);option(el('factor'),k,label);
+  }
+  bind('start','click',async()=>show(await call('start_scenario',{...Object.fromEntries(Object.keys(rules.cards).map(k=>[k,Number(el(k).value)])),prediction:el('guess').value})));
+  for(const [id,action] of [['observe','observe'],['vote','call_vote']])bind(id,'click',async()=>show(await call('advance_turn',{branch:game.id,expected_turn:game.history.at(-1).turn,action})));
+  bind('fork','click',async()=>show(await call('fork_scenario',{branch:game.id,turn:Number(el('when').value),factor:el('factor').value,value:Number(el('value').value)})));
+  bind('branches','change',async()=>show(await call('get_scenario',{branch:el('branches').value})));
+  bind('factor','change',optionsForFork);bind('when','change',optionsForFork);
+  bind('evidence','click',async()=>{await show(await call('add_evidence',{branch:game.id,expected_turn:game.history.at(-1).turn,note:el('note').value,source:el('source').value}));el('note').value='';el('source').value=''});
+  bind('new','click',()=>{el('game').hidden=true;el('setup').hidden=false;localStorage.removeItem('ow.play.last')});
+  const last=localStorage.getItem('ow.play.last');if(last)await show(await call('get_scenario',{branch:last}));
+}
+init().catch(err=>el('error').textContent=err.message);
+</script></html>

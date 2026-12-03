@@ -430,3 +430,7 @@ pytest tests/test_ops_*.py tests/test_ops_language.py tests/test_ui_routes.py -v
 ## License
 
 See repository license file if present.
+
+## Scenario playground
+
+[Play the hypothetical succession scenario via the mobile web UI or MCP](playground/README.md).
