@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open World · Scenario Lab</title>
+<link rel="stylesheet" href="style.css?v=12">
+<header><div class="bar"><a href="./" dir="ltr"><i>◎</i> OPEN WORLD</a><nav id="nav"></nav></div></header>
+<main id="app"></main><aside id="toast" hidden role="alert"></aside>
+<aside id="progress" hidden role="status"></aside><script src="story.js?v=12"></script><script src="lab.js?v=12"></script><script src="evolution.js?v=12"></script><script src="architect.js?v=12"></script><script src="universe.js?v=12"></script><script src="app.js?v=12"></script>
+</html>
