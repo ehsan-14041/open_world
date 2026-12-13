@@ -1,4 +1,4 @@
-# Open World 1.5 beta
+# Open World 1.6 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -43,3 +43,15 @@ world_outlook compares an opening move with sustained waiting by that actor over
 world_preview signals highlight indices without active stakeholder goals that moved by at least five points or could move that far under waiting. This threshold is a heuristic. world_discover requests a paid model hypothesis or no actor, subject to normal review limits. Inspect the proposed actor before world_apply_review. The offline checks do not measure live provider quality.
 
 Run php tests/world_php/strategy.php for threshold crossing and reversion, hidden vs announced orders, score gaps, emerging stakeholder signals and multi-period planning. Existing general, dynamics, reactions and archived Luna tests remain separate.
+
+## 1.6 sensitivity and uncertainty
+
+Open the Persian Luna example for a six-week offline replay. In any current world choose a target, period count and threshold, then screen links or enter 1–3 assumptions. The browser can export all results and fork the chosen settings at the original period. For exact replay advance with automatic decisions and AI reviews off. The scenario starts after the cost change. It does not model the preceding three-year transition.
+
+- world_screen tests causal weights separately within ±0.25, clipped to [-1, 1]. Follow next as start until null. The UI screens all pages and selects up to three positive spans. Screening can miss interactions. It does not screen delays, budgets or flows automatically.
+- world_sensitivity takes id, revision, target, periods (1–12), threshold (integer 0–200) and axes. Each row contains kind, zero-based index, low, high and optional source text. Use weight or delay for edges and budget, income or upkeep for actors. Ranges must include the current value. Unique low, current and high values form a full grid with at most 27 paths. Each run reuses the actual transition and planning rules. Pinned options remain available. No manual overrides or AI calls. Previously queued impacts keep their original size and arrival time.
+- world_variant takes id, revision and the settings from a run. It previews by default. With commit=true it forks if something changes. The source note is retained in the audit trail. The browser disables automatic AI calls when opening this branch.
+
+For each assumption, fix all other levels, compute the max minus min final index, then average these spreads over matched groups. A flip means both sides of the final >= threshold test occur in a matched group. Counts represent deterministic scenarios, not probabilities. Estimates depend on ranges, horizon, available actions and assumptions about others. Endpoint ranks may mask transient impacts. An eight-second computation guard rejects incomplete analyses. Reduce horizon, page size or axis count when needed.
+
+Run php tests/world_php/sensitivity.php for an analytically checkable two-batch example and a replay of the archived Luna data. The archived inputs are duplicated in sensitivity.js for standalone PHP hosting.

@@ -5,8 +5,9 @@ require_once __DIR__.'/architect.php';
 require_once __DIR__.'/dynamics.php';
 require_once __DIR__.'/reactions.php';
 require_once __DIR__.'/strategy.php';
+require_once __DIR__.'/sensitivity.php';
 function gwSpec(){
- return dynSpec()+arSpec()+evSpec()+[
+ return snSpec()+dynSpec()+arSpec()+evSpec()+[
  'world_outlook'=>['Read-only comparison. Plan from first option vs forced inactivity for this actor for the whole horizon. Free actors replan each step. Optional peers first-period choices, announce=true exposes picks on the first step. No model calls.',['id'=>'id','revision'=>'int','actor'=>'int','option'=>'int','peers?'=>'array','announce?'=>'boolean']],
  'world_plan'=>['Read-only. Compare simultaneous vs announced manual choices before a step, without AI review. Use world_step with announce=true to apply.',['id'=>'id','revision'=>'int','choices'=>'array']],
  'world_reactions'=>['Read-only. Compare an option vs waiting for the current horizon. Pass zero-based actor and option. Other actors wait initially except optional peers [[actor,option]]. Then peers respond myopically and focal actor waits. Picks index world_preview menus.',['id'=>'id','revision'=>'int','actor'=>'int','option'=>'int','peers?'=>'array']],
@@ -284,6 +285,7 @@ function gwTool($n,$a){
   return gwChange($w,$raw);
  }
  check($a['revision']===$w['revision'],'Stale world. Reload.');
+ if(isset(snSpec()[$n]))return snTool($n,$w,$a);
  if($n==='world_outlook')return stOutlook($w,$a);
  if($n==='world_plan')return stPlan($w,$a['choices']);
  if($n==='world_reactions')return rxCompare($w,$a);
