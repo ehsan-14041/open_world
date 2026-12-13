@@ -28,18 +28,10 @@ def replay():
         for path in SOURCE.glob('*.php'):
             if path.name != 'config.php':
                 shutil.copyfile(path, Path(work) / path.name)
-        scorer = Path(work) / 'generative.php'
-        source = scorer.read_text(encoding='utf8')
-        original = 'abs($values[$i]-$v)'
-        if source.count(original) != 1:
-            raise RuntimeError('Scorer changed. Review the experiment before replaying.')
         for name, turns, floors, ceilings, expected in cases:
-            metric = original
-            for labels, diff in [(floors, '$v-$values[$i]'), (ceilings, '$values[$i]-$v')]:
-                if labels:
-                    ids = [names.index(label) for label in labels]
-                    metric = f'(in_array($i,{ids},true)?max(0,{diff}):{metric})'
-            scorer.write_text(source.replace(original, metric), encoding='utf8')
+            modes = {names.index(label): mode for mode, labels in [('min', floors), ('max', ceilings)]
+                     for label in labels}
+            (Path(work) / 'modes.json').write_text(json.dumps(modes), encoding='utf8')
             data = subprocess.check_output([os.environ.get('PHP_BIN', 'php'),
                                             str(HERE / 'replay.php'), work, *map(str, turns)])
             result = json.loads(data)

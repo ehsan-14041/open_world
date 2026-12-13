@@ -6,7 +6,12 @@ function fixture($key){
  return json_decode(file_get_contents(__DIR__."/fixtures/$key.json"),true,32,JSON_THROW_ON_ERROR);
 }
 $question='اگر هزینه تولید نرم‌افزار به کمک هوش مصنوعی طی سه سال ۹۰ درصد کاهش پیدا کند، چه اتفاقی برای بازار کار، دانشگاه‌ها، شرکت‌های نرم‌افزاری و کسب‌وکارهای کوچک می‌افتد؟';
-$w=gwInit(fixture('create'),$question,'fa','GPT-6 Luna');
+$model=fixture('create');
+$modes=json_decode(file_get_contents($argv[1].'/modes.json'),true,32,JSON_THROW_ON_ERROR);
+foreach($model['actors'] as $i=>$actor)foreach($actor['goals'] as $j=>[$node]){
+ if(isset($modes[$node]))$model['actors'][$i]['goals'][$j][]=$modes[$node];
+}
+$w=gwInit($model,$question,'fa','GPT-6 Luna');
 $wait=0;$idle=[];$usage=[];$tail=0;
 for($t=0;$t<20;$t++){
  if(in_array((string)$t,array_slice($argv,2),true)){

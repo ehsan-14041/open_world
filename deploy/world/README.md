@@ -1,4 +1,4 @@
-# Open World 1.2 beta
+# Open World 1.3 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -9,3 +9,13 @@ Test from repository root with php tests/world_php/general.php. It exercises fou
 ## Reproducible experiments
 
 [GPT-6 Luna review and goal semantics](../../reports/luna_world/RESULTS.md) covers the 20-week replay, limitations and offline regression checks.
+
+## 1.3 rules
+
+Try the island example without a key. At four periods the operator trains staff. At one period it waits. Compare both by previewing and saving a new branch. Existing snapshots retain exact goals, horizon one and +1/+4 resource recovery unless edited.
+
+Use world_rules with id, revision, horizon (1–5), actors and trends. Preview is free. Repeat with commit=true to fork. Each actor row is [index, goals, [income, upkeep, waitBonus]]. Goal forms are [index, target, "min" | "max" | "exact"] and [index, low, "range", high]. Flows settle after action costs, budgets clamp to 0–100. Each trend [node, totalDelta, periods, curve] starts next period. Curves include linear, early, late and step at the end. Use zero delta to stop it. Other effects can offset it. Trends preserve previous queued effects.
+
+Scores use discounted mean goal progress (factor 0.85) for one action then waiting versus waiting throughout. Other actors hold still during scoring. Actual choices remain simultaneous. This does not optimize future sequences. No news or live calibration is implied.
+
+Run php tests/world_php/dynamics.php and php tests/world_php/general.php plus python3 research/luna_world/replay.py. The replay now passes goal modes directly to the production scorer. Six new mechanical test cases exercise trends, four prior worlds test compatibility and the five Luna variants replay stored responses. These are not independent forecasts.
