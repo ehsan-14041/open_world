@@ -11,6 +11,7 @@ function arGaps($w,$menus){
  $out=$goals=$links=[];
  foreach($w['edges'] as [$a,$b,$weight])if($weight!=0)$links[$a]=$links[$b]=true;
  foreach($w['actors'] as $i=>$a){
+  $a=stActor($a,$w['values']);
   foreach($a['goals'] as $g)$goals[$g[0]][$i]=dynGap($g,$w['values'][$g[0]]);
   $opts=array_slice($menus[$i]['items'],0,-1);
   $ok=array_filter($opts,fn($o)=>$o['available']);
@@ -37,6 +38,7 @@ function arGaps($w,$menus){
 }
 function arContext($w){
  $ctx=array_intersect_key($w,array_flip(['prompt','title','turn','unit','context','nodes','values','edges','actors','relations','record','trends','horizon','responses','idleStreak']));
+ $ctx['stakeholder_signals']=stSignals($w);
  $ctx['gaps']=arGaps($w,gwMenus($w));
  $ctx['pending']=array_slice($w['pending'],0,24);
  $ctx['history']=array_slice($w['changes'],-4);

@@ -3,7 +3,7 @@ let universe=null,worldList=[],activeActor=0,chosen={},live=false,continueRun=fa
 async function worldHome(){
  home=await api('home');if(!home)return;layout();view='worldHome';universe=null;chosen={};
  worldList=await api('world_list');
- app.innerHTML='<section class="hero free build"><span class="tag">OPEN WORLD / 1.4 BETA</span><h1>'+t('اگر این اتفاق بیفتد، بعد چه می‌شود؟','What happens next?')+'</h1><p>'+t('یک تغییر را توصیف کن. مدل، بازیگران و انتخاب‌هایشان را می‌سازد. می‌توانی تصمیم‌ها را به آن‌ها بسپری یا برای هرکدام کنش انتخاب کنی.','Describe a change. AI builds the actors and options. Choose actions yourself or let the actors respond.')+'</p><textarea id="seed" rows="3" maxlength="3000" aria-label="Scenario" placeholder="'+t('اگر فردا ابزارهای تولید نرم‌افزار رایگان شوند، شرکت‌ها و برنامه‌نویسان چطور واکنش نشان می‌دهند؟','What if software development tools became free tomorrow?')+'">'+esc(sessionStorage.getItem('ow-seed')||'')+'</textarea><div class="spread"><small>'+t('سناریو و وضعیت جهان برای مدل ارسال می‌شود. از اطلاعات محرمانه استفاده نکن.','AI receives the scenario and world state. Omit sensitive data.')+'</small>'+(home.storyReady?btn('gwCreate',t('ساخت جهان با مدل · یک درخواست','Build with AI · one call'),'primary'):home.admin?btn('settings',t('اتصال AvalAI یا Gemini','Connect AvalAI or Gemini'),'primary'):t('مدیر باید دسترسی مدل را فعال کند.','Guest AI is disabled.'))+'</div></section>'+
+ app.innerHTML='<section class="hero free build"><span class="tag">OPEN WORLD / 1.5 BETA</span><h1>'+t('اگر این اتفاق بیفتد، بعد چه می‌شود؟','What happens next?')+'</h1><p>'+t('یک تغییر را توصیف کن. مدل، بازیگران و انتخاب‌هایشان را می‌سازد. می‌توانی تصمیم‌ها را به آن‌ها بسپری یا برای هرکدام کنش انتخاب کنی.','Describe a change. AI builds the actors and options. Choose actions yourself or let the actors respond.')+'</p><textarea id="seed" rows="3" maxlength="3000" aria-label="Scenario" placeholder="'+t('اگر فردا ابزارهای تولید نرم‌افزار رایگان شوند، شرکت‌ها و برنامه‌نویسان چطور واکنش نشان می‌دهند؟','What if software development tools became free tomorrow?')+'">'+esc(sessionStorage.getItem('ow-seed')||'')+'</textarea><div class="spread"><small>'+t('سناریو و وضعیت جهان برای مدل ارسال می‌شود. از اطلاعات محرمانه استفاده نکن.','AI receives the scenario and world state. Omit sensitive data.')+'</small>'+(home.storyReady?btn('gwCreate',t('ساخت جهان با مدل · یک درخواست','Build with AI · one call'),'primary'):home.admin?btn('settings',t('اتصال AvalAI یا Gemini','Connect AvalAI or Gemini'),'primary'):t('مدیر باید دسترسی مدل را فعال کند.','Guest AI is disabled.'))+'</div></section>'+
  panel('<div class="spread"><div><span class="tag">'+t('جدید · بدون کلید','New · no key required')+'</span><h2>'+t('اگر رقیب جواب بدهد چه؟','What if a competitor reacts?')+'</h2></div>'+btn('gwRxDemo',t('آزمایش دو فروشگاه','Try two shops'),'primary')+'</div><p>'+t('اثر تبلیغ را پیش و پس از تخفیف رقیب بسنج.','Compare advertising before and after a competitor’s discount.')+'</p>')+
  panel('<div class="spread"><div><span class="tag">'+t('آزمایش بدون کلید · ۶ هفته','No key needed · 6 weeks')+'</span><h2>'+t('صف کشتی در فصل سفر','Peak season at the ferry')+'</h2></div>'+btn('gwIsland',t('اجرای نمونهٔ جزیره','Run island example'),'primary')+'</div><p>'+t('تقاضا هر هفته بیشتر می‌شود. آیا آموزش خدمه از همین امروز به‌صرفه است؟','Demand grows weekly. Is it worth training the crew now?')+'</p>')+
  '<div class="two">'+panel('<span class="tag">'+t('بدون کلید API','No API key')+'</span><h2>'+t('یک ایستگاه تازه، سه منفعت متفاوت','One metro stop, three interests')+'</h2><p>'+t('صاحب کافه، شورای محله و مالکان در واکنش به افزایش رفت‌وآمد تصمیم می‌گیرند.','A café owner, residents and landlords respond to rising foot traffic.')+'</p>'+btn('gwDemo',t('اجرای نمونهٔ مترو','Run metro example'),'primary'))+
@@ -20,15 +20,15 @@ function gwReason(menu){
  return detail(t('چرا این پیشنهاد؟','Why this recommendation?'),'<p>'+(universe.responses?t('رقبا و همکاران از دورهٔ دوم به بعد با افق یک‌دوره‌ای واکنش نشان می‌دهند.','Peers respond from step two with one-step decisions.'):t('موتور هر گزینهٔ قابل اجرا را با صبر مقایسه می‌کند. واکنش‌های هم‌زمان دیگران در این امتیاز لحاظ نمی‌شود.','Each available option is compared with waiting. The score excludes other simultaneous choices.'))+'</p>'+score(best)+(best===pick?'':score(pick)))
 }
 function gwSelectUI(){
- const w=universe,i=activeActor,a=w.actors[i],menu=w.menus[i];
+ const w=universe,i=activeActor,a=w.actors[i],menu=(declaredPlan?.menus??w.menus)[i];
  $('actors').innerHTML=w.actors.map((o,j)=>btn('gwActor:'+j,esc(o.name)+'<small>'+(chosen[j]===undefined?t('خودکار','Automatic'):t('انتخاب شما','Your pick'))+'</small>',i===j?'actor active':'actor')).join('');
- $('options').innerHTML='<div class="spread"><h2>'+esc(a.name)+'</h2><span class="tag">'+t('منابع ','Budget ')+a.budget+' · '+t('ریسک‌پذیری ','Risk tolerance ')+a.risk+'/10</span></div><p>'+esc(a.intent)+'</p><div class="goals">'+a.goals.map(dyGoal).join(' · ')+'</div>'+
+ $('options').innerHTML='<div class="spread"><h2>'+esc(a.name)+'</h2><span class="tag">'+t('منابع ','Budget ')+a.budget+' · '+t('ریسک‌پذیری ','Risk tolerance ')+a.risk+'/10</span></div><p>'+esc(a.intent)+'</p><div class="goals">'+menu.active_goals.map(dyGoal).join(' · ')+'</div>'+
  detail(t('باور، روابط و حافظه','Beliefs, relationships and memory'),'<p>'+esc(a.belief)+'</p>'+w.relations.filter(r=>r[0]===i).map(r=>'<div>'+gwActorName(r[1])+' '+signed(r[2])+'</div>').join('')+a.memory.map(([n,name])=>'<div>'+gwWhen(n)+' · '+esc(name)+'</div>').join(''))+
  '<p class="hint">'+t('اثر مستقیم برآوردی است. تصمیم بقیه و اثرهای قبلی می‌توانند نتیجه را تغییر بدهند.','These are direct effects. Other actors and delayed changes can alter the outcome.')+'</p>'+
  menu.items.map((o,j)=>'<button data-do="gwPick:'+j+'" class="option '+(chosen[i]===j?'picked':'')+'" aria-pressed="'+(chosen[i]===j)+'" '+(o.available?'':'disabled')+'><span class="spread"><strong>'+esc(o.name)+'</strong><span class="badges">'+(chosen[i]===j?t('✓ انتخاب شما','✓ Your choice'):j===menu.recommended?t('پیشنهاد موتور','Recommended'):o.available?'':t('منابع ناکافی','Over budget'))+'</span></span><span>'+gwFX(o)+'</span><small>'+(o.available?t('منابع بعدی ','Next budget ')+o.next_budget+' · ':'')+t('هزینه ','Cost ')+o.cost+' · '+t('ریسک ','Risk ')+o.risk+'/10 · '+t('امتیاز ','Score ')+'<bdi>'+num(o.score)+'</bdi></small></button>').join('')+
- gwReason(menu)+rxPanel(menu)+'<div class="row next">'+btn('gwClear',t('تصمیم این بازیگر با موتور','Let this actor decide'))+(i<w.actors.length-1?btn('gwActor:'+(i+1),t('بازیگر بعدی','Next actor')):'')+'</div>';
+ stInfo(menu)+btn('gwOutlook',t('مقایسهٔ برنامه با صبر مداوم','Compare plan with sustained waiting'))+'<div id="stResult"></div>'+gwReason(menu)+rxPanel(menu)+'<div class="row next">'+btn('gwClear',t('تصمیم این بازیگر با موتور','Let this actor decide'))+(i<w.actors.length-1?btn('gwActor:'+(i+1),t('بازیگر بعدی','Next actor')):'')+'</div>';
  if($('rxChoice'))$('rxChoice').onchange=()=>{$('rxOut').innerHTML=''};
- $('plan').innerHTML=w.menus.map((m,j)=>'<div class="line"><small>'+gwActorName(j)+' · '+(chosen[j]===undefined?t('خودکار','Automatic'):t('شما','You'))+'</small><br>'+esc(m.items[chosen[j]??m.recommended].name)+'</div>').join('');
+ $('plan').innerHTML=stPlanPanel(w)+(declaredPlan?.menus??w.menus).map((m,j)=>'<div class="line"><small>'+gwActorName(j)+' · '+(chosen[j]===undefined?t('خودکار','Automatic'):t('شما','You'))+'</small><br>'+esc(m.items[chosen[j]??m.recommended].name)+'</div>').join('');
  $('manualCount').textContent=t('انتخاب دستی ','Manual choices ')+Object.keys(chosen).length+' / '+w.actors.length;
 }
 function gwLast(){
@@ -54,7 +54,7 @@ function gwRender(){
  view='universe';activeActor=Math.min(activeActor,w.actors.length-1);
  app.innerHTML='<section class="hero uw"><div class="spread"><span class="tag">'+gwWhen(w.turn)+' · '+short(w.id)+'</span><small>'+esc(w.planner||w.origin)+'</small></div><h1>'+esc(w.title)+'</h1><p>'+esc(w.prompt)+'</p><small>'+t('شاخص‌های فرضی با پایهٔ ۱۰۰ · نتیجهٔ قطعی نیست','Hypothetical indices · baseline 100 · not a forecast')+'</small></section>'+
  (w.changes.length?'<div class="box">'+t('آخرین مداخله','Latest intervention')+' · '+gwWhen(w.changes.at(-1).turn)+' · '+esc(w.changes.at(-1).note||t('تغییر فرض','Parameter change'))+'</div>':'')+
- '<div class="samples indicators">'+w.nodes.map((n,i)=>'<div><small>'+esc(n)+'</small><div class="spread"><strong>'+num(w.values[i])+'</strong>'+(Number.isFinite(worldHistory.at(-2)?.values[i])?signed(w.values[i]-worldHistory.at(-2).values[i]):'')+'</div>'+gwTrend(i)+'</div>').join('')+'</div>'+gwLast()+dyPanel(w,latest)+arPanel(w,latest)+evPanel(w,latest)+
+ '<div class="samples indicators">'+w.nodes.map((n,i)=>'<div><small>'+esc(n)+'</small><div class="spread"><strong>'+num(w.values[i])+'</strong>'+(Number.isFinite(worldHistory.at(-2)?.values[i])?signed(w.values[i]-worldHistory.at(-2).values[i]):'')+'</div>'+gwTrend(i)+'</div>').join('')+'</div>'+gwLast()+stPanel(w)+dyPanel(w,latest)+arPanel(w,latest)+evPanel(w,latest)+
  (latest?'<div class="spread next"><h2>'+t('انتخاب کنش برای ','Choose actions for ')+gwWhen(w.turn+1)+'</h2><small id="manualCount"></small></div><div class="row" id="actors"></div><div class="labgrid">'+panel('<div id="options"></div>')+panel('<h3>'+t('برنامهٔ این دوره','Plan for this period')+'</h3><div id="plan"></div>'+
  (home.storyReady?'<label class="live"><input id="evolve" type="checkbox" '+(evolve?'checked':'')+'> '+t('بازبینی و اعمال خودکار پیش از هر دوره · یک درخواست پولی','Auto-review and apply before each period · one paid call')+'</label><label class="live"><input id="live"  type="checkbox" '+(live?'checked':'')+'> '+t('بعد از اجرا مدل پیشنهادهای جدید بسازد · هر دوره یک درخواست پولی','Refresh options with AI after each step · one paid call per period')+'</label>':'')+
  '<div class="controls">'+btn('gwStep',t('اجرای یک دوره','Advance one period'),'primary')+btn('gwAuto',t('پیشروی ۳ دوره','Advance 3 periods'))+(home.storyReady?btn('gwRefresh',t('فقط پیشنهادهای تازه · پولی','Refresh options only · paid')):'')+'</div><small>'+t('انتخاب‌های دستی فقط برای دورهٔ اول اعمال می‌شوند. در ادامه موتور تصمیم می‌گیرد.','Manual selections apply only to the first step. Later steps are automatic.')+'</small>')+'</div>':'<div class="row">'+btn('gwOpen:'+w.id,t('بازگشت به آخرین دوره','Back to latest'),'primary')+'<p>'+t('برای تغییر گذشته یک شاخه بساز.','Fork to try different actions here.')+'</p></div>')+
@@ -78,12 +78,12 @@ function gwFields(){
  detail(t('منابع و ضرایب','Budgets and weights'),'<div class="fields">'+w.actors.map((a,i)=>input('budgets',i,esc(a.name),a.budget,0,100)).join('')+w.edges.map(([a,b,v],i)=>input('weights',i,gwName(a)+' ↦ '+gwName(b),v,-1,1,'any')).join('')+'</div>')
 }
 async function gwShow(w){
- universe=w;chosen={};worldList=await api('world_list');worldHistory=await api('world_history',{id:w.id,turn:w.turn});gwRender();scrollTo(0,0)
+ universe=w;chosen={};declaredPlan=null;worldList=await api('world_list');worldHistory=await api('world_history',{id:w.id,turn:w.turn});gwRender();scrollTo(0,0)
 }
 async function gwAction(k,v){
  const w=universe,base=w?{id:w.id,revision:w.revision}:{},lang=en?'en':'fa';
  if(k==='gwActor'){activeActor=+v;gwSelectUI();document.querySelector('.actor.active').scrollIntoView({block:'nearest',inline:'nearest'});return}
- if(k==='gwPick'||k==='gwClear'){if(k==='gwClear')delete chosen[activeActor];else chosen[activeActor]=+v;return gwSelectUI()}
+ if(k==='gwPick'||k==='gwClear'){declaredPlan=null;if(k==='gwClear')delete chosen[activeActor];else chosen[activeActor]=+v;return gwSelectUI()}
  if(k==='gwExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({snapshot:w,recent:worldHistory},null,2)],{type:'application/json'}));a.download='world-'+short(w.id)+'-'+w.turn+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
  if(k==='gwCompare'){
  const other=$('gwOther').value,turn=Math.min(w.turn,worldList.find(o=>o.id===other).last_turn);
@@ -91,12 +91,15 @@ async function gwAction(k,v){
  $('gwResults').innerHTML='<h3>'+gwWhen(c.turn)+'</h3><div class="scroll"><table><tr><th>'+t('شاخص','Index')+'</th><th>'+t('دیگر','Other')+'</th><th>'+t('فعلی','Current')+'</th><th>Δ</th></tr>'+c.nodes.map((n,i)=>'<tr><td>'+esc(n)+'</td><td>'+(c.left[i]==null?'—':num(c.left[i]))+'</td><td>'+(c.right[i]==null?'—':num(c.right[i]))+'</td><td>'+(c.delta[i]==null?'—':signed(c.delta[i]))+'</td></tr>').join('')+'</table></div>';return}
  const progress=$('progress');progress.hidden=false;progress.textContent=t('در حال پردازش…','Working…');
  try{
+  if(k==='gwOutlook')return await stOutlook(base);
+  if(k==='gwAnnounce')return await stAnnounce(base);
+  if(k==='gwSilent'){declaredPlan=null;return gwSelectUI()}
   if(k==='gwRx')return await rxShow(base);
   if(k==='gwRxDemo')return await rxDemo(lang);
   if(k==='gwIsland')return await dyExample(lang);
   if(k==='gwDyTry'||k==='gwDySave')return await dyAction(k,base);
   if(k.startsWith('gwAr'))return await arHandle(k,base);
-  if(k==='gwReview'||k==='gwApply')return await evManual(k,base);
+  if(k==='gwReview'||k==='gwDiscover'||k==='gwApply')return await evManual(k,base);
   if(k==='gwCreate'||k==='gwDemo'){
    const prompt=$('seed').value.trim();if(k==='gwCreate'&&!prompt)throw Error(t('سناریو را بنویس.','Enter a scenario.'));
    const x=await api(k==='gwDemo'?'world_demo':'world_create',k==='gwDemo'?{lang}:{lang,prompt});
@@ -137,7 +140,7 @@ async function gwAction(k,v){
    if($('gwStop'))$('gwStop').onclick=()=>{continueRun=false;$('gwStop').disabled=true};
    const choices=Object.entries(chosen).map(([actor,option])=>[+actor,option]);
    let x;
-   try{x=await api('world_step',{id:universe.id,revision:universe.revision,choices,refresh:!!live,evolve:!!evolve})}
+   try{x=await api('world_step',{id:universe.id,revision:universe.revision,choices,announce:!!declaredPlan,refresh:!!live,evolve:!!evolve})}
    catch(e){if(live||evolve)throw Error(e.message+t(' برای اجرای بدون درخواست مدل، بازبینی و پیشنهادهای خودکار را خاموش کن.',' Disable review and refresh to advance locally.'));throw e}
    await gwShow(x)
   }

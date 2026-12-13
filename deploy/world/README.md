@@ -1,4 +1,4 @@
-# Open World 1.4 beta
+# Open World 1.5 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -29,3 +29,17 @@ For scoring, peers wait on the first step. They then see the resulting state and
 world_reactions accepts id, revision, actor and option. Optional peers pairs override the first step for other actors in both paths. It returns trial, control, changed_responses and final index delta without writes or model calls. First-step overrides apply to this comparison only. Indices refer to world_preview menus.
 
 Run php tests/world_php/reactions.php. With the archived Luna inputs and horizon four, the two 20-step paths had 59 and 57 waits. Eight of the 80 recommendations on the response path differed from passive recommendations evaluated at those same states. No new model calls were made. These differences do not demonstrate improved predictive accuracy.
+
+## 1.5 decisions and discovery
+
+The island example now switches the operator's goal at demand 115. In World rules use a temporary goal per actor. For world_import set actor.priority to [triggerNode,"gte" or "lte",threshold,replacementGoal]. In world_rules append it to the actor row, or append [] to clear it. At each decision the current priority stays fixed while scoring that actor's alternatives. It is checked again at the next decision. Threshold crossings are recorded in record.priority_changes.
+
+Menus show active_goals, wait_cost and opportunity_cost per available choice. These are differences from the best affordable score including friction, repetition and relationships. Waiting has zero opportunity cost whenever it ties for best. This is a score, not a cash loss.
+
+world_plan compares a single step with manual choices hidden or announced. Use world_step with the same choices and announce=true to commit announcements. Without pre-step review, values should match the preview. If evolve=true changes the world first, decisions are recalculated. Announcements expire after the step. Manual choices remain simultaneous by default.
+
+world_outlook compares an opening move with sustained waiting by that actor over 1–5 periods. Optional peers are manual choices for step one. Everyone free to choose recalculates each step, including resource settlement, trends, queued effects and changing priorities. This preview does not call a model or save state. It is a rollout, not an exhaustive strategy search. world_reactions still isolates a single action.
+
+world_preview signals highlight indices without active stakeholder goals that moved by at least five points or could move that far under waiting. This threshold is a heuristic. world_discover requests a paid model hypothesis or no actor, subject to normal review limits. Inspect the proposed actor before world_apply_review. The offline checks do not measure live provider quality.
+
+Run php tests/world_php/strategy.php for threshold crossing and reversion, hidden vs announced orders, score gaps, emerging stakeholder signals and multi-period planning. Existing general, dynamics, reactions and archived Luna tests remain separate.

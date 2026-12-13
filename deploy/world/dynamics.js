@@ -16,7 +16,7 @@ function dyPanel(w,latest){
    a.goals.map(([n,v,m='exact',hi],j)=>{
     const id='dyG'+i+'_'+j;
     return '<div class="dygrid">'+sel(id+'m',gwName(n),modes,m)+input(id,t('هدف یا کف','Target or lower bound'),v)+input(id+'h',t('سقف بازه','Upper bound'),hi??v)+'</div>'
-   }).join('')+'<div class="dygrid">'+input('dyI'+i,t('ورودی هر دوره','Income per period'),income)+input('dyC'+i,t('هزینهٔ ثابت','Upkeep'),cost)+input('dyB'+i,t('منابع اضافه موقع صبر','Wait bonus'),bonus)+'</div>');
+   }).join('')+'<div class="dygrid">'+input('dyI'+i,t('ورودی هر دوره','Income per period'),income)+input('dyC'+i,t('هزینهٔ ثابت','Upkeep'),cost)+input('dyB'+i,t('منابع اضافه موقع صبر','Wait bonus'),bonus)+'</div>'+stEditor(w,a,i,input,modes));
  }).join('');
  const nodes=[['keep',t('بدون تغییر','Keep existing trends')],...w.nodes.map((n,i)=>[i,n])];
  return summary+'<div id="dyRules">'+detail(t('قواعد جهان · زمان، هدف و منابع','World rules · time, goals and resources'),
@@ -42,7 +42,7 @@ async function dyAction(k,base){
  const actors=w.actors.map((a,i)=>[i,a.goals.map(([n],j)=>{
   const id='dyG'+i+'_'+j,m=$(id+'m').value;
   return [n,val(id),m,...(m==='range'?[val(id+'h')]:[])];
- }),[val('dyI'+i),val('dyC'+i),val('dyB'+i)]]);
+ }),[val('dyI'+i),val('dyC'+i),val('dyB'+i)],stRead(i,val)]);
  const req={...base,actors,responses:$('dyResponses').value==='on',horizon:val('dyH'),trends:$('dyN').value==='keep'?[]:[[val('dyN'),val('dyD'),val('dyL'),$('dyShape').value]]};
  const box=$('dyPreview');
  if(k==='gwDySave'){
@@ -61,7 +61,7 @@ async function dyExample(lang){
   nodes:[[t('تقاضای سفر','Demand'),100],[t('ظرفیت جابه‌جایی','Capacity'),100],[t('زمان انتظار','Waiting time'),100],[t('فشار کاری','Staff strain'),100]],
   trends:[[0,30,6,'linear']],edges:[[0,2,.8,1],[1,2,-1,2],[2,3,.6,1]],
   actors:[
-   {name:t('شرکت کشتی‌رانی','Ferry operator'),intent:t('کوتاه کردن صف با بودجهٔ محدود','Limit queues on a budget'),belief:t('سفرهای بیشتری در راه است','More trips are coming'),budget:12,risk:7,flow:[1,2,0],goals:[[2,100,'max']],
+   {name:t('شرکت کشتی‌رانی','Ferry operator'),intent:t('کوتاه کردن صف با بودجهٔ محدود','Limit queues on a budget'),belief:t('سفرهای بیشتری در راه است','More trips are coming'),budget:12,risk:7,flow:[1,2,0],goals:[[2,100,'max']],priority:[0,'gte',115,[1,120,'min']],
     options:[[t('آموزش خدمه','Train crew'),2,1,[[1,'up','large']]],[t('نوبت‌دهی فوری','Timed arrivals'),3,3,[[2,'down','tiny']]]]},
    {name:t('شورای کارکنان','Staff council'),intent:t('نگه داشتن فشار کاری در محدودهٔ توافق','Keep strain within the agreed band'),belief:t('صف طولانی کارکنان را خسته می‌کند','Queues cause fatigue'),budget:9,risk:4,flow:[2,1,0],goals:[[3,90,'range',102]],
     options:[[t('تغییر شیفت','Rotate shifts'),1,1,[[3,'down','small']]],[t('استراحت اضافه','Extra breaks'),2,2,[[3,'down','medium'],[1,'down','small']]]]}

@@ -1,6 +1,6 @@
 <?php
 function dynSpec(){
- return ['world_rules'=>['Preview rule changes. commit=true saves on a new branch. horizon 1..5. responses=true includes peer reactions from period two, false assumes peers wait. actors rows [actorIndex,goals,[income,upkeep,waitBonus]] replace that actor’s goals and flows. Goals [node,target,exact|min|max] or [node,low,range,high]. trends rows [node,totalDelta,periods,linear|early|late|step] replace the named node’s trend from next period. Use [node,0,1,"linear"] to cancel.',['id'=>'id','revision'=>'int','actors?'=>'array','trends?'=>'array','horizon?'=>'int','responses?'=>'boolean','commit?'=>'boolean']]];
+ return ['world_rules'=>['Preview rule changes. commit=true saves on a new branch. horizon 1..5. responses=true includes peer reactions from period two, false assumes peers wait. actors rows [actorIndex,goals,[income,upkeep,waitBonus],optional priority [triggerNode,gte|lte,threshold,replacementGoal] or [] to clear] replace that actor’s goals and flows. Goals [node,target,exact|min|max] or [node,low,range,high]. trends rows [node,totalDelta,periods,linear|early|late|step] replace the named node’s trend from next period. Use [node,0,1,"linear"] to cancel.',['id'=>'id','revision'=>'int','actors?'=>'array','trends?'=>'array','horizon?'=>'int','responses?'=>'boolean','commit?'=>'boolean']]];
 }
 function dynGoals($rows,$nodes){
  $out=[];
@@ -87,10 +87,11 @@ function dynGain($actor,$baseline,$path){
 function dynRules($w,$a){
  $seen=[];
  foreach(gwRows($a['actors']??[],0,10,'actors') as $row){
-  [$i,$goals,$flow]=gwRows($row,3,3,'actor rules');gwIndex($i,$w['actors']);
+  [$i,$goals,$flow]=gwRows($row,3,4,'actor rules');gwIndex($i,$w['actors']);
   check(!isset($seen[$i]),'Duplicate actor');$seen[$i]=true;
   $w['actors'][$i]['goals']=dynGoals($goals,$w['nodes']);
   $w['actors'][$i]['flow']=dynFlow($flow);
+  if(count($row)===4)$w['actors'][$i]['priority']=stRule($row[3],$w['nodes']);
  }
  if(isset($a['responses']))$w['responses']=$a['responses'];
  if(isset($a['horizon']))$w['horizon']=labNum($a['horizon'],1,5,true);

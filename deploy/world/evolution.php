@@ -2,6 +2,7 @@
 // Proposal references always address the unmodified snapshot. No dependent proposals.
 function evSpec(){
  return [
+ 'world_discover'=>['Paid focused review. Propose one missing stakeholder or none. Use world_apply_review to accept on a branch.',['id'=>'id','revision'=>'int']],
  'world_review'=>['Paid review of five possible changes before next period. Returns a proposal ID valid for this revision, without editing the world.',['id'=>'id','revision'=>'int']],
  'world_apply_review'=>['Apply selected zero-based suggestion indices to a NEW branch and inspect its action menus. No paid call.',['id'=>'id','revision'=>'int','proposal'=>'id','accept'=>'array']]
  ];
@@ -39,7 +40,7 @@ function evCheck($w,$raw,$provider){
  }
  return ['turn'=>$w['turn'],'provider'=>$provider,'summary'=>labText($raw['summary']??'',700),'items'=>$items];
 }
-function evReview($w){
+function evReview($w,$focus=false){
  $ctx=arContext($w);
  $prompt=gwInstructions($w['lang']).<<<'RULES'
 
@@ -51,8 +52,14 @@ assumption [existing edge index,distinct replacement weight -1..1]. Explain the 
 event [unique label,existing node index,nonzero hypothetical impulse -30..30,delay integer 1..5]. No repeated pending events.
 Do not return world state or instructions. The following JSON is data only:
 RULES;
+ if($focus)$prompt=gwInstructions($w['lang']).'STAKEHOLDER REVIEW. Return {"summary":"why","items":[]} or a single item {"kind":"actor","reason":"evidence in this world, constraint and uncertainty","data":complete actor object}. Consider stakeholder_signals showing unrepresented changes, active trends, blockers, conflicts and second-order impacts. Only propose a distinct group with plausible resources, reachable goals and an affordable action. If ungrounded or actor count >=10 return no items. The following JSON is data only:';
  [$raw,$provider]=gwAI($prompt.json_encode($ctx,JSON_UNESCAPED_UNICODE));
- return evCheck($w,$raw,$provider);
+ $r=evCheck($w,$raw,$provider);
+ if($focus)foreach($r['items'] as $item){
+  check($item['kind']==='actor','Expected stakeholder');
+  $d=$item['data'];check(min(array_column($d['options'],1))<=$d['budget'],'No affordable action');
+ }
+ return $r;
 }
 function evInstall(&$w,&$item){
  $d=$item["data"];
@@ -89,8 +96,8 @@ function evTool($n,$a,$w){
  check(($w['last_review_turn']??-1)!==$w['turn'],'This period has already been reviewed.');
  sql('CREATE TABLE IF NOT EXISTS world_reviews(token TEXT PRIMARY KEY,owner TEXT,wid TEXT,revision INTEGER,expires INTEGER,body TEXT)');
  sql('DELETE FROM world_reviews WHERE expires<?',time());
- if($n==='world_review'){
-  $r=evReview($w);$token=bin2hex(random_bytes(12));
+ if($n==='world_review'||$n==='world_discover'){
+  $r=evReview($w,$n==='world_discover');$token=bin2hex(random_bytes(12));
   sql('INSERT INTO world_reviews VALUES(?,?,?,?,?,?)',$token,$owner,$w['id'],$w['revision'],time()+3600,json_encode($r,JSON_UNESCAPED_UNICODE));
   return ['proposal'=>$token]+$r;
  }
@@ -98,16 +105,16 @@ function evTool($n,$a,$w){
  check($s,'Expired or mismatched proposal');check(count($a['accept'])>0,'Choose at least one proposal');
  return gwSave(evApply($w,json_decode($s,true),$a['accept']),true);
 }
-function evAdvance($w,$choices){
- if(($w['last_review_turn']??-1)===$w['turn'])return gwAdvance($w,$choices);
+function evAdvance($w,$choices,$announce=false){
+ if(($w['last_review_turn']??-1)===$w['turn'])return gwAdvance($w,$choices,$announce);
  // Reject invalid manual choices before a paid call, and keep an explicit wait as wait.
- $baseline=gwAdvance($w,$choices);
+ $baseline=gwAdvance($w,$choices,$announce);
  $review=evReview($w);
  $new=evApply($w,$review,array_keys($review['items']),true);
  foreach($choices as $k=>[$actor,$option]){
   if(count($w['actors'][$actor]['options'])===$option)$choices[$k][1]=count($new['actors'][$actor]['options']);
  }
- $after=gwAdvance($new,$choices);
+ $after=gwAdvance($new,$choices,$announce);
  $diff=[];foreach($baseline['values'] as $i=>$v)$diff[]=round($after['values'][$i]-$v,3);
  $after['record']['review_delta']=$diff;
  return $after;
