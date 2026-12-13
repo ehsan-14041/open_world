@@ -21,6 +21,7 @@ function dyPanel(w,latest){
  const nodes=[['keep',t('بدون تغییر','Keep existing trends')],...w.nodes.map((n,i)=>[i,n])];
  return summary+'<div id="dyRules">'+detail(t('قواعد جهان · زمان، هدف و منابع','World rules · time, goals and resources'),
  '<p>'+t('موتور یک کنش و سپس صبر را با صبر در تمام دوره‌ها مقایسه می‌کند. روندها و آثار در راه لحاظ می‌شوند.','Compare one action then waiting with waiting throughout. Includes trends and queued effects.')+'</p>'+
+ sel('dyResponses',t('رفتار دیگران در محاسبهٔ امتیاز','Peer behavior in scoring'),[['off',t('صبر در همهٔ دوره‌ها','Always wait')],['on',t('واکنش از دورهٔ دوم','React from step two')]],w.responses?'on':'off')+
  sel('dyH',t('افق تصمیم‌گیری','Decision horizon'),[1,2,3,4,5].map(x=>[x,x+' '+w.unit]),w.horizon||1)+
  '<h3>'+t('روند جدید یا جایگزین','Add or replace a trend')+'</h3><p>'+t('از دورهٔ بعد اعمال می‌شود. تغییر کل را به واحد شاخص وارد کن. صفر روند همان شاخص را متوقف می‌کند.','Starts next period. Enter total change in index points. Zero stops the selected trend.')+'</p>'+
  '<div class="dygrid">'+sel('dyN',t('شاخص','Index'),nodes,'keep')+input('dyD',t('تغییر کل','Total change'),0)+input('dyL',t('تعداد دوره‌ها','Periods'),3)+sel('dyShape',t('شکل تغییر','Curve'),curves,'linear')+'</div>'+
@@ -42,7 +43,7 @@ async function dyAction(k,base){
   const id='dyG'+i+'_'+j,m=$(id+'m').value;
   return [n,val(id),m,...(m==='range'?[val(id+'h')]:[])];
  }),[val('dyI'+i),val('dyC'+i),val('dyB'+i)]]);
- const req={...base,actors,horizon:val('dyH'),trends:$('dyN').value==='keep'?[]:[[val('dyN'),val('dyD'),val('dyL'),$('dyShape').value]]};
+ const req={...base,actors,responses:$('dyResponses').value==='on',horizon:val('dyH'),trends:$('dyN').value==='keep'?[]:[[val('dyN'),val('dyD'),val('dyL'),$('dyShape').value]]};
  const box=$('dyPreview');
  if(k==='gwDySave'){
   if(box.dataset.request!==JSON.stringify(req))throw Error(t('دوباره پیش‌نمایش بگیر','Preview again'));

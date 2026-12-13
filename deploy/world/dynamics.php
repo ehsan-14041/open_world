@@ -1,6 +1,6 @@
 <?php
 function dynSpec(){
- return ['world_rules'=>['Preview rule changes. commit=true saves on a new branch. horizon 1..5 scores one action followed by waiting against waiting throughout. actors rows [actorIndex,goals,[income,upkeep,waitBonus]] replace that actor’s goals and flows. Goals [node,target,exact|min|max] or [node,low,range,high]. trends rows [node,totalDelta,periods,linear|early|late|step] replace the named node’s trend from next period. Use [node,0,1,"linear"] to cancel.',['id'=>'id','revision'=>'int','actors?'=>'array','trends?'=>'array','horizon?'=>'int','commit?'=>'boolean']]];
+ return ['world_rules'=>['Preview rule changes. commit=true saves on a new branch. horizon 1..5. responses=true includes peer reactions from period two, false assumes peers wait. actors rows [actorIndex,goals,[income,upkeep,waitBonus]] replace that actor’s goals and flows. Goals [node,target,exact|min|max] or [node,low,range,high]. trends rows [node,totalDelta,periods,linear|early|late|step] replace the named node’s trend from next period. Use [node,0,1,"linear"] to cancel.',['id'=>'id','revision'=>'int','actors?'=>'array','trends?'=>'array','horizon?'=>'int','responses?'=>'boolean','commit?'=>'boolean']]];
 }
 function dynGoals($rows,$nodes){
  $out=[];
@@ -92,11 +92,12 @@ function dynRules($w,$a){
   $w['actors'][$i]['goals']=dynGoals($goals,$w['nodes']);
   $w['actors'][$i]['flow']=dynFlow($flow);
  }
+ if(isset($a['responses']))$w['responses']=$a['responses'];
  if(isset($a['horizon']))$w['horizon']=labNum($a['horizon'],1,5,true);
  if(isset($a['trends']))$w['trends']=dynTrends($w,$a['trends']);
- check($seen||isset($a['horizon'])||!empty($a['trends']),'No rules');
+ check($seen||isset($a['responses'])||isset($a['horizon'])||!empty($a['trends']),'No rules');
  if(empty($a['commit']))return ['preview'=>gwPreview($w),'passive'=>dynPath($w,[])];
  unset($w['review']);
- $w['changes'][]=['turn'=>$w['turn'],'note'=>$w['lang']==='fa'?'تنظیم قواعد جهان':'World rules updated','rules'=>array_intersect_key($a,array_flip(['actors','trends','horizon'])),'offsets'=>[],'weights'=>[],'budgets'=>[]];
+ $w['changes'][]=['turn'=>$w['turn'],'note'=>$w['lang']==='fa'?'تنظیم قواعد جهان':'World rules updated','rules'=>array_intersect_key($a,array_flip(['actors','trends','horizon','responses'])),'offsets'=>[],'weights'=>[],'budgets'=>[]];
  return gwSave($w,true);
 }

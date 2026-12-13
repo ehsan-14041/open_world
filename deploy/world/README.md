@@ -1,4 +1,4 @@
-# Open World 1.3 beta
+# Open World 1.4 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -19,3 +19,13 @@ Use world_rules with id, revision, horizon (1–5), actors and trends. Preview i
 Scores use discounted mean goal progress (factor 0.85) for one action then waiting versus waiting throughout. Other actors hold still during scoring. Actual choices remain simultaneous. This does not optimize future sequences. No news or live calibration is implied.
 
 Run php tests/world_php/dynamics.php and php tests/world_php/general.php plus python3 research/luna_world/replay.py. The replay now passes goal modes directly to the production scorer. Six new mechanical test cases exercise trends, four prior worlds test compatibility and the five Luna variants replay stored responses. These are not independent forecasts.
+
+## 1.4 peer responses
+
+Try Two shops without a key. Compare advertising with waiting, then switch peer behavior in World rules. Newly AI-generated worlds enable responses. Older worlds and imports without responses retain the passive mode. Set responses=true in world_rules and use a horizon of 2–5. Preview first, then commit=true to fork.
+
+For scoring, peers wait on the first step. They then see the resulting state and use one-step choices each period, including budgets and memory. The focal actor waits after the initial action. Both the action and wait paths allow responses. Actual decisions still resolve simultaneously. passive_pick shows what the old model would recommend in the same state. This is a deterministic sensitivity check, not an equilibrium solver.
+
+world_reactions accepts id, revision, actor and option. Optional peers pairs override the first step for other actors in both paths. It returns trial, control, changed_responses and final index delta without writes or model calls. First-step overrides apply to this comparison only. Indices refer to world_preview menus.
+
+Run php tests/world_php/reactions.php. With the archived Luna inputs and horizon four, the two 20-step paths had 59 and 57 waits. Eight of the 80 recommendations on the response path differed from passive recommendations evaluated at those same states. No new model calls were made. These differences do not demonstrate improved predictive accuracy.

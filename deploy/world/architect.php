@@ -2,7 +2,7 @@
 function arSpec(){
  $base=['id'=>'id','revision'=>'int'];
  return [
- 'world_import'=>['Create without a provider. model={title,context,unit,nodes:[[name,level0..200]],edges:[[from,to,weight(-1..1),delay1..5]],actors:[{name,intent,belief,budget:0..100,risk:0..10,flow:[income,upkeep,waitBonus],goals:[[node,target,exact|min|max] or [node,low,range,high]],options:[[label,cost0..10,risk0..10,[[node,up|down,tiny|small|medium|large]]]]}],relations:[[from,to,affinity]]}. Optional model.horizon 1..5 and model.trends as in world_rules. Use zero-based indices, 3..12 nodes, 1..24 edges, 2..6 actors, 2..4 options each.',['model'=>'object','prompt'=>'long','lang'=>'lang']],
+ 'world_import'=>['Create without a provider. model={title,context,unit,nodes:[[name,level0..200]],edges:[[from,to,weight(-1..1),delay1..5]],actors:[{name,intent,belief,budget:0..100,risk:0..10,flow:[income,upkeep,waitBonus],goals:[[node,target,exact|min|max] or [node,low,range,high]],options:[[label,cost0..10,risk0..10,[[node,up|down,tiny|small|medium|large]]]]}],relations:[[from,to,affinity]]}. Optional model.responses boolean, model.horizon 1..5 and model.trends as in world_rules. Use zero-based indices, 3..12 nodes, 1..24 edges, 2..6 actors, 2..4 options each.',['model'=>'object','prompt'=>'long','lang'=>'lang']],
  'world_design'=>['Paid draft only. kind actor, action (supply actor index), factor, edge or event. Inspect returned edit before calling world_edit.',$base+['kind'=>'text','note'=>'long','actor?'=>'int']],
  'world_edit'=>['Validate edit={kind,data}. actor data per world_import with optional ties:[[otherActor,outgoing,incoming]], action [actor,option], edge [from,to,weight,delay], factor [name,level,source,inWeight,target,outWeight,delay], event [name,node,delta,delay]. Default preview only. commit=true forks. execute=true runs custom action once immediately with optional other choices, otherwise action stays pinned.',$base+['edit'=>'object','commit?'=>'boolean','execute?'=>'boolean','choices?'=>'array']]
  ];
@@ -36,7 +36,7 @@ function arGaps($w,$menus){
  return $out;
 }
 function arContext($w){
- $ctx=array_intersect_key($w,array_flip(['prompt','title','turn','unit','context','nodes','values','edges','actors','relations','record','trends','horizon','idleStreak']));
+ $ctx=array_intersect_key($w,array_flip(['prompt','title','turn','unit','context','nodes','values','edges','actors','relations','record','trends','horizon','responses','idleStreak']));
  $ctx['gaps']=arGaps($w,gwMenus($w));
  $ctx['pending']=array_slice($w['pending'],0,24);
  $ctx['history']=array_slice($w['changes'],-4);

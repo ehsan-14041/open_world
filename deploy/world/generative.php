@@ -3,8 +3,10 @@
 require_once __DIR__.'/evolution.php';
 require_once __DIR__.'/architect.php';
 require_once __DIR__.'/dynamics.php';
+require_once __DIR__.'/reactions.php';
 function gwSpec(){
  return dynSpec()+arSpec()+evSpec()+[
+ 'world_reactions'=>['Read-only. Compare an option vs waiting for the current horizon. Pass zero-based actor and option. Other actors wait initially except optional peers [[actor,option]]. Then peers respond myopically and focal actor waits. Picks index world_preview menus.',['id'=>'id','revision'=>'int','actor'=>'int','option'=>'int','peers?'=>'array']],
  'world_create'=>['Paid. Generate a world, actors and initial options from a free question. Returns a preview.',['prompt'=>'long','lang'=>'lang','provider?'=>'provider']],
  'world_demo'=>['Start a local example without API calls.',['lang'=>'lang']],
  'world_list'=>['List owned worlds.',[]],
@@ -66,6 +68,8 @@ function gwInit($raw,$prompt,$lang,$origin){
  $w=['prompt'=>$prompt,'lang'=>$lang,'origin'=>$origin,'turn'=>0,'title'=>labText($raw['title']??'',180),'unit'=>labText($raw['unit']??'',50),
  'context'=>labText($raw['context']??'',900),'values'=>$values,'nodes'=>$nodes,'actors'=>$actors,'edges'=>$edges,'relations'=>$relations,'pending'=>[],'record'=>null,'changes'=>[]];
  $w['trends']=dynTrends($w,$raw['trends']??[]);
+ check(is_bool($raw['responses']??false),'Invalid response mode');
+ $w['responses']=$raw['responses']??false;
  $w['horizon']=labNum($raw['horizon']??1,1,5,true);
  gwQueue($w,array_map(fn($v)=>$v-100,$values));
  return $w;
@@ -89,15 +93,20 @@ function gwApply($w,$effects){
  return array_map('gwLevels',$v);
 }
 function gwMenus($w){
- $base=dynPath($w,[]);$result=[];
+ $respond=($w['responses']??false)&&($w['horizon']??1)>1;
+ $quiet=dynPath($w,[]);$result=[];
+ if($respond){$copy=$w;$copy['responses']=false;$first=gwMenus($copy);}
  foreach($w['actors'] as $i=>$actor){
   $opts=$actor['options'];$opts[]=[$w['lang']==='fa'?'صبر':'Wait',0,0,[]];
+  $base=$respond?rxPath($w,$i,count($opts)-1,$first):$quiet;
   $items=[];$best=-INF;$pick=0;
   foreach($opts as $j=>$o){
-   $effects=gwDelta($o);$v=$effects?dynPath($w,$effects):$base;$self=dynGain($actor,$base,$v);
-   $immediate=gwDistance($actor,$base[0])-gwDistance($actor,$v[0]);
+   $effects=gwDelta($o);
+   $v=$effects?($respond&&$o[1]<=$actor['budget']?rxPath($w,$i,$j,$first):dynPath($w,$effects)):$base;
+   $benchmark=$respond&&$o[1]>$actor['budget']?$quiet:$base;$self=dynGain($actor,$benchmark,$v);
+   $immediate=gwDistance($actor,$benchmark[0])-gwDistance($actor,$v[0]);
    $network=0;foreach($w['relations'] as [$from,$to,$strength])if($from===$i){
-    $other=$w['actors'][$to];$network+=.2*$strength*dynGain($other,$base,$v);
+    $other=$w['actors'][$to];$network+=.2*$strength*dynGain($other,$benchmark,$v);
    }
    $repeat=$effects?.55*count(array_filter($actor['memory'],fn($h)=>$h[1]===$o[0])):0;
    $cost=$o[1]*(.12+1/($actor['budget']+2));$risk=$o[2]*(10-$actor['risk'])*.026;
@@ -105,12 +114,15 @@ function gwMenus($w){
    $items[]=['index'=>$j,'name'=>$o[0],'cost'=>$o[1],'risk'=>$o[2],'effects'=>$effects,'score'=>$score,'available'=>$ok,'next_budget'=>$ok?dynBudget($actor,$o[1],!$effects):null,'immediate_gain'=>round($immediate,3),'goal_gain'=>round($self,3),'relationship'=>round($network,3),'repeat_penalty'=>$repeat,'friction'=>round($cost+$risk,3)];
    if($ok&&$score>=$best){$best=$score;$pick=$j;}
   }
-  $result[]=['actor'=>$i,'recommended'=>$pick,'items'=>$items];
+  $result[]=['actor'=>$i,'recommended'=>$pick,'passive_pick'=>$respond?$first[$i]['recommended']:$pick,'items'=>$items];
  }
  return $result;
 }
 function gwAdvance($w,$choices){
- $menus=gwMenus($w);$override=[];
+ return gwResolve($w,$choices,gwMenus($w));
+}
+function gwResolve($w,$choices,$menus){
+ $override=[];
  foreach(gwRows($choices,0,10,'choices') as $pair){
   [$i,$j]=gwRows($pair,2,2,'choice');gwIndex($i,$menus);gwIndex($j,$menus[$i]['items']);
   check(!isset($override[$i])&&$menus[$i]['items'][$j]['available'],'Duplicate actor or insufficient budget');
@@ -149,7 +161,7 @@ function gwInstructions($lang){
 function gwCreate($a){
  $p=gwInstructions($a['lang']).'Build a new world at time zero specific to this scenario. Return {"title":"brief","unit":"week","context":"initial event, assumptions and exclusions","nodes":[["label",110]],"edges":[[0,1,-0.4,1]],"actors":[],"relations":[[0,1,-0.6]]}. Create 5–8 variable nodes at the START of the scenario. For a gradual change include the driver as a node BEFORE the change and add top-level trends:[[node,total additive delta -200..200,duration 1..520 periods,"linear" or "early" or "late" or "step" (at end)]]. Preserve the stated duration in the chosen unit, e.g. 3 years = 36 months. Do not double count a trend as an initial shock. Instant shocks start at post-shock levels. Explain assumptions in context. Give 5–12 causal links [source node,target node,coefficient -1..1,delay integer 1..5]. Changes propagate with damping 0.65. Include 3–5 actors with divergent incentives, 1–3 goals each. Relations are [actor,other actor,affinity -1..1] with negative for rivals and positive for allies. No self references. Short strings. Scenario data: '.json_encode($a['prompt'],JSON_UNESCAPED_UNICODE);
  [$raw,$origin]=gwAI($p,$a['provider']??null);
- $raw['horizon']=3;
+ $raw['horizon']=3;$raw['responses']=true;
  return gwInit($raw,$a['prompt'],$a['lang'],$origin);
 }
 function gwRefresh($w){
@@ -252,6 +264,7 @@ function gwTool($n,$a){
   return gwChange($w,$raw);
  }
  check($a['revision']===$w['revision'],'Stale world. Reload.');
+ if($n==='world_reactions')return rxCompare($w,$a);
  if($n==='world_rules')return dynRules($w,$a);
  if($n==='world_design')return arDesign($w,$a);
  if($n==='world_edit')return arEdit($w,$a);
