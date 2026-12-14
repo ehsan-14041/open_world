@@ -21,7 +21,15 @@ $owner=$_SESSION['owner']??'';
 if(!$owner||($_SESSION['auth']??'')!==hash('sha256',$config['password'].($owner==='admin'?'':kv('invite'))))output(['error'=>'Sign in'],401);
 session_write_close();
 if(in_array($n,['login','home'],true))output(['stories'=>stories(),'storyReady'=>kv('default')!==''&&($owner==='admin'||kv('guest_story')==='yes'),'admin'=>$owner==='admin','cases'=>executeTool('list_scenarios',[]),'branches'=>executeTool('list_branches',[]),'llm'=>$owner==='admin'&&kv('default')!=='']);
-if(isset(toolspec()[$n])){limitCalls('web'.$owner,180,60);output(dispatch($n,$a));}
+if($n==='run_status'||$n==='run_list'){
+ limitCalls('journal'.$owner,120,60);
+ if($n==='run_list')output(runList());
+ check(is_string($a['id']??null)&&preg_match('/^[a-f0-9]{24}$/D',$a['id']));
+ output(runList($a['id'])[0]??null);
+}
+if(isset(toolspec()[$n])){
+ if(!in_array($n,['world_list','world_history','world_preview','world_compare','world_screen_page','lab_list','list_scenarios','list_branches','list_stories'],true))runStart($n,'web');
+ limitCalls('web'.$owner,180,60);output(dispatch($n,$a));}
 check($owner==='admin','Admin only');
 if($n==='guest_story'){putkv('guest_story',($a['enable']??false)===true?'yes':'no');output(true);}
 if($n==='settings')output(['guest_story'=>kv('guest_story')==='yes','avalai'=>!!kv('avalai'),'gemini'=>!!kv('gemini'),'avalai_model'=>kv('avalai_model'),'gemini_model'=>kv('gemini_model'),'default'=>kv('default'),'token'=>!!kv('token'),'invite'=>!!kv('invite'),'curl'=>extension_loaded('curl')]);
@@ -38,6 +46,10 @@ if($n==='save'){
  if($key!==''){check(preg_match('/^[!-~]{8,512}$/D',$key),'Invalid key');putkv($provider,$key);}
  check(kv($provider),'Enter API key');putkv($provider.'_model',$model);putkv('default',$provider);output(true);
 }
-if($n==='probe')output(llm($a['provider'],'Reply with just OK.'));
+if($n==='probe'){runStart('probe','web');$out=llm($a['provider'],'Reply with just OK.');runFinish('done');output($out);}
 output(['error'=>'Unknown operation'],400);
-}catch(Throwable $e){output(['error'=>message($e)],400);}
+}catch(Throwable $e){
+ if(($journal['status']??'')==='running')runFail($e);
+ $info=isset($journal)?array_intersect_key($journal,array_flip(['id','code','retry','bucket','max','period','http','curl','stage'])):[];
+ output(['error'=>message($e),'run'=>$info],in_array($info['code']??'', ['provider_limit','local_limit'])?429:400);
+}

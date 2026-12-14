@@ -1,4 +1,4 @@
-# Open World 1.6 beta
+# Open World 1.6.1 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -55,3 +55,11 @@ Open the Persian Luna example for a six-week offline replay. In any current worl
 For each assumption, fix all other levels, compute the max minus min final index, then average these spreads over matched groups. A flip means both sides of the final >= threshold test occur in a matched group. Counts represent deterministic scenarios, not probabilities. Estimates depend on ranges, horizon, available actions and assumptions about others. Endpoint ranks may mask transient impacts. An eight-second computation guard rejects incomplete analyses. Reduce horizon, page size or axis count when needed.
 
 Run php tests/world_php/sensitivity.php for an analytically checkable two-batch example and a replay of the archived Luna data. The archived inputs are duplicated in sensitivity.js for standalone PHP hosting.
+
+## 1.6.1 diagnostics and reading view
+
+The default view shows the largest changes, contributing actions and the next pending effect. Advanced view exposes the full controls. Model review is opt-in. Simple advances run locally on the PHP host. Creating a world still calls the selected model.
+
+Run history shows up to 60 entries for the current owner. MCP operations share the admin history. The SQLite journal in private storage is created automatically. Entries expire after seven days and are pruned on the next logged operation, with a shared cap of 1000. JSON exports contain operation, time, stage, provider/model, transport timing and error codes. They omit scenario text, model output and keys. Check metadata before sharing.
+
+HTTP 0 means no HTTP status was received. Inspect cURL and timing in the report. Provider HTTP 429 and the installation limit (40 model attempts per hour, including failed attempts) are separate. No automatic retry. Connection and total limits are 8 and 40 seconds. A shorter hosting timeout can interrupt processing. Stage polling uses the same PHP host without contacting the model and requires a free PHP worker.

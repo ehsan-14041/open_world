@@ -6,6 +6,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
 require_once __DIR__.'/model.php';
+require_once __DIR__.'/runs.php';
 $config=require (is_file(__DIR__.'/config.php')?__DIR__.'/config.php':__DIR__.'/config-start.php');
 function output($x,$status=200){http_response_code($status);header('Content-Type: application/json; charset=utf-8');echo json_encode($x,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
 function check($ok,$msg='Invalid parameters'){if(!$ok)throw new InvalidArgumentException($msg);}
@@ -31,7 +32,13 @@ function initdb(){
 function limitCalls($key,$max,$period){
  $now=time();sql('DELETE FROM limits WHERE until_ts<=?',$now);
  sql('INSERT INTO limits VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET n=n+1',$key,$now+$period);
- check(sql('SELECT n FROM limits WHERE k=?',$key)->fetchColumn()<=$max,'Rate limit. Try later.');
+ $counter=sql('SELECT n,until_ts FROM limits WHERE k=?',$key)->fetch(PDO::FETCH_ASSOC);
+ if($counter['n']>$max){
+  $retry=max(1,$counter['until_ts']-$now);
+  $bucket=$key==='llm'?'installation':(str_starts_with($key,'guest-story-')?'guest':(str_starts_with($key,'web')?'web':'other'));
+  if($bucket==='other')throw new InvalidArgumentException('Rate limit. Try later.');
+  runIssue('local_limit',"Local limit reached. Retry in $retry seconds.",compact('retry','bucket','max','period'));
+ }
 }
 require_once __DIR__.'/story.php';
 function llm($provider,$prompt,$json=false){
@@ -39,6 +46,7 @@ function llm($provider,$prompt,$json=false){
  check(function_exists('curl_init'),'Enable PHP curl');
  $key=kv($provider);$model=kv($provider.'_model');
  check($key&&$model,'Set API key and model first.');
+ runStage('quota',compact('provider','model'));
  limitCalls('llm',40,3600);
  $google=$provider==='gemini';
  $url=$google?'https://generativelanguage.googleapis.com/v1beta/models/'.$model.':generateContent':'https://api.avalai.ir/v1/chat/completions';
@@ -48,9 +56,10 @@ function llm($provider,$prompt,$json=false){
   else $body['max_tokens']=2400;
  }
  $ch=curl_init($url);
- curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json',($google?'x-goog-api-key: ':'Authorization: Bearer ').$key],CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_CONNECTTIMEOUT=>6,CURLOPT_TIMEOUT=>24,CURLOPT_RETURNTRANSFER=>true,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
- $raw=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_HTTP_CODE);
- check($raw!==false && $status===200,"Provider HTTP $status. Check model, key, quota and outbound HTTPS.");
+ curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json',($google?'x-goog-api-key: ':'Authorization: Bearer ').$key],CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>40,CURLOPT_RETURNTRANSFER=>true,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
+ runStage('provider');
+ $raw=curl_exec($ch);
+ runLlmDiagnostics($ch,$raw,$provider,$model);
  $j=json_decode($raw,true);
  $text=$google?implode("\n",array_column(array_filter($j['candidates'][0]['content']['parts']??[],fn($p)=>empty($p['thought'])),'text')):($j['choices'][0]['message']['content']??'');
  check(is_string($text)&&trim($text)!=='','Provider returned no text.');
@@ -153,6 +162,14 @@ function executeTool($name,$a){
  return persist($b);
 }
 function dispatch($name,$args){
+ global $journal;
+ try{
+  $res=runTool($name,$args);
+  if($journal&&isset($res['turn'])&&is_int($res['turn']))$journal['turn']=$res['turn'];
+  runFinish('done');return $res;
+ }catch(Throwable $e){runFail($e);throw $e;}
+}
+function runTool($name,$args){
  global $db;
  if(str_starts_with($name,'lab_')||str_starts_with($name,'world_'))return executeTool($name,$args);
  if(in_array($name,['start_story','continue_story','explain_scenario'],true))return executeTool($name,$args);

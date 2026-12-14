@@ -13,17 +13,25 @@ const num=x=>Math.round(x*100)/100, signed=x=>'<bdi class="'+(x<0?'neg':'pos')+'
 const day=n=>t('روز ','Day ')+n, short=id=>id.slice(0,6), node=i=>L(m.nodes[i]);
 function toast(x){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=x;timer=setTimeout(()=>$('toast').hidden=true,6500)}
 async function api(name,args={}){
- const r=await fetch('api.php',{method:'POST',headers:{'X-OW':'1','Content-Type':'application/json'},body:JSON.stringify({name,args})});
- let j;try{j=await r.json()}catch{throw Error(t('پاسخ سرور نامعتبر است. تنظیمات PHP را بررسی کن.','Invalid response. Check PHP configuration.'))}
- if(r.status===401){login();if(name==='home')return null}
- if(!r.ok)throw Error(j.error==='Incorrect password'?t('رمز درست نیست.','Incorrect password'):j.error);return j
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+ const finish=traceRequest(name,args,id);
+ try{
+  let r,j;
+  try{
+   r=await fetch('api.php',{method:'POST',headers:{'X-OW':'1','X-OW-Run':id,'Content-Type':'application/json'},body:JSON.stringify({name,args})});
+   j=await r.json();
+  }catch{throw Object.assign(Error('network'),{info:{code:'network',id}})}
+  if(r.status===401){login();if(name==='home')return null}
+  if(!r.ok)throw Object.assign(Error(j.error==='Incorrect password'?t('رمز درست نیست.','Incorrect password'):j.error),{info:j.run});
+  return j;
+ }finally{finish()}
 }
 function layout(){
  document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';
- nav.innerHTML=(home?btn('home',t('جهان‌ها','Worlds'))+btn('labHome',t('آزمایشگاه','Lab'))+(home.admin?btn('settings',t('تنظیمات و MCP','Settings & MCP')):'')+btn('logout',t('خروج','Sign out')):'')+btn('lang',t('EN','فارسی'));
+ nav.innerHTML=(home?btn('home',t('جهان‌ها','Worlds'))+btn('runs',t('گزارش‌ها','Runs'))+(home.admin?btn('settings',t('تنظیمات','Settings')):'')+btn('logout',t('خروج','Sign out')):'')+btn('lang',t('EN','فارسی'));
 }
 function login(){
- home=null;layout();app.innerHTML='<div class="login"><div class="hero"><span class="tag">GENERATION / 1.0</span><h1>'+t('اگر مسیر عوض شود؟','What if things change?')+'</h1><p>'+t('فرض‌ها را تغییر بده، زمان را جلو ببر و مسیرها را مقایسه کن.','Change assumptions, advance time and compare scenarios.')+'</p></div>'+panel(field('pass',t('رمز مدیر یا کد آزمایش','Admin password or tester code'),'password')+btn('login',t('ورود به آزمایشگاه','Enter the lab'),'primary'))+'</div>';
+ home=null;layout();app.innerHTML='<div class="login"><div class="hero"><span class="tag">OPEN WORLD / 1.6.1</span><h1>'+t('اگر مسیر عوض شود؟','What if things change?')+'</h1><p>'+t('فرض‌ها را تغییر بده، زمان را جلو ببر و مسیرها را مقایسه کن.','Change assumptions, advance time and compare scenarios.')+'</p></div>'+panel(field('pass',t('رمز مدیر یا کد آزمایش','Admin password or tester code'),'password')+btn('login',t('ورود به آزمایشگاه','Enter the lab'),'primary'))+'</div>';
 }
 function art(i){
  const [bg,ink,accent]=[['#113947','#66cdb4','#ffcb71'],['#253058','#aaa9fb','#f6ac91'],['#14494a','#80d7cb','#d7ec82']][i];
@@ -102,6 +110,15 @@ async function action(op){
  const [k,v]=op.split(':'),base=b?{branch:b.id,revision:b.revision}:{};
  if($('idea'))sessionStorage.setItem('ow-idea',$('idea').value);
  if($('seed'))sessionStorage.setItem('ow-seed',$('seed').value);
+ if(k==='runs')return runLog();
+ if(k==='closeRuns')return $('journal').close();
+ if(k==='exportRuns')return exportRuns();
+ if(k==='dismiss')return;
+ if(k==='toggleView'){
+  advanced=!advanced;localStorage.setItem('ow-advanced',advanced?'yes':'no');
+  if(!advanced){evolve=live=false;declaredPlan=null}
+  gwRender();scrollTo(0,0);return;
+ }
  if(k.startsWith('gw'))return gwAction(k,v);
  if(k==='labHome')return labHome();
  if(k==='legacy')return landing();
@@ -133,7 +150,8 @@ async function action(op){
 }
 async function run(op){
  if(busy)return;busy=true;document.body.classList.add('busy');$('toast').hidden=true;
- try{await action(op)}catch(e){if(!home)login();toast(e.message)}finally{busy=false;document.body.classList.remove('busy')}
+ if(!['runs','closeRuns','exportRuns'].includes(op))$('notice').hidden=true;
+ try{await action(op)}catch(e){if(!home)login();runError(e)}finally{busy=false;document.body.classList.remove('busy')}
 }
 document.addEventListener('click',e=>{let x=e.target.closest('[data-do]');if(x)run(x.dataset.do)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pass')run('login')});

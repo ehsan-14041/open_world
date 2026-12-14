@@ -3,6 +3,6 @@ RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteRule ^mcp/?$ mcp.php [L]
 </IfModule>
-<FilesMatch "^(sensitivity|strategy|reactions|dynamics|architect|evolution|generative|lab|slices|story|core|config-start|config|engine|model)\.php$">
+<FilesMatch "^(runs|sensitivity|strategy|reactions|dynamics|architect|evolution|generative|lab|slices|story|core|config-start|config|engine|model)\.php$">
 Require all denied
 </FilesMatch>
