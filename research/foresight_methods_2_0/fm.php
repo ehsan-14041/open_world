@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 const FM_DIR = __DIR__;
-const FM_LIMIT = 120;                 // hard global cap, PROTOCOL §8
+const FM_LIMIT = 200;                 // hard global cap, PROTOCOL §8 (raised from 120 by amendment 2g)
 const FM_MODEL = 'claude-opus-5-5';
 const FM_MIN_WORDS = 900;
 const FM_MAX_WORDS = 1100;
@@ -60,7 +60,8 @@ function fmScenario(string $key): array {
 }
 function fmJ($x): string { return json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
 function fmSave(string $path, $data): void { @mkdir(dirname($path), 0777, true); file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n"); }
-function fmWords(string $s): int { return count(preg_split('/\s+/u', trim($s), -1, PREG_SPLIT_NO_EMPTY)); }
+/** Word count; citation markers such as [ev3] or [ev1, ev4] are not words (PROTOCOL amendment 2c). */
+function fmWords(string $s): int { $s = preg_replace('/\[ev\d+(?:\s*,\s*ev\d+)*\]/u', ' ', $s) ?? $s; return count(preg_split('/\s+/u', trim($s), -1, PREG_SPLIT_NO_EMPTY)); }
 
 function fmCallCount(): int {
     global $FM_CALLS_DIR; $n = 0;
@@ -236,6 +237,11 @@ function fmFinal(string $group, string $method, string $q, array $report, array 
     return [$report, $info + ['words' => $r['words'], 'in_range' => $r['in_range'], 'section_words' => $r['section_words'], 'scrubs' => $r['scrubs']]];
 }
 
+/** What models and judges see of a packet (amendment 2c): no url, retrieval date, collector relevance note or counter flag. */
+function fmPacketView(array $items): array {
+    return array_map(fn($i) => ['id' => $i['id'], 'claim' => $i['claim'], 'kind' => $i['kind'], 'source' => $i['source'], 'published' => $i['published']], $items);
+}
+
 /** Run a chain. G: draft (E0), 3 general rounds (E1..E3). S: E4 from the G draft. EV: E0+ev and E5 with the packet. */
 function fmRun(string $key, string $chain): array {
     $s = fmScenario($key); $q = $s['question'];
@@ -244,7 +250,7 @@ function fmRun(string $key, string $chain): array {
     if ($chain === 'EV') {
         $f = FM_DIR . "/evidence/$key.json";
         if (!is_file($f)) throw new InvalidArgumentException("no evidence packet for $key: evidence arms do not run (PROTOCOL §4)");
-        $ev = json_decode(file_get_contents($f), true, 64, JSON_THROW_ON_ERROR)['items'];
+        $ev = fmPacketView(json_decode(file_get_contents($f), true, 64, JSON_THROW_ON_ERROR)['items']);
     }
     $g = "$key/$chain";
     if ($chain === 'S') {

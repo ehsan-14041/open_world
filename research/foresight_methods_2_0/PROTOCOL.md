@@ -239,3 +239,86 @@ If the cap binds, sacrifices follow a fixed order:
 
 1. **2026-12-22, before any output, counting typo.** The rubric list in §6 has 15 criteria (unsupported claims and
    contradictions are two). Two sentences said "14". They now say 15. No criterion was added or removed.
+
+2. **2026-12-23, before any evidence packet or evidence-arm output: evidence arms (E0+ev, E5) approved and specified.**
+   The owner approved web retrieval for evidence packets in chat on 2026-12-23 ("E5 رو شروع کن"). §4 left the packet
+   size, the collection procedure, the judging of the evidence arms and the M5 thresholds open. They are fixed here,
+   before any packet exists, before any evidence-arm call, and without looking at new outputs. Nothing in §1–§10
+   about E0–E4 changes, and the E0–E4 results stay as reported.
+
+   **2a. Scenarios.** The same six judged scenarios: software, stable_market, smb_agents, free_video,
+   water_agriculture and platform_terms. The reserve scenarios stay unrun.
+
+   **2b. Packet rules** (file `evidence/<key>.json`, `{"scenario","cutoff","collected","collector","items":[...]}`):
+   - 8–12 items. Each item has:
+     - `id` (`ev1`, `ev2`, …);
+     - `claim`: the collector's own paraphrase, at most 45 words, with no long quotations;
+     - `kind`: `observation` (measured or reported fact), `statement` (an attributed public statement or decision) or
+       `estimate` (a published third-party estimate or projection, attributed);
+     - `source` (publisher and title), `url` (https), `published` (YYYY-MM-DD, on or before the cutoff 2026-12-22),
+       `retrieved` (the date the page was read), `relevance` (which driver of the question it bears on) and
+       `counter` (true when the item cuts against the question's most obvious storyline).
+   - Every item comes from a page the collector actually opened and read. No item is written from model memory. If a
+     publication date cannot be found on the page, the item is dropped.
+   - Mix: at least 2 items must cut against the question's most obvious storyline (counterforces, limits, contrary
+     data). Prediction-market prices are excluded. Items describe the real present, because the questions are
+     hypothetical; no item may claim the hypothetical has already happened unless a source says so.
+   - Collector: one Claude Code general-purpose subagent per scenario, with web search and fetch. It sees only the
+     question and these rules, never any report, critique or judge output.
+   - Validation in code (`evidence_check.php`): schema, id uniqueness, item count, claim length, https url, dates
+     not after the cutoff, and at least 2 items marked `counter: true`. A failing packet is fixed by the collector
+     before freezing.
+   - Independent spot check: 2 items per scenario (12 in total), chosen by seeded draw, are re-opened by a separate
+     fetch, and the claim and date are confirmed. The result is recorded in `evidence/spotcheck.md`. An item that
+     fails is removed, and its packet is re-validated (still 8–12 items).
+   - The packets are committed (**frozen**) before the first evidence-arm call. They are identical for E0+ev and E5.
+
+   **2c. Generation.** This is the existing EV chain in `fm.php`, with one change: models and judges see each item's
+   `id`, `claim`, `kind`, `source` and `published` fields only. The url, retrieval date, relevance note and counter
+   flag are provenance and are not shown, so the collector's framing does not steer the analysis. The chain:
+   - E0+ev: draft with the packet, then the length fix if needed;
+   - E5: the S1/S2/S3 specialised chain where every call receives the packet.
+
+   The rules are the same as for E0–E4: one format retry per call, the 900–1100 word band, and the common renderer.
+   Citation markers such as `[ev3]` or `[ev1, ev4]` are excluded from the word count. This changes no earlier count,
+   because E0–E4 contain no markers.
+
+   **2d. Judging (M5 panel).** A new four-document panel per scenario:
+   - Documents: E0, E0+ev, E4 and E5, labelled P–S by position.
+   - Judges: Sonnet in two counterbalanced orders (a seeded shuffle and its reverse), and Haiku in one seeded order.
+     The 15 criteria and ranking are unchanged.
+   - Judges receive the packet as a REFERENCE, introduced only as "dated, sourced facts collected at the cutoff", for
+     checking factual claims. They are not told which documents saw it. They are told that a claim absent from the
+     reference is not wrong for that reason alone.
+   - These panels are separate from the E0–E4 panels; scores are not mixed across panels.
+   - Deterministic checks per document: the number of citations, invalid citation ids (must be 0), and the share of
+     sections with at least one citation.
+
+   **2e. Hypotheses** (Sonnet two-order means, M5 panel only):
+   - **M5a (information):** E0+ev − E0 ≥ +0.25 on factual grounding, **and** E0+ev above E0 on quality in ≥ 4 of 6
+     scenarios.
+   - **M5b (evidence beyond reasoning at equal calls):** E5 − E4 ≥ +0.25 on quality, **and** E5 ranks above E4 in
+     ≥ 4 of 6 scenarios.
+   - **M5c (reasoning given the same information), descriptive:** E5 − E0+ev. It is reported, with no threshold.
+   - The unsupported-claims and contradictions criteria are reported for every pair. A rise in unsupported claims,
+     meaning a lower score, of 0.25 or more for an evidence arm is reported as a failure even if the other criteria
+     improve.
+
+   **2f. Product rule.**
+   - **If M5b is supported:** the product recommends Evidence mode whenever a project has at least 5 evidence items,
+     and the evidence-mode pipeline is aligned to E5.
+   - **Otherwise:** Evidence mode stays optional and is labelled as not shown to improve quality. Deep (E4) remains the
+     default.
+
+   **2g. Budget.**
+   - Expected: about 8–10 generation calls per scenario (draft, a possible length fix, six critique and revision calls,
+     possible retries) plus 3 judge calls, so about 66–80 in total.
+   - The global hard cap `FM_LIMIT` rises from 120 to 200, which also covers the 103 calls already used.
+   - Packet collection uses 6 collector subagents and 12 spot-check fetches. These are web retrieval, not research
+     calls, and are counted separately in COSTS.
+
+   **2h. Stated in advance:**
+   - The packets are small, selected by one model family, and could favour some storylines.
+   - The judges see the packet, which may reward visible citation over substance. The deterministic citation checks
+     and the unsupported-claims criterion are the partial guard.
+   - Better judged grounding is still not forecast accuracy.

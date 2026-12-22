@@ -1,7 +1,8 @@
 <?php
 // Offline checks for the 2.0 methods harness. Scripted fixtures only; no model is contacted and no call file is written.
 declare(strict_types=1);
-require __DIR__ . '/../judge.php';
+require __DIR__ . '/../judge_ev.php';
+require __DIR__ . '/../evidence_check.php';
 $n = 0;
 function ok($c, string $label): void { global $n; if (!$c) { fwrite(STDERR, "FAILED: $label\n"); exit(1); } $n++; }
 
@@ -81,5 +82,35 @@ ok($jp['rank'][$jp['map']['Q']] === 2.5 && $jp['rank'][$jp['map']['R']] === 2.5 
 ok(array_keys($jp['scores']) == array_values($jp['map']), 'scores are mapped back to methods');
 [$x, $p] = fmPanelParse(['scores' => [], 'ranking' => [['P']]], ['P', 'Q']);
 ok($x === null && $p, 'incomplete panel is rejected');
+
+// ---- evidence arms (amendment 2)
+ok(fmWords('costs fell [ev3] sharply [ev1, ev4] today') === 4, 'citation markers are not counted as words');
+$item = fn($i, $counter = false) => ['id' => "ev$i", 'claim' => "Fact number $i about the market.", 'kind' => 'observation', 'source' => 'Publisher, Title', 'url' => "https://example.org/$i", 'published' => '2026-11-01', 'retrieved' => '2026-12-23', 'relevance' => 'demand', 'counter' => $counter];
+$good = ['scenario' => 'fx', 'items' => array_map(fn($i) => $item($i, $i <= 2), range(1, 8))];
+ok(fmPacketProblems($good, 'fx') === [], 'a valid packet passes');
+$bad = $good; $bad['items'][3]['published'] = '2026-12-30';
+ok((bool)array_filter(fmPacketProblems($bad, 'fx'), fn($e) => str_contains($e, 'after cutoff')), 'an item published after the cutoff is rejected');
+$bad = $good; foreach ($bad['items'] as &$it) $it['counter'] = false; unset($it);
+ok((bool)array_filter(fmPacketProblems($bad, 'fx'), fn($e) => str_contains($e, 'counter items')), 'a packet needs at least 2 counter items');
+$bad = $good; $bad['items'] = array_slice($bad['items'], 0, 7);
+ok((bool)array_filter(fmPacketProblems($bad, 'fx'), fn($e) => str_contains($e, '8-12')), 'a packet needs 8-12 items');
+$bad = $good; $bad['items'][0]['url'] = 'http://polymarket.com/x';
+ok(count(fmPacketProblems($bad, 'fx')) >= 2, 'non-https and prediction-market sources are rejected');
+$view = fmPacketView($good['items']);
+ok(array_keys($view[0]) === ['id', 'claim', 'kind', 'source', 'published'], 'models see no url, relevance or counter flag');
+$c = fmCitations(['executive_answer' => 'x [ev1]', 'risks' => [['text' => 'y [ev2, ev9]']], 'timeline' => []], $view);
+ok($c['citations'] === 3 && $c['invalid'] === 1 && $c['distinct'] === 3 && $c['sections_cited_share'] === 0.67, 'citation checks count, flag invalid ids and section share');
+@mkdir(FM_DIR . '/evidence', 0777, true);
+file_put_contents(FM_DIR . '/evidence/fx.json', fmJ($good));
+$GLOBALS['seen'] = [];
+$script = [fx(1000, 'ev'), $issues, $rev(1000), $issues, $rev(1000), $issues, $rev(1000)];
+$o = fmRun('fx', 'EV');
+ok(array_keys($o['finals']) === ['E0ev', 'E5'] && count($o['calls']) === 7, 'EV chain: E0ev and E5 from 7 calls');
+ok(count(array_filter($GLOBALS['seen'], fn($x) => str_contains($x[1], 'EVIDENCE is a frozen packet') && str_contains($x[1], 'Fact number 8') && !str_contains($x[1], 'example.org'))) === 7, 'every EV call gets the packet view, without urls');
+unlink(FM_DIR . '/evidence/fx.json');
+$ea = fmEvOrder('fx', 'sonnet_a');
+ok(fmEvOrder('fx', 'sonnet_b') === array_reverse($ea) && count(array_unique($ea)) === 4, 'evidence panel orders are counterbalanced');
+$pp = fmEvPanelPrompt('Q?', ['P' => 'doc'], $view);
+ok(str_contains($pp, 'REFERENCE (dated, sourced facts') && str_contains($pp, 'not wrong for that reason alone') && !str_contains($pp, 'E0ev'), 'evidence panel shows the reference without naming methods');
 array_map('unlink', glob(FM_DIR . '/results/fx/*')); @rmdir(FM_DIR . '/results/fx');
 echo "Foresight methods checks OK ($n)\n";
