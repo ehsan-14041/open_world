@@ -1,0 +1,45 @@
+## Set: all (10 scenarios)
+
+| arm | calls issued | answered | subagent tokens (known) | prompt chars | reply chars |
+|---|---|---|---|---|---|
+| A | 10 | 10 | 740,782 (10) | 18,670 | 73,084 |
+| B | 22 | 22 | 1,666,120 (22) | 154,169 | 100,419 |
+| C | 50 | 50 | 4,026,083 (50) | 888,611 | 324,231 |
+| D | 21 | 21 | 1,906,603 (21) | 932,960 | 181,558 |
+| E | 70 | 70 | 5,448,482 (70) | 728,463 | 526,266 |
+| anchoring | 48 | 48 | 3,759,420 (48) | 440,100 | 89,778 |
+| judge | 54 | 54 | 4,286,308 (54) | 1,173,881 | 61,586 |
+
+| pairing | judge | n | D wins | other wins | ties | counterforces | indirect_consequences | decision_usefulness | traceability | fidelity | contradictions | unsupported_claims |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D vs A | sonnet | 10 | 7 | 2 | 1 | 0.2 | 0.5 | 0.8 | 0.8 | 0 | -0.2 | -0.7 |
+| D vs A | haiku | 7 | 5 | 1 | 1 | -0.29 | 0.29 | 0.14 | 0.57 | 0 | -0.29 | -0.14 |
+| D vs E | sonnet | 10 | 2 | 8 | 0 | -1.1 | -1.1 | -0.4 | 0 | -0.2 | -0.2 | -0.6 |
+| D vs E | haiku | 7 | 0 | 6 | 1 | -0.71 | -1 | -0.43 | 0 | -0.43 | -0.43 | -0.71 |
+verdict vs A: {'wins_ok': False, 'targets_ok': True, 'no_degradation': False, 'second_judge_ok': True, 'promising': False, 'n': 10, 'comparator_wins_or_ties_ge_4of7': False}
+verdict vs E: {'wins_ok': False, 'targets_ok': False, 'no_degradation': False, 'second_judge_ok': False, 'promising': False, 'n': 10, 'comparator_wins_or_ties_ge_4of7': True}
+
+Panel mean rank (1 best): {'E': 1, 'A': 2.8, 'D': 2.4, 'C': 3.8, 'B': 5} n {'E': 10, 'A': 10, 'D': 10, 'C': 10, 'B': 10}
+| arm | fidelity | counterforces | indirect_consequences | structural_adaptation | traceability | unsupported_claims | contradictions | decision_usefulness |
+|---|---|---|---|---|---|---|---|---|
+| A | 4.1 | 4.3 | 4.1 | 3.7 | 4 | 4.1 | 4.2 | 4.1 |
+| B | 2.8 | 2.5 | 2.2 | 1.7 | 3.3 | 3.3 | 2.8 | 2 |
+| C | 3.5 | 3.7 | 3.8 | 4.1 | 4.1 | 3 | 3.6 | 3.8 |
+| D | 4.1 | 4.4 | 4.2 | 4.2 | 4.3 | 3.4 | 4 | 4.1 |
+| E | 4.2 | 5 | 5 | 4.7 | 4.3 | 4.2 | 4 | 5 |
+
+Engineering:
+software {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 10, 'proposals_rejected': 0, 'structural_changes': 2, 'emergence': {'plausible': 2}, 'windows_without_events': 0}
+architecture {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 10, 'proposals_rejected': 0, 'structural_changes': 3, 'emergence': {'plausible': 3}, 'windows_without_events': 0}
+stable_market {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 6, 'proposals_rejected': 0, 'structural_changes': 0, 'emergence': [], 'windows_without_events': 0}
+video_ads {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 9, 'proposals_rejected': 0, 'structural_changes': 3, 'emergence': {'plausible': 3}, 'windows_without_events': 0}
+supply_chain {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 10, 'proposals_rejected': 0, 'structural_changes': 0, 'emergence': [], 'windows_without_events': 0}
+mobile_platform {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 9, 'proposals_rejected': 0, 'structural_changes': 1, 'emergence': {'plausible': 1}, 'windows_without_events': 0}
+construction {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 10, 'proposals_rejected': 0, 'structural_changes': 3, 'emergence': {'plausible': 3}, 'windows_without_events': 0}
+entertainment {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 9, 'proposals_rejected': 0, 'structural_changes': 5, 'emergence': {'plausible': 5}, 'windows_without_events': 0}
+energy_storage {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 10, 'proposals_rejected': 0, 'structural_changes': 4, 'emergence': {'plausible': 4}, 'windows_without_events': 0}
+ad_regulation {'accepted_hard_violations': 0, 'max_exogenous_drift': 0, 'backwards_clock_steps': 0, 'stable_contract_ok': True, 'events_accepted': 9, 'proposals_rejected': 0, 'structural_changes': 1, 'emergence': {'plausible': 1}, 'windows_without_events': 0}
+
+Anchoring haiku: agreement % {'engine_only': 100.0, 'C1': 96.4, 'C2': 60.7, 'C3b': 60.7} n {'engine_only': 28, 'C1': 28, 'C2': 28, 'C3b': 28} C1-C2 35.7pp, C1>=C2 in 6/6 -> supported; totals {'engine_only': {'waits': 22, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 0}, 'C1': {'waits': 21, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 28}, 'C2': {'waits': 15, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 28}, 'C3b': {'waits': 15, 'new_actions': 1, 'rejected': 0, 'ai_decisions': 28}}
+
+Anchoring opus: agreement % {'engine_only': 100.0, 'C1': 57.1, 'C2': 39.3, 'C3b': 53.6} n {'engine_only': 28, 'C1': 28, 'C2': 28, 'C3b': 28} C1-C2 17.8pp, C1>=C2 in 6/6 -> inconclusive; totals {'engine_only': {'waits': 22, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 0}, 'C1': {'waits': 12, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 28}, 'C2': {'waits': 10, 'new_actions': 0, 'rejected': 0, 'ai_decisions': 28}, 'C3b': {'waits': 15, 'new_actions': 5, 'rejected': 0, 'ai_decisions': 28}}

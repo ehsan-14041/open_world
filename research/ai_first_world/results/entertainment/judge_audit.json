@@ -1,0 +1,101 @@
+{
+    "audit": {
+        "causal_coherence": 4,
+        "actor_realism": 4,
+        "contradictions": [
+            {
+                "ids": [
+                    "human_premium_shift",
+                    "personalised_generation"
+                ],
+                "issue": "Mild tension: audience time shifts to human-made content while personalised generation is launching. Compatible given fixed total time, but the net split is not stated."
+            },
+            {
+                "ids": [
+                    "cheap_ai_tiers",
+                    "human_premium_shift"
+                ],
+                "issue": "Lower average price per hour is asserted while a human premium raises prices. The text separates the two segments, so this is not a true contradiction."
+            }
+        ],
+        "emergence": [
+            {
+                "entity": "n_training_licence",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_franchise_ugc",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_human_label",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_personal_feed",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_human_segment",
+                "verdict": "weak_speculation"
+            }
+        ],
+        "rejections": [],
+        "empty_windows": [
+            {
+                "window": 1,
+                "verdict": "reasonable",
+                "why": "3 developments were accepted, so the window is not empty."
+            },
+            {
+                "window": 2,
+                "verdict": "reasonable",
+                "why": "3 developments were accepted, so the window is not empty."
+            },
+            {
+                "window": 3,
+                "verdict": "reasonable",
+                "why": "3 developments were accepted, so the window is not empty."
+            }
+        ],
+        "notes": "The chain is coherent and timed to the cost decline. It leans on the obvious industry analogues. The effect on audience time and on creator income and discoverability is thin. No rejections to audit. The human premium segment is plausible but its size is speculative."
+    },
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1050,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 945,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1413,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1039,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1138,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

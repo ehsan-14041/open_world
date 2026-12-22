@@ -364,16 +364,16 @@
    "response_chars": 89778
   },
   "judge": {
-   "calls": 28,
-   "answered": 28,
-   "tokens": 2211158,
-   "tokens_known": 28,
-   "ms": 501685,
-   "prompt_chars": 545398,
-   "response_chars": 25741
+   "calls": 42,
+   "answered": 42,
+   "tokens": 3342946,
+   "tokens_known": 42,
+   "ms": 696915,
+   "prompt_chars": 908335,
+   "response_chars": 47196
   }
  },
- "calls_total_issued": 258,
+ "calls_total_issued": 275,
  "h6": {
   "D_vs_A_sonnet": {
    "n": 7,
@@ -1136,17 +1136,427 @@
    }
   }
  ],
- "panel_mean": {},
- "panel_rank_mean": {},
- "panel_n": {},
+ "panel_mean": {
+  "D": {
+   "fidelity": 4,
+   "driver_preservation": 4,
+   "time_consistency": 4,
+   "resource_consistency": 4,
+   "causal_coherence": 4.29,
+   "actor_realism": 4.43,
+   "indirect_consequences": 4.29,
+   "counterforces": 4.43,
+   "structural_adaptation": 4.29,
+   "novel_insights": 4,
+   "traceability": 4.14,
+   "unsupported_claims": 3.29,
+   "contradictions": 4,
+   "decision_usefulness": 4.14
+  },
+  "C": {
+   "fidelity": 3.57,
+   "driver_preservation": 3.71,
+   "time_consistency": 3.86,
+   "resource_consistency": 4,
+   "causal_coherence": 4,
+   "actor_realism": 4.14,
+   "indirect_consequences": 4,
+   "counterforces": 3.86,
+   "structural_adaptation": 4.14,
+   "novel_insights": 3.43,
+   "traceability": 4,
+   "unsupported_claims": 3,
+   "contradictions": 3.57,
+   "decision_usefulness": 3.86
+  },
+  "A": {
+   "fidelity": 4.14,
+   "driver_preservation": 4.57,
+   "time_consistency": 3.71,
+   "resource_consistency": 3.86,
+   "causal_coherence": 4.14,
+   "actor_realism": 4,
+   "indirect_consequences": 4.14,
+   "counterforces": 4.29,
+   "structural_adaptation": 3.86,
+   "novel_insights": 3.14,
+   "traceability": 4,
+   "unsupported_claims": 4.14,
+   "contradictions": 4.29,
+   "decision_usefulness": 4
+  },
+  "B": {
+   "fidelity": 2.86,
+   "driver_preservation": 3.14,
+   "time_consistency": 3.14,
+   "resource_consistency": 3,
+   "causal_coherence": 2.71,
+   "actor_realism": 2.71,
+   "indirect_consequences": 2.29,
+   "counterforces": 2.71,
+   "structural_adaptation": 1.86,
+   "novel_insights": 1.71,
+   "traceability": 3.43,
+   "unsupported_claims": 3.29,
+   "contradictions": 2.86,
+   "decision_usefulness": 2.14
+  },
+  "E": {
+   "fidelity": 4.29,
+   "driver_preservation": 4.29,
+   "time_consistency": 4.29,
+   "resource_consistency": 4.57,
+   "causal_coherence": 5,
+   "actor_realism": 5,
+   "indirect_consequences": 5,
+   "counterforces": 5,
+   "structural_adaptation": 4.71,
+   "novel_insights": 4.71,
+   "traceability": 4.43,
+   "unsupported_claims": 4.14,
+   "contradictions": 4,
+   "decision_usefulness": 5
+  }
+ },
+ "panel_rank_mean": {
+  "E": 1,
+  "A": 2.86,
+  "D": 2.43,
+  "C": 3.71,
+  "B": 5
+ },
+ "panel_n": {
+  "E": 7,
+  "A": 7,
+  "D": 7,
+  "C": 7,
+  "B": 7
+ },
  "audits": {
-  "video_ads": null,
-  "supply_chain": null,
-  "mobile_platform": null,
-  "construction": null,
-  "entertainment": null,
-  "energy_storage": null,
-  "ad_regulation": null
+  "video_ads": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "platform_creative_quality_gate",
+      "platform_serving_time_creative"
+     ],
+     "issue": "Platforms penalise repetitive volume at month 27, then generate per-impression variants at month 40; the second could re-create the fatigue the first was meant to fix. The text does not say how it is avoided."
+    },
+    {
+     "ids": [
+      "agency_pricing_shift",
+      "studio_consolidation"
+     ],
+     "issue": "Minor tension: agencies are said to protect margins through retainers, while studios are said to consolidate or exit under the same fee pressure. The two are reconcilable, since the split is by scale."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_creative_ops",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_ai_native_studio",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_asset_architect",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    }
+   ],
+   "notes": "Chain is clear and each step names its cause and counterforces. Gaps: no rejections, so the validator was untested here. Little on regulation, disclosure or brand-safety incidents, and nothing on SMB saturation or stalled budgets. Asset architect is a speculative new role."
+  },
+  "supply_chain": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "precautionary_front_loading",
+      "post_peak_destocking"
+     ],
+     "issue": "Minor timing tension: front-loading at month 2 ahead of 'peak season' but destocking at month 9 is called post-peak; season timing is never stated, so the chain is plausible but loosely anchored."
+    }
+   ],
+   "emergence": [],
+   "rejections": [],
+   "empty_windows": [],
+   "notes": "Chain is coherent: the 6% landed-cost estimate is realistic, and the pass-through, inquiry, rules and contract-reset sequence follows. Gaps: carriers never respond with capacity or rate moves beyond month 1. Consumers appear only at month 21. No inflation-containment action by governments. No structural changes, rejections or empty windows to judge."
+  },
+  "mobile_platform": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "incumbent_broad_fee_cut",
+      "friction_commitments"
+     ],
+     "issue": "Mild tension: incumbents cut fees broadly at month 19 to blunt regulators and exclusives, then still need regulator-driven commitments at 22; not contradictory, but the 'incumbents may rely on friction instead' counterforce is not reconciled."
+    },
+    {
+     "ids": [
+      "platform_margin_shift",
+      "timed_exclusive_windows"
+     ],
+     "issue": "Platform ends exclusives at month 29 though the share-growth driver is meant to be externally sustained to month 24; the post-driver share trajectory is not addressed."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_multistore_ops",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    }
+   ],
+   "notes": "Chain is well-linked and incentive-driven. Gaps: players (a5) and small developers (a4) get no direct developments until month 31. Regulatory timeline (inquiry to binding commitments in 16 months) is fast but defensible. No rejections to audit."
+  },
+  "construction": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "land_value_scrutiny",
+      "modest_completion_rise"
+     ],
+     "issue": "Minor tension: rents stated as flat at month 76 despite rising completions and falling build costs; plausible only if land capture absorbs savings, not made explicit."
+    },
+    {
+     "ids": [
+      "module_installers",
+      "prefab_capacity_push"
+     ],
+     "issue": "Installers at month 22 cite only d1 as cause, not the factory capacity push at month 8 that would create the demand; weak causal linkage."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_module_installer",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_land_jv",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_edge_prefab",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 accepted developments, none missing."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 accepted."
+    }
+   ],
+   "notes": "Chain is coherent: cost drop, land capitalization, JV, levy. Households and planning responses are thin; the zoning-constraint counterforce is under-developed. Timing is smooth, with no shocks or failures (for example no factory idling despite the lumpy-demand constraint)."
+  },
+  "entertainment": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "human_premium_shift",
+      "personalised_generation"
+     ],
+     "issue": "Mild tension: audience time shifts to human-made content while personalised generation is launching. Compatible given fixed total time, but the net split is not stated."
+    },
+    {
+     "ids": [
+      "cheap_ai_tiers",
+      "human_premium_shift"
+     ],
+     "issue": "Lower average price per hour is asserted while a human premium raises prices. The text separates the two segments, so this is not a true contradiction."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_training_licence",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_franchise_ugc",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_human_label",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_personal_feed",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_human_segment",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    }
+   ],
+   "notes": "The chain is coherent and timed to the cost decline. It leans on the obvious industry analogues. The effect on audience time and on creator income and discoverability is thin. No rejections to audit. The human premium segment is plausible but its size is speculative."
+  },
+  "energy_storage": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "industrial_retrofit_shift",
+      "renewable_industrial_zones"
+     ],
+     "issue": "Mild tension only: the retrofit event says storage works 'without relocating sunk plants' and the zones event says only new capacity relocates. These are consistent, not a true contradiction."
+    },
+    {
+     "ids": [
+      "peaker_retirements",
+      "tolling_offtake_shift"
+     ],
+     "issue": "Peakers retire at month 30 on the strength of battery reserve revenue, yet batteries are moving to long-term tolling because merchant spreads are narrowing. Falling spreads and peaker exit due to storage capturing revenue pull in different directions. Plausibly resolved by timing, but not addressed."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_nonfirm",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_tolling",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_zones",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_flex_ops",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 developments accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 developments accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 developments accepted."
+    }
+   ],
+   "notes": "Coherent causal chain: buildout, then queue flood, then non-firm rules, then tolling, then consolidation. Actors follow their incentives. Nothing was rejected, so rejection filtering was not tested. The flexibility operator is a thin new entity. Industrial relocation stays modest, which is realistic."
+  },
+  "ad_regulation": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "regulator_free_option_ruling",
+      "platform_pay_or_consent"
+     ],
+     "issue": "Minor tension, not a true contradiction: the ruling requires a free non-behavioral option, but platform_pay_or_consent already has a free tier that asks for opt-in. The ruling is still plausible, since it targets the paid-only framing."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_app_bundle",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 of 4 proposals accepted, so nothing was left empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 of 3 proposals accepted, so nothing was left empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "2 of 2 proposals accepted, so nothing was left empty."
+    }
+   ],
+   "notes": "The chain is coherent: budget shift, then contextual tools, then consolidation, then a budget return, with a parallel consent-guidance and pay-or-consent track. Two gaps: no developer or ad-tech reaction to the ruling, and no small-developer revenue-loss or exit event. Timing is plausible. The bundle is a creative but reasonable emergence. Nothing was rejected, so rejection quality can't be judged."
+  }
  },
  "render": {
   "A": {

@@ -1,0 +1,93 @@
+{
+    "audit": {
+        "causal_coherence": 4,
+        "actor_realism": 4,
+        "contradictions": [
+            {
+                "ids": [
+                    "land_value_scrutiny",
+                    "modest_completion_rise"
+                ],
+                "issue": "Minor tension: rents stated as flat at month 76 despite rising completions and falling build costs; plausible only if land capture absorbs savings, not made explicit."
+            },
+            {
+                "ids": [
+                    "module_installers",
+                    "prefab_capacity_push"
+                ],
+                "issue": "Installers at month 22 cite only d1 as cause, not the factory capacity push at month 8 that would create the demand; weak causal linkage."
+            }
+        ],
+        "emergence": [
+            {
+                "entity": "n_module_installer",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_land_jv",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_edge_prefab",
+                "verdict": "plausible"
+            }
+        ],
+        "rejections": [],
+        "empty_windows": [
+            {
+                "window": 1,
+                "verdict": "reasonable",
+                "why": "4 accepted developments, none missing."
+            },
+            {
+                "window": 2,
+                "verdict": "reasonable",
+                "why": "3 accepted."
+            },
+            {
+                "window": 3,
+                "verdict": "reasonable",
+                "why": "3 accepted."
+            }
+        ],
+        "notes": "Chain is coherent: cost drop, land capitalization, JV, levy. Households and planning responses are thin; the zoning-constraint counterforce is under-developed. Timing is smooth, with no shocks or failures (for example no factory idling despite the lumpy-demand constraint)."
+    },
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1215,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 851,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1408,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1129,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1228,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

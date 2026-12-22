@@ -181,16 +181,16 @@
    "response_chars": 152020
   },
   "judge": {
-   "calls": 9,
-   "answered": 9,
-   "tokens": 685505,
-   "tokens_known": 9,
-   "ms": 99116,
-   "prompt_chars": 140361,
-   "response_chars": 8833
+   "calls": 12,
+   "answered": 12,
+   "tokens": 943362,
+   "tokens_known": 12,
+   "ms": 132427,
+   "prompt_chars": 265546,
+   "response_chars": 14390
   }
  },
- "calls_total_issued": 118,
+ "calls_total_issued": 275,
  "h6": {
   "D_vs_A_sonnet": {
    "n": 3,
@@ -407,9 +407,102 @@
    }
   }
  ],
- "panel_mean": {},
- "panel_rank_mean": {},
- "panel_n": {},
+ "panel_mean": {
+  "C": {
+   "fidelity": 3.33,
+   "driver_preservation": 3.67,
+   "time_consistency": 4,
+   "resource_consistency": 4.33,
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "indirect_consequences": 3.33,
+   "counterforces": 3.33,
+   "structural_adaptation": 4,
+   "novel_insights": 3.33,
+   "traceability": 4.33,
+   "unsupported_claims": 3,
+   "contradictions": 3.67,
+   "decision_usefulness": 3.67
+  },
+  "D": {
+   "fidelity": 4.33,
+   "driver_preservation": 4.67,
+   "time_consistency": 4,
+   "resource_consistency": 4.33,
+   "causal_coherence": 4.33,
+   "actor_realism": 4,
+   "indirect_consequences": 4,
+   "counterforces": 4.33,
+   "structural_adaptation": 4,
+   "novel_insights": 4,
+   "traceability": 4.67,
+   "unsupported_claims": 3.67,
+   "contradictions": 4,
+   "decision_usefulness": 4
+  },
+  "B": {
+   "fidelity": 2.67,
+   "driver_preservation": 3.33,
+   "time_consistency": 2.33,
+   "resource_consistency": 2.67,
+   "causal_coherence": 2.33,
+   "actor_realism": 2.33,
+   "indirect_consequences": 2,
+   "counterforces": 2,
+   "structural_adaptation": 1.33,
+   "novel_insights": 1,
+   "traceability": 3,
+   "unsupported_claims": 3.33,
+   "contradictions": 2.67,
+   "decision_usefulness": 1.67
+  },
+  "A": {
+   "fidelity": 4,
+   "driver_preservation": 4.33,
+   "time_consistency": 3.67,
+   "resource_consistency": 3.67,
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "indirect_consequences": 4,
+   "counterforces": 4.33,
+   "structural_adaptation": 3.33,
+   "novel_insights": 3.33,
+   "traceability": 4,
+   "unsupported_claims": 4,
+   "contradictions": 4,
+   "decision_usefulness": 4.33
+  },
+  "E": {
+   "fidelity": 4,
+   "driver_preservation": 4,
+   "time_consistency": 4.33,
+   "resource_consistency": 4,
+   "causal_coherence": 4.67,
+   "actor_realism": 4.67,
+   "indirect_consequences": 5,
+   "counterforces": 5,
+   "structural_adaptation": 4.67,
+   "novel_insights": 4.67,
+   "traceability": 4,
+   "unsupported_claims": 4.33,
+   "contradictions": 4,
+   "decision_usefulness": 5
+  }
+ },
+ "panel_rank_mean": {
+  "E": 1,
+  "A": 2.67,
+  "D": 2.33,
+  "C": 4,
+  "B": 5
+ },
+ "panel_n": {
+  "E": 3,
+  "A": 3,
+  "D": 3,
+  "C": 3,
+  "B": 3
+ },
  "audits": {
   "software": {
    "causal_coherence": 4,

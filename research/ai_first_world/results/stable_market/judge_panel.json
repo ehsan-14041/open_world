@@ -1,0 +1,231 @@
+{
+    "panel": {
+        "map": {
+            "P": "D",
+            "Q": "C",
+            "R": "A",
+            "S": "E",
+            "T": "B"
+        },
+        "raw": {
+            "scores": {
+                "P": {
+                    "fidelity": 4,
+                    "driver_preservation": 5,
+                    "time_consistency": 4,
+                    "resource_consistency": 5,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 5,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 5,
+                    "unsupported_claims": 3,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                },
+                "Q": {
+                    "fidelity": 3,
+                    "driver_preservation": 4,
+                    "time_consistency": 4,
+                    "resource_consistency": 5,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 3,
+                    "counterforces": 3,
+                    "structural_adaptation": 4,
+                    "novel_insights": 3,
+                    "traceability": 5,
+                    "unsupported_claims": 2,
+                    "contradictions": 4,
+                    "decision_usefulness": 3
+                },
+                "R": {
+                    "fidelity": 4,
+                    "driver_preservation": 5,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 3,
+                    "novel_insights": 3,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                },
+                "S": {
+                    "fidelity": 4,
+                    "driver_preservation": 3,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 5,
+                    "counterforces": 5,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 3,
+                    "decision_usefulness": 5
+                },
+                "T": {
+                    "fidelity": 2,
+                    "driver_preservation": 3,
+                    "time_consistency": 2,
+                    "resource_consistency": 3,
+                    "causal_coherence": 2,
+                    "actor_realism": 2,
+                    "indirect_consequences": 2,
+                    "counterforces": 2,
+                    "structural_adaptation": 1,
+                    "novel_insights": 1,
+                    "traceability": 3,
+                    "unsupported_claims": 3,
+                    "contradictions": 2,
+                    "decision_usefulness": 1
+                }
+            },
+            "ranking": [
+                "S",
+                "P",
+                "R",
+                "Q",
+                "T"
+            ],
+            "reason": "S handles unknown market structure with explicit conditional base cases and rich second-order effects, though it allows nominal price creep. P is coherent and flags that a trigger is needed. R is sound but generic. Q assumes a specific challenger story. T is a model readout with little actionable content."
+        },
+        "scores": {
+            "D": {
+                "fidelity": 4,
+                "driver_preservation": 5,
+                "time_consistency": 4,
+                "resource_consistency": 5,
+                "causal_coherence": 4,
+                "actor_realism": 4,
+                "indirect_consequences": 4,
+                "counterforces": 5,
+                "structural_adaptation": 4,
+                "novel_insights": 4,
+                "traceability": 5,
+                "unsupported_claims": 3,
+                "contradictions": 4,
+                "decision_usefulness": 4
+            },
+            "C": {
+                "fidelity": 3,
+                "driver_preservation": 4,
+                "time_consistency": 4,
+                "resource_consistency": 5,
+                "causal_coherence": 4,
+                "actor_realism": 4,
+                "indirect_consequences": 3,
+                "counterforces": 3,
+                "structural_adaptation": 4,
+                "novel_insights": 3,
+                "traceability": 5,
+                "unsupported_claims": 2,
+                "contradictions": 4,
+                "decision_usefulness": 3
+            },
+            "A": {
+                "fidelity": 4,
+                "driver_preservation": 5,
+                "time_consistency": 4,
+                "resource_consistency": 4,
+                "causal_coherence": 4,
+                "actor_realism": 4,
+                "indirect_consequences": 4,
+                "counterforces": 4,
+                "structural_adaptation": 3,
+                "novel_insights": 3,
+                "traceability": 4,
+                "unsupported_claims": 4,
+                "contradictions": 4,
+                "decision_usefulness": 4
+            },
+            "E": {
+                "fidelity": 4,
+                "driver_preservation": 3,
+                "time_consistency": 4,
+                "resource_consistency": 4,
+                "causal_coherence": 4,
+                "actor_realism": 4,
+                "indirect_consequences": 5,
+                "counterforces": 5,
+                "structural_adaptation": 4,
+                "novel_insights": 4,
+                "traceability": 4,
+                "unsupported_claims": 4,
+                "contradictions": 3,
+                "decision_usefulness": 5
+            },
+            "B": {
+                "fidelity": 2,
+                "driver_preservation": 3,
+                "time_consistency": 2,
+                "resource_consistency": 3,
+                "causal_coherence": 2,
+                "actor_realism": 2,
+                "indirect_consequences": 2,
+                "counterforces": 2,
+                "structural_adaptation": 1,
+                "novel_insights": 1,
+                "traceability": 3,
+                "unsupported_claims": 3,
+                "contradictions": 2,
+                "decision_usefulness": 1
+            }
+        },
+        "ranking": [
+            "E",
+            "D",
+            "A",
+            "C",
+            "B"
+        ],
+        "arms_missing": []
+    },
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1069,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 729,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1331,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 938,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1191,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

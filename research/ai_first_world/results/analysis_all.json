@@ -1,0 +1,3001 @@
+{
+ "set": "all",
+ "scenarios": {
+  "software": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 2,
+    "emergence": {
+     "plausible": 2
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 90,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 48,
+   "build_first_problems": []
+  },
+  "architecture": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 39,
+    "with_basis": 39,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 70,
+     "duration_months": 60,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 84,
+   "build_first_problems": []
+  },
+  "stable_market": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 6,
+    "proposals_rejected": 0,
+    "structural_changes": 0,
+    "emergence": [],
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 38,
+    "with_basis": 38,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 10
+   },
+   "contract": [],
+   "horizon": 24,
+   "build_first_problems": []
+  },
+  "video_ads": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 43,
+    "with_basis": 43,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 50,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 60,
+   "build_first_problems": []
+  },
+  "supply_chain": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 0,
+    "emergence": [],
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 10
+   },
+   "contract": [
+    {
+     "direction": "up",
+     "magnitude_pct": 60,
+     "duration_months": 0,
+     "shape": "step"
+    }
+   ],
+   "horizon": 24,
+   "build_first_problems": []
+  },
+  "mobile_platform": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 1,
+    "emergence": {
+     "plausible": 1
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 39,
+    "with_basis": 39,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 7,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 7
+   },
+   "contract": [
+    {
+     "direction": "up",
+     "magnitude_pct": 80,
+     "duration_months": 24,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 36,
+   "build_first_problems": []
+  },
+  "construction": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 43,
+    "with_basis": 43,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 40,
+     "duration_months": 60,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 84,
+   "build_first_problems": []
+  },
+  "entertainment": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 5,
+    "emergence": {
+     "plausible": 5
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 95,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 60,
+   "build_first_problems": []
+  },
+  "energy_storage": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 4,
+    "emergence": {
+     "plausible": 4
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 60,
+     "duration_months": 48,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 72,
+   "build_first_problems": []
+  },
+  "ad_regulation": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 1,
+    "emergence": {
+     "plausible": 1
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 70,
+     "duration_months": 0,
+     "shape": "step"
+    }
+   ],
+   "horizon": 24,
+   "build_first_problems": []
+  }
+ },
+ "calls_by_arm": {
+  "A": {
+   "calls": 10,
+   "answered": 10,
+   "tokens": 740782,
+   "tokens_known": 10,
+   "ms": 351563,
+   "prompt_chars": 18670,
+   "response_chars": 73084
+  },
+  "B": {
+   "calls": 22,
+   "answered": 22,
+   "tokens": 1666120,
+   "tokens_known": 22,
+   "ms": 600169,
+   "prompt_chars": 154169,
+   "response_chars": 100419
+  },
+  "C": {
+   "calls": 50,
+   "answered": 50,
+   "tokens": 4026083,
+   "tokens_known": 50,
+   "ms": 1596820,
+   "prompt_chars": 888611,
+   "response_chars": 324231
+  },
+  "D": {
+   "calls": 21,
+   "answered": 21,
+   "tokens": 1906603,
+   "tokens_known": 21,
+   "ms": 837513,
+   "prompt_chars": 932960,
+   "response_chars": 181558
+  },
+  "E": {
+   "calls": 70,
+   "answered": 70,
+   "tokens": 5448482,
+   "tokens_known": 70,
+   "ms": 2671747,
+   "prompt_chars": 728463,
+   "response_chars": 526266
+  },
+  "anchoring": {
+   "calls": 48,
+   "answered": 48,
+   "tokens": 3759420,
+   "tokens_known": 48,
+   "ms": 1126219,
+   "prompt_chars": 440100,
+   "response_chars": 89778
+  },
+  "judge": {
+   "calls": 54,
+   "answered": 54,
+   "tokens": 4286308,
+   "tokens_known": 54,
+   "ms": 829342,
+   "prompt_chars": 1173881,
+   "response_chars": 61586
+  }
+ },
+ "calls_total_issued": 275,
+ "h6": {
+  "D_vs_A_sonnet": {
+   "n": 10,
+   "D_wins": 7,
+   "comparator_wins": 2,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": 0.2,
+    "indirect_consequences": 0.5,
+    "decision_usefulness": 0.8,
+    "traceability": 0.8,
+    "fidelity": 0,
+    "contradictions": -0.2,
+    "unsupported_claims": -0.7
+   },
+   "per_scenario": {
+    "software": "D",
+    "architecture": "D",
+    "stable_market": "A",
+    "video_ads": "A",
+    "supply_chain": "D",
+    "mobile_platform": "D",
+    "construction": "tie",
+    "entertainment": "D",
+    "energy_storage": "D",
+    "ad_regulation": "D"
+   }
+  },
+  "D_vs_A_haiku": {
+   "n": 7,
+   "D_wins": 5,
+   "comparator_wins": 1,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": -0.29,
+    "indirect_consequences": 0.29,
+    "decision_usefulness": 0.14,
+    "traceability": 0.57,
+    "fidelity": 0,
+    "contradictions": -0.29,
+    "unsupported_claims": -0.14
+   },
+   "per_scenario": {
+    "video_ads": "D",
+    "supply_chain": "A",
+    "mobile_platform": "D",
+    "construction": "tie",
+    "entertainment": "D",
+    "energy_storage": "D",
+    "ad_regulation": "D"
+   }
+  },
+  "D_vs_E_sonnet": {
+   "n": 10,
+   "D_wins": 2,
+   "comparator_wins": 8,
+   "ties": 0,
+   "mean_diff": {
+    "counterforces": -1.1,
+    "indirect_consequences": -1.1,
+    "decision_usefulness": -0.4,
+    "traceability": 0,
+    "fidelity": -0.2,
+    "contradictions": -0.2,
+    "unsupported_claims": -0.6
+   },
+   "per_scenario": {
+    "software": "D",
+    "architecture": "E",
+    "stable_market": "E",
+    "video_ads": "E",
+    "supply_chain": "E",
+    "mobile_platform": "E",
+    "construction": "E",
+    "entertainment": "E",
+    "energy_storage": "D",
+    "ad_regulation": "E"
+   }
+  },
+  "D_vs_E_haiku": {
+   "n": 7,
+   "D_wins": 0,
+   "comparator_wins": 6,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": -0.71,
+    "indirect_consequences": -1,
+    "decision_usefulness": -0.43,
+    "traceability": 0,
+    "fidelity": -0.43,
+    "contradictions": -0.43,
+    "unsupported_claims": -0.71
+   },
+   "per_scenario": {
+    "video_ads": "E",
+    "supply_chain": "E",
+    "mobile_platform": "E",
+    "construction": "E",
+    "entertainment": "tie",
+    "energy_storage": "E",
+    "ad_regulation": "E"
+   }
+  },
+  "verdict_vs_A": {
+   "wins_ok": false,
+   "targets_ok": true,
+   "no_degradation": false,
+   "second_judge_ok": true,
+   "promising": false,
+   "n": 10,
+   "comparator_wins_or_ties_ge_4of7": false
+  },
+  "verdict_vs_E": {
+   "wins_ok": false,
+   "targets_ok": false,
+   "no_degradation": false,
+   "second_judge_ok": false,
+   "promising": false,
+   "n": 10,
+   "comparator_wins_or_ties_ge_4of7": true
+  }
+ },
+ "pairs": [
+  {
+   "key": "software",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 1,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "software",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "architecture",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 2,
+    "causal_coherence": 1,
+    "actor_realism": 2,
+    "indirect_consequences": 2,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 1,
+    "decision_usefulness": 2
+   }
+  },
+  {
+   "key": "architecture",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "stable_market",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "A",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "stable_market",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "A",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -2,
+    "contradictions": -2,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -3,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 1,
+    "structural_adaptation": 1,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": -2,
+    "contradictions": -1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "A",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": -1,
+    "unsupported_claims": -2,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -2,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -2,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -2,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -2
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": 0,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": -1,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": -1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": -1,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -2,
+    "traceability": -1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 1,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 1,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 0,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 2,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -2,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -2,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  }
+ ],
+ "panel_mean": {
+  "C": {
+   "fidelity": 3.5,
+   "driver_preservation": 3.7,
+   "time_consistency": 3.9,
+   "resource_consistency": 4.1,
+   "causal_coherence": 4,
+   "actor_realism": 4.1,
+   "indirect_consequences": 3.8,
+   "counterforces": 3.7,
+   "structural_adaptation": 4.1,
+   "novel_insights": 3.4,
+   "traceability": 4.1,
+   "unsupported_claims": 3,
+   "contradictions": 3.6,
+   "decision_usefulness": 3.8
+  },
+  "D": {
+   "fidelity": 4.1,
+   "driver_preservation": 4.2,
+   "time_consistency": 4,
+   "resource_consistency": 4.1,
+   "causal_coherence": 4.3,
+   "actor_realism": 4.3,
+   "indirect_consequences": 4.2,
+   "counterforces": 4.4,
+   "structural_adaptation": 4.2,
+   "novel_insights": 4,
+   "traceability": 4.3,
+   "unsupported_claims": 3.4,
+   "contradictions": 4,
+   "decision_usefulness": 4.1
+  },
+  "B": {
+   "fidelity": 2.8,
+   "driver_preservation": 3.2,
+   "time_consistency": 2.9,
+   "resource_consistency": 2.9,
+   "causal_coherence": 2.6,
+   "actor_realism": 2.6,
+   "indirect_consequences": 2.2,
+   "counterforces": 2.5,
+   "structural_adaptation": 1.7,
+   "novel_insights": 1.5,
+   "traceability": 3.3,
+   "unsupported_claims": 3.3,
+   "contradictions": 2.8,
+   "decision_usefulness": 2
+  },
+  "A": {
+   "fidelity": 4.1,
+   "driver_preservation": 4.5,
+   "time_consistency": 3.7,
+   "resource_consistency": 3.8,
+   "causal_coherence": 4.1,
+   "actor_realism": 4,
+   "indirect_consequences": 4.1,
+   "counterforces": 4.3,
+   "structural_adaptation": 3.7,
+   "novel_insights": 3.2,
+   "traceability": 4,
+   "unsupported_claims": 4.1,
+   "contradictions": 4.2,
+   "decision_usefulness": 4.1
+  },
+  "E": {
+   "fidelity": 4.2,
+   "driver_preservation": 4.2,
+   "time_consistency": 4.3,
+   "resource_consistency": 4.4,
+   "causal_coherence": 4.9,
+   "actor_realism": 4.9,
+   "indirect_consequences": 5,
+   "counterforces": 5,
+   "structural_adaptation": 4.7,
+   "novel_insights": 4.7,
+   "traceability": 4.3,
+   "unsupported_claims": 4.2,
+   "contradictions": 4,
+   "decision_usefulness": 5
+  }
+ },
+ "panel_rank_mean": {
+  "E": 1,
+  "A": 2.8,
+  "D": 2.4,
+  "C": 3.8,
+  "B": 5
+ },
+ "panel_n": {
+  "E": 10,
+  "A": 10,
+  "D": 10,
+  "C": 10,
+  "B": 10
+ },
+ "audits": {
+  "software": {
+   "causal_coherence": 4,
+   "actor_realism": 3,
+   "contradictions": [
+    {
+     "ids": [
+      "platform_managed_apps",
+      "maintenance_assurance_roles"
+     ],
+     "issue": "Mechanism says upkeep costs more than building, yet buyers keep building; mild tension with tool_rationalisation, not a hard contradiction."
+    },
+    {
+     "ids": [
+      "junior_hiring_cut"
+     ],
+     "issue": "Initiated by a1 and a3 (employers), while affected actor a4 (developers) never acts; the month-8 timing is early, at about 20% cost decline."
+    },
+    {
+     "ids": [
+      "domain_software_demand",
+      "maintenance_assurance_roles"
+     ],
+     "issue": "Demand expansion cites the maintenance role as a cause, but its own counterforce says maintenance burden limits new projects, so the causal link is weak."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_assurance",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_managed_apps",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [],
+   "notes": "Chain is coherent and sequential: entry, buyer leverage, repricing, new business models, consolidation. Incumbents, buyers and platforms behave on incentives. Weaknesses: developers (a4) and startups (a2) barely initiate anything, and there are no labour-market or price-deflation effects on vendor revenue. No rejections, so no rejection audit is possible."
+  },
+  "architecture": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "junior_pipeline_gap",
+      "licensed_signoff_platform"
+     ],
+     "issue": "Platforms (month 45) rely on contracted licensed reviewers while month 54 reports reviewer scarcity; the tension is not acknowledged and the platform's staffing source is unexplained."
+    },
+    {
+     "ids": [
+      "signoff_volume_audits",
+      "track_record_trust"
+     ],
+     "issue": "Audits slow platform throughput and raise review cost, yet month 78 trust growth assumes few failures; mild tension, not a hard contradiction."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_ai_reviewer",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_signoff_platform",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_practice_network",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    }
+   ],
+   "notes": "Chain is coherent and counterforces are credible. Weak spots: junior gap at month 54 is somewhat early; large firms and junior staff barely act after month 6 (no margin, layoff or consolidation response); platform link to more_options_studies is thin; no rejections, so the validator was untested."
+  },
+  "stable_market": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [],
+   "emergence": [],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    }
+   ],
+   "notes": "The chain is plausible: promotions, loyalty defence, retailer squeeze, niche pivot, incumbent flankers, shakeout. Each step follows its stated causes and actor incentives. Weaknesses: the arc is the textbook challenger-versus-incumbent story, and the chain is purely linear. Nothing reflects the customer actor (a3), and no development tests the stable-price premise. No structural changes or rejections to assess."
+  },
+  "video_ads": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "platform_creative_quality_gate",
+      "platform_serving_time_creative"
+     ],
+     "issue": "Platforms penalise repetitive volume at month 27, then generate per-impression variants at month 40; the second could re-create the fatigue the first was meant to fix. The text does not say how it is avoided."
+    },
+    {
+     "ids": [
+      "agency_pricing_shift",
+      "studio_consolidation"
+     ],
+     "issue": "Minor tension: agencies are said to protect margins through retainers, while studios are said to consolidate or exit under the same fee pressure. The two are reconcilable, since the split is by scale."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_creative_ops",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_ai_native_studio",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_asset_architect",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "Three developments were accepted."
+    }
+   ],
+   "notes": "Chain is clear and each step names its cause and counterforces. Gaps: no rejections, so the validator was untested here. Little on regulation, disclosure or brand-safety incidents, and nothing on SMB saturation or stalled budgets. Asset architect is a speculative new role."
+  },
+  "supply_chain": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "precautionary_front_loading",
+      "post_peak_destocking"
+     ],
+     "issue": "Minor timing tension: front-loading at month 2 ahead of 'peak season' but destocking at month 9 is called post-peak; season timing is never stated, so the chain is plausible but loosely anchored."
+    }
+   ],
+   "emergence": [],
+   "rejections": [],
+   "empty_windows": [],
+   "notes": "Chain is coherent: the 6% landed-cost estimate is realistic, and the pass-through, inquiry, rules and contract-reset sequence follows. Gaps: carriers never respond with capacity or rate moves beyond month 1. Consumers appear only at month 21. No inflation-containment action by governments. No structural changes, rejections or empty windows to judge."
+  },
+  "mobile_platform": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "incumbent_broad_fee_cut",
+      "friction_commitments"
+     ],
+     "issue": "Mild tension: incumbents cut fees broadly at month 19 to blunt regulators and exclusives, then still need regulator-driven commitments at 22; not contradictory, but the 'incumbents may rely on friction instead' counterforce is not reconciled."
+    },
+    {
+     "ids": [
+      "platform_margin_shift",
+      "timed_exclusive_windows"
+     ],
+     "issue": "Platform ends exclusives at month 29 though the share-growth driver is meant to be externally sustained to month 24; the post-driver share trajectory is not addressed."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_multistore_ops",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 accepted, none empty."
+    }
+   ],
+   "notes": "Chain is well-linked and incentive-driven. Gaps: players (a5) and small developers (a4) get no direct developments until month 31. Regulatory timeline (inquiry to binding commitments in 16 months) is fast but defensible. No rejections to audit."
+  },
+  "construction": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "land_value_scrutiny",
+      "modest_completion_rise"
+     ],
+     "issue": "Minor tension: rents stated as flat at month 76 despite rising completions and falling build costs; plausible only if land capture absorbs savings, not made explicit."
+    },
+    {
+     "ids": [
+      "module_installers",
+      "prefab_capacity_push"
+     ],
+     "issue": "Installers at month 22 cite only d1 as cause, not the factory capacity push at month 8 that would create the demand; weak causal linkage."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_module_installer",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_land_jv",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_edge_prefab",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 accepted developments, none missing."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 accepted."
+    }
+   ],
+   "notes": "Chain is coherent: cost drop, land capitalization, JV, levy. Households and planning responses are thin; the zoning-constraint counterforce is under-developed. Timing is smooth, with no shocks or failures (for example no factory idling despite the lumpy-demand constraint)."
+  },
+  "entertainment": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "human_premium_shift",
+      "personalised_generation"
+     ],
+     "issue": "Mild tension: audience time shifts to human-made content while personalised generation is launching. Compatible given fixed total time, but the net split is not stated."
+    },
+    {
+     "ids": [
+      "cheap_ai_tiers",
+      "human_premium_shift"
+     ],
+     "issue": "Lower average price per hour is asserted while a human premium raises prices. The text separates the two segments, so this is not a true contradiction."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_training_licence",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_franchise_ugc",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_human_label",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_personal_feed",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_human_segment",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 developments were accepted, so the window is not empty."
+    }
+   ],
+   "notes": "The chain is coherent and timed to the cost decline. It leans on the obvious industry analogues. The effect on audience time and on creator income and discoverability is thin. No rejections to audit. The human premium segment is plausible but its size is speculative."
+  },
+  "energy_storage": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "industrial_retrofit_shift",
+      "renewable_industrial_zones"
+     ],
+     "issue": "Mild tension only: the retrofit event says storage works 'without relocating sunk plants' and the zones event says only new capacity relocates. These are consistent, not a true contradiction."
+    },
+    {
+     "ids": [
+      "peaker_retirements",
+      "tolling_offtake_shift"
+     ],
+     "issue": "Peakers retire at month 30 on the strength of battery reserve revenue, yet batteries are moving to long-term tolling because merchant spreads are narrowing. Falling spreads and peaker exit due to storage capturing revenue pull in different directions. Plausibly resolved by timing, but not addressed."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_nonfirm",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_tolling",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_zones",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_flex_ops",
+     "verdict": "weak_speculation"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 developments accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 developments accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "3 developments accepted."
+    }
+   ],
+   "notes": "Coherent causal chain: buildout, then queue flood, then non-firm rules, then tolling, then consolidation. Actors follow their incentives. Nothing was rejected, so rejection filtering was not tested. The flexibility operator is a thin new entity. Industrial relocation stays modest, which is realistic."
+  },
+  "ad_regulation": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "regulator_free_option_ruling",
+      "platform_pay_or_consent"
+     ],
+     "issue": "Minor tension, not a true contradiction: the ruling requires a free non-behavioral option, but platform_pay_or_consent already has a free tier that asks for opt-in. The ruling is still plausible, since it targets the paid-only framing."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_app_bundle",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "4 of 4 proposals accepted, so nothing was left empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "3 of 3 proposals accepted, so nothing was left empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "2 of 2 proposals accepted, so nothing was left empty."
+    }
+   ],
+   "notes": "The chain is coherent: budget shift, then contextual tools, then consolidation, then a budget return, with a parallel consent-guidance and pay-or-consent track. Two gaps: no developer or ad-tech reaction to the ruling, and no small-developer revenue-loss or exit event. Timing is plausible. The bundle is a creative but reasonable emergence. Nothing was rejected, so rejection quality can't be judged."
+  }
+ },
+ "render": {
+  "A": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1093,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 894,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1069,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1064,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1021,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 890,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1215,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1050,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1128,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1098,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "B": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 771,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 887,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 729,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1016,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 899,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 942,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 851,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 945,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 895,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 963,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "E": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1398,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1382,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1331,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1392,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1513,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1378,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1408,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1413,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1437,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1430,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "C": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1139,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1057,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 938,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1038,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1074,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 975,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1129,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1039,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1014,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 989,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "D": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1223,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1260,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1191,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1163,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1218,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1198,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1228,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1138,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1111,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1071,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  }
+ },
+ "anchoring": {
+  "haiku": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 117.8
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 110.4
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 109.4
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 111
+     },
+     "C2": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 8.948,
+      "reason_chars": 110.8
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 5.625,
+      "reason_chars": 111
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 119.4
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 110
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 121.6
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 129.2
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 130.2
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 108
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.398,
+      "reason_chars": 100.8
+     },
+     "C2": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 111.2
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 19.835,
+      "goal_dist": 9.723,
+      "reason_chars": 108.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 126.2
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.703,
+      "goal_dist": 2.102,
+      "reason_chars": 110.5
+     },
+     "C3b": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.166,
+      "goal_dist": 2.232,
+      "reason_chars": 109.2
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 96.4,
+    "C2": 60.7,
+    "C3b": 60.7
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 21,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 15,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 1,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 35.7,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "supported"
+  },
+  "opus": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 146.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 143.4
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 128
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.252,
+      "reason_chars": 144.8
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.253,
+      "reason_chars": 137.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 16.68,
+      "goal_dist": 3.747,
+      "reason_chars": 152.2
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.266,
+      "reason_chars": 136
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 7.669,
+      "reason_chars": 128.6
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 3.036,
+      "reason_chars": 120.4
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 143
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.716,
+      "reason_chars": 171
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 147.6
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 155.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.943,
+      "reason_chars": 132.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 20,
+      "goal_dist": 11.316,
+      "reason_chars": 147.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.569,
+      "goal_dist": 3.274,
+      "reason_chars": 145
+     },
+     "C2": {
+      "agree": 2,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.54,
+      "goal_dist": 3.316,
+      "reason_chars": 143
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 3.024,
+      "goal_dist": 2.796,
+      "reason_chars": 151
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 57.1,
+    "C2": 39.3,
+    "C3b": 53.6
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 12,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 10,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 5,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 17.8,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "inconclusive"
+  }
+ }
+}

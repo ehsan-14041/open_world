@@ -1,0 +1,97 @@
+{
+    "audit": {
+        "causal_coherence": 4,
+        "actor_realism": 4,
+        "contradictions": [
+            {
+                "ids": [
+                    "industrial_retrofit_shift",
+                    "renewable_industrial_zones"
+                ],
+                "issue": "Mild tension only: the retrofit event says storage works 'without relocating sunk plants' and the zones event says only new capacity relocates. These are consistent, not a true contradiction."
+            },
+            {
+                "ids": [
+                    "peaker_retirements",
+                    "tolling_offtake_shift"
+                ],
+                "issue": "Peakers retire at month 30 on the strength of battery reserve revenue, yet batteries are moving to long-term tolling because merchant spreads are narrowing. Falling spreads and peaker exit due to storage capturing revenue pull in different directions. Plausibly resolved by timing, but not addressed."
+            }
+        ],
+        "emergence": [
+            {
+                "entity": "n_nonfirm",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_tolling",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_zones",
+                "verdict": "plausible"
+            },
+            {
+                "entity": "n_flex_ops",
+                "verdict": "weak_speculation"
+            }
+        ],
+        "rejections": [],
+        "empty_windows": [
+            {
+                "window": 1,
+                "verdict": "reasonable",
+                "why": "4 developments accepted."
+            },
+            {
+                "window": 2,
+                "verdict": "reasonable",
+                "why": "3 developments accepted."
+            },
+            {
+                "window": 3,
+                "verdict": "reasonable",
+                "why": "3 developments accepted."
+            }
+        ],
+        "notes": "Coherent causal chain: buildout, then queue flood, then non-firm rules, then tolling, then consolidation. Actors follow their incentives. Nothing was rejected, so rejection filtering was not tested. The flexibility operator is a thin new entity. Industrial relocation stays modest, which is realistic."
+    },
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1128,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 895,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1437,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1014,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1111,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

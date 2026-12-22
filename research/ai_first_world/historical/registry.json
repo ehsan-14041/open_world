@@ -1,0 +1,15 @@
+{
+  "_note": "Empty on purpose. Prepared for a later historical or prospective test (PROTOCOL.md section 11). No question has been registered and no outcome has been recorded. Do not fill outcomes from memory or from a model; record only a dated, sourced resolution after resolution_date.",
+  "schema": {
+    "id": "short unique id",
+    "question": "a binary or numeric question about a real development",
+    "kind": "historical | prospective",
+    "cutoff": "YYYY-MM-DD; no evidence after this date may be shown to any arm",
+    "registered_at": "YYYY-MM-DD; for prospective entries, must precede the cutoff passing",
+    "resolution_date": "YYYY-MM-DD; after cutoff",
+    "resolution_rule": "how the outcome will be decided, written before any arm runs",
+    "evidence": [{"date": "YYYY-MM-DD", "source": "citation or URL", "text": "the item as shown to every arm"}],
+    "outcome": "null until resolved; then {value, source, recorded_at}"
+  },
+  "entries": []
+}
