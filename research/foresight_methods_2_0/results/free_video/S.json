@@ -1,0 +1,302 @@
+{
+    "scenario": "free_video",
+    "chain": "S",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "free_video/S/critique1",
+        "free_video/S/revise1",
+        "free_video/S/critique2",
+        "free_video/S/revise2",
+        "free_video/S/critique3",
+        "free_video/S/revise3"
+    ],
+    "finals": {
+        "E4": {
+            "method": "E4",
+            "words_before_fix": 1050,
+            "length_fix": false,
+            "words": 1050,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 93,
+                "current_situation": 59,
+                "primary_drivers": 65,
+                "direct_consequences": 63,
+                "indirect_consequences": 69,
+                "cross_industry_effects": 59,
+                "winners_and_losers": 67,
+                "counterforces": 71,
+                "alternative_futures": 60,
+                "timeline": 66,
+                "strategic_opportunities": 68,
+                "risks": 64,
+                "uncertainties": 56,
+                "indicators": 66,
+                "practical_actions": 61,
+                "invalidation_conditions": 63
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "When making video costs almost nothing but viewing time stays fixed, value moves from footage to what stays scarce: attention, trust, distribution, rights and measurement. Supply floods, attention concentrates, the middle tier is squeezed and payouts per view thin. Distributors gain most, unless open models and direct channels let creators bypass them. Producers with verified access to real events, distinctive identity, licensable likeness or direct audiences keep pricing power. Advertisers get cheap creative, but because impressions stay limited by viewing time, safe context, proof of results and fraud control become the binding problems.",
+                "current_situation": [
+                    "Assumption about the present: AI tools already make usable short clips cheaply, while long, consistent footage still needs human work, because continuity and control remain weak. Assumption: viewing time per person is near its ceiling, because waking hours are fixed, though video could take time from other media (see invalidation conditions). Labelling and copyright rules remain unsettled across countries."
+                ],
+                "primary_drivers": [
+                    "Collapsing production cost removes the main entry barrier, because crew and editing become software. Ranking systems, not budgets, then decide what is watched, because supply far exceeds viewing time. Generation-model vendors become a new chokepoint, because they can charge rent, set content rules and move into distribution or ad tools. Platforms or assistants may generate personalised video directly, because they own both viewer and generator."
+                ],
+                "direct_consequences": [
+                    "Uploads rise sharply while attention concentrates; mid-tier producers lose most, because the flood competes hardest with them. Stock, explainer, dubbing and basic ad work lose pricing first, because they are easiest to automate. Creator payout pools thin, because fixed revenue is split across far more content; content farms game them, so platforms gate monetisation and charge for reach, making distribution a paid cost."
+                ],
+                "indirect_consequences": [
+                    "Trust becomes a premium product, because real and generated footage look alike; genuine footage can also be dismissed as fake, helping bad actors deny real evidence in politics and law. Because impressions stay bounded by viewing time, ad prices shift by quality: fraud-prone, low-quality placements lose value while brand-safe, verified placements reprice upward. If distributors generate video themselves, even loyal-audience creators face substitution, because the distributor becomes the producer."
+                ],
+                "cross_industry_effects": [
+                    "Education, retail and small businesses gain cheap product, teaching and multilingual video, because studios and translators are no longer needed. Actors, voice talent, crews, music licensors and regional production hubs face displacement and bargaining fights, because generated performance and audio substitute for them. Courts, insurers and newsrooms pay more to verify evidence, because video stops being proof by default."
+                ],
+                "winners_and_losers": [
+                    "Winners: distribution owners, rights and character owners, forensic verification specialists, and large advertisers with data, because each controls something scarce. Model vendors are contested winners, because their rent depends on whether models commoditise or merge with platforms. Losers: mid-tier production houses, stock libraries, freelance editors and execution-focused agencies, because their output becomes commodity. Loyal-audience creators win only while distributors do not substitute them, because distributors control access."
+                ],
+                "counterforces": [
+                    "Platforms filter low-quality floods because retention depends on quality, which could spare the middle tier. Competition law may block model-distributor mergers, because regulators already scrutinise platform power, weakening distributor capture. Real compute and energy costs may keep long or personalised video from being nearly free. Advertisers may keep paying human creators for authenticity, sustaining the trust premium. Labelling, likeness and copyright rules add costs, because clearance and liability are not free."
+                ],
+                "alternative_futures": [
+                    "Distributor capture: platforms, assistants or merged model vendors generate personalised video and take most value, because they own viewer and generator. Open dispersal: open, commoditised models and creator-owned channels spread value across producers and niches, because no one controls generation or access. Trust split: verified human work forms a premium tier over a cheap generated tier, because authenticity becomes scarce."
+                ],
+                "timeline": [
+                    "Near term (1-2 years): cheap clips and ad variants spread and generic production pricing weakens, because these tasks are already automatable. Medium term (3-5 years): longer generated video improves while monetisation rules tighten and likeness law firms up, because flood and fraud force responses. Long term (5+ years): personalised video becomes normal and value centres on distribution, trust and rights, because production is no longer scarce."
+                ],
+                "strategic_opportunities": [
+                    "Offer forensic and legal verification, where independent trust is valued, because watermarks can be stripped and platforms or device makers may bundle basic provenance. License likeness, voice and characters through rights marketplaces, because this turns substitution into royalty income. Serve small languages and small businesses with localised video, because they could never afford it before. Agencies can pivot to strategy, data and testing, because making creative is automated."
+                ],
+                "risks": [
+                    "Ad fraud and fake engagement grow, because cheap video makes scams easy at scale. Brands appear beside harmful generated material, because moderation lags supply. Single-platform producers face ranking changes, monetisation cuts or replacement, because the distributor controls visibility. Model vendors may tighten content rules or raise prices, because few control the best models. Deepfake scandals may prompt broad restrictions that hit legitimate users too."
+                ],
+                "uncertainties": [
+                    "How fast long, consistent generated video becomes reliable is unknown, because progress has been uneven. Whether audiences care how content was made may differ by genre and age. Whether assistants displace feeds for finding video is open, because these interfaces are new. Whether model access stays competitive or concentrates is unclear, and court positions remain unsettled."
+                ],
+                "indicators": [
+                    "Supporting: falling rates for stock footage, editing and basic ad work, and platforms selling reach or launching generated feeds, because these show commoditisation and capture. Weakening: no price or retention premium for labelled human-made content; total viewing time rising by displacing other media; competitive open models matching leaders; or strict labelling and likeness laws in major markets, because each points toward another future. Track all yearly."
+                ],
+                "practical_actions": [
+                    "Producers: build direct channels such as email and memberships now, shifting more effort there if payouts keep falling, because this reduces ranking dependence. Advertisers: test AI-made against human-made ads on sales and retention, scaling only where they convert, because views alone mislead. Platforms: adopt provenance standards and payouts that reward retention over volume, because this deters content farms and protects trust."
+                ],
+                "invalidation_conditions": [
+                    "The analysis changes if generated video stays costly because of compute, liability or quality limits; if viewing grows substantially by displacing other media; or if viewers prefer generated content without caring about authenticity. It also changes if ranking suppresses the flood while mid-tier producers keep their income, or if personalised generated video fails to engage, because distributor capture would then lose its basis."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "S1",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[0]",
+                        "alternative_futures[0]"
+                    ],
+                    "issue": "Assumes platforms gain power by rationing visibility, but ignores that platforms could generate personalised video themselves, bypassing creators entirely, or that AI assistants could displace feeds as the distribution layer.",
+                    "severity": "high",
+                    "revision": "Add the scenario where platforms or AI assistants produce content directly, squeezing even loyal-audience creators, and where new interfaces erode incumbent platforms' gatekeeping."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Reasoning from average views per video ignores the power-law distribution of attention; a flood mainly adds near-zero-view items while top creators may gain share, so averages mislead about who is hurt.",
+                    "severity": "medium",
+                    "revision": "Frame effects by distribution: concentration at the top, a thicker zero-view tail, and pressure mainly on the middle tier, rather than falling averages."
+                },
+                {
+                    "refs": [
+                        "indicators[2]"
+                    ],
+                    "issue": "The weakening indicator is mis-specified: the thesis is undermined if human-made or verified content earns no premium, not only if generated content earns a premium over it.",
+                    "severity": "medium",
+                    "revision": "Weakening: no measurable price, engagement or retention premium for verified or human-made content once generated content is common and labelled."
+                },
+                {
+                    "refs": [
+                        "current_situation[0]"
+                    ],
+                    "issue": "The claim that viewing time is near its ceiling is asserted without evidence, yet the whole analysis rests on it; video can still displace other media, text and reading time.",
+                    "severity": "medium",
+                    "revision": "State it as an assumption, note substitution from other media is still possible, and link it explicitly to invalidation_conditions[0]."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "strategic_opportunities[1]"
+                    ],
+                    "issue": "Treats variant testing as unlimited because creative is free, but testing is constrained by impressions and statistical power, which stay scarce; cheap variants do not yield proportional learning.",
+                    "severity": "medium",
+                    "revision": "Note that measurement and traffic, not creative, become the bottleneck for advertisers, favouring those with large data and ad budgets."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Tension with the premise: 'nearly free' video implies falling compute cost per clip, so steady supplier gains depend on volume growth outweighing price falls, which is assumed, not argued.",
+                    "severity": "low",
+                    "revision": "Make the volume-versus-unit-cost assumption explicit and say supplier gains hold only if total generation and filtering volume grows faster than costs fall."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]"
+                    ],
+                    "issue": "'Familiarity breeds distrust' is unsupported; exposure could equally normalise generated content, which the report elsewhere treats as an open uncertainty.",
+                    "severity": "low",
+                    "revision": "Present viewer rejection as one possibility alongside normalisation, consistent with uncertainties[1]."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "S2",
+            "issues": [
+                {
+                    "refs": [
+                        "winners_and_losers[0]",
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "Generator model vendors are missing as actors. Whoever supplies the generation models and tooling can charge rent, set content policy and integrate vertically into distribution or ad tools. They are a new chokepoint, not a neutral input.",
+                    "severity": "high",
+                    "revision": "Add model and tool vendors as a contested winner. Note their rent-extraction and policy power, and the chance that they merge with platforms or ad networks."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]",
+                        "risks[2]"
+                    ],
+                    "issue": "The report misses that platform revenue-share and creator-fund pools are diluted by the flood. Synthetic content farms game payouts, and platforms then tighten eligibility or shift to pay-to-reach, raising creators' distribution costs.",
+                    "severity": "high",
+                    "revision": "Add a second-order loop: the flood dilutes payouts, farms game them, platforms cut or gate monetisation and charge for reach, and distribution becomes a paid input for producers."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "cross_industry_effects[1]"
+                    ],
+                    "issue": "The liar's dividend is missing: once fakes are common, genuine footage can be dismissed as fake. This hurts accountability, journalism, courts and political discourse beyond the cost of verification.",
+                    "severity": "medium",
+                    "revision": "Add that authentic evidence loses credibility by default, which benefits bad actors who deny real footage and raises the stakes of provenance adoption in politics and law."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "No mechanism for ad inventory pricing. Endless content means endless ad slots, so long-tail CPMs fall, while brand-safe, verified and premium inventory reprices upward. This reshapes platform and publisher revenue.",
+                    "severity": "medium",
+                    "revision": "Add an inventory split: commodity ad inventory deflates while brand-safe premium inventory rises. Advertisers pay more for safe reach, and low-quality publishers lose revenue."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[2]",
+                        "winners_and_losers[2]"
+                    ],
+                    "issue": "Licensing one's likeness, voice or style to generators as a revenue stream is missed. So are the emerging marketplaces and talent agencies that manage digital twins for creators and actors.",
+                    "severity": "medium",
+                    "revision": "Add an opportunity: creators license their digital twins through new rights marketplaces and agencies, turning the substitution threat into royalty income."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Cross-industry labour and regional effects are absent: actors, voice talent, crews, unions and regional production hubs face displacement and collective bargaining fights. Music licensing for video also faces generated-audio substitution.",
+                    "severity": "medium",
+                    "revision": "Add effects on performers, crews, unions and production-hub economies, plus pressure on music and voice licensing as generated audio accompanies generated video."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]",
+                        "alternative_futures[0]"
+                    ],
+                    "issue": "Missed opportunity: near-free localisation and personalisation open small languages, small businesses and niche markets that could never afford video. Advertising agencies are also squeezed as platforms auto-generate creative.",
+                    "severity": "medium",
+                    "revision": "Add opportunities in multilingual and SME video, and note that agencies shift from making creative to strategy, data and testing as platforms automate ad creation."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "Hyper-personalised feeds erode shared cultural moments. The second-order mechanism, that collective live events and communal fandom gain scarcity value, is asserted but not explained.",
+                    "severity": "low",
+                    "revision": "Explain that personalisation fragments the common viewing experience, so shared live events, sports and community formats become scarcer and more valuable to advertisers seeking simultaneous reach."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "S3",
+            "issues": [
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "executive_answer"
+                    ],
+                    "issue": "Ad slots scale with viewing time, not content volume. If attention is fixed, more videos do not create more impressions, so the claim that commodity ad inventory cheapens does not follow from the stated mechanism.",
+                    "severity": "high",
+                    "revision": "Tie ad-price effects to attention and targeting: say generated video lowers creative cost and may raise fraud and lower quality. Do not claim more inventory unless viewing time grows."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "counterforces[1]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "Key counterforces are missing: platforms' own incentive to filter low-quality floods, antitrust limits on model and distributor mergers, compute and energy costs, and advertiser demand for human creators' authenticity.",
+                    "severity": "high",
+                    "revision": "Add platform quality filtering, competition-law action against vertical integration, real inference costs, and advertiser preference for creators. For each, say which conclusion it would weaken."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "'Regulated slowdown' mostly delays the baseline rather than describing a different structure. No future has open, commoditised models with creator-owned distribution, or one where human craft is a mass-market preference.",
+                    "severity": "medium",
+                    "revision": "Replace or add a future where open models and direct channels dissolve distributor power, so the alternatives differ in who captures value, not only in speed."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]",
+                        "practical_actions[1]",
+                        "practical_actions[2]"
+                    ],
+                    "issue": "The actions do not say which actor each applies to, and they give platforms no actions. They set no decision thresholds, triggers or timing, which limits their use for choices between strategies.",
+                    "severity": "medium",
+                    "revision": "Assign each action to a named actor: producer, platform or advertiser. Add platform actions such as provenance and payout design, plus triggers tied to the indicators for scaling up or pulling back."
+                },
+                {
+                    "refs": [
+                        "indicators[0]",
+                        "indicators[1]",
+                        "indicators[2]"
+                    ],
+                    "issue": "The indicators have no thresholds, timeframes or sources. None tracks the regulated-slowdown future, concentration among model vendors, or growth in total viewing time, which is a stated invalidation condition.",
+                    "severity": "medium",
+                    "revision": "Give each future a measurable indicator with a threshold and review date. Include viewing-time share, model market concentration, and adoption of labelling or likeness law."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Verification services are presented as an open opportunity. Provenance is technically fragile: watermarks can be stripped and metadata lost. Large platforms or device makers may also bundle it, leaving little room for independent firms.",
+                    "severity": "medium",
+                    "revision": "State the technical failure modes and the risk that platforms bundle verification. Narrow the opportunity to niches such as forensic or legal verification, where independent trust is valued."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[0]"
+                    ],
+                    "issue": "The invalidation conditions omit two cases: ranking systems that efficiently suppress the flood, leaving the middle tier intact, and distributors failing to make personalised generated video engaging enough to substitute for creators.",
+                    "severity": "low",
+                    "revision": "Add conditions for flood suppression by ranking without squeezing mid-tier producers, and for generated personalised video failing on engagement, which would undercut the distributor-capture future."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,638 @@
+{
+    "scenario": "water_agriculture",
+    "chain": "G",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "water_agriculture/G/draft",
+        "water_agriculture/G/E0_lenfix",
+        "water_agriculture/G/critique1",
+        "water_agriculture/G/revise1",
+        "water_agriculture/G/critique2",
+        "water_agriculture/G/revise2",
+        "water_agriculture/G/critique3",
+        "water_agriculture/G/revise3"
+    ],
+    "finals": {
+        "E0": {
+            "method": "E0",
+            "words_before_fix": 840,
+            "length_fix": true,
+            "words": 983,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 91,
+                "current_situation": 58,
+                "primary_drivers": 62,
+                "direct_consequences": 64,
+                "indirect_consequences": 61,
+                "cross_industry_effects": 64,
+                "winners_and_losers": 58,
+                "counterforces": 64,
+                "alternative_futures": 60,
+                "timeline": 57,
+                "strategic_opportunities": 56,
+                "risks": 57,
+                "uncertainties": 59,
+                "indicators": 54,
+                "practical_actions": 54,
+                "invalidation_conditions": 64
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A one-third cut in water over ten years forces the region to farm less land, not just farm more efficiently, because efficiency gains rarely recover that much water. Expect fallowed acreage, a shift from thirsty annual crops toward higher-value or drought-tolerant ones, groundwater overdraft where it is allowed, and consolidation into larger, better-capitalised farms. Processors face lower and more variable supply, so some plants close or move. Rural towns lose jobs and tax base unevenly, while water-rights holders gain value. Outcomes depend mostly on how water is allocated, traded and priced.",
+                "current_situation": [
+                    "Assumption: the region depends mainly on surface or groundwater irrigation, with its crops, processors and towns built around a historically reliable supply, because the question describes an irrigated region facing decline. Limits: we do not know the crop mix, the water-rights system, the groundwater rules, or whether the decline is gradual or arrives mainly through severe drought years."
+                ],
+                "primary_drivers": [
+                    "Reduced supply from a drier climate, upstream use, depleted aquifers or reallocation to cities and ecosystems, because these are the usual causes of a sustained decline in irrigation water.",
+                    "Allocation rules decide who absorbs the cut: seniority-based rights concentrate losses on junior users, while proportional or market systems spread them more widely, because water ultimately follows the legal framework that governs it."
+                ],
+                "direct_consequences": [
+                    "Fallowing of lower-value fields and reduced plantings, because farmers stretch scarce water to cover their most profitable crops first.",
+                    "Higher on-farm costs for pumping, efficient irrigation equipment and purchased water, because each remaining unit of water becomes more valuable.",
+                    "Lower and more volatile output of water-intensive crops such as forage, rice or cotton, because these crops need the most water per unit of revenue."
+                ],
+                "indirect_consequences": [
+                    "Farm labour demand falls and becomes more seasonal, because fallowed land needs little work, which pushes younger residents to leave.",
+                    "Land values split: watered land holds its value while dry land drops, eroding local property taxes and school funding.",
+                    "More efficient irrigation can reduce the return flows that recharge aquifers downstream, because water once lost to seepage was reused by others."
+                ],
+                "cross_industry_effects": [
+                    "Food processors, packers and dairies face lower throughput, raising unit costs and prompting closures or relocation, because plants need steady local volume to run.",
+                    "Equipment dealers, input suppliers, rural banks and insurers see weaker demand and more loan stress, because their customers have less land in production.",
+                    "Irrigation technology firms, water brokers and solar or other alternative land uses gain business on retired farmland."
+                ],
+                "winners_and_losers": [
+                    "Winners: senior water-rights holders, well-capitalised large farms, high-value perennial or specialty growers, and water-technology firms, because scarcity raises the price of water and rewards those with capital to adapt.",
+                    "Losers: junior-rights holders and small farms, farmworkers, local processors, small-town businesses and public services, because they have the least access to water or capital and cannot easily move elsewhere."
+                ],
+                "counterforces": [
+                    "Water markets and leasing let water move to higher-value uses, cushioning output losses, because trading reallocates value rather than destroying it.",
+                    "Public funding, recharge projects, recycled water and crop insurance can slow the decline, because they either add supply or share risk.",
+                    "Political resistance to fallowing may delay cuts, because fallowing is visible and unpopular, though the delay usually comes by drawing down groundwater."
+                ],
+                "alternative_futures": [
+                    "Managed transition: clear allocation, trading and planned land retirement produce a smaller but viable, higher-value farm economy with supported communities.",
+                    "Disorderly scramble: unregulated pumping, dry wells and litigation exhaust the aquifers, leading to an abrupt and harder collapse later.",
+                    "Reinvented region: much of the land shifts to dryland grazing, solar, conservation or housing, and processing leaves the region for good."
+                ],
+                "timeline": [
+                    "Near term (1-3 years): fallowing in dry years, emergency pumping, higher water prices and the first processor volume cuts.",
+                    "Medium term (3-7 years): permanent crop shifts, farm consolidation, investment in efficiency, rising litigation and growing out-migration.",
+                    "Long term (7-10+ years): a smaller irrigated footprint, restructured processing, and towns that have either diversified or are in visible decline."
+                ],
+                "strategic_opportunities": [
+                    "Water-efficient crops, varieties and deficit-irrigation practices, because they protect revenue earned per unit of water used.",
+                    "Water banking, leasing and recharge services, because a scarce, tradable resource rewards those who are able to move and store it.",
+                    "Repurposing retired land for solar, habitat or grazing, because it turns otherwise stranded acreage into a source of income."
+                ],
+                "risks": [
+                    "Aquifer depletion, land subsidence and dry domestic wells, because groundwater is often the first substitute and is slow to recover.",
+                    "Efficiency gains that increase total consumption when saved water is used to plant more land, because of a known rebound effect.",
+                    "Community decline becoming self-reinforcing as schools, clinics and shops close, because each departure weakens what remains."
+                ],
+                "uncertainties": [
+                    "Whether the decline is steady or arrives through extreme droughts, because shocks are far harder to adapt to than gradual trends.",
+                    "How governments will allocate the cuts and whether trading is allowed, because these rules decide who bears the losses.",
+                    "Future crop prices, and whether higher food prices offset lower volumes for remaining growers, because that determines farm viability."
+                ],
+                "indicators": [
+                    "Rising water lease or purchase prices and higher trading volume, supporting the conclusion that scarcity is driving reallocation.",
+                    "Falling groundwater levels, new well-drilling permits and subsidence reports, signalling that the region is on a disorderly path.",
+                    "Processor closures, declining school enrolment and rising farm sales, indicating that community stress is arriving faster than expected."
+                ],
+                "practical_actions": [
+                    "Map water exposure by farm, crop and processing plant now, because decisions need to know who loses water first.",
+                    "Pilot water leasing, deficit irrigation and land-retirement payments at small scale, because they are reversible and build useful evidence.",
+                    "Start community economic diversification planning and workforce retraining early, because both take years to show results."
+                ],
+                "invalidation_conditions": [
+                    "New reliable supply, such as major storage, transfers or desalination, that offsets most of the decline, because the analysis assumes the cut actually happens.",
+                    "Evidence that efficiency alone recovers most lost water without cutting irrigated area, because the core conclusion rests on fallowing.",
+                    "Strong crop price increases that keep most land profitable despite much higher water costs, because that would slow fallowing and consolidation."
+                ]
+            }
+        },
+        "E1": {
+            "method": "E1",
+            "words_before_fix": 991,
+            "length_fix": false,
+            "words": 991,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 101,
+                "current_situation": 55,
+                "primary_drivers": 58,
+                "direct_consequences": 56,
+                "indirect_consequences": 66,
+                "cross_industry_effects": 69,
+                "winners_and_losers": 56,
+                "counterforces": 62,
+                "alternative_futures": 58,
+                "timeline": 64,
+                "strategic_opportunities": 60,
+                "risks": 58,
+                "uncertainties": 61,
+                "indicators": 57,
+                "practical_actions": 55,
+                "invalidation_conditions": 55
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A one-third cut in water over ten years forces the region to irrigate less land, because efficiency gains rarely recover that much water. Expect fallowing, groundwater overdraft where it is allowed, farm consolidation and crop shifts, though a move to orchards and vines makes farms less able to cut back in dry years. Processors consolidate, bring in supply from elsewhere or close, depending on the sector. Towns lose jobs, tax base and environmental health unevenly. Water-rights holders gain most, especially if water is sold out of the region, which deepens local losses. Rules on allocation, trading and transfers decide most outcomes.",
+                "current_situation": [
+                    "Assumption: the region relies on surface or groundwater irrigation, and its crops, processors and towns were built around a historically reliable supply, because the question describes an irrigated region in decline. Limits: the crop mix, water-rights system and groundwater rules are unknown, as is whether the decline is gradual or arrives through severe drought years."
+                ],
+                "primary_drivers": [
+                    "Less supply from a drier climate, upstream use or depleted aquifers, or from reallocation to cities, environmental flows and Indigenous senior rights, because these are the usual causes of a sustained decline.",
+                    "Allocation rules decide who absorbs the cut, because water follows its legal framework: seniority concentrates losses on junior users, while proportional or market systems spread them."
+                ],
+                "direct_consequences": [
+                    "Lower-value annual fields are fallowed first, because farmers stretch scarce water over their most profitable crops.",
+                    "Costs rise for pumping, efficient equipment and purchased water, because each remaining unit is worth more.",
+                    "Output of water-intensive crops such as forage, rice or cotton falls and becomes more volatile, because they earn the least per unit of water."
+                ],
+                "indirect_consequences": [
+                    "Farm labour demand falls, because work follows irrigated acreage. Fewer seasonal and migrant workers arrive, residents leave, and a shift to perennials and mechanisation changes the skills needed.",
+                    "Land values split, because value tracks water access: watered land holds its value, dry land drops, and property taxes and school funding erode.",
+                    "Efficient irrigation reduces the return flows that others relied on, because seepage once recharged aquifers."
+                ],
+                "cross_industry_effects": [
+                    "Processors diverge, because they rely on local supply to different degrees: perishable-crop packers are most exposed, dairies and feedlots can buy feed from elsewhere at higher cost, and other plants may consolidate rather than leave.",
+                    "Input dealers, rural banks and insurers face weaker demand and more loan stress, because less land is in production.",
+                    "Solar developers gain only where grid capacity and zoning allow, because transmission access is limited."
+                ],
+                "winners_and_losers": [
+                    "Winners: senior and Indigenous rights holders, investors who buy land for its water, well-capitalised large farms and water-technology firms, because scarcity raises the price of water.",
+                    "Losers: junior rights holders, small farms, farmworkers, domestic-well households, perishable-crop processors and town services, because they lack water or capital. Ecosystems and downstream users compete for the same shrinking supply."
+                ],
+                "counterforces": [
+                    "Trading within the region cushions output, because water moves to higher-value local uses. Transfers out of the region enrich sellers but remove the farm, labour and processing base, and often prompt area-of-origin restrictions.",
+                    "Recharge, recycled water, public funding and insurance slow the decline, because they add supply or share risk.",
+                    "Political resistance delays cuts, because fallowing is unpopular, usually at groundwater's expense."
+                ],
+                "alternative_futures": [
+                    "Managed transition: clear allocation, local trading and planned land retirement produce a smaller but viable farm economy, because the rules spread losses predictably.",
+                    "Disorderly scramble: unregulated pumping, dry wells and litigation exhaust the aquifers, because nobody limits extraction.",
+                    "Water export: transfers to cities leave rights holders richer and towns hollowed out, because the jobs leave with the water."
+                ],
+                "timeline": [
+                    "Near term (1-3 years): dry-year fallowing, emergency pumping, higher water prices and the first processor cuts, because existing rules and plantings dominate.",
+                    "Medium term (3-7 years): crop shifts, consolidation, litigation, transfer deals and fewer migrant arrivals, because investment responds to sustained prices.",
+                    "Long term (7-10+ years): a smaller irrigated footprint, restructured processing, and towns that have either diversified or are declining, because losses compound."
+                ],
+                "strategic_opportunities": [
+                    "Water-efficient crops, varieties and deficit irrigation, because they protect the revenue earned per unit of water.",
+                    "Water banking, leasing and recharge services, because a scarce, tradable resource rewards those who can move and store it.",
+                    "Habitat, grazing or solar on retired land under community-benefit or tax-sharing terms, because these turn stranded acreage into local income, though they replace few jobs."
+                ],
+                "risks": [
+                    "Demand hardening: expanding orchards and vines removes dry-year flexibility, because trees must be watered, so severe droughts cause tree losses and emergency pumping.",
+                    "Aquifer depletion, subsidence, dry domestic wells and concentrated nitrates, because groundwater is the first substitute.",
+                    "Dust, respiratory illness, weeds and pests from unmanaged idle land, because bare fields degrade. Town decline can also become self-reinforcing."
+                ],
+                "uncertainties": [
+                    "Whether the decline is steady or arrives through extreme droughts, because shocks are far harder to absorb.",
+                    "How the cuts are allocated and whether out-of-region transfers are allowed, because these rules decide who bears the losses.",
+                    "Which local products, such as fresh forage, are price-constrained, because most commodities are priced nationally or globally, so lower regional output rarely lifts local prices."
+                ],
+                "indicators": [
+                    "Rising lease prices and trading volume, and whether the buyers are local farms or cities, because this separates local reallocation from export.",
+                    "Falling groundwater, new wells, subsidence and nitrate reports, because they signal the disorderly path.",
+                    "Growth in perennial acreage, processor closures, falling school enrolment and farm sales to investors, because they show rigidity and community stress."
+                ],
+                "practical_actions": [
+                    "Map water exposure now by farm, crop, plant and community drinking-water system, because decisions need to know who loses first.",
+                    "Pilot leasing, deficit irrigation and land-retirement payments with cover-crop requirements, because they are reversible and build evidence.",
+                    "Plan diversification and retraining separately for resident and migrant workers, because their losses differ and results take years."
+                ],
+                "invalidation_conditions": [
+                    "New reliable supply that offsets most of the decline, because the analysis assumes the cut actually happens.",
+                    "Efficiency that recovers most of the lost water without cutting irrigated area, because the core conclusion rests on fallowing.",
+                    "Local crop prices rising enough to keep most land profitable, because the analysis assumes regional output barely moves prices."
+                ]
+            }
+        },
+        "E2": {
+            "method": "E2",
+            "words_before_fix": 981,
+            "length_fix": false,
+            "words": 981,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 93,
+                "current_situation": 57,
+                "primary_drivers": 52,
+                "direct_consequences": 59,
+                "indirect_consequences": 68,
+                "cross_industry_effects": 55,
+                "winners_and_losers": 59,
+                "counterforces": 53,
+                "alternative_futures": 64,
+                "timeline": 69,
+                "strategic_opportunities": 66,
+                "risks": 67,
+                "uncertainties": 51,
+                "indicators": 58,
+                "practical_actions": 52,
+                "invalidation_conditions": 58
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A one-third cut in water over ten years forces the region to irrigate less land, because efficiency rarely reduces the water crops actually consume by that much. Where groundwater pumping is loosely controlled, fallowing may be hidden for years and then arrive abruptly. Expect consolidation and crop shifts: bulk processing shrinks while processing tied to high-value crops may grow. Towns lose jobs and tax base unevenly. Rights holders gain only where rights are secure and tradable, and sales out of the region deepen local losses. Allocation, trading and groundwater rules decide most outcomes.",
+                "current_situation": [
+                    "Assumption: the region relies on surface or groundwater irrigation, and its crops, processors, irrigation districts and towns were built around a historically reliable supply, because the question describes an irrigated region in decline. Limits: the crop mix, water-rights system and groundwater rules are unknown, as is whether the decline is gradual or arrives through severe drought years."
+                ],
+                "primary_drivers": [
+                    "Less supply from a drier climate, upstream use or depleted aquifers, or from reallocation to cities, the environment and Indigenous senior rights, because these are the usual causes of sustained decline.",
+                    "Allocation rules decide who absorbs the cut, because seniority concentrates losses on junior users, while proportional or market systems spread them."
+                ],
+                "direct_consequences": [
+                    "Where groundwater is tightly managed, lower-value annual fields are fallowed early, because farmers concentrate water on their most profitable crops. Where it is not, extra pumping hides the cut until wells fail or rules arrive.",
+                    "Costs rise for pumping, equipment, purchased water and district charges, because each remaining unit is worth more and fixed costs fall on fewer acres."
+                ],
+                "indirect_consequences": [
+                    "Farm labour demand falls, because work follows irrigated acreage; seasonal arrivals drop, and perennials and mechanisation change the skills needed.",
+                    "Land values split, because value tracks water access, eroding property taxes and school funding.",
+                    "Efficiency subsidies can backfire, because drip often raises consumption per acre or expands acreage, and cuts return flows that recharged aquifers. Only reduced consumption, or freed water that is capped, is a real saving."
+                ],
+                "cross_industry_effects": [
+                    "Processing outcomes depend on the crop mix, because supply drives throughput: perishable and bulk-crop plants are exposed, while hulling, wineries and specialty packing may grow if high-value crops expand.",
+                    "Irrigation districts, input dealers, rural banks and insurers face weaker demand and loan stress, because canal and debt costs are fixed while water and acreage shrink."
+                ],
+                "winners_and_losers": [
+                    "Winners: senior rights holders where rights are secure and tradable, investors buying land for its water, well-capitalised large farms and water-technology firms, because scarcity raises water's price. Under proportional cuts or trade bans, rights holders share the losses.",
+                    "Losers: junior holders, small farms, farmworkers, domestic-well households, bulk processors, irrigation districts and town services, because they lack water or capital."
+                ],
+                "counterforces": [
+                    "Local trading cushions output, because water moves to higher-value uses; transfers out of the region enrich sellers but remove jobs, and often trigger area-of-origin limits.",
+                    "Recharge, recycled water, insurance, disaster aid and fallowing payments slow the decline, because they add supply or share risk, though payments protect landowners more than workers and towns."
+                ],
+                "alternative_futures": [
+                    "Managed transition: clear allocation, local trading and planned land retirement produce a smaller but viable farm economy, because the rules spread losses predictably.",
+                    "Disorderly scramble: unregulated pumping exhausts aquifers, then fallowing arrives late and abruptly amid dry wells and litigation, because nobody limits extraction.",
+                    "Water export: transfers to cities leave rights holders richer and towns hollowed out, because the jobs leave with the water."
+                ],
+                "timeline": [
+                    "Near term (1-3 years): with managed groundwater, fallowing, higher water prices and first processor cuts; with weak rules, heavier pumping and little visible change, because existing rules and plantings dominate.",
+                    "Medium term (3-7 years): crop shifts, consolidation, transfers and litigation, plus abrupt fallowing where wells fail, because investment responds to sustained prices.",
+                    "Long term (7-10+ years): a smaller irrigated footprint and towns that diversified or declined, because losses compound."
+                ],
+                "strategic_opportunities": [
+                    "Crops and varieties that earn more per unit of water consumed, and deficit irrigation with freed water capped, because these protect revenue without the rebound effect.",
+                    "Water banking, leasing and recharge services, because a scarce, tradable resource rewards those who can move and store it.",
+                    "Habitat, grazing or solar on retired land under community-benefit terms, because it turns stranded acreage into local income, though few jobs."
+                ],
+                "risks": [
+                    "Demand hardening: expanding orchards and vines removes dry-year flexibility, because trees must be watered, so severe droughts bring tree losses and emergency pumping.",
+                    "Aquifer depletion, subsidence, dry domestic wells, nitrates and dust from unmanaged idle land, because groundwater is the first substitute and bare fields degrade.",
+                    "District fixed-cost spiral: rising charges push more farms out, because fewer acres carry the same debt, risking insolvency and stranded canals."
+                ],
+                "uncertainties": [
+                    "Whether the decline is steady or arrives through extreme droughts, because shocks are far harder to absorb.",
+                    "How cuts are allocated and whether out-of-region transfers are allowed, because these rules decide who bears losses.",
+                    "Whether warming raises crop water demand, because higher evaporation would make the effective shortfall larger than one-third."
+                ],
+                "indicators": [
+                    "Lease prices, trading volume and whether buyers are local farms or cities, because this separates local reallocation from export.",
+                    "Falling groundwater, new wells, subsidence and rising district charges, because they signal the disorderly path.",
+                    "School enrolment, processor closures and who receives public payments, compared with similar regions that kept their water, because wider rural trends also cause decline."
+                ],
+                "practical_actions": [
+                    "Map water exposure by farm, crop, plant, district and drinking-water system, because decisions need to know who loses first.",
+                    "Pilot leasing, deficit irrigation and land-retirement payments with cover-crop requirements, because they are reversible and build evidence.",
+                    "Plan retraining separately for resident and migrant workers, because their losses differ and results take years."
+                ],
+                "invalidation_conditions": [
+                    "New reliable supply that offsets most of the decline, because the analysis assumes the cut actually happens.",
+                    "Efficiency that cuts actual crop consumption by most of the shortfall without shrinking irrigated area, because the core conclusion rests on fallowing.",
+                    "Local crop prices rising enough to keep most land profitable, because the analysis assumes regional output barely moves prices."
+                ]
+            }
+        },
+        "E3": {
+            "method": "E3",
+            "words_before_fix": 1012,
+            "length_fix": false,
+            "words": 1012,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 93,
+                "current_situation": 57,
+                "primary_drivers": 52,
+                "direct_consequences": 61,
+                "indirect_consequences": 70,
+                "cross_industry_effects": 68,
+                "winners_and_losers": 61,
+                "counterforces": 69,
+                "alternative_futures": 64,
+                "timeline": 71,
+                "strategic_opportunities": 63,
+                "risks": 62,
+                "uncertainties": 51,
+                "indicators": 56,
+                "practical_actions": 56,
+                "invalidation_conditions": 58
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A one-third cut in water over ten years forces the region to irrigate less land, because efficiency rarely reduces the water crops actually consume by that much. Where groundwater pumping is loosely controlled, fallowing may be hidden for years and then arrive abruptly. Expect consolidation and crop shifts: forage and bulk crops shrink first, hitting dairies and bulk processors, while high-value crops may grow. Towns lose jobs and tax base unevenly. Secure, tradable rights holders gain, and sales out of the region deepen local losses. Allocation, trading and groundwater rules decide most outcomes.",
+                "current_situation": [
+                    "Assumption: the region relies on surface or groundwater irrigation, and its crops, processors, irrigation districts and towns were built around a historically reliable supply, because the question describes an irrigated region in decline. Limits: the crop mix, water-rights system and groundwater rules are unknown, as is whether the decline is gradual or arrives through severe drought years."
+                ],
+                "primary_drivers": [
+                    "Less supply from a drier climate, upstream use or depleted aquifers, or from reallocation to cities, the environment and Indigenous senior rights, because these are the usual causes of sustained decline.",
+                    "Allocation rules decide who absorbs the cut, because seniority concentrates losses on junior users, while proportional or market systems spread them."
+                ],
+                "direct_consequences": [
+                    "Where groundwater is tightly managed, lower-value annual fields, often forage, are fallowed early, because farmers concentrate water on their most profitable crops. Where it is not, extra pumping hides the cut until wells fail or rules arrive.",
+                    "Costs rise for pumping, equipment, purchased water and district charges, because each remaining unit is worth more and fixed costs fall on fewer acres."
+                ],
+                "indirect_consequences": [
+                    "Net farm labour likely falls, because work follows irrigated acreage; a shift to fruit or vegetables can offset part of this unless mechanisation dominates.",
+                    "Land values split by water access, eroding property taxes and school funding where land is reassessed at market value, because capped or use-based assessments delay the effect.",
+                    "Efficiency subsidies can backfire, because drip often raises consumption per acre and cuts return flows; only capped savings count."
+                ],
+                "cross_industry_effects": [
+                    "Fallowed forage raises feed costs, because hay and silage must be hauled in, pressing dairies, feedlots and creameries to shrink, consolidate or relocate.",
+                    "Other processors may import feedstock rather than close, because closures depend on perishability, haul distance and plant age; hulling and specialty packing may grow with high-value crops.",
+                    "Districts, dealers and rural banks face loan stress, because canal and debt costs are fixed while acreage shrinks."
+                ],
+                "winners_and_losers": [
+                    "Winners: senior rights holders where rights are secure and tradable, investors buying land for its water, well-capitalised large farms and water-technology firms, because scarcity raises water's price. Under proportional cuts or trade bans, rights holders share the losses.",
+                    "Losers: junior holders, small farms, farmworkers, domestic-well households, dairies, bulk processors, irrigation districts and town services, because they lack water, feed or capital."
+                ],
+                "counterforces": [
+                    "Local trading cushions output, because water moves to higher-value uses; transfers out of the region remove jobs and often trigger area-of-origin limits.",
+                    "Recharge, recycled water, insurance and fallowing payments slow the decline, because they add supply or share risk, though payments favour landowners over workers.",
+                    "Regional lobbying may win new storage, flow waivers or delayed groundwater rules, because farm coalitions are politically strong, buying time but deepening later depletion."
+                ],
+                "alternative_futures": [
+                    "Managed transition: clear allocation, local trading and planned land retirement produce a smaller but viable farm economy, because the rules spread losses predictably.",
+                    "Disorderly scramble: unregulated pumping exhausts aquifers, then fallowing arrives late and abruptly amid dry wells and litigation, because nobody limits extraction.",
+                    "Water export: transfers to cities leave rights holders richer and towns hollowed out, because the jobs leave with the water."
+                ],
+                "timeline": [
+                    "Near term (1-3 years): with managed groundwater, fallowing, higher water prices and first forage and processor cuts; with weak rules, heavier pumping and little visible change, because existing rules and plantings dominate.",
+                    "Medium term (3-7 years): crop shifts, consolidation, transfers and litigation, plus abrupt fallowing where wells fail, because investment responds to sustained prices.",
+                    "Long term (7-10+ years): a smaller irrigated footprint and towns that diversified or declined, because losses compound."
+                ],
+                "strategic_opportunities": [
+                    "Crops earning more per unit of water consumed, with perennials limited to firm or banked supply, because trees cannot be fallowed in drought.",
+                    "Water banking, leasing and recharge services, because a scarce, tradable resource rewards those who can move and store it.",
+                    "Habitat, grazing or solar on retired land under community-benefit terms, because it turns stranded acreage into local income, though few jobs."
+                ],
+                "risks": [
+                    "Demand hardening: orchards and vines remove dry-year flexibility, because trees must be watered, so severe droughts bring tree losses and emergency pumping.",
+                    "Aquifer depletion, subsidence, dry domestic wells and dust from idle land, because groundwater is the first substitute.",
+                    "Salinisation and district fixed-cost spirals, because less leaching water lets salts build up in soils, and fewer acres carry the same district debt."
+                ],
+                "uncertainties": [
+                    "Whether the decline is steady or arrives through extreme droughts, because shocks are far harder to absorb.",
+                    "How cuts are allocated and whether out-of-region transfers are allowed, because these rules decide who bears losses.",
+                    "Whether warming raises crop water demand, because higher evaporation would make the effective shortfall larger than one-third."
+                ],
+                "indicators": [
+                    "Lease prices, trading volume and whether buyers are local farms or cities, because this separates local reallocation from export.",
+                    "Falling groundwater, subsidence, rising soil salinity and district charges, because they signal the disorderly path.",
+                    "School enrolment and dairy or processor closures, compared with similar regions that kept their water, because wider rural trends also cause decline."
+                ],
+                "practical_actions": [
+                    "Map water exposure by farm, crop, plant, district and drinking-water system, because decisions need to know who loses first.",
+                    "Pilot leasing, deficit irrigation with a leaching allowance, and land-retirement payments with cover crops, because they are reversible and build evidence.",
+                    "Plan retraining separately for resident and migrant workers, because their losses differ and results take years."
+                ],
+                "invalidation_conditions": [
+                    "New reliable supply that offsets most of the decline, because the analysis assumes the cut actually happens.",
+                    "Efficiency that cuts actual crop consumption by most of the shortfall without shrinking irrigated area, because the core conclusion rests on fallowing.",
+                    "Local crop prices rising enough to keep most land profitable, because the analysis assumes regional output barely moves prices."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "Treats water trading as a cushion, but sales or leases out of the region or to cities ('buy and dry') can deepen community losses while enriching senior rights holders.",
+                    "severity": "high",
+                    "revision": "Separate within-region trading from out-of-region transfers; note that transfers raise rights holders' wealth but remove the farm, labour and processing base, often prompting area-of-origin restrictions."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[0]",
+                        "direct_consequences[0]",
+                        "risks[0]"
+                    ],
+                    "issue": "Shift to high-value perennials is listed as winning, but orchards and vines cannot be fallowed in dry years. That hardens demand and raises drought-year losses and groundwater pressure.",
+                    "severity": "high",
+                    "revision": "Add the 'demand hardening' risk: perennial expansion lowers flexibility, so severe-drought years cause tree losses and emergency pumping. Make this a condition that could worsen outcomes."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[0]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Missing stakeholders: environmental flows and ecosystems, tribal or Indigenous rights holders, downstream and urban users, domestic-well households, and absentee or institutional landowners who buy land for water.",
+                    "severity": "medium",
+                    "revision": "Add these groups and say how each competes for or is affected by the reduced supply, especially Indigenous senior rights and environmental flow requirements that can tighten farm allocations further."
+                },
+                {
+                    "refs": [
+                        "uncertainties[2]",
+                        "invalidation_conditions[2]"
+                    ],
+                    "issue": "Suggests higher crop prices may offset lower volumes, but most crops are priced in national or global markets, so one region's lower output rarely raises the prices its own growers receive.",
+                    "severity": "medium",
+                    "revision": "State that local price offsets are unlikely for traded commodities. Exceptions are locally constrained products such as fresh forage or certain specialty crops; outside competitors gain market share."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Assumes processors close or relocate. Alternatives include importing raw product from other regions, dairies buying feed from outside, or consolidating into fewer plants. Outcomes differ by sector.",
+                    "severity": "medium",
+                    "revision": "Distinguish processor types. Dairies and feedlots may import feed at higher cost, perishable-crop packers depend most on local supply, and plants may consolidate rather than leave entirely."
+                },
+                {
+                    "refs": [
+                        "risks[0]",
+                        "risks[2]"
+                    ],
+                    "issue": "Missing harms from fallowing: dust, worse air quality and respiratory illness, weeds and pests on idle land, and nitrate concentration in shrinking aquifers. These affect communities beyond jobs.",
+                    "severity": "medium",
+                    "revision": "Add public-health and land-management risks of fallowed land, and suggest cover or habitat requirements and drinking-water protection for small community systems."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[2]",
+                        "cross_industry_effects[2]"
+                    ],
+                    "issue": "Solar on retired land is presented as easy, but grid interconnection, transmission capacity, zoning and its low job count limit it. Few of its gains stay with displaced workers or towns.",
+                    "severity": "low",
+                    "revision": "Make solar conditional on grid access and local agreements, such as community benefit or tax-sharing deals, and say plainly that it replaces only a small share of farm and processing jobs."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "Labour effects are oversimplified. Many farmworkers are seasonal or migrant, so losses may show up as fewer arrivals rather than local out-migration. Perennial shifts and mechanisation also change the skills needed.",
+                    "severity": "low",
+                    "revision": "Describe effects separately for resident and migrant workers, and note mechanisation and skill shifts, so that retraining actions target the right groups."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "invalidation_conditions[1]",
+                        "strategic_opportunities[0]",
+                        "indirect_consequences[2]"
+                    ],
+                    "issue": "Conflates water applied with water consumed. Efficiency often raises consumptive use per acre (the rebound effect). Subsidised drip can expand the irrigated area and deepen the deficit rather than offset it.",
+                    "severity": "high",
+                    "revision": "Separate consumptive use from diversions. State that efficiency recovers 'real' water only when consumption falls or freed water is capped, and add the rebound effect as a risk."
+                },
+                {
+                    "refs": [
+                        "timeline[0]",
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Near-term fallowing assumes cuts bite immediately. Where groundwater is lightly regulated, pumping can hide a surface cut for years. Fallowing then arrives late and abruptly once wells fail or regulation starts.",
+                    "severity": "medium",
+                    "revision": "Make the timeline conditional on groundwater rules. Under weak regulation the early years show little fallowing and later years show a sharp, delayed contraction."
+                },
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "Overstates gains to rights holders. Their allocations also shrink in curtailed or proportional systems. Gains depend on tradability and price, and senior rights can be challenged or reallocated to the environment.",
+                    "severity": "medium",
+                    "revision": "Make it conditional: rights holders gain most where rights are secure and tradable. Under proportional cuts or trade bans they share the losses."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Processors are treated only as losers. A shift to high-value crops (nuts, wine grapes, specialty produce) can expand some processing (hulling, wineries, packing). The report misses this offsetting growth.",
+                    "severity": "medium",
+                    "revision": "Add that processors tied to high-value-per-water crops may grow, and give a net processing outcome that depends on the crop mix."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[1]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Missing stakeholder: irrigation districts. Their fixed infrastructure and debt costs are spread over less water and fewer acres. That raises per-unit charges for remaining farms, can make districts insolvent and leaves canals stranded.",
+                    "severity": "medium",
+                    "revision": "Add irrigation districts and their fixed-cost spiral as a loser and risk. Note that assessments rise for the farms that remain."
+                },
+                {
+                    "refs": [
+                        "uncertainties[0]",
+                        "current_situation[0]"
+                    ],
+                    "issue": "Ignores rising crop water demand from warming. If temperatures rise alongside the supply cut, the effective shortfall exceeds one-third, and the report's scale of impacts may be understated.",
+                    "severity": "medium",
+                    "revision": "Add as an uncertainty that heat-driven increases in evapotranspiration can make the effective deficit larger than the nominal one-third cut."
+                },
+                {
+                    "refs": [
+                        "counterforces[1]",
+                        "alternative_futures[0]"
+                    ],
+                    "issue": "Underweights public payments. Disaster aid, crop insurance, fallowing compensation and conservation programmes can keep farm incomes and land values up while acreage falls, which separates output losses from household losses.",
+                    "severity": "low",
+                    "revision": "Note that subsidies may cushion farm-owner incomes while labour, processors and towns still lose. Track how payments are distributed as an indicator."
+                },
+                {
+                    "refs": [
+                        "indicators[2]",
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "Alternative explanation missing. Falling school enrolment, farm sales and town decline also come from mechanisation, urban expansion and demographic trends, so indicators may wrongly attribute them to water.",
+                    "severity": "low",
+                    "revision": "Pair community indicators with comparison regions that kept their water supply, so that water-driven decline can be told apart from wider rural trends."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "strategic_opportunities[0]",
+                        "risks[0]"
+                    ],
+                    "issue": "The report recommends shifting to crops that earn more per unit of water, which in practice usually means orchards and vines, yet risks[0] warns that such perennials remove dry-year flexibility. It never reconciles the two.",
+                    "severity": "medium",
+                    "revision": "Say that high-value crops add hardening risk. Advise limiting the perennial share to firm supply, or pairing perennials with banked water or contracts to fallow annual crops in drought years."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Livestock and dairy are missing. Feed crops such as alfalfa and silage are often the first to be fallowed, which raises feed costs for local dairies, feedlots and creameries, a major processing link.",
+                    "severity": "medium",
+                    "revision": "Add the feed-to-livestock chain: fallowed forage raises feed import costs, putting pressure on dairies and feedlots to shrink, consolidate or relocate, and on the plants that depend on them."
+                },
+                {
+                    "refs": [
+                        "timeline[0]",
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "The report assumes processors cut throughput when local supply falls. Processors can instead bring in feedstock from other regions, contract farther away or consolidate plants, so job losses depend on transport costs and plant age, not just local acreage.",
+                    "severity": "medium",
+                    "revision": "Add processor sourcing from outside the region as a counterforce. Make closures depend on perishability, haul distance and plant age, and note that commodity prices are set outside the region."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "The claim that labour falls with acreage is oversimplified. A shift to vegetables, fruit or specialty crops can raise labour per acre, which may offset part of the job losses, while mechanisation pushes the other way.",
+                    "severity": "medium",
+                    "revision": "State that the net change in labour depends on crop mix: losses from fallowed field crops may be partly offset by labour-intensive high-value crops, unless mechanisation dominates."
+                },
+                {
+                    "refs": [
+                        "risks[1]",
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Salinity is missing. With less applied water, deficit irrigation and fewer leaching flows, salts build up in soils and aquifers, which can cut yields and retire land beyond what the water volume alone implies.",
+                    "severity": "medium",
+                    "revision": "Add soil and groundwater salinisation as a risk and an indicator. Note that deficit irrigation and drip must allow for leaching, or productive area shrinks further."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Political counterforces are missing: lobbying for new storage, transfers between basins, relaxed environmental flows or delays to groundwater rules, which can soften or postpone the cut while raising later risk.",
+                    "severity": "low",
+                    "revision": "Add a political-response counterforce: regional coalitions may win infrastructure, flow waivers or delayed enforcement, buying time but possibly worsening aquifer depletion and later disruption."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Property-tax erosion assumes taxes follow market land values. In many jurisdictions assessments lag, are capped or are based on agricultural use, so effects on school funding may be delayed or muted.",
+                    "severity": "low",
+                    "revision": "Make the tax effect depend on the assessment system: it is faster where land is reassessed at market value, and slower where assessments are capped or based on use, with the impact shifting to sales and income taxes."
+                }
+            ]
+        }
+    ]
+}

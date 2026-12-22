@@ -1,14 +1,14 @@
 # Foresight methods 2.0 — pre-registered analysis
 
-Scenarios: smb_agents, software, stable_market. Primary judge: claude-sonnet-5-5, two counterbalanced orders per scenario. Secondary: claude-haiku-5-5, one order. Quality = mean of 15 criteria (1-5).
+Scenarios: software, stable_market, smb_agents. Primary judge: claude-sonnet-5-5, two counterbalanced orders per scenario. Secondary: claude-haiku-5-5, one order. Quality = mean of 15 criteria (1-5).
 
 ## Per scenario (Sonnet, mean of two orders)
 
 | scenario | E0 | E1 | E2 | E3 | E4 | best |
 |---|---|---|---|---|---|---|
-| smb_agents | 3.17 (r5) | 3.90 (r3.75) | 3.90 (r3) | 4.07 (r2.25) | 4.53 (r1) | E4 |
 | software | 3.70 (r4.75) | 3.87 (r4) | 4.23 (r2.75) | 4.47 (r2) | 4.47 (r1.5) | E3 |
 | stable_market | 3.37 (r5) | 3.90 (r3.75) | 4.07 (r3.25) | 4.57 (r1.25) | 4.37 (r1.75) | E3 |
+| smb_agents | 3.17 (r5) | 3.90 (r3.75) | 3.90 (r3) | 4.07 (r2.25) | 4.53 (r1) | E4 |
 
 ## Pooled
 

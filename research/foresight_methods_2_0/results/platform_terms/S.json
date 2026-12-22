@@ -1,0 +1,329 @@
+{
+    "scenario": "platform_terms",
+    "chain": "S",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "platform_terms/S/critique1",
+        "platform_terms/S/revise1",
+        "platform_terms/S/critique2",
+        "platform_terms/S/revise2",
+        "platform_terms/S/critique3",
+        "platform_terms/S/revise3"
+    ],
+    "finals": {
+        "E4": {
+            "method": "E4",
+            "words_before_fix": 1023,
+            "length_fix": false,
+            "words": 1023,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 89,
+                "current_situation": 55,
+                "primary_drivers": 64,
+                "direct_consequences": 61,
+                "indirect_consequences": 74,
+                "cross_industry_effects": 63,
+                "winners_and_losers": 60,
+                "counterforces": 73,
+                "alternative_futures": 74,
+                "timeline": 61,
+                "strategic_opportunities": 61,
+                "risks": 50,
+                "uncertainties": 45,
+                "indicators": 68,
+                "practical_actions": 71,
+                "invalidation_conditions": 54
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Sellers take the first shock, because a jump from about 15% to about 25% removes margin many cannot quickly recover, and tighter steering rules block the cheapest escape route. Assumption: the extra fee is split between higher prices and thinner margins, limited where buyers easily cross-shop elsewhere. If parity terms punish cheaper prices elsewhere, prices rise across channels. Expect seller exits, more platform-owned listings, possible small-seller tiers and slow moves to rivals with real buyer demand. Where large-platform rules already ban anti-steering, the tightening may fail from day one.",
+                "current_situation": [
+                    "Assumption: many sellers depend on this platform for customers and have few equally large alternatives, because the question calls it a major platform. Unknown: the sector, typical seller margins, whether the platform also sells its own goods, whether price-parity terms exist, whether the rate bundles advertising, payments or logistics, and which jurisdictions' platform-conduct rules apply."
+                ],
+                "primary_drivers": [
+                    "Take-rate expansion: the platform converts its position into revenue, because dependent sellers cannot easily leave; the real burden is commission plus advertising and fulfilment, so a rate that bundles services sellers already bought would soften the increase.",
+                    "Closing the leakage: stricter steering rules keep repeat buyers on the platform, because otherwise the higher fee would push them to cheaper channels after their first purchase."
+                ],
+                "direct_consequences": [
+                    "Sellers spread roughly ten extra points across higher prices, fewer promotions, smaller ad budgets and thinner margins, because the cost must land somewhere.",
+                    "Low-margin and small sellers drop listings or leave, because at 25% some products no longer cover their costs.",
+                    "Platform revenue per sale rises; total revenue rises only if exits stay small, because volume depends on category price sensitivity."
+                ],
+                "indirect_consequences": [
+                    "Under explicit or algorithmic price parity, sellers raise prices in their own stores and on rival marketplaces too, because cheaper prices elsewhere cost them platform visibility; shopping around then helps buyers little.",
+                    "The platform's own retail or private-label lines can fill gaps left by departing sellers, because it gains share and sales data, which raises self-preferencing scrutiny.",
+                    "Squeezed sellers cut quality, service and corners on sourcing or reviews, because margins vanish, eroding buyer trust."
+                ],
+                "cross_industry_effects": [
+                    "Payment, storefront, logistics and marketing-software providers gain demand mainly where steering rules are weak or struck down, because tight rules limit the direct sales they serve.",
+                    "Outside search, social advertising and comparison or AI shopping tools gain as sellers seek buyers elsewhere and buyers seek cheaper offers; weaker marketplaces may copy the higher rate, because a visible precedent makes it easier to justify."
+                ],
+                "winners_and_losers": [
+                    "Winners: the platform in the short run, its own retail arm, rivals with real reach and outside advertising channels, because revenue or demand shifts toward them.",
+                    "Losers: dependent small sellers and price-sensitive customers, because they carry most of the fee through lost margin or higher prices.",
+                    "Mixed: large brands, because they can negotiate or leave but only at real cost."
+                ],
+                "counterforces": [
+                    "Buyer cross-shopping: in commodity categories buyers also find at other retailers, the platform must cap pass-through with rebates or fee tiers, because visible price rises cost it traffic.",
+                    "Legal limits: where ex-ante large-platform rules ban anti-steering and parity clauses, tightening likely fails at once, because it is unlawful there; elsewhere challenges take years.",
+                    "Seller defection and rival fee cuts bite only where a rival already has buyers, because traffic usually outweighs lower fees."
+                ],
+                "alternative_futures": [
+                    "Entrenchment: no rival matches reach, the fee holds, prices rise and dominance deepens, because sellers have nowhere equivalent to go.",
+                    "Segmented retreat: 25% applies mainly to large or high-margin sellers, with small-seller tiers or bundled services, because mass exits would thin the catalogue; customers face smaller rises.",
+                    "Erosion: where steering limits are unlawful or a rival has buyers, sellers shift to rivals and direct channels, forcing later fee cuts, because leakage cannot be blocked."
+                ],
+                "timeline": [
+                    "Near term, within months: price rises, seller complaints and some exits, because sellers react to their margins first.",
+                    "Medium term, one to three years: wider channel diversification, rival growth and possible legal challenges to the steering terms, because switching and litigation take time.",
+                    "Long term: a stable higher fee or a forced rebalancing, depending mainly on how rivals and authorities respond."
+                ],
+                "strategic_opportunities": [
+                    "Rivals with an existing buyer base, subsidised traffic or a category niche can court sellers with lower fees and seller-owned customer data, because fees alone rarely move sellers without buyers.",
+                    "Service providers can bundle storefronts, payments and fulfilment for departing sellers, because simplicity lowers switching costs.",
+                    "Sellers can build loyalty and subscription offers, because repeat buyers reduce dependence on platform traffic."
+                ],
+                "risks": [
+                    "Sellers who leave too fast may lose volume they cannot replace, because platform traffic is hard to reproduce elsewhere.",
+                    "The platform risks catalogue decline, falling buyer trust and legal penalties, because unlawful steering rules or self-preferencing invite sanctions.",
+                    "Sellers who breach steering rules risk delisting, because enforcement protects the fee."
+                ],
+                "uncertainties": [
+                    "How far sales volume falls, because buyer price sensitivity varies widely by category.",
+                    "Whether authorities in key markets act on the steering rules, and how quickly, because the jurisdictions are unknown.",
+                    "Whether any rival has the reach and trust to absorb displaced sellers and buyers."
+                ],
+                "indicators": [
+                    "Entrenchment: off-platform price rises within about three months and no fee exceptions within six, because sellers are paying rather than leaving.",
+                    "Segmented retreat: small-seller tiers, rebates or bundled services announced within six months, because these show the platform rationing the increase.",
+                    "Erosion: clearly rising seller sign-ups and buyer traffic at rivals within six to twelve months, or steering terms dropped under legal pressure, because leverage is shifting away."
+                ],
+                "practical_actions": [
+                    "Sellers: model margins at 25% per product including ads and fulfilment, drop unprofitable items now, and scale a second channel if rival sign-ups rise, because each step pays in every future.",
+                    "Platform: track catalogue churn and buyer cross-shopping monthly and offer small-seller tiers if exits rise, because a thinning catalogue can cost more than the fee gains.",
+                    "Customers: compare sellers' direct prices for repeat purchases, because steering limits hide cheaper channels."
+                ],
+                "invalidation_conditions": [
+                    "Rethink if the fee covers only a narrow segment, if total seller cost (commission plus ads and fulfilment) barely changes, if sales volume stays flat despite higher prices, if strong rivals already hold large shares, or if seller margins prove much higher than assumed, because each changes who bears the cost and how much."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "S1",
+            "issues": [
+                {
+                    "refs": [
+                        "direct_consequences[2]",
+                        "uncertainties[0]"
+                    ],
+                    "issue": "Claims volume falls more slowly than the fee rises, an elasticity assumption with no evidence, while uncertainties[0] admits demand response is unknown. A 67% relative fee rise could cut volume enough to offset revenue gains.",
+                    "severity": "medium",
+                    "revision": "State it as conditional: platform revenue per sale rises; total revenue rises only if seller and buyer exit stays small, which depends on category price sensitivity."
+                },
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[1]",
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Asserts customers pay more and sellers absorb most of the shock at once, but the split of the fee between price rises and margin cuts depends on competition and demand elasticity, which the report says are unknown.",
+                    "severity": "medium",
+                    "revision": "Say the fee is split between higher prices and thinner margins, with the split depending on category competition and buyer price sensitivity; flag it as an assumption."
+                },
+                {
+                    "refs": [
+                        "executive_answer",
+                        "counterforces[0]",
+                        "current_situation[0]"
+                    ],
+                    "issue": "Calls regulatory pushback likely and says regulators 'often' challenge fees, but the report admits it does not know the jurisdiction. Anti-steering terms have drawn action in some markets; headline commission levels are challenged far less often.",
+                    "severity": "medium",
+                    "revision": "Separate the two: anti-steering terms face real legal risk in some jurisdictions; fee levels by themselves are rarely capped. Make likelihood depend on jurisdiction."
+                },
+                {
+                    "refs": [
+                        "indicators[0]",
+                        "alternative_futures[0]"
+                    ],
+                    "issue": "'Base case' is never defined among the alternative futures, and new regulatory inquiries are counted as supporting it even though they point toward the Intervention future and the counterforces.",
+                    "severity": "low",
+                    "revision": "Name the base case explicitly (e.g. Entrenchment or Erosion) and map each indicator to the future it signals; move regulatory inquiries to the Intervention signals."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[1]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "Says adjacent platforms may follow with higher take rates, while counterforces[2] says rivals may undercut. Both are possible, but the report does not say what decides which happens.",
+                    "severity": "low",
+                    "revision": "State the condition: rivals with real reach likely undercut to win sellers; weaker or non-competing marketplaces may copy the higher rate. Present these as alternatives."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "Attributes the increase only to market power, without evidence. It ignores other possible reasons, such as bundled services (ads, logistics, payments) being folded into the commission, which would change the effect on sellers.",
+                    "severity": "low",
+                    "revision": "Add the possibility that the new rate bundles services, and add 'fee bundles services sellers previously bought separately' to invalidation_conditions."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "States as fact that many sellers are actively looking for alternatives, with no evidence; it is an inference from the scenario.",
+                    "severity": "low",
+                    "revision": "Rephrase as an expectation: sellers squeezed by the fee are likely to look for alternatives."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "S2",
+            "issues": [
+                {
+                    "refs": [
+                        "indirect_consequences[2]",
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Misses the price-parity mechanism: when platform algorithms or parity terms punish cheaper off-platform prices, sellers raise prices in every channel. Customers then pay more everywhere, and shopping around does little to help them.",
+                    "severity": "high",
+                    "revision": "Add a consequence: under explicit or algorithmic price parity, the fee spreads to off-platform prices, rival marketplaces and direct stores, raising prices across the market and weakening the escape route."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "Ignores the platform's own retail and private-label arm. As third-party sellers exit or shrink catalogues, the platform can fill those gaps with first-party listings and favour them in search. That is a key strategic motive and consequence.",
+                    "severity": "high",
+                    "revision": "Add a driver or consequence: the platform's own retail and private-label lines take share from departing sellers, which raises self-preferencing risk and draws regulatory scrutiny."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Leaves out advertising. Sellers' real platform cost already includes sponsored-listing spend, so a higher commission may cut ad budgets or push sellers to pay for visibility. The platform's total take, and its revenue mix, could change in ways the report does not consider.",
+                    "severity": "medium",
+                    "revision": "Model the effective take rate as commission plus ads plus fulfilment. Note that ad spend may fall, or be moved to outside search and social ads, which helps those ad platforms."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Gains for payment and storefront providers are overstated. Tighter steering rules directly limit the direct sales those providers depend on, so their demand may grow mainly in jurisdictions where the rules are weak or have been struck down.",
+                    "severity": "medium",
+                    "revision": "Make these gains conditional on steering enforcement, and say they come first in jurisdictions where steering rules are weak or have been struck down."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[1]"
+                    ],
+                    "issue": "Misses new intermediaries: seller aggregators buying squeezed brands, fee-optimisation agencies, revenue-based lenders financing stressed sellers, and AI shopping or price-comparison agents that route buyers to cheaper channels.",
+                    "severity": "medium",
+                    "revision": "Add emerging actors: aggregators consolidating sellers, working-capital lenders, compliance and fee consultancies, and AI or comparison shopping agents that make cheaper off-platform offers visible to buyers."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Misses quality and trust effects. Squeezed sellers may cut costs through cheaper inputs, shrinkflation, weaker service or, at the margin, counterfeits and review manipulation, all of which hurt buyer trust.",
+                    "severity": "medium",
+                    "revision": "Add a second-order effect: cost-cutting by sellers lowers product and service quality and raises fraud risk, which feeds the platform-trust risk already listed."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "Leaves out offline and upstream effects. Physical retail and wholesale could win back price-sensitive buyers. Manufacturers and suppliers could face pressure to cut wholesale prices, pushing the fee upstream.",
+                    "severity": "low",
+                    "revision": "Add that brick-and-mortar retail can regain share, and that suppliers may absorb part of the fee through lower wholesale prices or tougher terms from sellers."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Misses a strategy for rivals: compete on openness, meaning permitted steering and portable customer data, as well as on fees. Sellers value owning the customer relationship, and tightened rules make that the main gap a rival can exploit.",
+                    "severity": "low",
+                    "revision": "Add that rivals can offer seller-owned customer relationships, permitted steering and shared or cooperative storefronts as a feature that sets them apart, not only lower commissions."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "S3",
+            "issues": [
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "counterforces[1]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "Misses the strongest counterforce: buyer-side competition. If on-platform prices rise, buyers defect to other retailers and general search, so the platform itself limits pass-through to protect traffic and its own reputation as low-price.",
+                    "severity": "high",
+                    "revision": "Add a counterforce: buyer price sensitivity and cross-shopping force the platform to cap pass-through through rebates, fee tiers or price-competitiveness rules. Say which categories make this bind."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[2]",
+                        "counterforces[0]"
+                    ],
+                    "issue": "Treats tighter steering rules as feasible everywhere. In some jurisdictions, rules for large platforms already ban anti-steering and parity clauses, so the tightening may be illegal from day one, not merely exposed to later challenge.",
+                    "severity": "medium",
+                    "revision": "Split by jurisdiction: where ex-ante platform rules apply, steering tightening likely fails or is never enforced; elsewhere, litigation is slow. Make this a branch, not a later intervention."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[0]",
+                        "alternative_futures[1]",
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "All three futures assume the fee sticks and differ only in who reacts later. None has the platform retreating early, through tiered rates, carve-outs for small sellers or a fee bundled with new services, which is a structurally different path.",
+                    "severity": "medium",
+                    "revision": "Add a 'Segmented retreat' future: the headline 25% applies mainly to large or high-margin sellers, with small-seller tiers or bundled services. Give its indicators and how it changes seller and customer outcomes."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]",
+                        "practical_actions[1]",
+                        "practical_actions[2]"
+                    ],
+                    "issue": "Actions cover sellers and rivals only. Nothing for customers, the platform, or regulators, and none is tied to indicators or triggers. 'Everyone: read the rules' adds little decision value.",
+                    "severity": "medium",
+                    "revision": "Add trigger-linked actions, e.g. sellers expand a second channel if rival sign-ups rise; customers compare direct prices; the platform watches catalogue churn. Replace the generic compliance line."
+                },
+                {
+                    "refs": [
+                        "indicators[0]",
+                        "indicators[1]",
+                        "indicators[2]"
+                    ],
+                    "issue": "Indicators have no thresholds or time windows, so they cannot separate the futures in practice. Several, such as falling seller counts, occur in every future.",
+                    "severity": "medium",
+                    "revision": "Attach rough thresholds and windows, e.g. off-platform price rises within 3 months or rival seller sign-ups up materially within 6 months, and name the indicators that are unique to each future."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[0]"
+                    ],
+                    "issue": "Failure conditions miss low buyer price sensitivity, where higher prices barely cut volume, and paired platform concessions such as lower ad or fulfilment fees that hold the total take rate flat.",
+                    "severity": "low",
+                    "revision": "Add: rethink if the total seller cost (commission + ads + fulfilment) barely changes, or if sales volume stays flat despite higher prices."
+                },
+                {
+                    "refs": [
+                        "counterforces[2]",
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Overstates how feasible fee undercutting by rivals is. Network effects and buyer traffic usually outweigh lower fees, and the report gives no condition under which undercutting actually draws sellers.",
+                    "severity": "low",
+                    "revision": "State that undercutting works only when the rival brings buyer demand. Name the enabling conditions, such as an existing buyer base, subsidised traffic or a category niche."
+                }
+            ]
+        }
+    ]
+}

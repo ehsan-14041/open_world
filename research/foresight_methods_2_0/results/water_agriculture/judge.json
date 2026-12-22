@@ -1,0 +1,358 @@
+{
+    "scenario": "water_agriculture",
+    "words": {
+        "E0": 983,
+        "E1": 991,
+        "E2": 981,
+        "E3": 1012,
+        "E4": 1059
+    },
+    "panels": {
+        "sonnet_a": {
+            "model": "claude-sonnet-5-5",
+            "order": [
+                "E2",
+                "E3",
+                "E0",
+                "E1",
+                "E4"
+            ],
+            "map": {
+                "P": "E2",
+                "Q": "E3",
+                "R": "E0",
+                "S": "E1",
+                "T": "E4"
+            },
+            "scores": {
+                "E2": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E3": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 5,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E0": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 3,
+                    "original_insights": 2,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 5,
+                    "actionability": 3,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E1": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 4,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 4,
+                    "original_insights": 5,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E4": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 5,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 4,
+                    "original_insights": 5,
+                    "decision_usefulness": 5,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 5,
+                    "traceability": 5,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 5
+                }
+            },
+            "rank": {
+                "E4": 1,
+                "E1": 2,
+                "E3": 3,
+                "E2": 4,
+                "E0": 5
+            },
+            "reason": "T is most specific on size, scope and mechanisms, with concrete actors, triggers and stop conditions. S and Q add strong second-order links (return flows, forage-dairy, salinity). P is sound but thinner. R is generic.",
+            "calls": [
+                "judge/water_agriculture/panel_sonnet_a"
+            ]
+        },
+        "sonnet_b": {
+            "model": "claude-sonnet-5-5",
+            "order": [
+                "E4",
+                "E1",
+                "E0",
+                "E3",
+                "E2"
+            ],
+            "map": {
+                "P": "E4",
+                "Q": "E1",
+                "R": "E0",
+                "S": "E3",
+                "T": "E2"
+            },
+            "scores": {
+                "E4": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E1": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 4,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E0": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 3,
+                    "counterforces": 3,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 3,
+                    "original_insights": 2,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 3,
+                    "traceability": 3,
+                    "uncertainty_communication": 3,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E3": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 5,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 4,
+                    "original_insights": 5,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E2": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 4,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 4,
+                    "original_insights": 5,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                }
+            },
+            "rank": {
+                "E3": 1.5,
+                "E2": 1.5,
+                "E1": 3,
+                "E4": 4,
+                "E0": 5
+            },
+            "reason": "S and T add conditional mechanisms (hidden fallowing under weak groundwater rules, rebound effect, warming demand, district fixed-cost spiral) and caveats. Q and P are solid but more conventional. R is generic and the least specific.",
+            "calls": [
+                "judge/water_agriculture/panel_sonnet_b"
+            ]
+        },
+        "haiku": {
+            "model": "claude-haiku-5-5",
+            "order": [
+                "E3",
+                "E4",
+                "E2",
+                "E0",
+                "E1"
+            ],
+            "map": {
+                "P": "E3",
+                "Q": "E4",
+                "R": "E2",
+                "S": "E0",
+                "T": "E1"
+            },
+            "scores": {
+                "E3": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E4": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 4,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E2": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 5,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E0": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 4,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E1": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                }
+            },
+            "rank": {
+                "E4": 1,
+                "E2": 2.5,
+                "E3": 2.5,
+                "E0": 4.5,
+                "E1": 4.5
+            },
+            "reason": "Q gives the richest mechanisms (rebound, dust, salts, utilities, community spiral) with explicit triggers. P and R are tight and clear but thinner. S and T are fuller but less crisp.",
+            "calls": [
+                "judge/water_agriculture/panel_haiku"
+            ]
+        }
+    },
+    "pending": []
+}
