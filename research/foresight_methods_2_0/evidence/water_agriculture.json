@@ -1,0 +1,132 @@
+{
+ "scenario": "water_agriculture",
+ "cutoff": "2026-12-22",
+ "collected": "2026-12-23",
+ "collector": "Claude Code general-purpose subagent (web search + fetch)",
+ "items": [
+  {
+   "id": "ev1",
+   "claim": "In California's eastern Turlock Subbasin, growers are limited to 1.6 acre-feet of groundwater per acre (almonds typically need 3-4), the subbasin projects a 40% cut in groundwater use, and about 10,000 acres left production in the past year.",
+   "kind": "observation",
+   "source": "Ag Alert (California Farm Bureau), Groundwater law begins reshaping valley",
+   "url": "https://www.agalert.com/california-ag-news/archives/may-6-2026/groundwater-law-begins-reshaping-valley/",
+   "published": "2026-05-06",
+   "retrieved": "2026-12-23",
+   "relevance": "pumping caps under SGMA driving fallowing and orchard removal",
+   "counter": false
+  },
+  {
+   "id": "ev2",
+   "claim": "Ag Alert reports that San Joaquin Valley parcels facing steep pumping cuts lost more than half their value, banks curtailed new lending and some called in mortgages, leading to foreclosures; no dedicated relief programme exists for SGMA's economic fallout.",
+   "kind": "observation",
+   "source": "Ag Alert (California Farm Bureau), Groundwater law begins reshaping valley",
+   "url": "https://www.agalert.com/california-ag-news/archives/may-6-2026/groundwater-law-begins-reshaping-valley/",
+   "published": "2026-05-06",
+   "retrieved": "2026-12-23",
+   "relevance": "land values, farm credit and absence of compensation",
+   "counter": false
+  },
+  {
+   "id": "ev3",
+   "claim": "Westlands Water District reported that over 242,000 acres were fallowed in 2025 because of unreliable Central Valley Project supply, while plantings of some crops such as agave, basil and broccoli increased year on year.",
+   "kind": "observation",
+   "source": "Westlands Water District, Press release on 2025 Crop Report",
+   "url": "https://wwd.ca.gov/wwd-media/press-release-3-10-2026/",
+   "published": "2026-03-10",
+   "retrieved": "2026-12-23",
+   "relevance": "surface allocation shortfall, fallowing scale and crop switching",
+   "counter": false
+  },
+  {
+   "id": "ev4",
+   "claim": "Utah's Colorado River pilot paid $390 per acre-foot for temporary fallowing; about 4,000 acre-feet were saved in 2025 against a projected 10,548, with drought and paperwork delays cutting delivery; participating farmers want longer than one-to-two-year contracts.",
+   "kind": "observation",
+   "source": "KUER, Utah paid farmers to leave water in the Colorado River. Here's how it's going",
+   "url": "https://www.kuer.org/science-environment/2025-12-01/utah-paid-farmers-to-leave-water-in-the-colorado-river-heres-how-its-going",
+   "published": "2025-12-01",
+   "retrieved": "2026-12-23",
+   "relevance": "compensated fallowing programmes and water price signals",
+   "counter": false
+  },
+  {
+   "id": "ev5",
+   "claim": "Arizona faces an 18% cut to its Colorado River share with Lake Mead about 30% full; Pinal County farmers relying on the Central Arizona Project absorb most cuts and are growing fewer summer crops and irrigating more efficiently.",
+   "kind": "observation",
+   "source": "University of Arizona School of Geography (via AZFamily), Arizona farmers adjust to water restrictions as Colorado River cuts continue",
+   "url": "https://geo.arizona.edu/news/faculty-featured-arizona-farmers-adjust-water-restrictions-colorado-river-cuts-continue",
+   "published": "2025-08-19",
+   "retrieved": "2026-12-23",
+   "relevance": "allocation cuts and crop/seasonal adaptation in the Colorado basin",
+   "counter": false
+  },
+  {
+   "id": "ev6",
+   "claim": "Punjab's 2025-26 groundwater assessment shows extraction of 26.32 BCM against 17.29 BCM available (152% stage), with irrigation drawing 24.95 BCM; 110 of 153 blocks are over-exploited.",
+   "kind": "observation",
+   "source": "Down To Earth, Punjab's groundwater crisis: 52% more extraction than annual availability",
+   "url": "https://www.downtoearth.org.in/water/punjabs-groundwater-crisis-52-more-groundwater-extraction-than-annual-availability-canals-being-sought-as-a-solution",
+   "published": "2026-09-04",
+   "retrieved": "2026-12-23",
+   "relevance": "measured groundwater overdraft in an irrigated grain region",
+   "counter": false
+  },
+  {
+   "id": "ev7",
+   "claim": "Punjab's state groundwater report shows the extraction stage falling from 164% (2023) to 156% (2025), over-exploited blocks dropping from 117 to 111 and levels improving in 81 blocks, as officials restored over 100 defunct canals.",
+   "kind": "observation",
+   "source": "The Tribune (India), Groundwater extraction drops in Punjab as canal irrigation expands: report",
+   "url": "https://www.tribuneindia.com/news/punjab/groundwater-extraction-drops-in-punjab-as-canal-irrigation-expands-report/",
+   "published": "2026-06-22",
+   "retrieved": "2026-12-23",
+   "relevance": "policy adaptation partially reversing overdraft",
+   "counter": true
+  },
+  {
+   "id": "ev8",
+   "claim": "Al Jazeera reports over 90% of Iran's water goes to agriculture, which provides about 14% of employment; unchecked pumping has caused land subsidence, and authorities keep water flowing to farms partly to avoid job losses that could spark protests.",
+   "kind": "observation",
+   "source": "Al Jazeera, As the dams feeding Tehran run dry, Iran struggles with a dire water crisis",
+   "url": "https://www.aljazeera.com/news/2025/11/12/as-the-dams-feeding-tehran-run-dry-iran-struggles-with-a-dire-water-crisis",
+   "published": "2025-11-12",
+   "retrieved": "2026-12-23",
+   "relevance": "political economy of cutting farm water, rural employment, aquifer collapse",
+   "counter": false
+  },
+  {
+   "id": "ev9",
+   "claim": "In Kansas's Sheridan 6 LEMA, farmers mandated to cut irrigation 20% cut it 31%; a Michigan State study found pumping-cost savings were four times the value of lost production, and a farmer reported higher profits inside the LEMA.",
+   "kind": "observation",
+   "source": "KCUR / High Plains Public Radio, Farmers trying to save the Ogallala Aquifer face tension from peers, but their profits are improving",
+   "url": "https://www.kcur.org/news/2021-05-05/farmers-trying-to-save-the-ogallala-aquifer-face-tension-from-peers-but-their-profits-are-improving",
+   "published": "2021-05-05",
+   "retrieved": "2026-12-23",
+   "relevance": "farm profitability maintained under managed water reduction",
+   "counter": true
+  },
+  {
+   "id": "ev10",
+   "claim": "Grafton et al. in Science (2018), summarised by Stanford, argue that irrigation efficiency gains rarely free water for other uses and should be paired with water accounting and caps on extractions.",
+   "kind": "statement",
+   "source": "Stanford Freeman Spogli Institute, The paradox of irrigation efficiency",
+   "url": "https://fse.fsi.stanford.edu/node/28530",
+   "published": "2018-08-24",
+   "retrieved": "2026-12-23",
+   "relevance": "efficiency technology and rebound/paradox evidence",
+   "counter": false
+  },
+  {
+   "id": "ev11",
+   "claim": "NCAT summarises a PPIC report noting San Joaquin Valley irrigated farmland may shrink by up to 900,000 acres under SGMA, and that winter grains and forages are a preferable low-water alternative to bare fallowing, curbing dust and offering some return.",
+   "kind": "estimate",
+   "source": "NCAT, Report suggests low-water crop alternatives",
+   "url": "https://www.ncat.org/news/report-suggests-low-water-crop-alternatives/",
+   "published": "2026-08-07",
+   "retrieved": "2026-12-23",
+   "relevance": "scale of land retirement and crop switching as partial adaptation",
+   "counter": false
+  }
+ ],
+ "spotcheck_removed": [
+  "ev3 (original numbering): failed independent spot check, see spotcheck.md"
+ ]
+}

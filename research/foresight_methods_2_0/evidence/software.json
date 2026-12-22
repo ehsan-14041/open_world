@@ -1,0 +1,121 @@
+{
+ "scenario": "software",
+ "cutoff": "2026-12-22",
+ "collected": "2026-12-23",
+ "collector": "Claude Code general-purpose subagent (web search + fetch)",
+ "items": [
+  {
+   "id": "ev1",
+   "claim": "In a randomized trial, developers given GitHub Copilot completed a JavaScript HTTP-server task 55.8% faster than a control group without it.",
+   "kind": "observation",
+   "source": "arXiv, The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (Peng et al.)",
+   "url": "https://arxiv.org/abs/2302.06590",
+   "published": "2023-02-13",
+   "retrieved": "2026-12-23",
+   "relevance": "measured coding-speed gains from AI tools on isolated tasks",
+   "counter": false
+  },
+  {
+   "id": "ev2",
+   "claim": "METR's randomized study of 16 experienced open-source developers (246 issues) found AI tools made tasks take 19% longer, although developers expected a 24% speedup and afterwards believed they had been sped up about 20%.",
+   "kind": "observation",
+   "source": "METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+   "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+   "published": "2025-07-10",
+   "retrieved": "2026-12-23",
+   "relevance": "real-world productivity of AI coding on mature codebases; gap between perceived and measured gains",
+   "counter": true
+  },
+  {
+   "id": "ev3",
+   "claim": "Stack Overflow's 2025 survey (49,000+ respondents) found 84% of developers use or plan to use AI tools, up from 76%, while 46% distrust the accuracy of AI output, up from 31%.",
+   "kind": "observation",
+   "source": "Stack Overflow, 2025 Developer Survey press release",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "published": "2025-07-29",
+   "retrieved": "2026-12-23",
+   "relevance": "adoption rate of AI coding tools and trust limits on relying on them",
+   "counter": false
+  },
+  {
+   "id": "ev4",
+   "claim": "Google CEO Sundar Pichai said about 75% of Google's new code is AI-generated and approved by engineers, up from 25% in 2024 and 50% in fall 2025; Semafor notes the figures are hard to fact-check.",
+   "kind": "statement",
+   "source": "Semafor, Google CEO says 75% of company's new code is AI-generated",
+   "url": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated",
+   "published": "2026-04-24",
+   "retrieved": "2026-12-23",
+   "relevance": "pace at which AI is taking over code writing at large firms",
+   "counter": false
+  },
+  {
+   "id": "ev5",
+   "claim": "The 2025 DORA report (nearly 5,000 respondents) found about 90% of technology professionals use AI; AI adoption now correlates with higher delivery throughput but also with rising delivery instability.",
+   "kind": "observation",
+   "source": "InfoQ, DORA State of AI-assisted Software Development 2025",
+   "url": "https://www.infoq.com/news/2025/09/dora-state-of-ai-in-dev-2025",
+   "published": "2025-09-29",
+   "retrieved": "2026-12-23",
+   "relevance": "whether faster coding translates into reliable delivery; downstream bottlenecks",
+   "counter": true
+  },
+  {
+   "id": "ev6",
+   "claim": "Veracode tested 100+ language models on 80 coding tasks: about 45% of generated samples failed security tests, Java failing 72%, and newer or larger models did not produce more secure code.",
+   "kind": "observation",
+   "source": "Veracode, 2025 GenAI Code Security Report",
+   "url": "https://www.veracode.com/genai-code-security-report",
+   "published": "2025-07-30",
+   "retrieved": "2026-12-23",
+   "relevance": "quality and security limits of AI-generated code; hidden review and remediation costs",
+   "counter": true
+  },
+  {
+   "id": "ev7",
+   "claim": "IDC survey data reported by InfoWorld: developers spent 16% of their time on application development in 2024; the rest went to requirements and testing, security, CI/CD, deployment, monitoring and other operational work.",
+   "kind": "observation",
+   "source": "InfoWorld, Developers spend most of their time not coding: IDC report",
+   "url": "https://www.infoworld.com/article/3831759/developers-spend-most-of-their-time-not-coding-idc-report.html",
+   "published": "2025-02-24",
+   "retrieved": "2026-12-23",
+   "relevance": "how much of total software cost is coding that AI can directly cheapen",
+   "counter": true
+  },
+  {
+   "id": "ev8",
+   "claim": "US BLS: about 1.72 million software developer jobs in 2025, median pay $135,980 (May 2025), and employment projected to grow 10% over 2025-35.",
+   "kind": "observation",
+   "source": "US Bureau of Labor Statistics, Occupational Outlook Handbook: Software Developers",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+   "published": "2026-11-30",
+   "retrieved": "2026-12-23",
+   "relevance": "size, wages and official outlook of the developer labor force",
+   "counter": false
+  },
+  {
+   "id": "ev9",
+   "claim": "Stanford Digital Economy Lab (Brynjolfsson et al.): employment of workers aged 22-25 in highly AI-exposed occupations is about 19% below comparable less-exposed groups, mainly via reduced hiring; no such gap for experienced workers; findings descriptive, not causal.",
+   "kind": "observation",
+   "source": "Stanford Digital Economy Lab, Canaries in the Coal Mine (August 2026 revision)",
+   "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+   "published": "2026-08-12",
+   "retrieved": "2026-12-23",
+   "relevance": "early labor-market effects of AI on entry-level knowledge and software work",
+   "counter": false
+  },
+  {
+   "id": "ev10",
+   "claim": "Gartner, as reported by Campus Technology, forecast 2026 software spending growth of 15.1% within $6.31 trillion total IT spending, saying generative AI drives oversized software increases.",
+   "kind": "estimate",
+   "source": "Campus Technology, Gartner Estimates Worldwide IT Spending at $6.31T for 2026",
+   "url": "https://campustechnology.com/articles/2026/05/20/gartner-estimates-worldwide-it-spending-at-6-31t-for-2026.aspx",
+   "published": "2026-05-20",
+   "retrieved": "2026-12-23",
+   "relevance": "software spending trend; whether cheaper production lowers or raises total spend",
+   "counter": false
+  }
+ ],
+ "spotcheck_removed": [
+  "ev3 (original numbering): failed independent spot check, see spotcheck.md"
+ ]
+}
