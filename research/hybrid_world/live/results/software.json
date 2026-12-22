@@ -1,0 +1,531 @@
+{
+    "key": "software",
+    "question": "What happens if software production costs fall by 90% over three years?",
+    "model": "claude-opus-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 36,
+    "contract": {
+        "direction": "down",
+        "magnitude_pct": 90,
+        "change": "gradual",
+        "time_unit": "month",
+        "duration": {
+            "value": 3,
+            "unit": "year"
+        },
+        "horizon_periods": 36
+    },
+    "world": {
+        "title": "Software production costs fall 90% over three years",
+        "nodes": [
+            "Software production cost",
+            "Software supply volume",
+            "Software prices",
+            "Developer employment",
+            "Incumbent vendor margins",
+            "Small-firm software adoption",
+            "Software quality and security risk",
+            "Non-tech sector productivity"
+        ],
+        "driver": 0,
+        "actors": [
+            "Incumbent software vendors",
+            "New entrant startups",
+            "Software developers",
+            "Small businesses",
+            "Regulators"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Much more software gets built: niche, internal and short-lived tools that were not worth building before become worth building.",
+            "Prices for commodity software services such as basic apps, websites, integrations and outsourced coding come under strong pressure.",
+            "The bottleneck moves from writing code to specifying requirements, integrating systems, testing, security review and operations.",
+            "Incumbent SaaS vendors face more build-vs-buy substitution and new low-cost entrants, mostly in simple, low-switching-cost products.",
+            "Software developer roles shift toward review, architecture, domain modelling and supervising automated tools; the net employment effect is unknown."
+        ],
+        "why": [
+            "When the cost of a good falls sharply, demand for it often grows, because many uses that were uneconomic become viable.",
+            "Code generation can automate the cheapest part to cut, while trust, data access, compliance and distribution stay costly.",
+            "Lower entry barriers mean more competitors, which squeezes margins where products are easy to copy.",
+            "Value moves to scarce inputs: proprietary data, customer relationships, regulatory approval, network effects and reliable operations.",
+            "Maintenance, security and integration costs may not fall as fast as initial build costs, so total cost of ownership falls less than 90%."
+        ],
+        "what_next": [
+            "Expect a surge in software volume followed by problems: technical debt, security vulnerabilities and fragmented internal tools.",
+            "Demand grows for verification, testing, observability, security and governance tools and services.",
+            "Pricing models move from per-seat licences toward usage-, outcome- or value-based pricing.",
+            "IT outsourcing and offshore development firms must reposition toward integration, domain expertise or managed services.",
+            "Regulators and buyers may raise standards for software provenance, liability and auditability."
+        ],
+        "key_assumptions": [
+            "The 90% fall applies to building software, not necessarily to maintaining, securing or operating it.",
+            "Quality of cheaply produced software is acceptable for many uses; if not, adoption is slower.",
+            "Organizations can absorb and govern much more software; this capacity is unknown and may be a limit.",
+            "Demand for software is elastic enough to grow as costs fall; the size of that elasticity is unknown.",
+            "No major regulatory, legal or security shock reverses adoption within the three years."
+        ],
+        "monitor": [
+            "Pricing and margins of SaaS vendors and IT services firms, especially in simple product categories.",
+            "Software developer job postings and the mix of skills demanded (review, architecture, security vs coding).",
+            "Rates of security incidents, outages and vulnerabilities linked to automatically generated code.",
+            "Share of firms building internal tools instead of buying, and churn rates for commodity SaaS.",
+            "Changes in regulation or liability rules for software defects and AI-generated code."
+        ],
+        "decisions": [
+            "Software vendors: identify which products are easily replicated and invest in data, integration and trust moats.",
+            "Buyers: revisit build-vs-buy choices and set up governance for the growing volume of internal software.",
+            "IT services firms: shift offerings from staff-hours coding toward outcomes, integration and managed operations.",
+            "Workers and educators: emphasize problem specification, systems thinking, domain knowledge, testing and security.",
+            "Policymakers: consider workforce transition support and clear accountability rules for software quality and security."
+        ],
+        "uncertainties": [
+            "Whether the cost fall is broad across all software types or concentrated in simple, well-specified applications.",
+            "Net effect on developer employment and wages: more demand may offset productivity gains, or may not; unknown.",
+            "Whether security and reliability problems grow faster than the tools to manage them.",
+            "Whether value captured shifts to AI model providers, platforms, incumbents or new entrants.",
+            "How fast large organizations actually change processes, procurement and staffing in a three-year window."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 152,
+        "actions": 28,
+        "all_wait_periods": 17,
+        "tail_all_wait": 2,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 152,
+        "actions": 28,
+        "all_wait_periods": 19,
+        "tail_all_wait": 2,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "ms": 908,
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 24,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 30,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 14,
+            "repeated_actions": 2,
+            "waiting_for_delayed_effects": 1,
+            "rational_waiting": 19
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 0,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins at 93.8 vs floor 90 with pending price declines feeding margins; bundling AI features adds margin support and budget is ample."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Budget of 1 makes no paid option available; adoption and supply are already rising from earlier launches."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Employment at 100.1 is well above the floor of 85; acting costs budget with no current need."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 0,
+                        "reason": "Adoption still short of 150, but security risk is near the public 110 limit; vetted vendors add adoption while lowering risk."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Risk at 108.7 with pending upward pressure from supply; low-cost guidelines offset it without curbing supply."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 2,
+                "uncertainties": [
+                    "Effectiveness of voluntary guidelines versus mandated audits on risk",
+                    "How fast customers switch from incumbents to cheaper entrants"
+                ],
+                "missing_information": [
+                    "No external evidence attached for any link weight",
+                    "Developer wage data not modeled"
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "rational_waiting",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 0,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins at 92.5 are near the 90 floor and pending price effects will push them down; bundling AI raised margins in earlier periods and the budget covers it."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Budget of 1 makes the other options unavailable; supply and adoption already meet their goals."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Employment at 101 is well above the 85 floor; pending declines are small, so acting does not pay yet."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Adoption meets 150 with positive pending effects and prices are well under 70; spending now adds cost and risk."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Risk at 109.35 is just under the 110 cap with a pending rise from supply; cheap guidelines lowered risk before."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 3,
+                "uncertainties": [
+                    "Whether incumbent bundling can keep margins above 90 as prices keep falling",
+                    "How quickly customers switch from incumbents to entrants"
+                ],
+                "missing_information": [
+                    "No external evidence on actual customer switching or security incident rates",
+                    "Startups' path to new funding given a budget of 1"
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 19,
+                "state": "rational_waiting",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 25,
+                "state": "rational_waiting",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 31,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Continued fall in software prices",
+                "mechanism": "Lower prices compress incumbent margins via prices-to-margins link",
+                "affected": "",
+                "time_range": "next 3-6 months",
+                "assumption": "Price-margin link holds at current weight",
+                "competing": "AI bundling may partly offset",
+                "indicator": "Incumbent vendor margins",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Rising software supply volume",
+                "mechanism": "More supply raises quality and security risk",
+                "affected": "",
+                "time_range": "next 3-12 months",
+                "assumption": "Supply-to-risk link persists",
+                "competing": "Guidelines and vetted purchasing reduce risk",
+                "indicator": "Software quality and security risk",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Continued fall in software prices",
+                "mechanism": "Price-to-margin link transmits lower prices into incumbent margins",
+                "affected": "Incumbent software vendors",
+                "time_range": "periods 13-16",
+                "assumption": "Model links stay at current weights",
+                "competing": "AI bundling offsets part of the margin loss",
+                "indicator": "Incumbent vendor margins",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Rising software supply volume",
+                "mechanism": "More supply raises quality and security risk",
+                "affected": "Regulators, small businesses",
+                "time_range": "periods 13-15",
+                "assumption": "Supply-to-risk link remains active",
+                "competing": "Voluntary guidelines reduce risk",
+                "indicator": "Software quality and security risk",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Higher small-firm software adoption",
+                "mechanism": "Adoption feeds non-tech sector productivity with a lag",
+                "affected": "Small businesses",
+                "time_range": "periods 13-18",
+                "assumption": "Adoption gains persist",
+                "competing": "Security risk dampens adoption",
+                "indicator": "Non-tech sector productivity",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Software production costs fall 90% over three years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if software production costs fall by 90% over three years?\nPeriod 36 (month)\n\n## What happened\n- Software supply volume: 100 → 190.15 (+90.15)\n- Software production cost: 100 → 10 (-90)\n- Software prices: 100 → 29.224 (-70.776)\n- Small-firm software adoption: 100 → 163.406 (+63.406)\n- Non-tech sector productivity: 100 → 116.047 (+16.047)\n- Incumbent vendor margins: 100 → 91.536 (-8.464)\n\n## Why (recent actions)\n- Period 31: Regulators — Publish voluntary guidelines\n- Period 34: Incumbent software vendors — Bundle AI features\n\n## What might happen next\n- Period 37: Non-tech sector productivity 0.165 from Small-firm software adoption\n- Period 37: Developer employment 0.127 from Software supply volume\n- Period 37: Software prices -0.813 from Software production cost\n- Period 37: Developer employment -0.488 from Software production cost\n- Period 37: Software quality and security risk 0.775 from Software supply volume\n- Period 38: Non-tech sector productivity 0.09 from Small-firm software adoption\n- Period 38: Developer employment 0.517 from Software supply volume\n- Period 37: Software supply volume 0.975 from Software production cost\n- Period 38: Software prices -0.813 from Software production cost\n- Period 38: Developer employment -0.488 from Software production cost\n- Period 37: Software prices -0.254 from Software supply volume\n- Period 37: Incumbent vendor margins -0.416 from Software prices\n- Period 37: Small-firm software adoption 0.347 from Software prices\n- Period 38: Software quality and security risk 0.19 from Software supply volume\n- Period 39: Non-tech sector productivity 0.09 from Small-firm software adoption\n- Period 39: Developer employment 0.127 from Software supply volume\n- Period 38: Software supply volume 0.975 from Software production cost\n- Period 39: Software prices -0.813 from Software production cost\n- Period 39: Developer employment -0.488 from Software production cost\n- Period 38: Software prices -0.254 from Software supply volume\n- Period 38: Incumbent vendor margins -0.72 from Software prices\n- Period 38: Small-firm software adoption 0.6 from Software prices\n- Period 39: Software quality and security risk 0.19 from Software supply volume\n\n## Assumptions that matter most\n- Software production cost → Software supply volume: weight -0.6, delay 2 (ai_hypothesis, active)\n- Software prices → Incumbent vendor margins: weight 0.6, delay 2 (ai_hypothesis, active)\n- Software production cost → Software prices: weight 0.5, delay 3 (ai_hypothesis, active)\n- Software prices → Small-firm software adoption: weight -0.5, delay 2 (ai_hypothesis, active)\n- Software supply volume → Software prices: weight -0.4, delay 2 (ai_hypothesis, active)\n- Small-firm software adoption → Non-tech sector productivity: weight 0.4, delay 4 (ai_hypothesis, active)\n\n## What to monitor\n- Incumbent vendor margins\n- Software quality and security risk\n- Non-tech sector productivity\n\n## Decisions available\n- Incumbent software vendors: recommended Wait; alternatives Bundle AI features, Cut prices\n- New entrant startups: recommended Wait; alternatives Launch low-cost tools, Target niche verticals\n- Software developers: recommended Wait; alternatives Reskill to oversight roles, Push for licensing standards\n- Small businesses: recommended Wait; alternatives Build custom tools in-house, Buy from vetted vendors\n- Regulators: recommended Wait; alternatives Mandate security audits, Publish voluntary guidelines\n\n## Checks\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "pending": []
+}

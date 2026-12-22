@@ -59,6 +59,11 @@ $double = $model; $double['nodes'][0][1] = 10; $double['trends'] = [[0, -90, 36,
 $dw = executeTool('world_import', ['model' => $double, 'lang' => 'en', 'prompt' => 'x']);
 $dp = executeTool('world_hybrid_setup', ['id' => $dw['id'], 'revision' => 1, 'contract' => $contract]);
 ok(in_array('double_count', array_column($dp['issues'], 'code'), true), 'starting shifted AND trending is flagged as double counting');
+ok(!in_array('driver_feedback', array_column($dp['issues'], 'code'), true), 'no driver feedback warning when nothing links into the driver');
+$fb = $model; $fb['edges'][] = [1, 0, -0.3, 1];
+$fw = executeTool('world_import', ['model' => $fb, 'lang' => 'en', 'prompt' => 'x']);
+$fp = executeTool('world_hybrid_setup', ['id' => $fw['id'], 'revision' => 1, 'contract' => $contract]);
+ok(in_array('driver_feedback', array_column($fp['issues'], 'code'), true), 'a link into the driver is flagged (live-run finding)');
 rejects(fn() => hwContract(['question' => 'q', 'driver' => ['label' => 'c'], 'direction' => 'down', 'magnitude_pct' => 120, 'change' => 'gradual', 'duration' => ['value' => 3, 'unit' => 'year']]), 'a decrease above 100% is rejected');
 rejects(fn() => hwContract(['question' => 'q', 'driver' => ['label' => 'c'], 'direction' => 'down', 'magnitude_pct' => 50, 'change' => 'gradual']), 'gradual change without duration is rejected');
 

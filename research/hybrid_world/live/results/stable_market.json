@@ -1,0 +1,347 @@
+{
+    "key": "stable_market",
+    "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+    "model": "claude-opus-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 24,
+    "contract": {
+        "direction": "up",
+        "magnitude_pct": 0,
+        "change": "instant",
+        "time_unit": "month",
+        "duration": null,
+        "horizon_periods": 24
+    },
+    "world": {
+        "title": "Mature stable-price market, two-year participant behavior",
+        "nodes": [
+            "Market price",
+            "Demand volume",
+            "Supply capacity",
+            "Producer margin",
+            "Competitive intensity",
+            "Customer loyalty",
+            "Product differentiation",
+            "Input costs"
+        ],
+        "driver": 0,
+        "actors": [
+            "Incumbent leader",
+            "Challenger firm",
+            "Large buyers",
+            "Input suppliers"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Incumbents defend share by competing on cost and service rather than price, so headline prices stay roughly flat",
+            "Firms trim costs and improve operations, so margins depend on efficiency more than on growth",
+            "Some customers and suppliers renegotiate contracts or consolidate who they buy from to get small gains",
+            "Weaker or subscale players may exit, be acquired or merge, so concentration may rise slowly",
+            "Firms differentiate in small ways (bundles, loyalty terms, product tweaks) instead of making big moves",
+            "Investment shifts toward maintenance, returning cash to owners and testing adjacent markets"
+        ],
+        "why": [
+            "With stable prices and no outside shock, growth must come from taking share or cutting cost",
+            "Repeated interaction among known rivals rewards restraint on price and punishes price wars",
+            "Mature demand limits volume upside, so efficiency and retention give the best returns",
+            "Low growth lowers valuations of small players and makes consolidation more attractive",
+            "Without external triggers, any changes come from inside the market: strategy, cost curves, people"
+        ],
+        "what_next": [
+            "Expect slow drift, not sudden breaks, unless one participant changes strategy",
+            "An entrant, a technology shift or a regulatory change would end the stability; none is assumed here",
+            "Look for consolidation deals and capacity cuts as the main structural changes",
+            "Margins may narrow gradually if efficiency gains are passed to customers through non-price terms"
+        ],
+        "key_assumptions": [
+            "No external change in demand, input costs, regulation or technology over the two years",
+            "Participants are profit-seeking and know their rivals well",
+            "Prices are stable because the market is in equilibrium, not because of formal price controls",
+            "Total demand is flat or growing slowly; the exact rate is unknown"
+        ],
+        "monitor": [
+            "Changes in market share among the leading firms",
+            "Non-price competition: discounts, contract terms, loyalty programmes, service levels",
+            "Mergers, acquisitions, exits and capacity changes",
+            "Margin trends and cost-cutting announcements",
+            "Any sign of a new entrant or substitute product, which would break the stable-market assumption"
+        ],
+        "decisions": [
+            "Focus on cost efficiency and customer retention rather than price cuts",
+            "Decide whether to be a consolidator, a target or a niche specialist",
+            "Keep options open in adjacent markets in case the core market stays flat",
+            "Avoid starting a price war that rivals are likely to match"
+        ],
+        "uncertainties": [
+            "How long stability lasts; a two-year horizon without any external change is a strong assumption",
+            "Whether a participant breaks ranks on price; this depends on actors whose plans are unknown",
+            "The pace of consolidation and whether regulators would allow it",
+            "Whether efficiency gains go to customers, owners or reinvestment",
+            "Specific figures for shares, margins or deal counts are unknown and are not estimated here"
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 83,
+        "actions": 13,
+        "all_wait_periods": 15,
+        "tail_all_wait": 3,
+        "driver_err": {
+            "mean": 3.29,
+            "max": 4.07
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 5,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 82,
+        "actions": 14,
+        "all_wait_periods": 15,
+        "tail_all_wait": 3,
+        "driver_err": {
+            "mean": 3.37,
+            "max": 4.07
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "ms": 433,
+        "calls": {
+            "used": 2,
+            "budget": 2,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 0
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 4,
+            "waiting_for_delayed_effects": 15,
+            "repeated_actions": 5
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "repeated_actions",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Loyalty 105.3 is below the 110 floor; the cost drive just run is still feeding margin, so a cheap, low-risk loyalty program closes the other gap without a price war."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Differentiation is only 2 points short and demand meets its floor; a feature launch would use most of a budget of 6 and raise competitive intensity, so waiting is cheaper."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Price is under the 100 cap, but supply capacity at 97.3 misses its 100 floor; a low-risk long-term contract targets supply directly and is affordable with a budget of 32."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Input costs sit at 105, inside the 105-112 band, and the existing upward trend moves them further in; a new increase notice adds buyer pushback risk for no gain."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 3,
+                "uncertainties": [
+                    "Whether pending negative margin effects from input costs outweigh the cost efficiency drive",
+                    "How quickly the challenger's differentiation translates into share"
+                ],
+                "missing_information": [
+                    "Producer capacity utilization and willingness to sign long-term contracts",
+                    "Buyer switching costs"
+                ],
+                "contradictions": [
+                    "Scenario says no external change, yet input costs and competitive intensity carry upward trends"
+                ]
+            },
+            {
+                "period": 13,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 19,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Incumbent loyalty program",
+                "mechanism": "Higher customer loyalty supports demand volume via the loyalty-to-demand link",
+                "affected": "",
+                "time_range": "periods 7-9",
+                "assumption": "Loyalty link weight 0.2 holds",
+                "competing": "Margin cost of -1 offsets part of the cost drive",
+                "indicator": "Customer loyalty and demand volume",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Buyers' long-term contract",
+                "mechanism": "Commits volume, lifting supply capacity and loyalty, easing pressure on price",
+                "affected": "",
+                "time_range": "periods 7-10",
+                "assumption": "Producers accept contract terms",
+                "competing": "Lower producer margin may reduce capacity investment",
+                "indicator": "Supply capacity",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Steady input cost trend",
+                "mechanism": "Rising input costs erode producer margin and keep the incumbent below its margin floor",
+                "affected": "",
+                "time_range": "periods 7-24",
+                "assumption": "Linear input cost trend continues",
+                "competing": "Cost efficiency gains",
+                "indicator": "Producer margin",
+                "uncertainty": "low",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Mature stable-price market, two-year participant behavior\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: A mature market with stable prices and no external change: what do the participants do over two years?\nPeriod 24 (month)\n\n## What happened\n- Product differentiation: 100 → 124.072 (+24.072)\n- Competitive intensity: 100 → 118 (+18)\n- Customer loyalty: 100 → 113.759 (+13.759)\n- Input costs: 100 → 111 (+11)\n- Demand volume: 100 → 109.505 (+9.505)\n- Market price: 100 → 96.431 (-3.569)\n\n## Why (recent actions)\n- Period 21: Incumbent leader — Cost efficiency drive\n\n## What might happen next\n- Period 25: Product differentiation 0.376 from Producer margin\n- Period 26: Market price -0.11 from Supply capacity\n- Period 25: Producer margin -0.108 from Input costs\n\n## Assumptions that matter most\n- Market price → Producer margin: weight 0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Producer margin: weight -0.5, delay 1 (ai_hypothesis, active)\n- Demand volume → Market price: weight 0.3, delay 2 (ai_hypothesis, active)\n- Supply capacity → Market price: weight -0.3, delay 2 (ai_hypothesis, active)\n- Competitive intensity → Market price: weight -0.3, delay 2 (ai_hypothesis, active)\n- Market price → Demand volume: weight -0.3, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- Customer loyalty and demand volume\n- Supply capacity\n- Producer margin\n\n## Decisions available\n- Incumbent leader: recommended Wait; alternatives Loyalty program, Cost efficiency drive\n- Challenger firm: recommended Wait; alternatives Feature launch, Targeted discount\n- Large buyers: recommended Wait; alternatives Multi-sourcing tender, Long-term contract\n- Input suppliers: recommended Wait; alternatives Price increase notice, Volume rebate deal\n\n## Checks\n- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.\n\nModel calls: 2 of 2 (mode economical)\n",
+    "pending": []
+}

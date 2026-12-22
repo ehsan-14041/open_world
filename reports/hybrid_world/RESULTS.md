@@ -3,6 +3,9 @@
 Date: 2026-12-22. Branch `feature/hybrid-world-1-8`. Raw output: [results.json](results.json).
 Reproduce from the repository root: `php research/hybrid_world/evaluate.php > reports/hybrid_world/results.json`.
 
+> **Update, same day:** a first live run with 30 model calls is reported separately in [LIVE.md](LIVE.md). This file
+> still describes the offline evaluation only.
+
 ## What this evaluation can and cannot show
 
 **Live model calls made: 0.** No external model provider was called, because using one needs the owner's explicit
@@ -114,7 +117,8 @@ request. A live call adds the provider's latency (the existing client allows up 
 
 ## Pending
 
-1. Arm A and live arm C on the six questions with an approved provider and a fixed call budget, plus a weaker model.
+1. ~~Arm A and live arm C on the six questions~~ done with the session model, see [LIVE.md](LIVE.md); still pending
+   with the production provider and a weaker model.
 2. Blind rating of realism, usefulness, unsupported claims and emergent consequences by people who did not build the
    worlds.
 3. Any accuracy claim, which needs prospective questions with real outcomes (see the evidence-dossier pilot); earlier

@@ -1,0 +1,545 @@
+{
+    "key": "video_ads",
+    "question": "What happens if video advertising production costs fall by 50% over three years?",
+    "model": "claude-opus-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 36,
+    "contract": {
+        "direction": "down",
+        "magnitude_pct": 50,
+        "change": "gradual",
+        "time_unit": "month",
+        "duration": {
+            "value": 3,
+            "unit": "year"
+        },
+        "horizon_periods": 36
+    },
+    "world": {
+        "title": "Video ad production costs fall 50% over three years",
+        "nodes": [
+            "Video ad production cost",
+            "Volume of video ad creative",
+            "Small business video ad adoption",
+            "Demand for traditional production studios",
+            "Ad platform video ad revenue",
+            "Viewer ad fatigue and clutter",
+            "Freelance video creator work",
+            "Average video ad effectiveness"
+        ],
+        "driver": 0,
+        "actors": [
+            "Large brand advertisers",
+            "Small businesses",
+            "Traditional production studios",
+            "Ad platforms",
+            "Freelance video creators"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Volume of video ad creative rises sharply as more advertisers, including small businesses, can afford video and test many variants per campaign.",
+            "Competition for attention and ad inventory intensifies; media spend, not production, becomes the dominant cost and bargaining point.",
+            "Traditional production houses face price pressure; work shifts toward AI-assisted, template-based and in-house or creator-led production.",
+            "Average creative quality and novelty converge, so distinctive creative and brand assets become relatively more valuable.",
+            "Platforms with built-in creative tools capture more of the value chain by bundling cheap production with media buying."
+        ],
+        "why": [
+            "Lower unit cost per asset reduces the barrier to entry and makes rapid A\/B and personalization testing economical.",
+            "Generative video, automation and cheaper capture\/editing tools substitute for crews, shoots and post-production labor.",
+            "Ad platforms reward fresh creative and many variants, so savings tend to be reinvested in more output rather than banked.",
+            "Attention supply is fixed, so more creative competes for the same viewer time, raising media prices or lowering per-ad effectiveness.",
+            "Abundance of commodity output shifts scarcity to strategy, brand identity, talent, data and distribution access."
+        ],
+        "what_next": [
+            "Agencies reposition from production toward strategy, creative direction, measurement and platform-specific optimization.",
+            "Consolidation among mid-tier production firms; premium high-craft studios may persist for flagship brand work.",
+            "Growth in rules and disclosure around synthetic media, likeness rights, and ad authenticity; scope and timing unknown.",
+            "Advertisers invest more in creative testing infrastructure and first-party data to decide which of many variants to run.",
+            "Possible creative fatigue among audiences, prompting platforms to adjust ranking for quality or originality signals."
+        ],
+        "key_assumptions": [
+            "The 50% decline applies broadly across formats and advertiser sizes, not only to simple short-form social video.",
+            "Demand for video ads is elastic enough that lower costs raise volume rather than just cutting budgets.",
+            "Media prices and platform policies do not offset the savings through new fees or restrictions.",
+            "Quality of cheaper production is acceptable to brands and audiences for most use cases.",
+            "No major regulatory or legal shock (e.g., on AI-generated content or likeness rights) halts adoption within three years."
+        ],
+        "monitor": [
+            "Share of ad creative produced in-house or with AI tools versus by agencies and production houses.",
+            "Number of creative variants per campaign and creative refresh frequency reported by platforms or advertisers.",
+            "Video ad media prices (CPMs) and engagement or completion rates over time.",
+            "Revenue, headcount and pricing trends at production companies and creative agencies.",
+            "Regulatory actions and platform policies on synthetic media disclosure and talent likeness rights."
+        ],
+        "decisions": [
+            "Brands: decide what share of savings to reinvest in testing and media versus distinctive flagship creative.",
+            "Agencies and studios: choose between scaling low-cost automated output or specializing in high-value craft and strategy.",
+            "Platforms: decide how much to bundle creative tools and how to rank or limit low-quality creative floods.",
+            "Talent and unions: negotiate terms for AI use, likeness, and residuals before norms set in.",
+            "Small businesses: evaluate whether entering video advertising now pays off given rising media competition."
+        ],
+        "uncertainties": [
+            "Whether lower production cost raises total ad effectiveness or mostly increases clutter is unknown.",
+            "How fast brand-safety, legal and quality concerns about AI-generated video are resolved is unknown.",
+            "Whether platforms or advertisers capture most of the savings depends on market power and is uncertain.",
+            "Audience response to a surge of similar-looking ads, including possible trust erosion, is not known.",
+            "The actual distribution of the cost decline across formats, regions and advertiser sizes is unknown."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 153,
+        "actions": 27,
+        "all_wait_periods": 19,
+        "tail_all_wait": 12,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 152,
+        "actions": 28,
+        "all_wait_periods": 18,
+        "tail_all_wait": 12,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "ms": 876,
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 24,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 30,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 8,
+            "repeated_actions": 10,
+            "waiting_for_delayed_effects": 18
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Volume goal (132 vs 130) is met; effectiveness at 98 is far below 110 and pending clutter effects push it down. Premium hero spots target effectiveness and are affordable."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Adoption 119 vs 150 target. Self-serve tools cost 1 of budget 2 and have moved adoption each time; freelancer option is unaffordable."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Demand at 102 is above the 90 floor. Both actions cost budget for small gains; waiting is reasonable while monitoring the pending downward pressure."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Fatigue at 118 is near the 120 cap, so the creative generator adds risk; frequency caps cut revenue. Pending effects still lift revenue, so wait."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Budget is 0 and paid options are unavailable. Work at 117 already exceeds the 110 target, so waiting costs nothing."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 3,
+                "uncertainties": [
+                    "Whether premium creative can offset clutter-driven effectiveness loss",
+                    "Pace at which platform revenue approaches 140 without increasing fatigue"
+                ],
+                "missing_information": [
+                    "No external evidence on ad fatigue thresholds",
+                    "Actual price changes per freelance job, not only volume of work"
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "repeated_actions",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Effectiveness 101.9 is below the 110 target while volume 153 already exceeds 130; premium hero spots lifted effectiveness before and budget 54 covers cost 6."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Adoption 140 is below 150; self-serve tools cost 1 within budget 2 and have moved adoption toward the goal each period."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Studio demand 105.8 is above the 90 floor; both actions score negative, so waiting preserves budget while watching the downward drift from falling costs."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Fatigue 118 is just under the 120 cap; caps cut revenue and the creative generator would add clutter, so waiting for pending revenue effects is reasonable."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Budget is 0 so no paid option is available; freelance work 121.8 already exceeds the 110 target."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 3,
+                "uncertainties": [
+                    "Whether ad platform revenue can reach 140 without fatigue exceeding 120",
+                    "How fast studio demand erodes as cost keeps falling"
+                ],
+                "missing_information": [
+                    "Creative quality trends behind effectiveness",
+                    "Per-job freelance rates versus work volume"
+                ],
+                "contradictions": [
+                    "Ad platforms need more video volume for revenue but more volume raises the fatigue they must cap"
+                ]
+            },
+            {
+                "period": 19,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 25,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 31,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Falling production cost raises creative volume",
+                "mechanism": "More ad variants increase viewer clutter and fatigue",
+                "affected": "",
+                "time_range": "periods 7-12",
+                "assumption": "Link 1->5 stays active at current strength",
+                "competing": "Platforms may cap frequency",
+                "indicator": "Fatigue crossing 120",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Rising fatigue and clutter",
+                "mechanism": "Clutter lowers average ad effectiveness",
+                "affected": "",
+                "time_range": "periods 8-18",
+                "assumption": "Link 5->7 negative effect persists",
+                "competing": "Premium creative may offset the decline",
+                "indicator": "Effectiveness staying below 100",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 3,
+                "cause": "Lower effectiveness",
+                "mechanism": "Weaker effectiveness dampens platform video revenue growth",
+                "affected": "",
+                "time_range": "periods 12-36",
+                "assumption": "Link 7->4 positive weight holds",
+                "competing": "Small business adoption adds revenue",
+                "indicator": "Revenue growth slowing while volume rises",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Rising volume of video ad creative",
+                "mechanism": "More creative raises viewer fatigue and clutter",
+                "affected": "Ad platforms",
+                "time_range": "next 3-6 months",
+                "assumption": "Fatigue link stays positive at current strength",
+                "competing": "Frequency caps or better targeting may offset clutter",
+                "indicator": "Viewer ad fatigue and clutter crossing 120",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Higher viewer fatigue",
+                "mechanism": "Fatigue lowers average ad effectiveness",
+                "affected": "Large brand advertisers",
+                "time_range": "next 3-9 months",
+                "assumption": "Negative fatigue-effectiveness link persists",
+                "competing": "Premium creative may lift effectiveness",
+                "indicator": "Average video ad effectiveness staying near or below 102",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Continued fall in production cost",
+                "mechanism": "Cheaper production reduces demand for traditional studios",
+                "affected": "Traditional production studios",
+                "time_range": "remaining 24 months",
+                "assumption": "Linear cost decline continues to period 36",
+                "competing": "High-end premium work may persist",
+                "indicator": "Studio demand trending toward 90",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Video ad production costs fall 50% over three years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if video advertising production costs fall by 50% over three years?\nPeriod 36 (month)\n\n## What happened\n- Volume of video ad creative: 100 → 172.424 (+72.424)\n- Small business video ad adoption: 100 → 159.883 (+59.883)\n- Video ad production cost: 100 → 50 (-50)\n- Freelance video creator work: 100 → 130.328 (+30.328)\n- Ad platform video ad revenue: 100 → 125.687 (+25.687)\n- Viewer ad fatigue and clutter: 100 → 120.182 (+20.182)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 37: Small business video ad adoption 0.451 from Video ad production cost\n- Period 37: Demand for traditional production studios -0.361 from Video ad production cost\n- Period 37: Freelance video creator work -0.07 from Demand for traditional production studios\n- Period 37: Volume of video ad creative 0.542 from Video ad production cost\n- Period 38: Small business video ad adoption 0.451 from Video ad production cost\n- Period 38: Demand for traditional production studios -0.361 from Video ad production cost\n- Period 37: Viewer ad fatigue and clutter 0.176 from Volume of video ad creative\n- Period 37: Average video ad effectiveness -0.057 from Viewer ad fatigue and clutter\n- Period 37: Ad platform video ad revenue 0.117 from Small business video ad adoption\n- Period 37: Ad platform video ad revenue 0.106 from Volume of video ad creative\n- Period 37: Freelance video creator work 0.106 from Volume of video ad creative\n- Period 38: Freelance video creator work -0.07 from Demand for traditional production studios\n- Period 38: Volume of video ad creative 0.542 from Video ad production cost\n- Period 39: Small business video ad adoption 0.451 from Video ad production cost\n- Period 39: Demand for traditional production studios -0.361 from Video ad production cost\n- Period 38: Viewer ad fatigue and clutter 0.176 from Volume of video ad creative\n- Period 38: Average video ad effectiveness -0.057 from Viewer ad fatigue and clutter\n- Period 38: Ad platform video ad revenue 0.117 from Small business video ad adoption\n- Period 38: Ad platform video ad revenue 0.106 from Volume of video ad creative\n- Period 38: Freelance video creator work 0.106 from Volume of video ad creative\n- Period 39: Freelance video creator work -0.07 from Demand for traditional production studios\n\n## Assumptions that matter most\n- Video ad production cost → Volume of video ad creative: weight -0.6, delay 2 (ai_hypothesis, active)\n- Video ad production cost → Small business video ad adoption: weight -0.5, delay 3 (ai_hypothesis, active)\n- Volume of video ad creative → Viewer ad fatigue and clutter: weight 0.5, delay 2 (ai_hypothesis, active)\n- Viewer ad fatigue and clutter → Average video ad effectiveness: weight -0.5, delay 2 (ai_hypothesis, active)\n- Video ad production cost → Demand for traditional production studios: weight 0.4, delay 3 (ai_hypothesis, active)\n- Small business video ad adoption → Ad platform video ad revenue: weight 0.4, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Fatigue crossing 120\n- Effectiveness staying below 100\n- Revenue growth slowing while volume rises\n- Viewer ad fatigue and clutter crossing 120\n- Average video ad effectiveness staying near or below 102\n- Studio demand trending toward 90\n\n## Decisions available\n- Large brand advertisers: recommended Wait; alternatives Scale creative testing, Premium hero spots\n- Small businesses: recommended Wait; alternatives Self-serve video tools, Hire a freelancer\n- Traditional production studios: recommended Wait; alternatives Adopt automated pipeline, Premium craft positioning\n- Ad platforms: recommended Wait; alternatives Built-in creative generator, Ad frequency caps\n- Freelance video creators: recommended Wait; alternatives none\n\n## Checks\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "pending": []
+}

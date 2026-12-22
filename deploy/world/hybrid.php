@@ -161,6 +161,9 @@ function hwContractIssues($w) {
     if ($e && $c['direction'] === 'down' && abs($e['delta']) > $e['level']) $out[] = ['code' => 'index_percent', 'severity' => 'error', 'detail' => 'The decrease would push the driver below zero.'];
     if ($e && $e['level'] != 100 && $trend && abs(abs($trend[1]) - $c['magnitude_pct']) < .01 && abs($e['delta']) - $c['magnitude_pct'] > 1)
         $out[] = ['code' => 'index_percent', 'severity' => 'warning', 'detail' => 'The trend equals the percentage as index points, but the driver does not start at 100.'];
+    // Found in the live run: links into the driver let other variables push it off the requested path.
+    $in = array_values(array_filter($w['edges'] ?? [], fn($x) => (int)$x[1] === $n && (float)$x[2] != 0.0));
+    if ($in) $out[] = ['code' => 'driver_feedback', 'severity' => 'warning', 'detail' => count($in) . ' causal link(s) feed into the driver (from ' . implode(', ', array_map(fn($x) => $w['nodes'][$x[0]] ?? $x[0], $in)) . '), so the driver can drift from the requested path. Remove them if the change is meant to be external.'];
     if ($c['horizon_periods'] > 520) $out[] = ['code' => 'horizon', 'severity' => 'error', 'detail' => 'Horizon longer than the engine supports.'];
     return $out;
 }
@@ -962,7 +965,9 @@ function hwCreate($a) {
     $contractText = json_encode(array_intersect_key($c, array_flip(['driver', 'direction', 'magnitude_pct', 'change', 'duration', 'time_unit', 'horizon_periods', 'scope', 'assumptions', 'exclusions'])), JSON_UNESCAPED_UNICODE);
     $p = gwInstructions($a['lang']) . 'Build a world at time zero for this research question. The confirmed scenario contract below is binding: one node must be the primary driver named in the contract, at its level BEFORE the change. '
         . ($c['change'] === 'gradual' ? 'Give that node a top-level trend over the contract horizon; do not shift its initial level. ' : 'Start the driver at its post-change level and give it no trend. ')
-        . 'Use the contract time unit as the period ("unit"). Return {"title":"brief","unit":"' . $c['time_unit'] . '","context":"assumptions and exclusions","driver":nodeIndex,"nodes":[["label",100]],"edges":[[0,1,-0.4,1]],"trends":[],"actors":[],"relations":[]}. 5–8 nodes, 5–12 links, 3–5 actors with divergent incentives. Contract: ' . $contractText . ' Question: ' . json_encode($a['prompt'], JSON_UNESCAPED_UNICODE);
+        . 'Use the contract time unit as the period ("unit"). Return {"title":"brief","unit":"' . $c['time_unit'] . '","context":"assumptions and exclusions","driver":nodeIndex,"nodes":[["label",100]],"edges":[[0,1,-0.4,1]],"trends":[[0,-90,36,"linear"]],"actors":[],"relations":[[0,1,-0.5]]}. '
+        . 'Exact formats: 5–8 nodes; 5–12 links [source,target,coefficient -1..1,delay integer 1..5, never 0 or above 5]; trends [[node,total additive index change -200..200,duration in periods 1..520,"linear"|"early"|"late"|"step"]] as arrays, not objects; 3–5 actors with divergent incentives and 1–3 goals each, each goal a flat array; '
+        . 'optional actor priority exactly [triggerNode,"gte"|"lte",threshold 0..200,[node,target,"min"|"max"|"exact"]], for example [4,"lte",70,[4,80,"min"]]; relations [actor,other actor,affinity -1..1], no self references. Contract: ' . $contractText . ' Question: ' . json_encode($a['prompt'], JSON_UNESCAPED_UNICODE);
     $w = ['turn' => 0, 'hybrid' => ['mode' => $mode, 'budget' => $budget, 'used' => 0, 'degraded' => false, 'log' => [], 'requests' => [], 'auto_accept' => [], 'provider' => $a['provider'] ?? null], 'lang' => $a['lang']];
     $raw = hwCall($w, 'create', $p);
     check($raw !== null, 'World creation failed: the model call ' . (end($w['hybrid']['log'])['status'] ?? 'failed') . '. Nothing was saved; try again or import a world offline.');
@@ -971,7 +976,8 @@ function hwCreate($a) {
     $raw['horizon'] = 3;
     $raw['responses'] = true;
     unset($raw['driver']);
-    $world = gwInit($raw, $a['prompt'], $a['lang'], $hybrid['log'][0]['provider'] ?? 'model');
+    try { $world = gwInit($raw, $a['prompt'], $a['lang'], $hybrid['log'][0]['provider'] ?? 'model'); }
+    catch (InvalidArgumentException $e) { check(false, 'The model\'s world failed validation (' . $e->getMessage() . '). Nothing was saved; 1 call was used. Try again or import a world.'); }
     check(is_int($driver) && isset($world['nodes'][$driver]), 'The model did not identify the driver variable. Nothing was saved.');
     $c['driver']['node'] = $driver;
     $world['contract'] = $c;

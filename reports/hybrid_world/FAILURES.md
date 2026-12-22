@@ -18,6 +18,16 @@ Found while building and testing on 2026-12-22. Fixed items are listed because t
 6. **Attaching a monthly contract to a weekly world.** Now uses the world's own period unit, and the unit check reports a
    mismatch when the contract is attached through MCP.
 
+## Found in the first live run (see LIVE.md)
+
+- **Incomplete creation prompt (fixed).** All six first builds failed validation (link delays outside 1–5, trends as
+  objects, priority rules in the wrong shape) because the 1.8 prompt omitted formats. Now stated with examples; a
+  failed build gives a readable error. The priority-rule wording in the 1.7 instructions is ambiguous too.
+- **Driver feedback (warning added).** Links into the driver let other variables pull it up to 37 index points off the
+  requested path. The contract check now warns; it does not remove the links automatically.
+- **A failed build costs a call.** One build in the second round still failed (a `range` goal in the wrong order).
+  Repairing such a field deterministically is not implemented.
+
 ## Known weaknesses (not fixed)
 
 1. **No live evaluation.** Arm A and live hybrid runs were not executed; realism, usefulness and accuracy are untested.

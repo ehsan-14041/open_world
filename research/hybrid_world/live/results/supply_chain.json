@@ -1,0 +1,438 @@
+{
+    "key": "supply_chain",
+    "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+    "model": "claude-opus-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 18,
+    "contract": {
+        "direction": "up",
+        "magnitude_pct": 60,
+        "change": "instant",
+        "time_unit": "month",
+        "duration": null,
+        "horizon_periods": 18
+    },
+    "world": {
+        "title": "Instant 60% shipping cost shock across several industries",
+        "nodes": [
+            "Shipping cost",
+            "Input costs",
+            "Consumer prices",
+            "Inventory buffers",
+            "Delivery reliability",
+            "Producer margins",
+            "Final demand",
+            "Nearshoring capacity"
+        ],
+        "driver": 0,
+        "actors": [
+            "Ocean and freight carriers",
+            "Manufacturers",
+            "Retailers",
+            "Government and central bank",
+            "Households"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Landed input costs rise at once for goods that are freight-heavy relative to their value, such as bulky, low-margin products, raw materials and heavy components.",
+            "Firms first absorb part of the shock in margins, then pass costs on to customers. How fast and how much depends on contracts, competition and demand elasticity, which are unknown here.",
+            "Buyers move orders forward and build safety stock, which adds demand for freight and can push spot rates higher for a while (a bullwhip effect).",
+            "Shippers turn to alternatives: different routes, modes, nearer suppliers or consolidated loads. Lead times and their variability are likely to grow.",
+            "Smaller firms with little bargaining power and thin working capital get hurt first. Big shippers on contract rates are shielded at first."
+        ],
+        "why": [
+            "How much a 60% freight rise matters depends on freight's share of landed cost. For most finished goods that share is modest, but for commodities and bulky items it is large.",
+            "Contract rates reset with a lag, so spot-exposed shippers feel the rise right away while contracted volumes see it later.",
+            "Inventory decisions spread the shock along the chain: each tier hedges, which amplifies demand swings upstream.",
+            "Cost pass-through into prices is limited by competition and consumer demand. Inflation effects therefore vary by sector and cannot be measured without data.",
+            "The cause of the disruption (capacity loss, chokepoint, fuel, conflict) decides whether it lasts or quickly reverses."
+        ],
+        "what_next": [
+            "If the disruption is short, rates are likely to drift back as capacity returns. Excess inventory ordered during the panic may then cause destocking and weaker orders.",
+            "If it lasts, contracts reprice, and companies speed up supplier diversification, nearshoring or regional sourcing, accepting higher structural costs.",
+            "Second-round effects may appear in consumer prices, central bank inflation readings and the profits of freight-intensive sectors. Their size is unknown.",
+            "Carriers and logistics providers may earn windfall margins at first, which can attract new capacity and eventually lower rates.",
+            "Policy responses are possible, such as port or route interventions, tariff adjustments or emergency capacity measures, but cannot be predicted from this question alone."
+        ],
+        "key_assumptions": [
+            "The 60% rise applies to freight or shipping cost, not to total product cost.",
+            "Several industries are hit at once, so firms cannot easily switch to unaffected logistics capacity.",
+            "Demand is not hit by a simultaneous recession or demand collapse.",
+            "The duration of the disruption is unknown. Outcomes differ sharply between a shock lasting weeks and one lasting years.",
+            "No specific region, mode (ocean, air, road) or cause is given, so effects are described in general terms."
+        ],
+        "monitor": [
+            "Spot versus contract freight rates by lane and mode, and how quickly contracts reprice.",
+            "Port congestion, vessel or truck availability, schedule reliability and lead-time variability.",
+            "Inventory-to-sales ratios and order patterns, which show precautionary stockpiling or later destocking.",
+            "Producer and import price indices, plus company statements on cost pass-through and margins.",
+            "The underlying cause: whether the disrupted capacity, route or input is being restored."
+        ],
+        "decisions": [
+            "Map exposure: estimate freight's share of landed cost by product and lane, and identify spot-exposed volumes.",
+            "Decide whether to lock in contract capacity now or wait, weighing the risk of rates rising further against falling back.",
+            "Set inventory policy deliberately: target buffers for critical items, and avoid blanket stockpiling that feeds the bullwhip.",
+            "Plan pricing: choose between surcharges, list price changes or margin absorption, segmented by customer and competitive position.",
+            "Review supplier and route diversification, and nearshoring options, against the expected length of the disruption."
+        ],
+        "uncertainties": [
+            "How long the disruption lasts and whether costs stay at the higher level or fall back.",
+            "Freight's actual share of cost in each affected industry, which is unknown without firm-level data.",
+            "How far and how fast price increases reach consumers, and how demand responds.",
+            "Whether policy, carrier capacity additions or rerouting will ease the shock, and when.",
+            "Interactions with other conditions, such as interest rates, energy prices or currency moves, that are not stated in the question."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 88,
+        "actions": 2,
+        "all_wait_periods": 16,
+        "tail_all_wait": 14,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 2,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 86,
+        "actions": 4,
+        "all_wait_periods": 15,
+        "tail_all_wait": 11,
+        "driver_err": {
+            "mean": 2.83,
+            "max": 3
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 4,
+        "ms": 814,
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 0
+                },
+                {
+                    "period": 1,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 1,
+            "waiting_for_delayed_effects": 17
+        },
+        "reviews": [
+            {
+                "period": 2,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "major_shock"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 0,
+                        "numeric_recommendation": 2,
+                        "reason": "Delivery reliability 88.3 is below the 90 floor; added capacity lifts it while shipping cost stays well above the 140 floor. Affordable within budget 24."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Input costs 120.5 exceed the 115 cap and more pass-through is pending; nearshoring cuts input cost and adds reliability without raising consumer prices."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Inventory buffers 106 already meet the 105 floor and consumer prices 100 are under the cap; further stocking adds cost and input pressure."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Consumer prices 100 and demand 100 are within goals; lagged statistics and a transitory-shock prior argue against tightening before price effects arrive."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Prices have not yet risen and demand is at 100; trading down now costs consumption with no visible price pressure yet."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 4,
+                "uncertainties": [
+                    "How long the 60% shipping shock persists",
+                    "Size of pending input cost and price effects already in the pipeline",
+                    "Whether retailers absorb or pass through costs"
+                ],
+                "missing_information": [
+                    "No evidence items attached",
+                    "Shock duration is unspecified in the contract",
+                    "No geography or industry scope"
+                ],
+                "contradictions": [
+                    "Carriers assume a multi-quarter disruption while Manufacturers expect normalization within a year"
+                ]
+            },
+            {
+                "period": 7,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Shipping cost 157 is above the 140 floor and reliability ~100 is above 90; both goals met, so acting would only cost budget."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 0,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins 94.0 are below the 95 floor and input costs 117.4 exceed 115; passing costs into prices is cheap and directly lifts margins."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Inventory buffers 106.5 exceed the 105 floor and consumer prices 104.5 are well under 115; no goal is at risk now."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Consumer prices 104.5 are under 110 and demand 98.8 is above 95; with a transitory-shock prior, tightening now would cost demand for little gain."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Prices 104.5 are under the 108 ceiling and demand is above 95; both goals hold, so spending the small budget is not yet needed."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 3,
+                "uncertainties": [
+                    "Size and timing of pending nearshoring effects on input costs and delivery reliability",
+                    "Whether retailers pass on or absorb manufacturer price increases"
+                ],
+                "missing_information": [
+                    "Duration of the disruption",
+                    "Actual household income response to higher prices"
+                ],
+                "contradictions": [
+                    "Manufacturers expect costs to normalize within a year while carriers assume the disruption persists for several quarters"
+                ]
+            },
+            {
+                "period": 13,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [
+            {
+                "period": 1,
+                "order": 1,
+                "cause": "Shipping cost at 160",
+                "mechanism": "Freight cost passes into input costs, then with a lag into consumer prices",
+                "affected": "Manufacturers, Retailers, Households",
+                "time_range": "periods 2-4",
+                "assumption": "Link weights 0.5 and 0.4 hold",
+                "competing": "Retailers absorbing part of cost",
+                "indicator": "Consumer prices index",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 1,
+                "order": 2,
+                "cause": "Rising consumer prices",
+                "mechanism": "Higher prices reduce final demand, which feeds back into producer margins",
+                "affected": "Households, Manufacturers, Government",
+                "time_range": "periods 3-6",
+                "assumption": "Price-demand link -0.4 with lag 2",
+                "competing": "Policy support or wage adjustment",
+                "indicator": "Final demand",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 1,
+                "order": 2,
+                "cause": "Lower delivery reliability",
+                "mechanism": "Unreliable deliveries push retailers to raise buffers, which adds input cost pressure",
+                "affected": "Retailers, Manufacturers",
+                "time_range": "periods 2-5",
+                "assumption": "Reliability-inventory link -0.4",
+                "competing": "Carrier capacity additions",
+                "indicator": "Inventory buffers",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 1,
+                "order": 3,
+                "cause": "Persistent high freight cost",
+                "mechanism": "Nearshoring capacity builds slowly and later improves reliability",
+                "affected": "Manufacturers, Carriers",
+                "time_range": "periods 5-18",
+                "assumption": "Lag 4 and 3 links and late trend",
+                "competing": "Freight cost normalizing early",
+                "indicator": "Nearshoring capacity",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Manufacturers pass costs into prices",
+                "mechanism": "Higher producer prices flow to consumer prices",
+                "affected": "Consumer prices, Producer margins",
+                "time_range": "periods 7-8",
+                "assumption": "Retailers do not absorb the increase",
+                "competing": "Retailers absorbing part of the cost",
+                "indicator": "Consumer prices index",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Higher consumer prices",
+                "mechanism": "Link from consumer prices to final demand (negative, lag 2) reduces demand",
+                "affected": "Final demand, Households",
+                "time_range": "periods 8-10",
+                "assumption": "Link weight -0.4 holds",
+                "competing": "Pending nearshoring gains easing input costs",
+                "indicator": "Final demand index",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Consumer prices approach household 108 ceiling",
+                "mechanism": "Households may trade down, further lowering demand and prices",
+                "affected": "Households, Retailers",
+                "time_range": "periods 8-12",
+                "assumption": "Pass-through is near full",
+                "competing": "Shipping cost easing via added capacity",
+                "indicator": "Household spending mix",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Instant 60% shipping cost shock across several industries\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?\nPeriod 18 (month)\n\n## What happened\n- Nearshoring capacity: 100 → 123.41 (+23.41)\n- Input costs: 100 → 117.329 (+17.329)\n- Delivery reliability: 100 → 109.827 (+9.827)\n- Consumer prices: 100 → 107.522 (+7.522)\n- Inventory buffers: 100 → 104.016 (+4.016)\n- Producer margins: 100 → 96.92 (-3.08)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 19: Delivery reliability 0.187 from Nearshoring capacity\n- Period 19: Inventory buffers -0.254 from Delivery reliability\n- Period 20: Delivery reliability 0.199 from Nearshoring capacity\n- Period 20: Inventory buffers -0.27 from Delivery reliability\n- Period 21: Delivery reliability 0.211 from Nearshoring capacity\n\n## Assumptions that matter most\n- Shipping cost → Input costs: weight 0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Producer margins: weight -0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Consumer prices: weight 0.4, delay 2 (ai_hypothesis, active)\n- Consumer prices → Final demand: weight -0.4, delay 2 (ai_hypothesis, active)\n- Delivery reliability → Inventory buffers: weight -0.4, delay 2 (ai_hypothesis, active)\n- Shipping cost → Delivery reliability: weight -0.3, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- Consumer prices index\n- Final demand\n- Inventory buffers\n- Nearshoring capacity\n- Final demand index\n- Household spending mix\n\n## Decisions available\n- Ocean and freight carriers: recommended Wait; alternatives Add vessel capacity, Blank sailings\n- Manufacturers: recommended Wait; alternatives Pass costs into prices, Shift to nearshore suppliers\n- Retailers: recommended Wait; alternatives Build safety stock, Absorb part of cost\n- Government and central bank: recommended Wait; alternatives Tighten monetary policy, Port and logistics support\n- Households: recommended Wait; alternatives Trade down to cheaper goods, Shift to local products\n\n## Checks\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "pending": []
+}

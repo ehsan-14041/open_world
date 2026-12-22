@@ -1,0 +1,486 @@
+{
+    "key": "architecture",
+    "question": "What happens if AI reduces architectural design costs by 70% over five years?",
+    "model": "claude-opus-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 20,
+    "contract": {
+        "direction": "down",
+        "magnitude_pct": 70,
+        "change": "gradual",
+        "time_unit": "quarter",
+        "duration": {
+            "value": 5,
+            "unit": "year"
+        },
+        "horizon_periods": 20
+    },
+    "world": {
+        "title": "AI cuts architectural design cost 70% over five years",
+        "nodes": [
+            "Architectural design cost",
+            "Demand for architectural services",
+            "Architect employment",
+            "Design quality and innovation",
+            "Construction project starts",
+            "Liability and regulatory scrutiny",
+            "Architecture firm margins",
+            "AI design tool adoption"
+        ],
+        "driver": 0,
+        "actors": [
+            "Large architecture firms",
+            "Small independent practices",
+            "Property developers",
+            "Building regulators and licensing boards"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Concept, schematic and documentation work gets much cheaper; firms produce many more design options per project at similar fees.",
+            "Fee pressure grows on routine work (housing, standard commercial); fixed-fee and commoditized offerings expand.",
+            "Smaller firms and solo practitioners can take on larger scopes; some mid-size firms consolidate or shrink drafting staff.",
+            "Junior roles in drafting and documentation shrink or change; demand shifts toward coordination, review and client roles.",
+            "Total construction cost changes little, since design fees are a small share; savings show up mainly as speed and option count.",
+            "Permitting, code review and construction become the bottlenecks rather than design throughput."
+        ],
+        "why": [
+            "Much design labor is repetitive production (drawings, schedules, code checks) that AI tools can automate or accelerate.",
+            "Competitive bidding tends to pass cost savings to clients as lower fees rather than higher margins.",
+            "Liability and licensing still require a responsible architect, so human review remains a fixed cost.",
+            "Construction, land and financing dominate project budgets, limiting the effect of cheaper design on total cost.",
+            "Public approval processes are not automated at the same pace, so they absorb time saved upstream."
+        ],
+        "what_next": [
+            "Firms reprice services: value-based or outcome fees, bundled design-build, or subscription offerings.",
+            "Professional bodies and regulators revisit standards of care, liability and stamping rules for AI-assisted work.",
+            "Education and apprenticeship paths adapt as entry-level drafting work declines.",
+            "Developers and owners may in-house more early design using AI tools, reducing architect involvement at feasibility stage.",
+            "Pressure grows on permitting authorities to adopt digital or automated code-compliance review."
+        ],
+        "key_assumptions": [
+            "The 70% reduction applies to design labor cost, not to construction or approval costs.",
+            "AI output quality is good enough that review effort does not erase the savings.",
+            "Liability rules do not block AI-assisted documentation from being stamped and used.",
+            "Demand for buildings stays roughly stable; cheaper design does not by itself create much new construction.",
+            "Tool access is broadly available, not limited to a few large firms."
+        ],
+        "monitor": [
+            "Changes in typical architectural fee levels and fee structures, where data is available.",
+            "Employment and hiring trends for junior architects and technicians.",
+            "Insurance and liability guidance on AI-generated drawings from insurers and licensing boards.",
+            "Permitting backlogs and adoption of automated code review by local authorities.",
+            "Errors, claims or failures traced to AI-produced design documents."
+        ],
+        "decisions": [
+            "Firms: decide which services to automate and which to reposition as high-value advisory or review work.",
+            "Firms: decide how to train and develop junior staff when routine production work disappears.",
+            "Clients: decide whether to use savings for more design exploration, faster delivery, or lower fees.",
+            "Regulators: decide how to assign responsibility and review requirements for AI-assisted designs.",
+            "Educators: decide how to rebalance curricula toward judgment, coordination and technical verification."
+        ],
+        "uncertainties": [
+            "Whether a 70% cost cut is realistic across project types, or only for standardized work; this is unknown.",
+            "How liability and insurance markets will respond to AI-assisted design errors.",
+            "Whether quality and building performance improve, stay flat, or decline with more automated design.",
+            "Whether savings accrue to clients, firms, or software vendors.",
+            "How fast permitting and construction can absorb faster design throughput."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 64,
+        "actions": 16,
+        "all_wait_periods": 8,
+        "tail_all_wait": 2,
+        "driver_err": {
+            "mean": 12.01,
+            "max": 15.51
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 5,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 60,
+        "actions": 20,
+        "all_wait_periods": 7,
+        "tail_all_wait": 1,
+        "driver_err": {
+            "mean": 12.07,
+            "max": 15.51
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "ms": 394,
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 4
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 11,
+            "waiting_for_delayed_effects": 7,
+            "repeated_actions": 2
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Demand effects from earlier bundling and AI platform are still pending; both listed options score negative and the AI platform would cut employment while margins sit below target."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins at 88.8 are near the 85 floor while design cost keeps falling; high-craft niches lift margins and quality at an affordable cost of 3 from a budget of 14."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Design cost at 68.83 is still above the 50 cap; fixed low fees are cheap, move cost down directly, and are the top-scored option."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Scrutiny at 101.17 is inside the 90-120 band and quality at 102.145 is above 95; with little error-rate data, acting now does not pay."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 1,
+                "consequences": 4,
+                "uncertainties": [
+                    "How fast clients demand fee cuts relative to AI cost savings",
+                    "Actual error rates of AI-generated designs",
+                    "Whether higher demand translates into more construction starts"
+                ],
+                "missing_information": [
+                    "Firm cost structure and share of savings retained versus passed through",
+                    "Data on AI design error or rework rates",
+                    "Regional and segment breakdown of demand"
+                ],
+                "contradictions": [
+                    "Developers record falling design cost as a threat even though their goal is to cap it at 50"
+                ]
+            },
+            {
+                "period": 13,
+                "state": "repeated_actions",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "propose",
+                        "option": 2,
+                        "numeric_recommendation": 3,
+                        "reason": "Margins 84.2 are far below 95 and pending cost declines push them lower; demand goal already met, so bundling adds little and waiting does not close the gap."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "option": 1,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins 84.2 sit just under 85 with further pending declines; niche specialization targets margins directly and is affordable within budget 16."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Design cost goal is met at 43.7, but starts at 112.9 trail 125; concept studies raise demand and starts and are affordable."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Scrutiny 102.3 is inside 90-120 and quality 108.8 exceeds 95; both goals met, so acting costs budget without need."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 1,
+                "consequences": 3,
+                "uncertainties": [
+                    "Whether AI productivity gains offset fee compression for firm margins",
+                    "Actual error rates of AI-generated designs and resulting liability"
+                ],
+                "missing_information": [
+                    "Empirical data on AI design error rates",
+                    "Client willingness to pay for value-based or premium design"
+                ],
+                "contradictions": [
+                    "Developers record falling design cost as a threat although their goal is a cost maximum of 50, which is already met"
+                ]
+            },
+            {
+                "period": 19,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [
+            {
+                "id": "183faffddb86",
+                "period": 6,
+                "source": "central_review",
+                "history": [
+                    {
+                        "status": "PROPOSED",
+                        "period": 6
+                    },
+                    {
+                        "status": "VALIDATED",
+                        "period": 6
+                    }
+                ],
+                "kind": "qualitative",
+                "data": {
+                    "from": "Developer fee pressure",
+                    "to": "Architecture firm margins",
+                    "description": "Fixed low fees transfer AI savings to developers, compressing firm margins faster than the cost trend alone."
+                },
+                "why": "Developers' fee push moved margins down in their own record while design cost kept falling.",
+                "contributors": [
+                    "period 6: Push fixed low design fees"
+                ],
+                "affected": [
+                    0,
+                    1,
+                    2
+                ],
+                "support": "assumption: fee savings pass through to clients",
+                "speculative": true,
+                "invalidated_by": "Margins stabilise or rise while fixed fees spread",
+                "status": "VALIDATED"
+            },
+            {
+                "id": "b1e7162e58ff",
+                "period": 12,
+                "source": "central_review",
+                "history": [
+                    {
+                        "status": "PROPOSED",
+                        "period": 12
+                    },
+                    {
+                        "status": "VALIDATED",
+                        "period": 12
+                    }
+                ],
+                "kind": "qualitative",
+                "data": {
+                    "from": "Architectural design cost",
+                    "to": "Architecture firm margins",
+                    "description": "Fee compression from falling design cost may outpace AI productivity gains, squeezing margins for both large and small firms."
+                },
+                "why": "Margins are below both firm actors' targets while design cost keeps falling on the scheduled trend.",
+                "contributors": [
+                    "Architectural design cost moved -6.5 (periods 1,2,6,7)"
+                ],
+                "affected": [
+                    0,
+                    1
+                ],
+                "support": "link 0->6 weight 0.4 and pending effect -0.91 on margins",
+                "speculative": false,
+                "invalidated_by": "Margins rising while design cost continues to fall",
+                "status": "VALIDATED"
+            }
+        ],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Continued fixed low design fees",
+                "mechanism": "Lower fees reduce revenue per project faster than AI cuts firm costs",
+                "affected": "Architecture firm margins",
+                "time_range": "next 2-4 quarters",
+                "assumption": "Fee savings pass through to developers",
+                "competing": "Volume growth from higher demand offsets lower fees",
+                "indicator": "Architecture firm margins",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Margin compression",
+                "mechanism": "Firms trim staff or rely more on AI tools",
+                "affected": "Architect employment",
+                "time_range": "4-8 quarters",
+                "assumption": "Firms protect margins through headcount",
+                "competing": "Rising demand absorbs staff",
+                "indicator": "Architect employment",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Small practices shifting to high-craft niches",
+                "mechanism": "Differentiated work sustains fees and quality",
+                "affected": "Design quality and innovation",
+                "time_range": "4-8 quarters",
+                "assumption": "Clients pay premiums for craft work",
+                "competing": "Price pressure spreads to niches",
+                "indicator": "Design quality and innovation",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 3,
+                "cause": "Rising AI adoption without sign-off rules",
+                "mechanism": "More automated designs raise review load and scrutiny",
+                "affected": "Liability and regulatory scrutiny",
+                "time_range": "6-12 quarters",
+                "assumption": "Automation raises error risk",
+                "competing": "AI tools reduce errors",
+                "indicator": "Liability and regulatory scrutiny",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Continued design cost decline",
+                "mechanism": "Fee compression via positive cost-to-margin link",
+                "affected": "Architecture firm margins",
+                "time_range": "periods 13-20",
+                "assumption": "Cost trend continues linearly to -70%",
+                "competing": "AI platform and pricing changes offset compression",
+                "indicator": "Architecture firm margins",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Lower firm margins",
+                "mechanism": "Margin-to-employment link reduces hiring",
+                "affected": "Architect employment",
+                "time_range": "periods 14-20",
+                "assumption": "Margin link to employment holds",
+                "competing": "Rising demand supports employment",
+                "indicator": "Architect employment",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Developers fund AI-led concept studies",
+                "mechanism": "Higher demand for services feeds construction starts",
+                "affected": "Construction project starts",
+                "time_range": "periods 13-16",
+                "assumption": "Demand-to-starts link holds with lag",
+                "competing": "Rising regulatory scrutiny dampens starts",
+                "indicator": "Construction project starts",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# AI cuts architectural design cost 70% over five years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if AI reduces architectural design costs by 70% over five years?\nPeriod 20 (quarter)\n\n## What happened\n- Architectural design cost: 100 → 14.49 (-85.51)\n- Demand for architectural services: 100 → 155.321 (+55.321)\n- Construction project starts: 100 → 120.539 (+20.539)\n- AI design tool adoption: 100 → 118 (+18)\n- Design quality and innovation: 100 → 115.751 (+15.751)\n- Architecture firm margins: 100 → 94.588 (-5.412)\n\n## Why (recent actions)\n- Period 15: Large architecture firms — Build in-house AI platform\n- Period 18: Large architecture firms — Shift to value-based pricing on complex projects\n- Period 18: Property developers — Fund rapid AI-led concept studies\n- Period 19: Large architecture firms — Shift to value-based pricing on complex projects\n\n## What might happen next\n- Period 21: Construction project starts 0.945 from Demand for architectural services\n- Period 21: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Demand for architectural services 0.91 from Architectural design cost\n- Period 21: Architect employment 0.189 from Demand for architectural services\n- Period 22: Construction project starts 0.126 from Demand for architectural services\n- Period 22: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Architecture firm margins -0.91 from Architectural design cost\n- Period 21: Architect employment 0.408 from Architecture firm margins\n- Period 21: Demand for architectural services 0.079 from Design quality and innovation\n- Period 22: Demand for architectural services 0.91 from Architectural design cost\n- Period 22: Architect employment 0.189 from Demand for architectural services\n- Period 23: Construction project starts 0.126 from Demand for architectural services\n- Period 23: Design quality and innovation 0.455 from Architectural design cost\n- Period 22: Architecture firm margins -0.91 from Architectural design cost\n- Period 22: Architect employment -0.177 from Architecture firm margins\n- Period 22: Demand for architectural services 0.059 from Design quality and innovation\n\n## Assumptions that matter most\n- Architectural design cost → Demand for architectural services: weight -0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architect employment: weight -0.4, delay 3 (ai_hypothesis, active)\n- Architectural design cost → Architecture firm margins: weight 0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architectural design cost: weight -0.3, delay 1 (ai_hypothesis, active)\n- Demand for architectural services → Architect employment: weight 0.3, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Liability and regulatory scrutiny: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Architecture firm margins\n- Architect employment\n- Design quality and innovation\n- Liability and regulatory scrutiny\n- Construction project starts\n\n## Decisions available\n- Large architecture firms: recommended Wait; alternatives Build in-house AI platform, Offer bundled design-build services, Shift to value-based pricing on complex projects\n- Small independent practices: recommended Wait; alternatives Adopt subscription AI tools, Specialize in high-craft niches\n- Property developers: recommended Wait; alternatives Push fixed low design fees, Fund rapid AI-led concept studies\n- Building regulators and licensing boards: recommended Wait; alternatives Require licensed sign-off on AI designs, Launch AI plan-review pilot\n\n## Checks\n- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "pending": []
+}

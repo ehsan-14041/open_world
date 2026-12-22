@@ -42,8 +42,10 @@ counterfactual) and checked for horizontal overflow at 360, 390, 430, 768 and 12
 
 ## Not done
 
-1. **Live evaluation.** No external model was called. Arm A, live hybrid runs, weaker-model runs and blind ratings need
-   the owner's approval of a provider and a call budget.
+1. **Live evaluation, partly done.** A first live run (30 calls, `claude-opus-5-5` as session subagents, not the
+   production provider) is in [reports/hybrid_world/LIVE.md](../reports/hybrid_world/LIVE.md). It found and fixed an
+   incomplete creation prompt and added a `driver_feedback` warning. Still pending: production provider, weaker model,
+   blind rating.
 2. **Automatic conversion of qualitative foresight paths into futures.** Futures are built from user-set assumptions;
    the 1.7 `world_foresight` output is not yet mapped to branch changes.
 3. **Localised diagnostic messages.** Contract issues and reality checks are English in both interfaces.
@@ -51,7 +53,7 @@ counterfactual) and checked for horizontal overflow at 360, 390, 430, 768 and 12
 
 ## Next steps
 
-1. With approval, run the six questions live in economical mode (about 4 calls each plus 1 creation, 30 calls total) and
-   arm A once per question, then have someone blind to the arms rate the outputs.
+1. With approval, have someone blind to the arms rate A against the C reports from the live run, then repeat the run
+   with the production provider after an approved deployment.
 2. Localise diagnostic messages.
 3. Map `world_foresight` paths to `world_futures` changes behind a preview the user confirms.
