@@ -1,0 +1,30 @@
+{
+  "_note": "Frozen before any 1.9 output was generated (2026-12-22). Questions 1-6 repeat the 1.8 study word for word. Questions 7-10 are new holdouts, written by the experimenter, not tuned on any output. reference_contract is the experimenter's reading of each question, used only to check the model's contract extraction. contract_18 is the 1.8 contract format, used only by arm B on the holdouts.",
+  "evidence_cutoff": "2026-12-22",
+  "scenarios": [
+    {"key": "software", "split": "pilot", "question": "What happens if software production costs fall by 90% over three years?",
+     "reference_contract": {"drivers": [{"name": "Software production cost", "direction": "down", "magnitude_pct": 90, "start_month": 0, "duration_months": 36, "shape": "gradual"}]}},
+    {"key": "architecture", "split": "pilot", "question": "What happens if AI reduces architectural design costs by 70% over five years?",
+     "reference_contract": {"drivers": [{"name": "Architectural design cost", "direction": "down", "magnitude_pct": 70, "start_month": 0, "duration_months": 60, "shape": "gradual"}]}},
+    {"key": "stable_market", "split": "pilot", "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+     "reference_contract": {"drivers": [], "horizon_months": 24}},
+    {"key": "video_ads", "split": "original", "question": "What happens if video advertising production costs fall by 50% over three years?",
+     "reference_contract": {"drivers": [{"name": "Video ad production cost", "direction": "down", "magnitude_pct": 50, "start_month": 0, "duration_months": 36, "shape": "gradual"}]}},
+    {"key": "supply_chain", "split": "original", "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+     "reference_contract": {"drivers": [{"name": "Shipping cost", "direction": "up", "magnitude_pct": 60, "start_month": 0, "duration_months": 0, "shape": "step"}]}},
+    {"key": "mobile_platform", "split": "original", "question": "What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?",
+     "reference_contract": {"drivers": [{"name": "Alternative platform share of mobile game sales", "direction": "up", "magnitude_pct": 80, "start_month": 0, "duration_months": 24, "shape": "gradual"}]}},
+    {"key": "construction", "split": "holdout", "question": "What happens if industrialized prefabrication reduces building construction costs by 40% over five years, while the supply of urban land stays constrained?",
+     "reference_contract": {"drivers": [{"name": "Building construction cost", "direction": "down", "magnitude_pct": 40, "start_month": 0, "duration_months": 60, "shape": "gradual"}]},
+     "contract_18": {"driver": {"label": "Building construction cost"}, "direction": "down", "magnitude_pct": 40, "change": "gradual", "duration": {"value": 5, "unit": "year"}, "time_unit": "quarter"}},
+    {"key": "entertainment", "split": "holdout", "question": "What happens if AI cuts the cost of producing entertainment content (video, music, games) by 95% over three years, while the total time people spend on entertainment stays the same?",
+     "reference_contract": {"drivers": [{"name": "Entertainment content production cost", "direction": "down", "magnitude_pct": 95, "start_month": 0, "duration_months": 36, "shape": "gradual"}]},
+     "contract_18": {"driver": {"label": "Entertainment content production cost"}, "direction": "down", "magnitude_pct": 95, "change": "gradual", "duration": {"value": 3, "unit": "year"}, "time_unit": "month"}},
+    {"key": "energy_storage", "split": "holdout", "question": "What happens if the cost of battery energy storage falls by 60% over four years, changing when electricity is consumed and where energy-intensive industry locates?",
+     "reference_contract": {"drivers": [{"name": "Battery energy storage cost", "direction": "down", "magnitude_pct": 60, "start_month": 0, "duration_months": 48, "shape": "gradual"}]},
+     "contract_18": {"driver": {"label": "Battery energy storage cost"}, "direction": "down", "magnitude_pct": 60, "change": "gradual", "duration": {"value": 4, "unit": "year"}, "time_unit": "month"}},
+    {"key": "ad_regulation", "split": "holdout", "question": "What happens if a new regulation requires explicit opt-in for behavioral ad targeting in consumer apps, cutting the share of ad impressions that can be behaviorally targeted by 70% immediately?",
+     "reference_contract": {"drivers": [{"name": "Share of ad impressions that can be behaviorally targeted", "direction": "down", "magnitude_pct": 70, "start_month": 0, "duration_months": 0, "shape": "step"}]},
+     "contract_18": {"driver": {"label": "Behaviorally targetable ad impressions"}, "direction": "down", "magnitude_pct": 70, "change": "instant", "time_unit": "month", "horizon_periods": 24}}
+  ]
+}
