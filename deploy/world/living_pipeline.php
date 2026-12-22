@@ -28,7 +28,10 @@ const LF_FOCUS=[
 const LF_OPPORTUNITY_FIELDS=['title','problem','beneficiary','mechanism','why_now','conditions','substitutes','capabilities','first_experiment','risks','invalidation','horizon'];
 const LF_UPDATE_CLASSES=['NO_MATERIAL_CHANGE','SUPPORTING_EVIDENCE','WEAKENING_EVIDENCE','CONTRADICTION','STRUCTURAL_CHANGE','NEW_OPPORTUNITY','NEW_RISK'];
 
-function lfDefaultMode(): string { $m=kv('lf_default_mode'); return isset(LF_MODES[$m])?$m:'standard'; }
+/** Research-recommended mode (research/foresight-methods-2-0, PROTOCOL section 9): the three-specialised-critic pipeline (arm E4)
+ * was the best and, at equal cost to E3, the cheapest near-best method across 6 judged scenarios. Admin may override. */
+const LF_RECOMMENDED_MODE='deep';
+function lfDefaultMode(): string { $m=kv('lf_default_mode'); return isset(LF_MODES[$m])?$m:LF_RECOMMENDED_MODE; }
 function lfDailyLimit(): int { $v=kv('lf_daily_calls'); return $v===''?30:(int)$v; }
 function lfUsedToday(): int { return (int)sql('SELECT COUNT(*) FROM lf_calls WHERE created>=?',strtotime(gmdate('Y-m-d').' 00:00:00 UTC'))->fetchColumn(); }
 function lfPaidAllowed(): void {
@@ -195,7 +198,7 @@ function lfPreview(array $p,?string $mode): array {
  $left=lfDailyLimit()-lfUsedToday();if($left<$plan['max_calls'])$blockers[]="Only $left model calls left today; this run may need up to {$plan['max_calls']}.";
  if(!kv('default')&&!is_callable($GLOBALS['lfProvider']??null))$blockers[]='No model provider configured (Settings).';
  return ['project'=>lfProjectView($p,false),'interpretation'=>lfD($p['interpretation'],null),'assumptions'=>lfAssumptions($p['id']),'evidence_items'=>$ev,'plan'=>$plan,'budget'=>['daily_limit'=>lfDailyLimit(),'used_today'=>lfUsedToday()],'blockers'=>$blockers,
-  'modes'=>array_map(fn($k)=>lfPlan($k)+['label'=>LF_MODES[$k]['label']],array_keys(LF_MODES))];
+  'modes'=>array_map(fn($k)=>lfPlan($k)+['label'=>LF_MODES[$k]['label'],'recommended'=>$k===LF_RECOMMENDED_MODE],array_keys(LF_MODES)),'default_mode'=>lfDefaultMode()];
 }
 
 function lfJobView($j): ?array {

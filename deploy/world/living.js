@@ -187,12 +187,12 @@ async function lfAction(k,v){
  case 'lfInterpret':if(!lfConfirmPaid(1,t('درک سؤال','Interpret')))return;lf.p=await api('research_interpret',{project:p.id,revision:p.revision});return lfRender();
  case 'lfPreview':{
   const pv=await api('research_preview',{project:p.id});
-  $('lfPreviewBox').innerHTML=panel('<h2>'+t('پیش‌نمایش اجرا','Run preview')+'</h2><p>'+t('حالت را انتخاب کن. تعداد فراخوانی‌ها ثابت است؛ حداکثر شامل حداکثر ۲ تلاش دوباره برای پاسخ نامعتبر است.','Choose a mode. Call counts are fixed; the maximum includes at most 2 retries for invalid replies.')+'</p>'
-   +'<div class="lf-modes">'+pv.modes.map(m=>`<label class="lf-mode"><input type="radio" name="lfMode" value="${m.mode}" ${m.mode===(p.mode||'standard')?'checked':''}> <b>${esc(lfL(LF_MODES[m.mode]))}</b> <span>${m.expected_calls} ${t('فراخوانی','calls')} (${t('حداکثر','max')} ${m.max_calls})</span></label>`).join('')+'</div>'
+  $('lfPreviewBox').innerHTML=panel('<h2>'+t('پیش‌نمایش اجرا','Run preview')+'</h2><p>'+t('حالت را انتخاب کن. «عمیق» در آزمون پژوهشی (۶ سناریو، داوری کور) بهترین کیفیت را داشت؛ «استاندارد» ارزان‌تر است. تعداد فراخوانی‌ها ثابت است؛ حداکثر شامل حداکثر ۲ تلاش دوباره برای پاسخ نامعتبر است.','Choose a mode. Deep scored best in the blind research test (6 scenarios); Standard is cheaper. Call counts are fixed; the maximum includes at most 2 retries for invalid replies.')+'</p>'
+   +'<div class="lf-modes">'+pv.modes.map(m=>`<label class="lf-mode"><input type="radio" name="lfMode" value="${m.mode}" ${m.mode===(p.mode||pv.default_mode)?'checked':''}> <b>${esc(lfL(LF_MODES[m.mode]))}</b>${m.recommended?' <span class="lf-chip lf-supported">'+t('پیشنهاد پژوهش','research pick')+'</span>':''} <span>${m.expected_calls} ${t('فراخوانی','calls')} (${t('حداکثر','max')} ${m.max_calls})</span></label>`).join('')+'</div>'
    +'<p class="lf-muted">'+t('سهمیهٔ امروز: ','Today: ')+'<bdi>'+pv.budget.used_today+' / '+pv.budget.daily_limit+'</bdi> · '+t('فرض‌ها: ','Assumptions: ')+'<bdi>'+pv.assumptions.filter(x=>!['SUPERSEDED','INVALIDATED'].includes(x.status)).length+'</bdi> · '+t('شواهد: ','Evidence: ')+'<bdi>'+pv.evidence_items+'</bdi></p>'
    +(pv.blockers.length?'<p class="lf-bad">'+pv.blockers.map(esc).join('<br>')+'</p>':'')+btn('lfRun',t('اجرا','Run'),'primary'));return}
  case 'lfRun':{
-  const mode=(document.querySelector('input[name=lfMode]:checked')||{}).value||'standard';
+  const mode=(document.querySelector('input[name=lfMode]:checked')||{}).value||'deep';
   const pv=await api('research_preview',{project:p.id,mode});
   if(pv.blockers.length)return toast(pv.blockers.join(' '));
   if(!lfConfirmPaid(pv.plan.expected_calls+'–'+pv.plan.max_calls,lfL(LF_MODES[mode])))return;

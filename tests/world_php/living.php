@@ -230,5 +230,9 @@ ok($s['daily_calls'] === 25 && $s['default_mode'] === 'quick' && !isset($s['key'
 $owner = 'guest1';
 rejects(fn() => $T('foresight_settings', []), 'settings are admin only', 'Admin only');
 $owner = 'admin';
+putkv('lf_default_mode', '');
+ok(lfDefaultMode() === 'deep', 'default mode is the research-recommended E4 pipeline when unset');
+$pvd = $T('research_preview', ['project' => $T('research_create', ['question' => 'What if desalinated water became cheap?'])['id']]);
+ok($pvd['default_mode'] === 'deep' && count(array_filter($pvd['modes'], fn($m) => $m['recommended'])) === 1, 'preview marks exactly one recommended mode');
 ok(!$queue, 'every scripted model reply was consumed (no hidden calls)');
 echo "Living Foresight checks OK\n";
