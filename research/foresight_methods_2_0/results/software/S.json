@@ -1,0 +1,319 @@
+{
+    "scenario": "software",
+    "chain": "S",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "software/S/critique1",
+        "software/S/revise1",
+        "software/S/critique2",
+        "software/S/revise2",
+        "software/S/critique3",
+        "software/S/revise3"
+    ],
+    "finals": {
+        "E4": {
+            "method": "E4",
+            "words_before_fix": 1040,
+            "length_fix": false,
+            "words": 1040,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 96,
+                "current_situation": 56,
+                "primary_drivers": 65,
+                "direct_consequences": 55,
+                "indirect_consequences": 68,
+                "cross_industry_effects": 71,
+                "winners_and_losers": 55,
+                "counterforces": 72,
+                "alternative_futures": 66,
+                "timeline": 63,
+                "strategic_opportunities": 61,
+                "risks": 67,
+                "uncertainties": 50,
+                "indicators": 61,
+                "practical_actions": 69,
+                "invalidation_conditions": 65
+            },
+            "scrubs": 2,
+            "report": {
+                "executive_answer": "Taking the premise as given, if the full cost of producing software falls about 90% within three years, scarcity shifts from writing code to deciding what to build, distribution, trusted data, integration, verification and accountability. Expect far more custom software, falling prices for commodity software and outsourced development, and pressure on seat-based pricing. Whether the premise holds depends on verification, integration and inference costs falling too; any of them could cap savings. Total spending may grow or shrink depending on new demand. Attackers gain the same savings. Winners own customers, data, compliance and compute, not code.",
+                "current_situation": [
+                    "Assumption: AI coding assistants already speed up routine coding, but design, testing, integration, security review and maintenance take a large, unmeasured share of project cost, because coding is only one stage of the lifecycle. This report reads the 90% fall as covering the whole lifecycle. A fall limited to coding would bring much smaller total savings."
+                ],
+                "primary_drivers": [
+                    "Automated code generation, testing and refactoring cut the labour needed for each feature, because repetitive implementation work is handed over to tools.",
+                    "Model providers become central intermediaries, because cheap code depends on paid inference; their pricing, chip supply and electricity set the real cost floor.",
+                    "Non-specialists can describe their needs directly, because natural-language interfaces narrow the gap between a stated requirement and a working prototype."
+                ],
+                "direct_consequences": [
+                    "Many more applications, internal tools and experiments get built, because projects that were too small to justify their cost become affordable.",
+                    "Prices for commodity software and basic development services fall, because competitors can replicate features cheaply.",
+                    "Teams shift toward fewer implementers and more product, review and operations roles, because the bottleneck moves away from coding."
+                ],
+                "indirect_consequences": [
+                    "Software sprawl and supply-chain exposure grow, because cheap creation outpaces governance and floods open-source ecosystems with low-quality code, straining maintainers.",
+                    "Build-versus-buy shifts mainly for simple, low-risk tools: enterprises replace some purchased software with in-house builds, because building becomes cheaper than licensing; vendors respond with price cuts, data, compliance and network effects.",
+                    "Entry-level paths narrow, because junior tasks are automated, which may thin the future supply of experienced engineers."
+                ],
+                "cross_industry_effects": [
+                    "Small firms in retail, logistics and agriculture can afford tailored systems where integration is simple, because building no longer needs large budgets; ownership costs may still deter others.",
+                    "Economies that export IT services face export, employment and middle-class income shocks, because their advantage was cheaper implementation labour; some may pivot to product building or operations services.",
+                    "Demand for chips, data centres and electricity rises, because cheap software runs on inference compute."
+                ],
+                "winners_and_losers": [
+                    "Winners: owners of customer relationships, proprietary data, licences, distribution or compute, because these cannot be copied cheaply; also domain experts with simple integration needs who can build their own tools.",
+                    "Losers: seat-priced horizontal software vendors, because customers need fewer seats and can build simple replacements; and labour-based outsourcers, because their value rested on expensive code."
+                ],
+                "counterforces": [
+                    "Verification, security and integration could stay costly, because accountability needs human judgment, messy data and legacy problems are organisational, and fewer juniors today means fewer senior reviewers later.",
+                    "Inference, chip and electricity constraints or provider pricing power could cap savings, because cheap code runs on paid compute.",
+                    "Vendors also cut costs and prices, because they gain the same tools; bundling, lock-in and reluctance to own maintenance keep buying attractive beyond simple tools."
+                ],
+                "alternative_futures": [
+                    "Abundance: costs fall across the lifecycle and demand expands, because code stops being scarce; value moves to data, distribution and services.",
+                    "Stalled lifecycle: coding gets cheap but verification, integration and liability do not, because accountability stays human; savings are partial, reviewers gain and unchecked code piles up.",
+                    "Consolidation: a few model and platform owners capture most savings, because cheap production depends on their compute and marketplaces."
+                ],
+                "timeline": [
+                    "Near term (0-1 year): prototypes and internal tools get cheaper, but procurement, liability and retraining frictions delay wider effects.",
+                    "Medium term (1-3 years): pricing models, team structures and contracts adjust, and maintenance and security problems surface, often lagging cost declines.",
+                    "Long term (3+ years, possibly later): competition settles on data, trust, distribution and regulation, at a pace set by adoption, not cost alone."
+                ],
+                "strategic_opportunities": [
+                    "Build vertical products for underserved small markets, because lower build costs make niche customers profitable.",
+                    "Offer legacy code translation backed by test harnesses for banks, insurers and governments, because rewrites become cheaper; data migration and organisational change remain the binding cost and main failure risk.",
+                    "Offer verification, security, governance and maintenance services, because these become the bottlenecks once coding is cheap."
+                ],
+                "risks": [
+                    "Attack capacity rises, because attackers gain the same cost fall for malware and exploits while hastily produced code ships with more flaws; defence must become continuous and cyber insurance costlier.",
+                    "Organisations accumulate unmaintainable systems, because creation is cheap while ownership and documentation are neglected.",
+                    "Overinvestment occurs when plans assume demand will grow as fast as costs fall, because saturated segments such as basic business tools may shrink."
+                ],
+                "uncertainties": [
+                    "Whether the real fall covers the full lifecycle or only coding, because a coding-only fall means far smaller total savings.",
+                    "How regulators assign liability for defects in generated software, because liability shapes adoption speed.",
+                    "How strongly demand responds to lower prices, because this decides whether total spending grows or shrinks."
+                ],
+                "indicators": [
+                    "Supporting: custom-development quotes and team sizes falling sharply at constant output through 2027, and more small vertical products, because these show cheaper production in practice.",
+                    "Weakening: by end-2027, development quotes down by less than half, maintenance share of IT budgets unchanged, rising inference prices, or breach rates linked to generated code, because these show savings falling well short of the premise."
+                ],
+                "practical_actions": [
+                    "Buyers: pilot AI-assisted delivery on two or three internal tools and measure full lifecycle cost; if it falls by more than half, default to building simple internal tools, otherwise hold, because this tests the core assumption.",
+                    "Vendors and IT-services firms: stress-test pricing for fewer seats and cheaper implementation now, because late repricing costs more.",
+                    "Everyone: strengthen code review, security scanning and software inventory, because sprawl is cheap to prevent."
+                ],
+                "invalidation_conditions": [
+                    "If maintenance, security and integration costs remain largely unchanged by end-2027, the premise is not being met, because savings stay confined to coding.",
+                    "Serious liability rules or restrictions on generated code would slow adoption and stretch the timeline, because buyers avoid unbounded risk.",
+                    "Rising inference prices or concentrated model access would send savings to platform owners rather than buyers, because compute sets the cost floor."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "S1",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "counterforces[2]"
+                    ],
+                    "issue": "Claim that total spending will not collapse depends on a demand response strong enough to outweigh a tenfold price fall. No elasticity evidence or historical analogue is given, and some segments may shrink.",
+                    "severity": "high",
+                    "revision": "Present demand growth as a conditional assumption, give any supporting analogues, and say which segments could see spending fall because demand will not rise tenfold."
+                },
+                {
+                    "refs": [
+                        "current_situation[0]",
+                        "counterforces[0]",
+                        "alternative_futures[1]"
+                    ],
+                    "issue": "The question stipulates a 90% fall, but several sections argue lifecycle costs will not fall 90%. This contradicts the premise the executive answer treats as given.",
+                    "severity": "medium",
+                    "revision": "Decide whether the 90% applies to the full lifecycle or only to coding. Treat the bottleneck-shift case as a different reading of the premise, not a future in which it holds."
+                },
+                {
+                    "refs": [
+                        "current_situation[0]",
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "No data supports the report. Current AI productivity gains, the share of coding in total project cost, and current outsourcing price trends are asserted without any figures or sources.",
+                    "severity": "medium",
+                    "revision": "Add at least rough evidence, or explicitly mark estimates as assumptions: the share of lifecycle cost spent on coding, and measured productivity effects of AI assistants."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "This says small firms and domain experts can now afford tailored systems, but ignores the maintenance, integration and security costs the report itself says stay expensive (counterforces[1], risks[1]).",
+                    "severity": "medium",
+                    "revision": "Make it conditional: small firms gain where integration and upkeep burdens are low. Note that the cost of owning the software may still deter adoption."
+                },
+                {
+                    "refs": [
+                        "timeline[0]",
+                        "timeline[2]"
+                    ],
+                    "issue": "The timeline has large effects arriving in year one and settles competition at 3+ years. This assumes adoption tracks cost declines quickly, despite the procurement, liability and organisational frictions the report itself names.",
+                    "severity": "low",
+                    "revision": "Tie the timeline phases to the adoption frictions and indicators the report names. Say that effects may lag cost declines by years."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[2]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Seat-pricing erosion is put down to users replicating features. A more direct mechanism, fewer human seats as staff shrink, is left out, so the causal reasoning is incomplete.",
+                    "severity": "low",
+                    "revision": "Add headcount reduction and automated agents replacing human users as drivers of seat-model erosion, alongside feature replication."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "S2",
+            "issues": [
+                {
+                    "refs": [
+                        "cross_industry_effects[1]"
+                    ],
+                    "issue": "Outsourcing pressure is treated as a firm-level effect only; the macroeconomic hit to IT-export economies (India, Philippines, Eastern Europe) and their labour markets, currencies and services trade is missing.",
+                    "severity": "high",
+                    "revision": "Add a cross-industry effect: IT-services-exporting countries face export, employment and middle-class income shocks, possibly pushing them toward domestic product building or AI-ops services."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "Missing the compute/energy mechanism: cheap software depends on model inference, so demand shifts to chips, data centres and power; model providers become a central emerging actor and cost chokepoint.",
+                    "severity": "high",
+                    "revision": "Add a driver and cross-industry effect: rising demand for inference compute, semiconductors and electricity; AI model providers as intermediaries whose token pricing sets the real cost floor."
+                },
+                {
+                    "refs": [
+                        "risks[0]"
+                    ],
+                    "issue": "Security risk covers only defects; the same cost fall cheapens offensive tooling, malware and exploit development, raising attacker capacity, not just accidental vulnerabilities.",
+                    "severity": "high",
+                    "revision": "Add that attackers gain the same 90% cost reduction, increasing attack volume and variety, which shifts security from reviewing code toward continuous defence and raises cyber-insurance pricing."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[1]",
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Missing the build-versus-buy flip: customers in-sourcing replacements for SaaS is a distinct mechanism from feature copying, threatening horizontal SaaS and enterprise software vendors broadly.",
+                    "severity": "medium",
+                    "revision": "Add an indirect consequence: enterprises replace purchased SaaS with in-house generated tools, shrinking vendor revenue and shifting vendors toward data, compliance and network-effect products."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Missed opportunity: legacy modernisation (migrating COBOL/mainframe and old ERP systems) becomes affordable, a large latent market for banks, governments and insurers.",
+                    "severity": "medium",
+                    "revision": "Add an opportunity: offer low-cost legacy migration and rewrites, since previously prohibitive modernisation projects become economical, while noting integration and data risks."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "Missing effects on open source: generated code can substitute for libraries or flood ecosystems, straining maintainers, licence compliance and supply-chain security.",
+                    "severity": "medium",
+                    "revision": "Add that open-source ecosystems face both reduced reliance and floods of low-quality contributions, raising supply-chain risk and creating demand for provenance and licence-tracking intermediaries."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Cross-industry effects omit capital markets and software-defined physical products: startups need less venture funding, and manufacturing, automotive and devices can iterate firmware and controls faster.",
+                    "severity": "medium",
+                    "revision": "Add effects on venture capital (smaller rounds, more competitors, lower moats) and on software-heavy physical industries where cheaper code speeds product cycles but certification remains a bottleneck."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[2]"
+                    ],
+                    "issue": "Talent effects stop at the junior pipeline; missing knock-on effects on computing education, bootcamps, credentialing and wage structure across software-adjacent professions.",
+                    "severity": "low",
+                    "revision": "Add that universities, bootcamps and certification bodies must reorient toward specification, verification and domain skills, with wage compression for implementers and premiums for reviewers."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "S3",
+            "issues": [
+                {
+                    "refs": [
+                        "alternative_futures[0]",
+                        "alternative_futures[1]"
+                    ],
+                    "issue": "Abundance and Contraction vary only demand elasticity; no future where the premise partially fails (coding-only fall, verification bottleneck) or regulation/liability shocks reshape adoption, so futures are not structurally distinct enough.",
+                    "severity": "high",
+                    "revision": "Replace one with a 'stalled lifecycle' future (coding cheap, verification/integration not) or a 'liability clampdown' future, each with distinct mechanisms, winners and signposts."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Build-versus-buy flip lacks counterforces: incumbent vendors also cut costs and prices, bundling and lock-in persist, and enterprises avoid owning maintenance, security and compliance of in-house tools.",
+                    "severity": "high",
+                    "revision": "Add a counterforce: vendors pass savings through and total cost of ownership keeps buying attractive; state conditions under which the flip happens only for simple, low-risk tools."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]",
+                        "practical_actions[2]"
+                    ],
+                    "issue": "Actions lack decision triggers and audience: no thresholds saying what pilot result justifies scaling, repricing or exiting, and no distinction between buyers, vendors and IT-services firms.",
+                    "severity": "medium",
+                    "revision": "Tie each action to an actor and a trigger, e.g. 'if pilot lifecycle cost falls over 50%, shift build-vs-buy default for internal tools; if under 20%, hold'."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[1]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Feasibility tension: legacy modernisation is offered as an opportunity while the report says legacy integration and messy data stay hard for organisational reasons.",
+                    "severity": "medium",
+                    "revision": "Reconcile: scope the opportunity to code translation with test harnesses, and state that data migration and organisational change remain the binding cost and main failure risk."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[0]",
+                        "indicators[1]"
+                    ],
+                    "issue": "Invalidation conditions and weakening indicators are qualitative, with no thresholds or dates, so readers cannot tell when the scenario is failing.",
+                    "severity": "medium",
+                    "revision": "Add measurable thresholds, e.g. maintenance share of IT budgets unchanged by end-2027, or custom-development quotes down under 30% in two years, as failure signals."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[1]",
+                        "executive_answer"
+                    ],
+                    "issue": "Inference pricing is named as the cost floor, yet rising compute and energy costs or provider pricing power are not treated as a counterforce that could keep the full 90% fall unreachable.",
+                    "severity": "medium",
+                    "revision": "Add a counterforce: inference, chip and electricity constraints or provider margin capture could cap savings; note this in the executive answer as a premise-feasibility risk."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[2]",
+                        "counterforces"
+                    ],
+                    "issue": "Missing counterforce: a thinning pipeline of experienced engineers raises the cost of review and verification, which could erode the savings that depend on human judgment.",
+                    "severity": "low",
+                    "revision": "Add a counterforce linking reduced junior hiring to future shortages of senior reviewers, raising verification costs over the medium term."
+                }
+            ]
+        }
+    ]
+}

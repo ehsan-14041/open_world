@@ -1,0 +1,308 @@
+{
+    "scenario": "stable_market",
+    "chain": "S",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "stable_market/S/critique1",
+        "stable_market/S/revise1",
+        "stable_market/S/critique2",
+        "stable_market/S/revise2",
+        "stable_market/S/critique3",
+        "stable_market/S/revise3"
+    ],
+    "finals": {
+        "E4": {
+            "method": "E4",
+            "words_before_fix": 981,
+            "length_fix": false,
+            "words": 981,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 84,
+                "current_situation": 62,
+                "primary_drivers": 59,
+                "direct_consequences": 53,
+                "indirect_consequences": 55,
+                "cross_industry_effects": 53,
+                "winners_and_losers": 55,
+                "counterforces": 67,
+                "alternative_futures": 67,
+                "timeline": 62,
+                "strategic_opportunities": 56,
+                "risks": 58,
+                "uncertainties": 54,
+                "indicators": 65,
+                "practical_actions": 64,
+                "invalidation_conditions": 67
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Expect slow, grinding change rather than disruption. The most likely path is tiered drift: the market grows roughly with the economy, margins stay thin, and buyers absorb routine wage rises partly through modest price increases and partly by cutting cleaning frequency. Large facility management providers win more client contracts while small subcontractors still do much of the work, so margin pressure moves down the chain. Firms that win will cut staff turnover, document quality, protect cash and refuse unprofitable rebids rather than chase volume.",
+                "current_situation": [
+                    "Assumption: the market is fragmented, with many small local firms and a few national contractors, because low entry barriers have historically allowed this. Assumption: demand is recurring and contract-based, and routine wage increases are part of the baseline, because buildings need continuous cleaning and wage policy is ongoing. Limit: no market data was supplied, so sizes, growth and concentration are qualitative judgements."
+                ],
+                "primary_drivers": [
+                    "Labour cost and availability dominate, because labour is the largest cost and wage rises flow into every bid. Procurement pressure persists, because buyers rebid at renewal to cut costs. Consolidation probably continues (an assumption without concentration data), because scale lowers overhead and meets multi-site compliance demands, while investor roll-ups may set its pace, because they buy healthy firms too."
+                ],
+                "direct_consequences": [
+                    "Contract prices rise only modestly, because competitive rebidding limits wage pass-through. Many buyers cut frequency or scope instead, because cleaning budgets are often fixed, so contract revenue shrinks and visible quality falls. Turnover stays high, because pay and hours are unattractive, raising training costs and causing uneven service that triggers complaints and churn."
+                ],
+                "indirect_consequences": [
+                    "Tiered delivery spreads, because prime contractors win bundled tenders but lack local labour everywhere and subcontract to small firms; headline consolidation therefore overstates concentration of actual delivery, and margin and labour-compliance pressure moves down the chain. Small firms keep churning, because long client payment terms strain weekly payrolls while minimal startup capital keeps entrants arriving."
+                ],
+                "cross_industry_effects": [
+                    "Integrated facility management providers gain bargaining power, because they absorb cleaning into multi-service contracts. Hospitality and logistics compete for the same entry-level workers, keeping recruitment hard. Invoice-finance providers gain business, because cash-strained contractors need funding between payroll and client payment. Supply distributors see steady volumes but price pressure, because consolidated buyers negotiate harder."
+                ],
+                "winners_and_losers": [
+                    "Winners: firms with disciplined pricing, strong retention and audited labour practices, because they win multi-site tenders and pass fair-pay checks; healthcare and food-sector specialists, because hygiene standards protect margins. Losers: undercapitalised small firms competing only on price, because wage rises erase thin margins and they become low-margin subcontractors; frontline cleaners, because frequency cuts intensify workloads."
+                ],
+                "counterforces": [
+                    "Client loyalty slows consolidation, because switching risks disruption, and acquisitions disappoint when supervisors leave. Hygiene rules in healthcare and food cap frequency cuts, because standards set minimums, weakening the squeeze there. Some large buyers may bring cleaning in-house, because outsourcing savings shrink as complaints mount, weakening prime-contractor gains. Labour enforcement may push out informal low-price firms, because it raises their costs, easing price pressure on compliant firms."
+                ],
+                "alternative_futures": [
+                    "Tiered drift (most likely), because routine rebids reward scale: primes capture client contracts, subcontractors deliver, and buyers take savings through frequency cuts. Margin squeeze (less likely), because it requires wage rises clearly outpacing pricing: small-firm failures cluster and buyers face service gaps. Quality-scored differentiation (least likely, mainly public and regulated buyers), because social-value scoring and complaint costs from frequency cuts already exist: reliable specialists earn price premiums."
+                ],
+                "timeline": [
+                    "Near term (0-12 months): rebids, wage adjustments and specification cuts define profitability, because most contracts renew annually. Medium term (1-2 years): acquisitions and subcontracting deepen, because bundled tenders favour primes. Long term (2-3 years): a somewhat more concentrated client-facing market; it is a low-confidence assumption that wage escalation terms spread, mainly where public procurement rules or failures on key accounts force them."
+                ],
+                "strategic_opportunities": [
+                    "Bundle washroom consumables and specialist add-ons, because they raise contract value and make switching harder. Pursue accredited fair-pay credentials for public and corporate tenders, because many buyers score social value. Specialise in healthcare or food premises, because hygiene minimums limit frequency cuts and competition. Acquire only where contracts transfer and supervisors stay, because departures erase value."
+                ],
+                "risks": [
+                    "Underpricing long contracts without cost protection locks in losses, because labour costs rise every year. Cash-flow failure is a likely exit route, because payroll is weekly while large clients pay slowly; losing a major account compounds it. Labour compliance failures in subcontractor chains create legal and reputational damage, because clients face growing scrutiny of how cleaners are paid."
+                ],
+                "uncertainties": [
+                    "How fast wages rise, because this depends on policy and local labour markets not described here. Whether buyers pay for quality or simply cut frequency, because procurement habits change slowly. How much consolidation is already underway, and whether robotic floor cleaners or occupancy sensors shift contracts toward output-based specifications, because no data was provided."
+                ],
+                "indicators": [
+                    "Tiered drift: a rising share of bundled tenders and subcontracted delivery, because this shows primes capturing contracts without delivering directly. Margin squeeze: contractor insolvencies and late payments rising for two or more consecutive quarters, because costs are then outrunning revenue. Differentiation: more tenders weighting quality and social value above price, and renewals at higher prices for verified service, because buyers are then paying for reliability."
+                ],
+                "practical_actions": [
+                    "Small firms: arrange invoice finance or shorter payment terms now, and accelerate if late payments rise, because cash gaps sink profitable firms. Mid-sized firms: seek wage indexation where buyers accept it, otherwise shorten terms and set walk-away prices, because losing an unprofitable rebid costs less than winning it. Primes: audit subcontractor pay and pilot quality reporting, because compliance failures and frequency-cut complaints threaten renewals."
+                ],
+                "invalidation_conditions": [
+                    "A recession, unusual wage-policy change or large shift in office use would void the stable-market premise, because demand and costs would move for external reasons. Automation measurably cutting labour hours per contract in mainstream offices would change the cost analysis, because labour drives pricing. Small-firm margins rising for two consecutive years, or most tenders won on quality rather than price, would overturn the drift and squeeze conclusions."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "S1",
+            "issues": [
+                {
+                    "refs": [
+                        "indicators[0]"
+                    ],
+                    "issue": "Indicator logic is inconsistent. Widespread wage escalation clauses would let contractors pass costs on and ease the squeeze, yet they are listed as supporting it. A sharp cut in cleaning frequency would deepen the squeeze, yet it is listed as weakening it.",
+                    "severity": "medium",
+                    "revision": "Treat wider adoption of escalation clauses as a sign the squeeze is easing. Move falling cleaning frequency to supporting evidence, or list it as a separate signal that the market is shrinking."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "indirect_consequences[0]",
+                        "uncertainties[2]"
+                    ],
+                    "issue": "The report says consolidation continues steadily as a near-certainty, but the uncertainties admit there is no data on current concentration or deal activity. The pace and direction of consolidation are therefore assumed, not shown.",
+                    "severity": "medium",
+                    "revision": "Call steady consolidation an assumption, give conditional pacing, and tie its confidence to the missing concentration data."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]",
+                        "counterforces[0]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "The advice to buy distressed firms cheaply for their contracts and staff conflicts with the report's own counterforces. Clients are loyal to local owners, and staff often leave after takeovers, so the acquired value may not transfer.",
+                    "severity": "medium",
+                    "revision": "Make the acquisition advice depend on contracts that can be transferred and on retention plans. State the integration risk the counterforces describe."
+                },
+                {
+                    "refs": [
+                        "executive_answer",
+                        "invalidation_conditions[1]"
+                    ],
+                    "issue": "The report dismisses technology as a path to winning without any evidence, and it ignores incremental technology such as scheduling software or robotic floor cleaning. Yet it lists automation as a condition that would invalidate the analysis.",
+                    "severity": "medium",
+                    "revision": "Make the technology claim conditional: say incremental productivity tools may help modestly, and that the evidence on automation's effect over three years is not assessed."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "The report says small firms exit because they cannot absorb compliance costs, but also says low entry barriers keep new small firms appearing. The net effect on fragmentation is left unresolved.",
+                    "severity": "low",
+                    "revision": "Reconcile the two by saying churn among small firms may coexist with only modest net consolidation. Explain which force dominates, and in which segments."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "alternative_futures[0]"
+                    ],
+                    "issue": "Continuing minimum-wage rises are policy-driven, which sits uneasily with the premise of no significant external change. The steady-drift path is called most likely without any probability reasoning.",
+                    "severity": "low",
+                    "revision": "State explicitly that routine wage policy increases are part of the baseline. Give a rough relative likelihood, or the reasons, for steady drift over the squeeze path."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "The claimed client shift toward bundled facility services is unsupported. It likely applies mainly to large multi-site buyers, not to the small local clients the report says sustain small operators.",
+                    "severity": "low",
+                    "revision": "Limit the bundling trend to large and multi-site clients, and mark it as an assumption."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "S2",
+            "issues": [
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Misses subcontracting chains: large FM and national contractors win bundled tenders, then subcontract to small local firms. This explains small-firm survival despite consolidation. It also pushes margin pressure and labour-compliance risk down the chain.",
+                    "severity": "high",
+                    "revision": "Add a tiered subcontracting mechanism: prime contractors capture client relationships while small firms become low-margin subcontractors, so headline consolidation overstates how concentrated the actual service delivery is."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Misses the volume channel. Buyers facing price rises often cut cleaning frequency or scope rather than pay more, so wage inflation turns into lower service volumes and quality, not just thinner margins.",
+                    "severity": "high",
+                    "revision": "Add that buyers absorb wage pass-through by cutting specifications or frequency, which shrinks contract revenue and quality and feeds complaints and churn; link this to the existing frequency-cut indicator."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "timeline[0]"
+                    ],
+                    "issue": "Consolidation is attributed only to margin compression. It omits private-equity buy-and-build roll-ups as an emerging actor that buys healthy firms too and sets acquisition multiples and pace on its own.",
+                    "severity": "medium",
+                    "revision": "Name financial sponsors and roll-up platforms as consolidation drivers, with pace set by capital availability and exit horizons. Add PE platform deals as an indicator."
+                },
+                {
+                    "refs": [
+                        "risks[2]",
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "Misses a second-order effect: labour-compliance scrutiny and client supply-chain due diligence (modern slavery, fair pay, joint liability) favour larger audited suppliers. This creates a non-price consolidation mechanism and a barrier for informal small firms.",
+                    "severity": "medium",
+                    "revision": "Add that buyer compliance and ESG due diligence raise effective entry barriers in corporate and public segments, which speeds consolidation there while informal low-price firms persist in small-client segments."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "risks[1]"
+                    ],
+                    "issue": "The mechanism for small-firm failure is missing: cash flow. Large clients' long payment terms and weekly payrolls create working-capital squeezes that drive exits and distressed sales. Invoice-finance and factoring intermediaries become important.",
+                    "severity": "medium",
+                    "revision": "Add working-capital strain from mismatched payment terms as a failure mechanism. Name factoring and payroll-finance providers as intermediaries, and add late payment and distress as indicators."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "Opportunities skip adjacent revenue: washroom and hygiene consumables, specialist add-ons, daytime cleaning, and social-value or living-wage accreditation that scores in public tenders. These let firms escape pure price comparison.",
+                    "severity": "medium",
+                    "revision": "Add bundling of consumables and specialist add-ons, plus accredited fair-pay or green credentials aimed at public and corporate tenders with social-value scoring, as routes to higher-margin, stickier contracts."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "uncertainties[2]"
+                    ],
+                    "issue": "Omits technology vendors as emerging actors: robotics-as-a-service suppliers and occupancy-sensor or CAFM platforms. They could shift contracts from frequency-based to demand- or outcome-based specifications, which changes pricing power even without dramatic automation.",
+                    "severity": "low",
+                    "revision": "Add equipment and software vendors partnering with contractors or selling direct to FM buyers. Note the gradual shift toward outcome- or occupancy-based specifications as a cross-industry effect to monitor."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[1]"
+                    ],
+                    "issue": "Labour competition is noted, but staffing agencies and gig-labour platforms are missing. They supply cover labour, raise costs through agency margins, and could disintermediate small firms for residential and small-office clients.",
+                    "severity": "low",
+                    "revision": "Add temp-staffing agencies and on-demand cleaning platforms as intermediaries that ease absences at a premium and compete with small firms for small clients."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "S3",
+            "issues": [
+                {
+                    "refs": [
+                        "alternative_futures[0]",
+                        "executive_answer"
+                    ],
+                    "issue": "The executive answer describes squeeze dynamics (wage pressure, frequency cuts, thin margins) as the base case, yet alternative_futures labels Squeeze 'less likely'. Steady drift and Squeeze differ only in degree, not structure.",
+                    "severity": "high",
+                    "revision": "Align the base case with one future. Make the futures structurally distinct, e.g. by who captures margin (buyers, primes or specialists) or by delivery model (tiered subcontracting vs direct), and say what triggers each."
+                },
+                {
+                    "refs": [
+                        "indicators[0]"
+                    ],
+                    "issue": "The indicators only test Squeeze. Several of them (acquisitions, bundled tenders, subcontracting) are also expected under Steady drift, so they do not tell the futures apart. Quiet differentiation has no signposts.",
+                    "severity": "high",
+                    "revision": "Give each future at least one indicator that separates it from the others, e.g. the share of rebids won on price vs quality score, or price premia for verified service. Add thresholds where possible."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]"
+                    ],
+                    "issue": "'Add wage escalation clauses to every contract' conflicts with the report's own claim that competitive rebidding limits pass-through. Buyers may reject the clauses or award the work to rivals who leave them out, so the action may be unworkable.",
+                    "severity": "medium",
+                    "revision": "Make the action conditional: seek indexation where buyers accept it, and otherwise shorten contract terms or set walk-away prices. Say how to handle bids lost to competitors without escalation clauses."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]"
+                    ],
+                    "issue": "Buyer-side counterforces are missing. These include buyers bringing cleaning in-house, sector hygiene minimums that cap frequency cuts, and labour-law enforcement squeezing out informal low-price firms. Each could blunt the squeeze or consolidation conclusions.",
+                    "severity": "medium",
+                    "revision": "Add buyer insourcing, regulatory hygiene floors in healthcare and food, and labour enforcement as counterforces. Say which conclusion each one weakens."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "Quiet differentiation has no stated likelihood, and no mechanism that fits the no-external-change premise for why service failures would suddenly become costly. It reads as hopeful rather than structurally grounded.",
+                    "severity": "medium",
+                    "revision": "Name the within-premise driver, such as ESG or social-value scoring in procurement or the cost of frequency-cut complaints, give a relative likelihood, and say which buyer segments it applies to."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]",
+                        "strategic_opportunities[0]"
+                    ],
+                    "issue": "The actions are generic and not tied to firm size, scenario or indicators. A small subcontractor and a national prime receive the same advice, and nothing says when to change course.",
+                    "severity": "medium",
+                    "revision": "Split the actions by firm type (small firm, mid-size, prime). Link each to an indicator that triggers it, e.g. accelerate invoice finance if late payments rise."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[1]",
+                        "invalidation_conditions[2]"
+                    ],
+                    "issue": "The invalidation conditions are vague ('sharply', 'largely complete', 'broadly'), with no thresholds or observable tests, so it is hard to tell when the analysis has failed.",
+                    "severity": "low",
+                    "revision": "Give observable thresholds, e.g. labour hours per square metre falling by more than X%, the top-N firms' share above Y%, or median small-firm margins rising for two consecutive years."
+                },
+                {
+                    "refs": [
+                        "timeline[2]"
+                    ],
+                    "issue": "The long-term claim that wage escalation terms become more common rests on buyers 'learning' from losses. This conflicts with the persistent price-driven rebidding described elsewhere, and no mechanism is given.",
+                    "severity": "low",
+                    "revision": "State the mechanism (e.g. public procurement rules or repeated contractor failures on key accounts) or label the claim a low-confidence assumption."
+                }
+            ]
+        }
+    ]
+}

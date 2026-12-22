@@ -1,0 +1,645 @@
+{
+    "scenario": "smb_agents",
+    "chain": "G",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "smb_agents/G/draft",
+        "smb_agents/G/E0_lenfix",
+        "smb_agents/G/critique1",
+        "smb_agents/G/revise1",
+        "smb_agents/G/critique2",
+        "smb_agents/G/revise2",
+        "smb_agents/G/critique3",
+        "smb_agents/G/revise3"
+    ],
+    "finals": {
+        "E0": {
+            "method": "E0",
+            "words_before_fix": 862,
+            "length_fix": true,
+            "words": 1012,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 93,
+                "current_situation": 63,
+                "primary_drivers": 65,
+                "direct_consequences": 63,
+                "indirect_consequences": 58,
+                "cross_industry_effects": 69,
+                "winners_and_losers": 58,
+                "counterforces": 64,
+                "alternative_futures": 62,
+                "timeline": 63,
+                "strategic_opportunities": 59,
+                "risks": 57,
+                "uncertainties": 61,
+                "indicators": 55,
+                "practical_actions": 59,
+                "invalidation_conditions": 63
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Affordable admin agents would mostly change how small businesses spend time, not whether they survive. Owners would recover hours from bookkeeping, scheduling and invoicing, get paid faster and see their cash position sooner, because routine work becomes continuous rather than end-of-month. The gains are real but uneven. Firms with clean data and simple operations benefit first. Firms with messy records risk automated errors. Bookkeepers and admin staff would shift toward review and advice. The main constraints are trust, liability for mistakes, and how well agents connect with banks, tax authorities and existing software.",
+                "current_situation": [
+                    "Assumption: many small firms already use cloud accounting, online calendars and payment tools with only partial automation, because these products have been widely sold to this segment. Fully autonomous action, meaning sending invoices, reconciling accounts and booking appointments without human approval, is assumed to be limited and early, because errors are costly and owners still personally sign off on most money movements today."
+                ],
+                "primary_drivers": [
+                    "Falling cost of capable AI makes agents affordable to firms that could never hire admin staff, because pricing shifts toward low monthly subscriptions that fit small budgets.",
+                    "Existing software platforms adding agent features lower adoption effort, because owners need not switch systems or move their records elsewhere.",
+                    "Persistent owner time pressure creates steady demand, because admin work competes directly with selling, delivering and serving customers."
+                ],
+                "direct_consequences": [
+                    "Invoices go out faster and follow-ups become consistent, because agents do not forget reminders, which should shorten payment delays for most firms.",
+                    "Books stay closer to current, because transactions are categorised continuously, giving owners earlier warning of cash shortfalls before they become urgent.",
+                    "Fewer missed or double-booked appointments occur, because scheduling responds instantly to customer requests at any hour, including evenings and weekends."
+                ],
+                "indirect_consequences": [
+                    "Lenders and insurers may offer faster decisions to firms with agent-maintained records, because cleaner, more current data reduces assessment effort.",
+                    "Bookkeeping work shifts from data entry to exception review and advisory services, because routine entries are increasingly automated.",
+                    "Expectations of instant replies rise across small-business customers, because one firm's responsiveness quickly sets the norm for its local competitors."
+                ],
+                "cross_industry_effects": [
+                    "Accounting and payroll software vendors face pressure to bundle agents or lose customers to agent-first entrants, because the value shifts to whoever acts on the data.",
+                    "Payments and banking providers gain influence, because agents need reliable access to transaction feeds and payment initiation.",
+                    "Tax and compliance services may see cleaner filings but also new categories of automated error to correct, because agents can repeat one mistake across many records."
+                ],
+                "winners_and_losers": [
+                    "Winners: owner-operated service firms with simple, repetitive admin, because time savings are large relative to their size; platforms that control the data connections, because agents depend on them.",
+                    "Losers: low-value bookkeeping and virtual assistant services focused on data entry, because that work is easiest to automate; firms that adopt without checking outputs, because errors compound silently over time."
+                ],
+                "counterforces": [
+                    "Liability for errors slows autonomy, because owners remain legally responsible for tax filings and payments made in their name.",
+                    "Data quality limits results, because agents working from incomplete or mislabeled records produce confident but wrong outputs that look plausible.",
+                    "Fraud and security concerns may lead banks and regulators to restrict what agents can do without human confirmation, because payment access is a valuable target."
+                ],
+                "alternative_futures": [
+                    "Assisted autonomy: agents prepare everything and owners approve with one click; gains are steady and risks contained, because a human still checks each step.",
+                    "Platform lock-in: a few software ecosystems control agents, data and payments, raising switching costs and prices over time.",
+                    "Trust setback: visible errors or fraud incidents trigger restrictions, keeping agents in suggestion-only mode for years, because confidence recovers slowly."
+                ],
+                "timeline": [
+                    "Near term (1-2 years): agent features spread inside existing tools, mostly with human approval steps, because owners are still building trust.",
+                    "Medium term (3-5 years): routine reconciliation, reminders and scheduling run largely unattended for firms with clean data.",
+                    "Long term (5+ years): admin becomes a background utility; competition shifts to advice, data access and integration quality, because routine work stops being a differentiator."
+                ],
+                "strategic_opportunities": [
+                    "Bookkeepers can repackage as review-and-advice services supervising agents for many clients, because oversight scales better than data entry.",
+                    "Software firms can build verification layers that flag agent errors before money moves, because owners need assurance before granting more autonomy.",
+                    "Industry associations can offer setup templates for specific trades, because tailored categories and rules improve agent accuracy for their members."
+                ],
+                "risks": [
+                    "Silent errors in categorisation or tax treatment accumulate unnoticed, because owners stop reviewing work that usually looks right.",
+                    "Agents sending wrong invoices or payments damage customer relationships, because mistakes reach outsiders directly and are harder to quietly fix.",
+                    "Credential theft or manipulated instructions could let attackers redirect payments, because agents hold standing access to money and accounts."
+                ],
+                "uncertainties": [
+                    "How liability will be shared between owners, software providers and accountants when an agent makes a costly mistake, because rules and contracts are still unsettled.",
+                    "Whether tax authorities and banks will open reliable interfaces for agents or restrict them.",
+                    "How much real time owners save after accounting for setup, supervision and correcting errors, because these hidden costs vary widely by firm."
+                ],
+                "indicators": [
+                    "Supporting: accounting platforms reporting widespread use of unattended agent actions; lenders using agent-maintained books in credit decisions; bookkeepers advertising supervision packages to small-business clients.",
+                    "Weakening: publicised agent-caused payment or tax errors; banks adding confirmation requirements for automated transfers; owners reverting to manual processes after trials, because each would signal that trust is not yet earned."
+                ],
+                "practical_actions": [
+                    "Clean and standardise records before adopting agents, because data quality determines accuracy from the first day.",
+                    "Start with low-risk tasks such as reminders and scheduling, keeping human approval for payments and filings, because those mistakes are costliest.",
+                    "Schedule a monthly review of agent outputs against bank statements, and check insurance and contract terms for how automated errors are covered."
+                ],
+                "invalidation_conditions": [
+                    "If agent costs stay high relative to small-business budgets, broad adoption and most consequences above would not materialise.",
+                    "If error rates in real use prove high enough that supervision consumes the time saved, the efficiency case fails and adoption would stall.",
+                    "If regulators prohibit autonomous financial actions, the analysis shifts to an assisted-only future, because agents could then only suggest rather than act."
+                ]
+            }
+        },
+        "E1": {
+            "method": "E1",
+            "words_before_fix": 950,
+            "length_fix": false,
+            "words": 950,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 96,
+                "current_situation": 56,
+                "primary_drivers": 52,
+                "direct_consequences": 63,
+                "indirect_consequences": 66,
+                "cross_industry_effects": 56,
+                "winners_and_losers": 60,
+                "counterforces": 59,
+                "alternative_futures": 57,
+                "timeline": 62,
+                "strategic_opportunities": 47,
+                "risks": 55,
+                "uncertainties": 55,
+                "indicators": 53,
+                "practical_actions": 62,
+                "invalidation_conditions": 51
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Affordable admin agents would mostly change how small businesses use time and staff, not whether most survive. Owners would recover hours, keep books current and chase invoices consistently, because routine work becomes continuous. Gains are uneven: firms with clean data benefit first, messy records produce automated errors, and in-house admin jobs shrink because few review roles replace them. Where all rivals adopt, savings may pass to customers through lower prices, shifting relative position toward adopters. Lasting affordability depends on vendor competition, and the main constraints are liability, fraud exposure and access to banks and tax authorities.",
+                "current_situation": [
+                    "Assumption: many small firms already use cloud accounting, online calendars and payment tools with partial automation, because these products have been widely sold to this segment. Assumption: fully autonomous action, such as sending invoices or paying bills without approval, is limited and early, because errors are costly and owners still sign off on most money movements."
+                ],
+                "primary_drivers": [
+                    "Falling AI costs bring agents within reach of firms that never hired admin staff, because pricing fits low monthly subscriptions.",
+                    "Existing software platforms adding agent features cut adoption effort, because owners keep their current systems and records.",
+                    "Owner time pressure sustains demand, because admin competes directly with selling, delivering and serving customers."
+                ],
+                "direct_consequences": [
+                    "Invoices and reminders go out consistently, because agents do not forget; this shortens payment delays only where delays stem from the firm's own follow-up gaps, not from customers' cash constraints, large buyers' terms or customers' own agents disputing invoices.",
+                    "Books stay current and booking runs around the clock, because transactions are categorised continuously and requests answered instantly, giving earlier warning of cash shortfalls."
+                ],
+                "indirect_consequences": [
+                    "Many firms cut or skip admin hires, because payroll savings are the main incentive and supervising agents needs far fewer people; only a minority of displaced staff move into review roles.",
+                    "Tax authorities may push e-invoicing or real-time reporting, because machine-readable books ease enforcement; firms relying on opaque cash income may resist adoption.",
+                    "Lenders may decide faster for firms with current records, because assessment effort falls."
+                ],
+                "cross_industry_effects": [
+                    "Accounting and payroll vendors must bundle agents or lose customers to agent-first entrants, because value shifts to whoever acts on the data.",
+                    "Banks and payment providers gain influence, because agents need transaction feeds and payment initiation.",
+                    "Tax and compliance services see cleaner filings but repeated automated errors, because agents can replicate one mistake across many records."
+                ],
+                "winners_and_losers": [
+                    "Winners: owner-operated service firms with simple admin, because savings are large relative to size; platforms controlling data connections, because agents depend on them; customers, where competition passes savings into prices.",
+                    "Losers: in-house admin staff and data-entry bookkeeping services, because that work is easiest to automate; non-adopters and firms that skip checking outputs, because rivals undercut them or errors compound silently."
+                ],
+                "counterforces": [
+                    "Owner liability slows autonomy, because legal responsibility for tax filings and payments stays with the owner.",
+                    "Vendor pricing power may erode net savings, because once firms depend on an agent and its data, switching becomes costly; affordability lasts only with competition and data portability.",
+                    "Banks and regulators may require human confirmation for payments, because agent payment access attracts fraud."
+                ],
+                "alternative_futures": [
+                    "Assisted autonomy: agents prepare, owners approve in one click; steady gains and contained risk, because a human checks each money movement.",
+                    "Platform lock-in: a few ecosystems control agents, data and payments, because integration favours incumbents; prices rise and savings shrink.",
+                    "Trust setback: visible fraud or errors trigger restrictions, keeping agents suggestion-only for years, because confidence recovers slowly."
+                ],
+                "timeline": [
+                    "Near term (1-2 years): agent features spread inside existing tools with approval steps, because trust is still forming.",
+                    "Medium term (3-5 years): scheduling and reminders run largely unattended; unattended payments and filings depend on insurance, vendor guarantees or clear liability rules, because owners otherwise carry the risk.",
+                    "Long term (5+ years): admin becomes a background utility, because routine work stops differentiating firms."
+                ],
+                "strategic_opportunities": [
+                    "Bookkeepers can sell supervision-and-advice packages across many clients, because oversight scales better than data entry.",
+                    "Software and insurance firms can offer verification layers and error cover, because owners need assurance before granting payment autonomy.",
+                    "Trade associations can supply setup templates, because tailored rules improve accuracy for members."
+                ],
+                "risks": [
+                    "Silent categorisation or tax errors accumulate, because owners stop reviewing work that usually looks right.",
+                    "Fake supplier invoices or instructions hidden in emails and documents could trick agents into paying attackers, because agents act on content they read, making invoice fraud scalable.",
+                    "Wrong invoices reach customers directly, because outside-facing mistakes are hard to fix quietly."
+                ],
+                "uncertainties": [
+                    "How liability is shared among owners, vendors and accountants for agent mistakes, because rules and contracts are unsettled.",
+                    "Whether banks and tax authorities open reliable agent interfaces or restrict them, because each weighs efficiency against fraud and enforcement.",
+                    "Net time saved after setup, supervision and error correction, because data quality and hidden costs vary widely."
+                ],
+                "indicators": [
+                    "Supporting: platforms reporting widespread unattended agent actions; lenders using agent-maintained books; insurers covering agent errors; expanding e-invoicing mandates, because each shows trust and integration growing.",
+                    "Weakening: publicised agent payment fraud or tax errors; banks adding confirmation requirements; sharp agent price rises; owners reverting to manual processes, because each signals trust or affordability failing."
+                ],
+                "practical_actions": [
+                    "Clean and standardise records first, because data quality sets accuracy from day one.",
+                    "Start with reminders and scheduling; keep human approval for payments, filings, new payees and changed bank details, because those errors are costliest and most targeted by fraud.",
+                    "Review agent outputs monthly against bank statements and prefer vendors allowing data export, because checking catches drift and portability limits price rises."
+                ],
+                "invalidation_conditions": [
+                    "If agent prices stay high or rise sharply after lock-in, broad adoption would not materialise, because affordability underpins every consequence.",
+                    "If supervision consumes the time saved, adoption stalls, because the efficiency case fails.",
+                    "If regulators prohibit autonomous financial actions, the analysis shifts to an assisted-only future, because agents could only suggest."
+                ]
+            }
+        },
+        "E2": {
+            "method": "E2",
+            "words_before_fix": 976,
+            "length_fix": false,
+            "words": 976,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 93,
+                "current_situation": 56,
+                "primary_drivers": 52,
+                "direct_consequences": 63,
+                "indirect_consequences": 68,
+                "cross_industry_effects": 56,
+                "winners_and_losers": 66,
+                "counterforces": 59,
+                "alternative_futures": 57,
+                "timeline": 62,
+                "strategic_opportunities": 55,
+                "risks": 65,
+                "uncertainties": 55,
+                "indicators": 53,
+                "practical_actions": 65,
+                "invalidation_conditions": 51
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Affordable admin agents would mostly change how small businesses use time, not whether most survive. Owners would recover hours, keep books current and chase invoices consistently, because routine work becomes continuous. Staffless micro-firms gain owner time with little job loss; displacement concentrates in firms that employ admin staff. Early adopters gain temporarily, but as adoption spreads savings are competed into prices, so customers are the durable winners. Messy records produce automated errors. Lasting affordability depends on vendor competition; the main constraints are liability, fraud, shared-vendor failures and access to banks and tax authorities.",
+                "current_situation": [
+                    "Assumption: many small firms already use cloud accounting, online calendars and payment tools with partial automation, because these products have been widely sold to this segment. Assumption: fully autonomous action, such as sending invoices or paying bills without approval, is limited and early, because errors are costly and owners still sign off on most money movements."
+                ],
+                "primary_drivers": [
+                    "Falling AI costs bring agents within reach of firms that never hired admin staff, because pricing fits low monthly subscriptions.",
+                    "Existing software platforms adding agent features cut adoption effort, because owners keep their current systems and records.",
+                    "Owner time pressure sustains demand, because admin competes directly with selling, delivering and serving customers."
+                ],
+                "direct_consequences": [
+                    "Invoices and reminders go out consistently, because agents do not forget; this shortens payment delays only where delays stem from the firm's own follow-up gaps, not from customers' cash constraints, large buyers' terms or customers' own agents disputing invoices.",
+                    "Books stay current and booking runs around the clock, because transactions are categorised continuously and requests answered instantly, giving earlier warning of cash shortfalls."
+                ],
+                "indirect_consequences": [
+                    "Firms employing admin staff cut or skip hires, because payroll savings drive adoption; staffless micro-firms mainly recover owner time, so job losses concentrate in fewer firms.",
+                    "Cheaper admin eases starting and formalising businesses, because compliance gets simpler, increasing competition that erodes incumbents' savings.",
+                    "Machine-readable books may raise tax bills and deter cash-heavy firms, because hidden income becomes visible; lenders decide faster only with verified bank or tax feeds."
+                ],
+                "cross_industry_effects": [
+                    "Accounting and payroll vendors must bundle agents or lose customers to agent-first entrants, because value shifts to whoever acts on the data.",
+                    "Banks and payment providers gain influence, because agents need transaction feeds and payment initiation.",
+                    "Tax and compliance services see cleaner filings but repeated automated errors, because agents can replicate one mistake across many records."
+                ],
+                "winners_and_losers": [
+                    "Winners: owner-operated service firms with simple admin, because savings are large relative to size; platforms controlling data connections, because agents depend on them; early adopters only temporarily, because savings are competed into prices as adoption spreads, leaving customers the durable winners.",
+                    "Losers: admin staff in firms that employ them and data-entry bookkeepers, because that work automates easily; firms that skip checking outputs, because errors compound silently."
+                ],
+                "counterforces": [
+                    "Owner liability slows autonomy, because legal responsibility for tax filings and payments stays with the owner.",
+                    "Vendor pricing power may erode net savings, because once firms depend on an agent and its data, switching becomes costly; affordability lasts only with competition and data portability.",
+                    "Banks and regulators may require human confirmation for payments, because agent payment access attracts fraud."
+                ],
+                "alternative_futures": [
+                    "Assisted autonomy: agents prepare, owners approve in one click; steady gains and contained risk, because a human checks each money movement.",
+                    "Platform lock-in: a few ecosystems control agents, data and payments, because integration favours incumbents; prices rise and savings shrink.",
+                    "Trust setback: visible fraud or errors trigger restrictions, keeping agents suggestion-only for years, because confidence recovers slowly."
+                ],
+                "timeline": [
+                    "Near term (1-2 years): agent features spread inside existing tools with approval steps, because trust is still forming.",
+                    "Medium term (3-5 years): scheduling and reminders run largely unattended; unattended payments and filings depend on insurance, vendor guarantees or clear liability rules, because owners otherwise carry the risk.",
+                    "Long term (5+ years): admin becomes a background utility, because routine work stops differentiating firms."
+                ],
+                "strategic_opportunities": [
+                    "Bookkeepers with advisory or niche skills can sell supervision across many clients, because oversight scales, though vendor-bundled review will shrink volume for many.",
+                    "Software and insurance firms can offer verification layers and error cover, because owners need assurance before granting payment autonomy.",
+                    "Trade associations can supply setup templates, because tailored rules improve accuracy for members."
+                ],
+                "risks": [
+                    "Silent categorisation or tax errors accumulate, because owners stop reviewing work that usually looks right.",
+                    "Fake invoices or instructions hidden in documents could trick agents into paying attackers, because agents act on content they read, making fraud scalable.",
+                    "One vendor outage, breach or faulty update could hit thousands of firms at once, because many share the same agent; unlike independent human slips, errors become systemic."
+                ],
+                "uncertainties": [
+                    "How liability is shared among owners, vendors and accountants for agent mistakes, because rules and contracts are unsettled.",
+                    "Whether banks and tax authorities open reliable agent interfaces or restrict them, because each weighs efficiency against fraud and enforcement.",
+                    "Net time saved after setup, supervision and error correction, because data quality and hidden costs vary widely."
+                ],
+                "indicators": [
+                    "Supporting: platforms reporting widespread unattended agent actions; lenders using agent-maintained books; insurers covering agent errors; expanding e-invoicing mandates, because each shows trust and integration growing.",
+                    "Weakening: publicised agent payment fraud or tax errors; banks adding confirmation requirements; sharp agent price rises; owners reverting to manual processes, because each signals trust or affordability failing."
+                ],
+                "practical_actions": [
+                    "Clean and standardise records first, because data quality sets accuracy from day one.",
+                    "Start with reminders and scheduling; keep human approval for payments, filings, new payees and changed bank details, because those errors are costliest and most targeted by fraud.",
+                    "Review outputs monthly against bank statements, keep exportable backups and prefer portable vendors, because checking catches drift and portability limits price rises and outage damage."
+                ],
+                "invalidation_conditions": [
+                    "If agent prices stay high or rise sharply after lock-in, broad adoption would not materialise, because affordability underpins every consequence.",
+                    "If supervision consumes the time saved, adoption stalls, because the efficiency case fails.",
+                    "If regulators prohibit autonomous financial actions, the analysis shifts to an assisted-only future, because agents could only suggest."
+                ]
+            }
+        },
+        "E3": {
+            "method": "E3",
+            "words_before_fix": 967,
+            "length_fix": false,
+            "words": 967,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 98,
+                "current_situation": 56,
+                "primary_drivers": 62,
+                "direct_consequences": 53,
+                "indirect_consequences": 57,
+                "cross_industry_effects": 61,
+                "winners_and_losers": 64,
+                "counterforces": 51,
+                "alternative_futures": 57,
+                "timeline": 74,
+                "strategic_opportunities": 53,
+                "risks": 67,
+                "uncertainties": 53,
+                "indicators": 54,
+                "practical_actions": 59,
+                "invalidation_conditions": 48
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "Affordable admin agents would mostly change how small businesses use time, not whether most survive. Owners would recover hours, keep books current and chase invoices consistently, because routine work becomes continuous. Job effects depend on the firm: staffless micro-firms gain owner time, while firms with admin staff may cut hires or redeploy people. Who keeps the savings depends on markets: customers gain where competition and data portability hold; vendors capture them where lock-in or embedded finance dominates. Digitally weaker owners may lag. The main constraints are liability, fraud, privacy, shared-vendor failures and access to banks and tax authorities.",
+                "current_situation": [
+                    "Assumption: many small firms already use cloud accounting, online calendars and payment tools with partial automation, because these products have been widely sold to this segment.",
+                    "Assumption: fully autonomous action, such as sending invoices or paying bills without approval, is limited and early, because errors are costly and owners still sign off on most money movements."
+                ],
+                "primary_drivers": [
+                    "Falling AI costs put agents within reach of firms without admin staff, because subscriptions are cheap, though current prices may be introductory.",
+                    "Platforms adding agent features cut adoption effort, because owners keep existing systems and records.",
+                    "Owner time pressure sustains demand, because admin competes with selling and serving; digital readiness shapes who benefits, because paper records and low digital skills slow setup."
+                ],
+                "direct_consequences": [
+                    "Invoices and reminders go out consistently, because agents do not forget; this shortens payment delays only where delays stem from the firm's own follow-up gaps, not customers' cash constraints or large buyers' terms.",
+                    "Books stay current and booking runs around the clock, because transactions are categorised continuously, giving earlier warning of cash shortfalls."
+                ],
+                "indirect_consequences": [
+                    "Firms with admin staff may cut hires or redeploy people to customer or growth work, because the choice depends on whether they face demand limits or labour shortages; admin is often part of mixed or family roles.",
+                    "Cash-heavy firms may avoid agents, because machine-readable books expose income, so formalisation gains stay modest unless e-invoicing mandates compel adoption."
+                ],
+                "cross_industry_effects": [
+                    "Accounting and payroll vendors must bundle agents or lose customers to agent-first entrants, because value shifts to whoever acts on the data.",
+                    "Banks and payment providers gain influence, because agents need transaction feeds and payment initiation, and can steer firms toward in-house lending and insurance.",
+                    "Tax services see cleaner filings but repeated automated errors, because one mistake replicates across many records."
+                ],
+                "winners_and_losers": [
+                    "Winners: owner-operated service firms with simple admin, because savings are large relative to size; customers where markets stay competitive and data portable, because savings are competed into prices; vendors where lock-in holds, because they can raise prices.",
+                    "Losers: admin staff and data-entry bookkeepers, because that work automates easily; late adopters such as low-digital or paper-based owners, because gaps widen unless accountants or associations help."
+                ],
+                "counterforces": [
+                    "Owner liability slows autonomy, because legal responsibility for filings and payments stays with the owner.",
+                    "Privacy and data-protection rules slow adoption and limit some cross-border vendors, because agents pass customer and employee data to third parties.",
+                    "Banks and regulators may require human confirmation for payments, because agent payment access attracts fraud."
+                ],
+                "alternative_futures": [
+                    "Assisted autonomy: agents prepare, owners approve in one click; steady gains and contained risk, because a human checks each money movement.",
+                    "Platform lock-in: a few ecosystems control agents, data and payments, because integration favours incumbents; prices rise and savings shrink.",
+                    "Trust setback: visible fraud or errors trigger restrictions, keeping agents suggestion-only for years, because confidence recovers slowly."
+                ],
+                "timeline": [
+                    "Near term (1-2 years): agent features spread inside existing tools with approval steps, because trust is still forming.",
+                    "Medium term (3-5 years): scheduling and reminders run largely unattended; payments and filings follow only with insurance or clear liability rules, because owners otherwise carry the risk.",
+                    "Long term (5+ years): admin becomes a background utility only if liability is settled, bank and tax interfaces open and no major fraud occurs, because otherwise it stays assisted."
+                ],
+                "strategic_opportunities": [
+                    "Bookkeepers with advisory or niche skills can sell supervision and onboarding across many clients, because oversight scales and lagging owners need setup help.",
+                    "Software and insurance firms can offer verification layers and error cover, because owners need assurance before granting payment autonomy.",
+                    "Trade associations can supply setup templates, because tailored rules improve accuracy."
+                ],
+                "risks": [
+                    "Silent categorisation or tax errors accumulate, because owners stop reviewing work that usually looks right.",
+                    "Fake invoices or hidden instructions could trick agents into paying attackers, because agents act on content they read.",
+                    "Conflicted agents may steer owners to vendor lending, payments or referrals, because embedded finance and data monetisation reward vendors; a shared-vendor outage or breach could hit thousands of firms at once, exposing customer data."
+                ],
+                "uncertainties": [
+                    "How liability is shared among owners, vendors and accountants, because rules and contracts are unsettled.",
+                    "Whether banks and tax authorities open agent interfaces, and whether rules require agents to disclose vendor incentives, because each weighs efficiency against fraud and consumer protection.",
+                    "Net time saved after setup and supervision, because data quality varies widely."
+                ],
+                "indicators": [
+                    "Supporting: platforms reporting widespread unattended actions; insurers covering agent errors; easy data export between vendors; stable or falling prices, because these show trust, competition and integration growing.",
+                    "Weakening: publicised agent fraud; price rises after the market-share phase; agents recommending vendors' own finance products; banks adding confirmation steps, because each signals capture or lost trust."
+                ],
+                "practical_actions": [
+                    "Clean and standardise records first, because data quality sets accuracy.",
+                    "Start with reminders and scheduling; keep approval for payments, filings, new payees and changed bank details, because those errors are costliest and most targeted by fraud.",
+                    "Review outputs monthly, keep exportable backups, prefer portable vendors and check data-protection terms, because this catches drift and limits lock-in and breach damage."
+                ],
+                "invalidation_conditions": [
+                    "If agent prices rise sharply after lock-in, broad adoption would not materialise, because affordability underpins every consequence.",
+                    "If supervision consumes the time saved, adoption stalls, because the efficiency case fails.",
+                    "If regulators prohibit autonomous financial actions, the analysis shifts to an assisted-only future, because agents could only suggest."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[1]",
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Admin employees are treated as shifting to review and advice, but small firms' main incentive is cutting payroll. Review work needs far fewer people, so job losses for in-house admin staff are understated.",
+                    "severity": "high",
+                    "revision": "Name in-house admin staff as likely losers. State that many small firms will cut or skip admin hires and that only a minority of displaced staff move into review roles."
+                },
+                {
+                    "refs": [
+                        "primary_drivers[0]",
+                        "alternative_futures[1]"
+                    ],
+                    "issue": "The report assumes low prices last, yet its own lock-in future shows platforms can raise prices. Vendors have an incentive to capture most of the time savings once firms depend on their agents.",
+                    "severity": "high",
+                    "revision": "Add a counterforce: vendor pricing power and bundling could erode net savings over time. Tie affordability to competition and data portability, not just falling AI costs."
+                },
+                {
+                    "refs": [
+                        "executive_answer"
+                    ],
+                    "issue": "Saying survival is unaffected ignores competition. If every firm gets the same efficiency, gains may pass to customers through lower prices, and laggards or firms whose edge was personal service could be squeezed.",
+                    "severity": "medium",
+                    "revision": "Say that gains may be competed away to customers, and that relative position shifts toward adopters. Survival effects are likely small on average but uneven across firms."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Late payment comes mostly from customers' cash constraints and bargaining power, not from forgotten reminders. Customers' own agents may also delay or dispute invoices, so shorter payment delays are overstated.",
+                    "severity": "medium",
+                    "revision": "Limit the claim to firms whose late payments come from their own follow-up gaps. Note that large customers' payment terms and agent-versus-agent negotiation could cancel the gains."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[2]",
+                        "uncertainties[1]"
+                    ],
+                    "issue": "Tax authorities are a missing stakeholder with their own incentives. Continuous, machine-readable books make real-time reporting and enforcement easier, which could shrink informal cash income and make some owners reluctant to adopt.",
+                    "severity": "medium",
+                    "revision": "Add tax authorities as an active stakeholder. Cover mandated e-invoicing or real-time reporting, and resistance to adoption from firms that benefit from opaque records."
+                },
+                {
+                    "refs": [
+                        "risks[2]",
+                        "counterforces[2]"
+                    ],
+                    "issue": "The report misses attacks through content agents read, such as fake supplier invoices and injected instructions in emails or documents, not only stolen credentials. Agents that pay inbound bills create a new kind of fraud that scales.",
+                    "severity": "medium",
+                    "revision": "Add the risk of manipulated inbound documents and agent-targeted invoice fraud. Recommend keeping human approval for new payees and changed bank details."
+                },
+                {
+                    "refs": [
+                        "timeline[1]",
+                        "counterforces[0]"
+                    ],
+                    "issue": "A 3-5 year move to largely unattended operation sits uneasily with owners' unchanged legal liability and with possible bank or regulator restrictions. No mechanism is given for resolving liability within that window.",
+                    "severity": "low",
+                    "revision": "Make the medium-term timeline depend on liability allocation, insurance products or vendor guarantees, and say that unattended operation may stay limited to non-financial tasks such as scheduling."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[2]"
+                    ],
+                    "issue": "The claim that one firm's responsiveness quickly sets local norms has no support. Customer expectations already come from large platforms, and many trades compete on quality or price rather than reply speed.",
+                    "severity": "low",
+                    "revision": "Reword this as a possibility in customer-facing booking sectors, and note that expectations come mainly from large consumer platforms rather than local rivals."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "Contradiction: if all rivals adopt, savings pass to customers and no firm gains relative position. Relative gains accrue to early adopters only while adoption is partial.",
+                    "severity": "medium",
+                    "revision": "State that early adopters gain temporarily; once adoption is universal, savings compete away into prices and the advantage disappears, leaving customers as the durable winners."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "Tension: drivers say adopters largely never hired admin staff, yet consequences stress cutting admin hires. Most micro-firms have no admin employees, so job displacement is likely overstated for the segment.",
+                    "severity": "medium",
+                    "revision": "Separate micro-firms (owner time recovered, little job loss) from larger small firms with admin staff (where displacement concentrates); size the labour effect accordingly."
+                },
+                {
+                    "refs": [
+                        "risks[0]",
+                        "risks[1]",
+                        "cross_industry_effects[2]"
+                    ],
+                    "issue": "Missing correlated-failure risk: one vendor bug, outage, breach or model update could hit thousands of firms at once, unlike independent human errors. Data privacy and vendor concentration risk are absent.",
+                    "severity": "medium",
+                    "revision": "Add a risk: shared-vendor failures (outages, breaches, faulty updates) create simultaneous, systemic errors across many firms; mitigate with backups, export and vendor diversity."
+                },
+                {
+                    "refs": [
+                        "executive_answer",
+                        "strategic_opportunities"
+                    ],
+                    "issue": "Missed opportunity and counterforce: lower admin burden reduces barriers to starting and formalising businesses, increasing entry and competition, which could squeeze margins of incumbents.",
+                    "severity": "medium",
+                    "revision": "Add that cheaper admin may raise business formation and formalisation, intensifying competition; incumbents' savings may be competed away faster than expected."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Ignored incentive: machine-readable books may raise effective tax take, reducing net benefit for some firms; conversely agents could be tuned for aggressive tax positions, prompting authority scrutiny.",
+                    "severity": "medium",
+                    "revision": "Note that improved compliance can raise tax bills, reducing adoption among cash-heavy firms, and that agents optimising tax positions may trigger stricter audits or rules."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[0]",
+                        "counterforces"
+                    ],
+                    "issue": "Missing counterforce: large customers and suppliers deploy their own agents to delay, dispute or negotiate payments, so an agent arms race may neutralise small firms' collection gains.",
+                    "severity": "low",
+                    "revision": "Add a counterforce: buyers' agents contest invoices and optimise payment timing, so collection gains depend on relative bargaining power, not only on consistency."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[2]"
+                    ],
+                    "issue": "Optimistic: lenders may distrust agent-maintained books as easily manipulated or error-prone, demanding verified bank feeds instead, so faster credit is not assured.",
+                    "severity": "low",
+                    "revision": "Condition faster lending on verified data sources (direct bank or tax feeds) and lender trust in agent outputs; note possible extra verification demands."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Optimistic for bookkeepers: vendors may bundle supervision and advice themselves, and fewer clients need paid oversight, so the supervision market may be small and contested.",
+                    "severity": "low",
+                    "revision": "Note that bookkeepers face competition from vendor-bundled review services; the opportunity favours those with advisory skills or niche expertise, while many lose volume."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "general",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "winners_and_losers[0]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Claims customers are the durable winners because savings are competed into prices, yet also says vendor lock-in may capture savings. The report never says which effect dominates or under what market conditions.",
+                    "severity": "high",
+                    "revision": "Make the beneficiary depend on conditions: customers gain where SMB markets are competitive and vendors are portable; vendors keep the savings where lock-in holds. Name indicators that show which case applies."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[1]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Ignores vendor and platform incentives to make money from agent behaviour: steering firms to in-house lending, payments, insurance or referrals, and using SMB data. Agents may then optimise for the vendor rather than the owner.",
+                    "severity": "high",
+                    "revision": "Add a counterforce or risk about conflicted agents: embedded finance and data monetisation can bias recommendations. Add transparency or disclosure rules as an uncertainty and as an indicator."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "Assumes saved admin time turns into cut or skipped hires. Staff might instead move to customer-facing or growth work, and admin tasks are often part of mixed roles held by family or part-time workers.",
+                    "severity": "medium",
+                    "revision": "Give redeployment and mixed roles as alternatives to job loss. Say that displacement depends on whether firms face demand limits or labour shortages."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[0]",
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "Leaves out uneven adoption. Older, rural, low-digital-skill or non-English-speaking owners, and firms with paper records, may lag behind, so the gaps between firms widen even though access is affordable.",
+                    "severity": "medium",
+                    "revision": "Add lagging adopters as possible losers, and add digital readiness as a driver or constraint. Note that associations or accountants could close the gap."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "risks[1]"
+                    ],
+                    "issue": "Misses data-protection and confidentiality obligations. Agents handle customer and employee personal data and send it to third-party vendors, and privacy rules or breach liability could slow adoption or limit cross-border vendors.",
+                    "severity": "medium",
+                    "revision": "Add privacy and data-protection compliance as a counterforce. Add customer data exposure from agent breaches as a risk."
+                },
+                {
+                    "refs": [
+                        "timeline[2]"
+                    ],
+                    "issue": "The long-term statement that admin becomes a background utility is made without conditions. It sits uneasily with the trust-setback and assisted-only futures, which could stop autonomy for years.",
+                    "severity": "medium",
+                    "revision": "Make the long-term outcome conditional on liability rules, open bank and tax interfaces, and no major fraud events. Otherwise admin may remain only assisted."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[0]",
+                        "primary_drivers[0]"
+                    ],
+                    "issue": "Treats falling AI costs as a given. Current low prices may be subsidised to win market share, and they could rise once firms are locked in or compute costs change, which is separate from lock-in pricing.",
+                    "severity": "low",
+                    "revision": "Note that today's prices may be subsidised introductory prices, and add vendor price increases after the market-share phase as an indicator to watch."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[2]"
+                    ],
+                    "issue": "The claim that tax bills rise and cash-heavy firms are deterred assumes adoption exposes hidden income. Cash-heavy firms may simply not adopt, which limits both the tax effect and how far adoption spreads.",
+                    "severity": "low",
+                    "revision": "Frame this as self-selection: cash-heavy firms may avoid agents, so formalisation gains stay modest unless e-invoicing mandates make adoption compulsory."
+                }
+            ]
+        }
+    ]
+}

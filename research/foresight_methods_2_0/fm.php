@@ -248,9 +248,10 @@ function fmRun(string $key, string $chain): array {
     }
     $g = "$key/$chain";
     if ($chain === 'S') {
-        $draft = json_decode((string)@file_get_contents(FM_DIR . "/results/$key/G.json"), true)['finals']['E0']['report'] ?? null;
-        if (!$draft) throw new InvalidArgumentException("run G first: S starts from the E0 draft of $key");
-        $cur = $draft;
+        // Replay the G chain's E0 (draft + its length fix) from the stored calls; these calls belong to G, not S.
+        $shared = [];
+        $cur = fmStep("$key/G", 'draft', fmPromptDraft($q, null), 'fmExtractReport', $shared);
+        [$cur] = fmFinal("$key/G", 'E0', $q, $cur, $shared);
     } else {
         $cur = fmStep($g, 'draft', fmPromptDraft($q, $ev), 'fmExtractReport', $calls);
         [$cur, $info] = fmFinal($g, $chain === 'EV' ? 'E0ev' : 'E0', $q, $cur, $calls);

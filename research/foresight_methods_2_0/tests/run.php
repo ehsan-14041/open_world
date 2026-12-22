@@ -58,12 +58,12 @@ try { fmRun('fx', 'G'); ok(false, 'double failure should throw'); } catch (Runti
 
 // S chain: specialised critics see only their focus.
 @mkdir(FM_DIR . '/results/fx', 0777, true);
-file_put_contents(FM_DIR . '/results/fx/G.json', fmJ(['finals' => ['E0' => ['report' => fx(1000)]]]));
 $GLOBALS['seen'] = [];
-$script = [$issues, $rev(1000), $issues, $rev(1000), $issues, $rev(1000)];
+$script = [fx(1000, 'shared'), $issues, $rev(1000), $issues, $rev(1000), $issues, $rev(1000)];   // first reply = replayed G draft
 $o = fmRun('fx', 'S');
-ok(array_keys($o['finals']) === ['E4'] && count($o['calls']) === 6, 'S chain: 6 calls from the shared draft, one final E4');
-ok(str_contains($GLOBALS['seen'][0][1], FM_SPECIAL['S1']) && str_contains($GLOBALS['seen'][2][1], FM_SPECIAL['S2']) && str_contains($GLOBALS['seen'][4][1], FM_SPECIAL['S3']), 'critics S1, S2, S3 in order');
+ok(array_keys($o['finals']) === ['E4'] && count($o['calls']) === 6, 'S chain: 6 own calls from the shared draft, one final E4');
+ok($GLOBALS['seen'][0][0] === 'draft' && str_contains($GLOBALS['seen'][1][1], 'shared answer'), 'S starts from the replayed G draft');
+ok(str_contains($GLOBALS['seen'][1][1], FM_SPECIAL['S1']) && str_contains($GLOBALS['seen'][3][1], FM_SPECIAL['S2']) && str_contains($GLOBALS['seen'][5][1], FM_SPECIAL['S3']), 'critics S1, S2, S3 in order');
 
 // EV chain refuses to run without a frozen packet.
 try { fmRun('fx', 'EV'); ok(false, 'EV without packet'); } catch (InvalidArgumentException $e) { ok(str_contains($e->getMessage(), 'no evidence packet'), 'evidence arms do not run without a packet'); }
