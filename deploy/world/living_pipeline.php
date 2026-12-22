@@ -121,6 +121,8 @@ function lfPromptExtract(array $p,array $ctx,array $report): string {
 
 // ---------------------------------------------------------------------------------------------------- validation
 /** Normalise a report: bounded items, references mapped from aliases to stored ids, unknown references dropped and counted. */
+/** Drop a leading "because"/"زیرا" that the renderer adds itself. */
+function lfBecause(string $x): string { return trim(preg_replace('/^\s*(because|since|زیرا|چون)\s*[:،,]?\s*/iu', '', $x)); }
 function lfParseReport($raw,array $alias): array {
  if(!is_array($raw))return [null,['report is not an object'],0];
  $out=[];$problems=[];$dropped=0;
@@ -129,7 +131,7 @@ function lfParseReport($raw,array $alias): array {
   if(!is_array($x))return null;
   $t=trim((string)($x['t']??$x['text']??''));if($t==='')return null;
   $refs=[];foreach((array)($x['refs']??[]) as $r){if(is_string($r)&&isset($alias[$r]))$refs[]=$alias[$r];elseif(is_string($r)&&in_array($r,$alias,true))$refs[]=$r;else $dropped++;}
-  return ['t'=>mb_substr($t,0,600),'because'=>mb_substr(trim((string)($x['because']??'')),0,300),'refs'=>array_values(array_unique($refs))];
+  return ['t'=>mb_substr($t,0,600),'because'=>mb_substr(lfBecause((string)($x['because']??'')),0,300),'refs'=>array_values(array_unique($refs))];
  };
  $ex=$item($raw['executive']??null);if(!$ex)$problems[]='executive is missing';$out['executive']=$ex;
  foreach(array_slice(array_keys(LF_SECTIONS),1) as $k){
