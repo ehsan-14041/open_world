@@ -1,0 +1,18 @@
+{
+  "_note": "Frozen 2026-12-22, before any 2.0 output was generated and before any prompt tuning. Questions 1-4 are regressions of earlier studies (1, 2 and 4 repeat 1.9 wording; 3 is new wording of the advertising case). Questions 5-12 are independent holdouts written from the 2.0 brief. Split: pilot runs first; expansion runs only if the pilot passes its engineering gate (PROTOCOL section 7); reserve is frozen but not planned to run within this budget.",
+  "evidence_cutoff": "2026-12-22",
+  "scenarios": [
+    {"n": 1, "key": "software", "split": "pilot", "kind": "regression", "question": "What happens if software production costs fall by 90% over three years?"},
+    {"n": 2, "key": "architecture", "split": "reserve", "kind": "regression", "question": "What happens if architectural design costs fall by 70% over five years?"},
+    {"n": 3, "key": "ai_advertising", "split": "reserve", "kind": "regression", "question": "What happens to the advertising industry if AI-generated advertising becomes 50% cheaper to produce?"},
+    {"n": 4, "key": "stable_market", "split": "pilot", "kind": "regression", "question": "What happens over the next three years in a stable, mature market for commercial cleaning services if no significant external change occurs?"},
+    {"n": 5, "key": "free_video", "split": "expansion", "kind": "holdout", "question": "What happens to video producers, platforms and advertisers if AI-generated video becomes nearly free while audience attention remains limited?"},
+    {"n": 6, "key": "smb_agents", "split": "pilot", "kind": "holdout", "question": "What happens if small businesses gain affordable access to autonomous AI agents that perform routine administrative work such as bookkeeping, scheduling and invoicing?"},
+    {"n": 7, "key": "realestate_3d", "split": "reserve", "kind": "holdout", "question": "What happens to residential real estate brokerage if real-time 3D reconstruction of properties becomes inexpensive enough for ordinary real estate agencies?"},
+    {"n": 8, "key": "solo_games", "split": "reserve", "kind": "holdout", "question": "What happens to the games industry if AI-assisted game production becomes accessible to individual creators?"},
+    {"n": 9, "key": "water_agriculture", "split": "expansion", "kind": "holdout", "question": "What happens to farming, food processing and rural communities if water availability declines significantly (by about a third over ten years) in an irrigated agricultural region?"},
+    {"n": 10, "key": "energy_storage", "split": "reserve", "kind": "holdout", "question": "What happens if a new low-cost energy storage technology enters the commercial market and costs about half as much as current lithium-ion storage?"},
+    {"n": 11, "key": "edu_content", "split": "reserve", "kind": "holdout", "question": "What happens to education providers and learners if AI-generated educational content becomes abundant while formal accreditation remains scarce?"},
+    {"n": 12, "key": "platform_terms", "split": "expansion", "kind": "holdout", "question": "What happens to sellers, competitors and customers if a major online distribution platform raises its commission from about 15% to about 25% and tightens its rules on steering customers to other channels?"}
+  ]
+}
