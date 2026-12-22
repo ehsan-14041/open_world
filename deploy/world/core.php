@@ -41,7 +41,7 @@ function limitCalls($key,$max,$period){
  }
 }
 require_once __DIR__.'/story.php';
-function llm($provider,$prompt,$json=false){
+function llm($provider,$prompt,$json=false,$max=null){
  check(in_array($provider,['avalai','gemini'],true),'Select a provider.');
  check(function_exists('curl_init'),'Enable PHP curl');
  $key=kv($provider);$model=kv($provider.'_model');
@@ -52,8 +52,8 @@ function llm($provider,$prompt,$json=false){
  $url=$google?'https://generativelanguage.googleapis.com/v1beta/models/'.$model.':generateContent':'https://api.avalai.ir/v1/chat/completions';
  $body=$google?['contents'=>[['role'=>'user','parts'=>[['text'=>$prompt]]]],'generationConfig'=>['maxOutputTokens'=>1800]]:['model'=>$model,'messages'=>[['role'=>'user','content'=>$prompt]],'max_tokens'=>900];
  if($json){
-  if($google)$body['generationConfig']=['maxOutputTokens'=>4096,'responseMimeType'=>'application/json'];
-  else $body['max_tokens']=2400;
+  if($google)$body['generationConfig']=['maxOutputTokens'=>max(4096,(int)$max),'responseMimeType'=>'application/json'];
+  else $body['max_tokens']=max(2400,(int)$max);
  }
  $ch=curl_init($url);
  curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json',($google?'x-goog-api-key: ':'Authorization: Bearer ').$key],CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>40,CURLOPT_RETURNTRANSFER=>true,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
@@ -79,8 +79,9 @@ function persist($b){
 require_once __DIR__.'/lab.php';
 require_once __DIR__.'/generative.php';
 require_once __DIR__.'/foresight.php';
+require_once __DIR__.'/living.php';
 function toolspec(){
- return gwSpec()+labSpecs()+storySpec()+[
+ return lfSpec()+gwSpec()+labSpecs()+storySpec()+[
  'world_foresight'=>['Paid. Compare three conditional industry futures without live data. Include market and changes in question.',['question'=>'long','years'=>'years','context?'=>'text','lang'=>'lang','provider?'=>'provider']],
  'list_scenarios'=>['List scenarios, roles and goals',[]],
  'scenario_rules'=>['Get bilingual labels, action indices (0–4), assumptions, actors, links and goals',['scenario'=>'scenario']],
@@ -98,7 +99,7 @@ function schema($fields){
  $p=[];$r=[];
  foreach($fields as $k=>$type){
  $key=rtrim($k,'?');if($key===$k)$r[]=$key;
- $p[$key]=match($type){
+ $p[$key]=lfSchemaType($type)??match($type){
  'years'=>['type'=>'integer','enum'=>[1,3,5,10],'maximum'=>10],
  'action','turn','int'=>['type'=>'integer','minimum'=>0,'maximum'=>$type==='int'?1000000:4],
  'boolean','array','object'=>['type'=>$type],
@@ -120,10 +121,12 @@ function executeTool($name,$a){
  if($p['type']==='boolean')check(is_bool($x));
  elseif(in_array($p['type'],['object','array'],true))check(is_array($x)&&array_is_list($x)===($p['type']==='array'));
  elseif($p['type']==='integer')check(is_int($x)&&$x>=0&&$x<=$p['maximum']);
+ elseif($p['type']==='number')check((is_int($x)||is_float($x))&&$x>=$p['minimum']&&$x<=$p['maximum']);
  else {check(is_string($x)&&trim($x)!==''&&preg_match_all('/./us',$x)<=($p['maxLength']??800));
  if(isset($p['enum']))check(in_array($x,$p['enum'],true));
  if(isset($p['pattern']))check(preg_match('/^[a-f0-9]{24}$/D',$x));}
  }
+ if(isset(lfSpec()[$name]))return lfTool($name,$a);
  if($name==='world_foresight')return fsRun($a);
  if(isset(gwSpec()[$name]))return gwTool($name,$a);
  if(isset(labSpecs()[$name]))return labTool($name,$a);
@@ -177,6 +180,7 @@ function runTool($name,$args){
  global $db;
  if(str_starts_with($name,'lab_')||str_starts_with($name,'world_'))return executeTool($name,$args);
  if(in_array($name,['start_story','continue_story','explain_scenario'],true))return executeTool($name,$args);
+ if(in_array($name,LF_PAID,true))return executeTool($name,$args); // model calls: never hold a write lock across a network call; each write is atomic and jobs are resumable
  $db->exec('BEGIN IMMEDIATE');
  try{$res=executeTool($name,$args);$db->exec('COMMIT');return $res;}
  catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
