@@ -1,0 +1,312 @@
+{
+    "key": "architecture",
+    "question": "What happens if AI reduces architectural design costs by 70% over five years?",
+    "model": "claude-haiku-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 20,
+    "contract": {
+        "direction": "down",
+        "magnitude_pct": 70,
+        "change": "gradual",
+        "time_unit": "quarter",
+        "duration": {
+            "value": 5,
+            "unit": "year"
+        },
+        "horizon_periods": 20
+    },
+    "world": {
+        "title": "AI-driven 70% cut in architectural design cost over five years",
+        "nodes": [
+            "Architectural design cost",
+            "Design output volume",
+            "Construction project pipeline",
+            "Architect employment",
+            "Housing affordability",
+            "Design quality index",
+            "Permit review throughput"
+        ],
+        "driver": 0,
+        "actors": [
+            "Large architecture firms",
+            "Private developers",
+            "Public housing agency",
+            "Building regulator"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Design fees and drafting hours fall sharply, so routine work such as drawings, schedules and code checks becomes cheaper and faster to produce.",
+            "Smaller firms gain tools once limited to large practices, which raises competition on price and speed.",
+            "Clients can afford to explore more early concepts, so more options are compared before a design is chosen.",
+            "Hourly billing loses value, pushing firms toward fixed fees, subscriptions or software licensing.",
+            "Staff time shifts from drafting toward coordination, client judgment and construction oversight."
+        ],
+        "why": [
+            "Much design cost is repetitive production work such as documentation, modelling and compliance checks, which automation targets first.",
+            "Generative and parametric tools lower the cost of producing and comparing many options.",
+            "Liability, site knowledge and regulatory sign-off remain human-led, so savings may not carry through to the whole project."
+        ],
+        "what_next": [
+            "Early adopters cut fees on routine work and keep premium rates for complex, high-stakes commissions.",
+            "Projects may get more design iterations within the same budget, not only the same design delivered for less.",
+            "Construction and materials costs, which design savings do not touch, may dominate total project cost."
+        ],
+        "key_assumptions": [
+            "The 70% reduction applies to design-phase costs only, not to construction, land or financing.",
+            "Regulation, insurance and professional liability rules change slowly and still require licensed architects.",
+            "Clients accept AI-assisted outputs, and firms are able to adopt the tools within five years."
+        ],
+        "monitor": [
+            "Architect fee schedules and hourly billing rates reported by professional bodies and industry surveys.",
+            "Adoption rates of AI design tools among firms, and changes in design staffing levels.",
+            "Building permit approval times, and any changes to licensing or liability rules for AI-assisted designs.",
+            "Construction cost indices, since they set the share of total project cost that design savings can affect."
+        ],
+        "decisions": [
+            "Firms: whether to pass savings to clients, move to fixed or subscription pricing, or keep the margin.",
+            "Policymakers: how to regulate AI-produced drawings, code compliance and professional sign-off.",
+            "Clients: how much design scope to buy when iteration becomes cheap."
+        ],
+        "uncertainties": [
+            "Unknown how much of the 70% reduction is achievable on real projects with site-specific and regulatory work.",
+            "Unknown whether savings reach clients or are retained by firms as margin.",
+            "Unknown how insurers and courts will treat liability for AI-assisted designs.",
+            "Unknown pace of adoption; this answer uses no statistics or probabilities."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 66,
+        "actions": 14,
+        "all_wait_periods": 12,
+        "tail_all_wait": 8,
+        "driver_err": {
+            "mean": 3.3,
+            "max": 4
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 5,
+        "contract_issues": [
+            "driver_actions"
+        ]
+    },
+    "C_hybrid": {
+        "waits": 66,
+        "actions": 14,
+        "all_wait_periods": 12,
+        "tail_all_wait": 8,
+        "driver_err": {
+            "mean": 3.3,
+            "max": 4
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 5,
+        "ms": 391,
+        "calls": {
+            "used": 4,
+            "budget": 4,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                }
+            ]
+        },
+        "states": {
+            "active": 7,
+            "waiting_for_delayed_effects": 6,
+            "repeated_actions": 1,
+            "rational_waiting": 6
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Output and employment goals are already met; AI design tools would push employment below its 90 minimum. Waiting keeps both."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Pipeline is already above its 120 minimum; bundling standard designs adds little and spends budget. Waiting is sufficient."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Affordability is far below its 130 target and the standard-design pilot has moved it up; quality stays above 95. Continue the pilot."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Throughput and design quality are both above their minimums; fast-track review would risk quality. Waiting is the better choice."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [],
+                "missing_information": [],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "rational_waiting",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Output and employment goals are near track; adopting tools costs margin now. Wait for clearer client demand signal."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Pipeline is already above goal; planning delays are uncertain. Waiting avoids overrun risk while effects settle."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Pilot standard designs is already moving goals; bulk tenders carry high cost and risk. Wait for pending effects."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Quality is near floor and throughput is rising; fast-track adds unverified risk. Wait and monitor review capacity."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Actual client demand beyond two years is unknown",
+                    "Duration of planning delays is unknown"
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives"
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 19,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Adopting tools lowers architect employment below its 90 goal; waiting matches the numeric recommendation."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Pipeline goal of 135 is not yet met but bundling is not clearly worth its cost now; wait for delayed effects."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Affordability and design quality goals are already met; waiting matches the numeric recommendation."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Throughput and quality goals are already met; extra review actions cost more than they add. Wait."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Effects of pending delayed changes are not yet visible in the current period."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives are unknown to each actor."
+                ],
+                "contradictions": []
+            }
+        ],
+        "proposals": [],
+        "consequences": [],
+        "checks": [
+            "driver_actions",
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# AI-driven 70% cut in architectural design cost over five years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if AI reduces architectural design costs by 70% over five years?\nPeriod 20 (quarter)\n\n## What happened\n- Architectural design cost: 100 → 26 (-74)\n- Construction project pipeline: 100 → 143.757 (+43.757)\n- Housing affordability: 100 → 134.074 (+34.074)\n- Design output volume: 100 → 124.33 (+24.33)\n- Permit review throughput: 100 → 114.385 (+14.385)\n- Architect employment: 100 → 85.993 (-14.007)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 21: Design quality index -0.163 from Architect employment\n- Period 21: Construction project pipeline 0.683 from Architectural design cost\n- Period 21: Architect employment -1.138 from Architectural design cost\n- Period 21: Housing affordability 0.683 from Architectural design cost\n- Period 21: Design quality index -0.118 from Design output volume\n- Period 21: Architect employment 0.301 from Construction project pipeline\n- Period 22: Design quality index -0.163 from Architect employment\n- Period 21: Permit review throughput 0.15 from Construction project pipeline\n- Period 21: Design output volume 0.91 from Architectural design cost\n- Period 22: Construction project pipeline 0.683 from Architectural design cost\n- Period 22: Architect employment -1.138 from Architectural design cost\n- Period 22: Housing affordability 0.683 from Architectural design cost\n- Period 21: Construction project pipeline 0.296 from Design output volume\n- Period 22: Design quality index -0.118 from Design output volume\n- Period 22: Architect employment 0.301 from Construction project pipeline\n- Period 23: Design quality index -0.163 from Architect employment\n- Period 21: Construction project pipeline 0.178 from Housing affordability\n- Period 22: Permit review throughput 0.15 from Construction project pipeline\n\n## Assumptions that matter most\n- Architectural design cost → Architect employment: weight 0.5, delay 2 (ai_hypothesis, active)\n- Design output volume → Construction project pipeline: weight 0.5, delay 1 (ai_hypothesis, active)\n- Architectural design cost → Design output volume: weight -0.4, delay 1 (ai_hypothesis, active)\n- Construction project pipeline → Architect employment: weight 0.4, delay 2 (ai_hypothesis, active)\n- Housing affordability → Construction project pipeline: weight 0.4, delay 1 (ai_hypothesis, active)\n- Architectural design cost → Construction project pipeline: weight -0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n\n## Decisions available\n- Large architecture firms: recommended Wait; alternatives Adopt AI design tools, Premium specialist niche\n- Private developers: recommended Wait; alternatives Bundle standard designs, Fund faster approvals\n- Public housing agency: recommended Wait; alternatives Pilot standard designs, Bulk design tenders\n- Building regulator: recommended Wait; alternatives Digital permit checks, Fast-track low-risk review\n\n## Checks\n- [warning] driver_actions: 1 actor option(s) change the driver directly (Private developers: Bundle standard designs). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 12 causal links are model hypotheses with no evidence attached.\n\nModel calls: 4 of 4 (mode economical)\n",
+    "pending": []
+}

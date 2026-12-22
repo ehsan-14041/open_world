@@ -1,0 +1,135 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: What happens if video advertising production costs fall by 50% over three years?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+## What happens
+- Volume of video ad creative rises sharply as more advertisers, including small businesses, can afford video and test many variants per campaign.
+- Competition for attention and ad inventory intensifies; media spend, not production, becomes the dominant cost and bargaining point.
+- Traditional production houses face price pressure; work shifts toward AI-assisted, template-based and in-house or creator-led production.
+- Average creative quality and novelty converge, so distinctive creative and brand assets become relatively more valuable.
+- Platforms with built-in creative tools capture more of the value chain by bundling cheap production with media buying.
+
+## Why
+- Lower unit cost per asset reduces the barrier to entry and makes rapid A/B and personalization testing economical.
+- Generative video, automation and cheaper capture/editing tools substitute for crews, shoots and post-production labor.
+- Ad platforms reward fresh creative and many variants, so savings tend to be reinvested in more output rather than banked.
+- Attention supply is fixed, so more creative competes for the same viewer time, raising media prices or lowering per-ad effectiveness.
+- Abundance of commodity output shifts scarcity to strategy, brand identity, talent, data and distribution access.
+
+## What happens next
+- Agencies reposition from production toward strategy, creative direction, measurement and platform-specific optimization.
+- Consolidation among mid-tier production firms; premium high-craft studios may persist for flagship brand work.
+- Growth in rules and disclosure around synthetic media, likeness rights, and ad authenticity; scope and timing unknown.
+- Advertisers invest more in creative testing infrastructure and first-party data to decide which of many variants to run.
+- Possible creative fatigue among audiences, prompting platforms to adjust ranking for quality or originality signals.
+
+## Key assumptions
+- The 50% decline applies broadly across formats and advertiser sizes, not only to simple short-form social video.
+- Demand for video ads is elastic enough that lower costs raise volume rather than just cutting budgets.
+- Media prices and platform policies do not offset the savings through new fees or restrictions.
+- Quality of cheaper production is acceptable to brands and audiences for most use cases.
+- No major regulatory or legal shock (e.g., on AI-generated content or likeness rights) halts adoption within three years.
+
+## What to monitor
+- Share of ad creative produced in-house or with AI tools versus by agencies and production houses.
+- Number of creative variants per campaign and creative refresh frequency reported by platforms or advertisers.
+- Video ad media prices (CPMs) and engagement or completion rates over time.
+- Revenue, headcount and pricing trends at production companies and creative agencies.
+- Regulatory actions and platform policies on synthetic media disclosure and talent likeness rights.
+
+## Decisions to consider
+- Brands: decide what share of savings to reinvest in testing and media versus distinctive flagship creative.
+- Agencies and studios: choose between scaling low-cost automated output or specializing in high-value craft and strategy.
+- Platforms: decide how much to bundle creative tools and how to rank or limit low-quality creative floods.
+- Talent and unions: negotiate terms for AI use, likeness, and residuals before norms set in.
+- Small businesses: evaluate whether entering video advertising now pays off given rising media competition.
+
+## Uncertainties
+- Whether lower production cost raises total ad effectiveness or mostly increases clutter is unknown.
+- How fast brand-safety, legal and quality concerns about AI-generated video are resolved is unknown.
+- Whether platforms or advertisers capture most of the savings depends on market power and is uncertain.
+- Audience response to a surge of similar-looking ads, including possible trust erosion, is not known.
+- The actual distribution of the cost decline across formats, regions and advertiser sizes is unknown.
+
+=== Document Y ===
+# Video ad production costs fall 50% over three years
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: What happens if video advertising production costs fall by 50% over three years?
+Period 36 (month)
+
+## What happened
+- Volume of video ad creative: 100 → 172.424 (+72.424)
+- Small business video ad adoption: 100 → 159.883 (+59.883)
+- Video ad production cost: 100 → 50 (-50)
+- Freelance video creator work: 100 → 130.328 (+30.328)
+- Ad platform video ad revenue: 100 → 125.687 (+25.687)
+- Viewer ad fatigue and clutter: 100 → 120.182 (+20.182)
+
+## Why (recent actions)
+
+## What might happen next
+- Period 37: Small business video ad adoption 0.451 from Video ad production cost
+- Period 37: Demand for traditional production studios -0.361 from Video ad production cost
+- Period 37: Freelance video creator work -0.07 from Demand for traditional production studios
+- Period 37: Volume of video ad creative 0.542 from Video ad production cost
+- Period 38: Small business video ad adoption 0.451 from Video ad production cost
+- Period 38: Demand for traditional production studios -0.361 from Video ad production cost
+- Period 37: Viewer ad fatigue and clutter 0.176 from Volume of video ad creative
+- Period 37: Average video ad effectiveness -0.057 from Viewer ad fatigue and clutter
+- Period 37: Ad platform video ad revenue 0.117 from Small business video ad adoption
+- Period 37: Ad platform video ad revenue 0.106 from Volume of video ad creative
+- Period 37: Freelance video creator work 0.106 from Volume of video ad creative
+- Period 38: Freelance video creator work -0.07 from Demand for traditional production studios
+- Period 38: Volume of video ad creative 0.542 from Video ad production cost
+- Period 39: Small business video ad adoption 0.451 from Video ad production cost
+- Period 39: Demand for traditional production studios -0.361 from Video ad production cost
+- Period 38: Viewer ad fatigue and clutter 0.176 from Volume of video ad creative
+- Period 38: Average video ad effectiveness -0.057 from Viewer ad fatigue and clutter
+- Period 38: Ad platform video ad revenue 0.117 from Small business video ad adoption
+- Period 38: Ad platform video ad revenue 0.106 from Volume of video ad creative
+- Period 38: Freelance video creator work 0.106 from Volume of video ad creative
+- Period 39: Freelance video creator work -0.07 from Demand for traditional production studios
+
+## Assumptions that matter most
+- Video ad production cost → Volume of video ad creative: weight -0.6, delay 2 (ai_hypothesis, active)
+- Video ad production cost → Small business video ad adoption: weight -0.5, delay 3 (ai_hypothesis, active)
+- Volume of video ad creative → Viewer ad fatigue and clutter: weight 0.5, delay 2 (ai_hypothesis, active)
+- Viewer ad fatigue and clutter → Average video ad effectiveness: weight -0.5, delay 2 (ai_hypothesis, active)
+- Video ad production cost → Demand for traditional production studios: weight 0.4, delay 3 (ai_hypothesis, active)
+- Small business video ad adoption → Ad platform video ad revenue: weight 0.4, delay 2 (ai_hypothesis, active)
+
+## What to monitor
+- Fatigue crossing 120
+- Effectiveness staying below 100
+- Revenue growth slowing while volume rises
+- Viewer ad fatigue and clutter crossing 120
+- Average video ad effectiveness staying near or below 102
+- Studio demand trending toward 90
+
+## Decisions available
+- Large brand advertisers: recommended Wait; alternatives Scale creative testing, Premium hero spots
+- Small businesses: recommended Wait; alternatives Self-serve video tools, Hire a freelancer
+- Traditional production studios: recommended Wait; alternatives Adopt automated pipeline, Premium craft positioning
+- Ad platforms: recommended Wait; alternatives Built-in creative generator, Ad frequency caps
+- Freelance video creators: recommended Wait; alternatives none
+
+## Checks
+- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.
+
+Model calls: 3 of 3 (mode economical)
+

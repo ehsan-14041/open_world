@@ -1,0 +1,119 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+# Instant 60% shipping cost shock across several industries
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?
+Period 18 (month)
+
+## What happened
+- Nearshoring capacity: 100 → 123.41 (+23.41)
+- Input costs: 100 → 117.329 (+17.329)
+- Delivery reliability: 100 → 109.827 (+9.827)
+- Consumer prices: 100 → 107.522 (+7.522)
+- Inventory buffers: 100 → 104.016 (+4.016)
+- Producer margins: 100 → 96.92 (-3.08)
+
+## Why (recent actions)
+
+## What might happen next
+- Period 19: Delivery reliability 0.187 from Nearshoring capacity
+- Period 19: Inventory buffers -0.254 from Delivery reliability
+- Period 20: Delivery reliability 0.199 from Nearshoring capacity
+- Period 20: Inventory buffers -0.27 from Delivery reliability
+- Period 21: Delivery reliability 0.211 from Nearshoring capacity
+
+## Assumptions that matter most
+- Shipping cost → Input costs: weight 0.5, delay 1 (ai_hypothesis, active)
+- Input costs → Producer margins: weight -0.5, delay 1 (ai_hypothesis, active)
+- Input costs → Consumer prices: weight 0.4, delay 2 (ai_hypothesis, active)
+- Consumer prices → Final demand: weight -0.4, delay 2 (ai_hypothesis, active)
+- Delivery reliability → Inventory buffers: weight -0.4, delay 2 (ai_hypothesis, active)
+- Shipping cost → Delivery reliability: weight -0.3, delay 1 (ai_hypothesis, active)
+
+## What to monitor
+- Consumer prices index
+- Final demand
+- Inventory buffers
+- Nearshoring capacity
+- Final demand index
+- Household spending mix
+
+## Decisions available
+- Ocean and freight carriers: recommended Wait; alternatives Add vessel capacity, Blank sailings
+- Manufacturers: recommended Wait; alternatives Pass costs into prices, Shift to nearshore suppliers
+- Retailers: recommended Wait; alternatives Build safety stock, Absorb part of cost
+- Government and central bank: recommended Wait; alternatives Tighten monetary policy, Port and logistics support
+- Households: recommended Wait; alternatives Trade down to cheaper goods, Shift to local products
+
+## Checks
+- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.
+
+Model calls: 3 of 3 (mode economical)
+
+
+=== Document Y ===
+## What happens
+- Landed input costs rise at once for goods that are freight-heavy relative to their value, such as bulky, low-margin products, raw materials and heavy components.
+- Firms first absorb part of the shock in margins, then pass costs on to customers. How fast and how much depends on contracts, competition and demand elasticity, which are unknown here.
+- Buyers move orders forward and build safety stock, which adds demand for freight and can push spot rates higher for a while (a bullwhip effect).
+- Shippers turn to alternatives: different routes, modes, nearer suppliers or consolidated loads. Lead times and their variability are likely to grow.
+- Smaller firms with little bargaining power and thin working capital get hurt first. Big shippers on contract rates are shielded at first.
+
+## Why
+- How much a 60% freight rise matters depends on freight's share of landed cost. For most finished goods that share is modest, but for commodities and bulky items it is large.
+- Contract rates reset with a lag, so spot-exposed shippers feel the rise right away while contracted volumes see it later.
+- Inventory decisions spread the shock along the chain: each tier hedges, which amplifies demand swings upstream.
+- Cost pass-through into prices is limited by competition and consumer demand. Inflation effects therefore vary by sector and cannot be measured without data.
+- The cause of the disruption (capacity loss, chokepoint, fuel, conflict) decides whether it lasts or quickly reverses.
+
+## What happens next
+- If the disruption is short, rates are likely to drift back as capacity returns. Excess inventory ordered during the panic may then cause destocking and weaker orders.
+- If it lasts, contracts reprice, and companies speed up supplier diversification, nearshoring or regional sourcing, accepting higher structural costs.
+- Second-round effects may appear in consumer prices, central bank inflation readings and the profits of freight-intensive sectors. Their size is unknown.
+- Carriers and logistics providers may earn windfall margins at first, which can attract new capacity and eventually lower rates.
+- Policy responses are possible, such as port or route interventions, tariff adjustments or emergency capacity measures, but cannot be predicted from this question alone.
+
+## Key assumptions
+- The 60% rise applies to freight or shipping cost, not to total product cost.
+- Several industries are hit at once, so firms cannot easily switch to unaffected logistics capacity.
+- Demand is not hit by a simultaneous recession or demand collapse.
+- The duration of the disruption is unknown. Outcomes differ sharply between a shock lasting weeks and one lasting years.
+- No specific region, mode (ocean, air, road) or cause is given, so effects are described in general terms.
+
+## What to monitor
+- Spot versus contract freight rates by lane and mode, and how quickly contracts reprice.
+- Port congestion, vessel or truck availability, schedule reliability and lead-time variability.
+- Inventory-to-sales ratios and order patterns, which show precautionary stockpiling or later destocking.
+- Producer and import price indices, plus company statements on cost pass-through and margins.
+- The underlying cause: whether the disrupted capacity, route or input is being restored.
+
+## Decisions to consider
+- Map exposure: estimate freight's share of landed cost by product and lane, and identify spot-exposed volumes.
+- Decide whether to lock in contract capacity now or wait, weighing the risk of rates rising further against falling back.
+- Set inventory policy deliberately: target buffers for critical items, and avoid blanket stockpiling that feeds the bullwhip.
+- Plan pricing: choose between surcharges, list price changes or margin absorption, segmented by customer and competitive position.
+- Review supplier and route diversification, and nearshoring options, against the expected length of the disruption.
+
+## Uncertainties
+- How long the disruption lasts and whether costs stay at the higher level or fall back.
+- Freight's actual share of cost in each affected industry, which is unknown without firm-level data.
+- How far and how fast price increases reach consumers, and how demand responds.
+- Whether policy, carrier capacity additions or rerouting will ease the shock, and when.
+- Interactions with other conditions, such as interest rates, energy prices or currency moves, that are not stated in the question.

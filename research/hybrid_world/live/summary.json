@@ -1,20 +1,14 @@
 {
  "software": {
   "periods": 36,
-  "change": "gradual",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [],
   "B": {
    "waits": 152,
    "actions": 28,
    "all_wait": 17,
    "tail": 2,
-   "drv_err": {
-    "mean": 0,
-    "max": 0
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
    "distinct": 6
   },
   "C": {
@@ -22,133 +16,44 @@
    "actions": 28,
    "all_wait": 19,
    "tail": 2,
-   "drv_err": {
-    "mean": 0,
-    "max": 0
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
    "distinct": 6
   },
   "calls": [
    "ok",
    "ok",
-   "ok",
-   "skipped_budget",
-   "skipped_budget",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 14,
-   "repeated_actions": 2,
-   "waiting_for_delayed_effects": 1,
-   "rational_waiting": 19
-  },
-  "dec": {
+  "decisions": {
    "select": 4,
    "wait": 5,
    "accept": 1,
    "numeric": 15
   },
-  "rejected": [],
-  "proposals": [],
-  "consequences": [
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Continued fall in software prices",
-    "mechanism": "Lower prices compress incumbent margins via prices-to-margins link",
-    "affected": "",
-    "time_range": "next 3-6 months",
-    "assumption": "Price-margin link holds at current weight",
-    "competing": "AI bundling may partly offset",
-    "indicator": "Incumbent vendor margins",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Rising software supply volume",
-    "mechanism": "More supply raises quality and security risk",
-    "affected": "",
-    "time_range": "next 3-12 months",
-    "assumption": "Supply-to-risk link persists",
-    "competing": "Guidelines and vetted purchasing reduce risk",
-    "indicator": "Software quality and security risk",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Continued fall in software prices",
-    "mechanism": "Price-to-margin link transmits lower prices into incumbent margins",
-    "affected": "Incumbent software vendors",
-    "time_range": "periods 13-16",
-    "assumption": "Model links stay at current weights",
-    "competing": "AI bundling offsets part of the margin loss",
-    "indicator": "Incumbent vendor margins",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Rising software supply volume",
-    "mechanism": "More supply raises quality and security risk",
-    "affected": "Regulators, small businesses",
-    "time_range": "periods 13-15",
-    "assumption": "Supply-to-risk link remains active",
-    "competing": "Voluntary guidelines reduce risk",
-    "indicator": "Software quality and security risk",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Higher small-firm software adoption",
-    "mechanism": "Adoption feeds non-tech sector productivity with a lag",
-    "affected": "Small businesses",
-    "time_range": "periods 13-18",
-    "assumption": "Adoption gains persist",
-    "competing": "Security risk dampens adoption",
-    "indicator": "Non-tech sector productivity",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "unsupported_causal_claims"
-  ],
-  "ms": 908,
-  "A_sizes": {
-   "what_happens": 5,
-   "why": 5,
-   "what_next": 5,
-   "key_assumptions": 5,
-   "monitor": 5,
-   "decisions": 5,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 5,
+  "states": {
+   "active": 14,
+   "repeated_actions": 2,
+   "waiting_for_delayed_effects": 1,
+   "rational_waiting": 19
   }
  },
  "architecture": {
   "periods": 20,
-  "change": "gradual",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [
+   "driver_feedback",
+   "driver_actions"
+  ],
   "B": {
    "waits": 64,
    "actions": 16,
    "all_wait": 8,
    "tail": 2,
-   "drv_err": {
-    "mean": 12.01,
-    "max": 15.51
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 15.51,
+   "resource_violations": 0,
    "distinct": 5
   },
   "C": {
@@ -156,225 +61,43 @@
    "actions": 20,
    "all_wait": 7,
    "tail": 1,
-   "drv_err": {
-    "mean": 12.07,
-    "max": 15.51
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 15.51,
+   "resource_violations": 0,
    "distinct": 6
   },
   "calls": [
    "ok",
    "ok",
-   "ok",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 11,
-   "waiting_for_delayed_effects": 7,
-   "repeated_actions": 2
-  },
-  "dec": {
+  "decisions": {
    "wait": 3,
    "select": 2,
    "accept": 2,
    "propose": 1,
    "numeric": 4
   },
-  "rejected": [],
-  "proposals": [
-   {
-    "id": "183faffddb86",
-    "period": 6,
-    "source": "central_review",
-    "history": [
-     {
-      "status": "PROPOSED",
-      "period": 6
-     },
-     {
-      "status": "VALIDATED",
-      "period": 6
-     }
-    ],
-    "kind": "qualitative",
-    "data": {
-     "from": "Developer fee pressure",
-     "to": "Architecture firm margins",
-     "description": "Fixed low fees transfer AI savings to developers, compressing firm margins faster than the cost trend alone."
-    },
-    "why": "Developers' fee push moved margins down in their own record while design cost kept falling.",
-    "contributors": [
-     "period 6: Push fixed low design fees"
-    ],
-    "affected": [
-     0,
-     1,
-     2
-    ],
-    "support": "assumption: fee savings pass through to clients",
-    "speculative": true,
-    "invalidated_by": "Margins stabilise or rise while fixed fees spread",
-    "status": "VALIDATED"
-   },
-   {
-    "id": "b1e7162e58ff",
-    "period": 12,
-    "source": "central_review",
-    "history": [
-     {
-      "status": "PROPOSED",
-      "period": 12
-     },
-     {
-      "status": "VALIDATED",
-      "period": 12
-     }
-    ],
-    "kind": "qualitative",
-    "data": {
-     "from": "Architectural design cost",
-     "to": "Architecture firm margins",
-     "description": "Fee compression from falling design cost may outpace AI productivity gains, squeezing margins for both large and small firms."
-    },
-    "why": "Margins are below both firm actors' targets while design cost keeps falling on the scheduled trend.",
-    "contributors": [
-     "Architectural design cost moved -6.5 (periods 1,2,6,7)"
-    ],
-    "affected": [
-     0,
-     1
-    ],
-    "support": "link 0->6 weight 0.4 and pending effect -0.91 on margins",
-    "speculative": false,
-    "invalidated_by": "Margins rising while design cost continues to fall",
-    "status": "VALIDATED"
-   }
-  ],
-  "consequences": [
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Continued fixed low design fees",
-    "mechanism": "Lower fees reduce revenue per project faster than AI cuts firm costs",
-    "affected": "Architecture firm margins",
-    "time_range": "next 2-4 quarters",
-    "assumption": "Fee savings pass through to developers",
-    "competing": "Volume growth from higher demand offsets lower fees",
-    "indicator": "Architecture firm margins",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Margin compression",
-    "mechanism": "Firms trim staff or rely more on AI tools",
-    "affected": "Architect employment",
-    "time_range": "4-8 quarters",
-    "assumption": "Firms protect margins through headcount",
-    "competing": "Rising demand absorbs staff",
-    "indicator": "Architect employment",
-    "uncertainty": "high",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Small practices shifting to high-craft niches",
-    "mechanism": "Differentiated work sustains fees and quality",
-    "affected": "Design quality and innovation",
-    "time_range": "4-8 quarters",
-    "assumption": "Clients pay premiums for craft work",
-    "competing": "Price pressure spreads to niches",
-    "indicator": "Design quality and innovation",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 3,
-    "cause": "Rising AI adoption without sign-off rules",
-    "mechanism": "More automated designs raise review load and scrutiny",
-    "affected": "Liability and regulatory scrutiny",
-    "time_range": "6-12 quarters",
-    "assumption": "Automation raises error risk",
-    "competing": "AI tools reduce errors",
-    "indicator": "Liability and regulatory scrutiny",
-    "uncertainty": "high",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Continued design cost decline",
-    "mechanism": "Fee compression via positive cost-to-margin link",
-    "affected": "Architecture firm margins",
-    "time_range": "periods 13-20",
-    "assumption": "Cost trend continues linearly to -70%",
-    "competing": "AI platform and pricing changes offset compression",
-    "indicator": "Architecture firm margins",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Lower firm margins",
-    "mechanism": "Margin-to-employment link reduces hiring",
-    "affected": "Architect employment",
-    "time_range": "periods 14-20",
-    "assumption": "Margin link to employment holds",
-    "competing": "Rising demand supports employment",
-    "indicator": "Architect employment",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Developers fund AI-led concept studies",
-    "mechanism": "Higher demand for services feeds construction starts",
-    "affected": "Construction project starts",
-    "time_range": "periods 13-16",
-    "assumption": "Demand-to-starts link holds with lag",
-    "competing": "Rising regulatory scrutiny dampens starts",
-    "indicator": "Construction project starts",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "unsupported_causal_claims"
-  ],
-  "ms": 394,
-  "A_sizes": {
-   "what_happens": 6,
-   "why": 5,
-   "what_next": 5,
-   "key_assumptions": 5,
-   "monitor": 5,
-   "decisions": 5,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 2,
+  "consequences": 7,
+  "states": {
+   "active": 11,
+   "waiting_for_delayed_effects": 7,
+   "repeated_actions": 2
   }
  },
  "video_ads": {
   "periods": 36,
-  "change": "gradual",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [
+   "driver_actions"
+  ],
   "B": {
    "waits": 153,
    "actions": 27,
    "all_wait": 19,
    "tail": 12,
-   "drv_err": {
-    "mean": 0,
-    "max": 0
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
    "distinct": 6
   },
   "C": {
@@ -382,145 +105,42 @@
    "actions": 28,
    "all_wait": 18,
    "tail": 12,
-   "drv_err": {
-    "mean": 0,
-    "max": 0
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
    "distinct": 6
   },
   "calls": [
    "ok",
    "ok",
-   "ok",
-   "skipped_budget",
-   "skipped_budget",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 8,
-   "repeated_actions": 10,
-   "waiting_for_delayed_effects": 18
-  },
-  "dec": {
+  "decisions": {
    "select": 2,
    "accept": 4,
    "wait": 4,
    "numeric": 15
   },
-  "rejected": [],
-  "proposals": [],
-  "consequences": [
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Falling production cost raises creative volume",
-    "mechanism": "More ad variants increase viewer clutter and fatigue",
-    "affected": "",
-    "time_range": "periods 7-12",
-    "assumption": "Link 1->5 stays active at current strength",
-    "competing": "Platforms may cap frequency",
-    "indicator": "Fatigue crossing 120",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Rising fatigue and clutter",
-    "mechanism": "Clutter lowers average ad effectiveness",
-    "affected": "",
-    "time_range": "periods 8-18",
-    "assumption": "Link 5->7 negative effect persists",
-    "competing": "Premium creative may offset the decline",
-    "indicator": "Effectiveness staying below 100",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 3,
-    "cause": "Lower effectiveness",
-    "mechanism": "Weaker effectiveness dampens platform video revenue growth",
-    "affected": "",
-    "time_range": "periods 12-36",
-    "assumption": "Link 7->4 positive weight holds",
-    "competing": "Small business adoption adds revenue",
-    "indicator": "Revenue growth slowing while volume rises",
-    "uncertainty": "high",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Rising volume of video ad creative",
-    "mechanism": "More creative raises viewer fatigue and clutter",
-    "affected": "Ad platforms",
-    "time_range": "next 3-6 months",
-    "assumption": "Fatigue link stays positive at current strength",
-    "competing": "Frequency caps or better targeting may offset clutter",
-    "indicator": "Viewer ad fatigue and clutter crossing 120",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Higher viewer fatigue",
-    "mechanism": "Fatigue lowers average ad effectiveness",
-    "affected": "Large brand advertisers",
-    "time_range": "next 3-9 months",
-    "assumption": "Negative fatigue-effectiveness link persists",
-    "competing": "Premium creative may lift effectiveness",
-    "indicator": "Average video ad effectiveness staying near or below 102",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Continued fall in production cost",
-    "mechanism": "Cheaper production reduces demand for traditional studios",
-    "affected": "Traditional production studios",
-    "time_range": "remaining 24 months",
-    "assumption": "Linear cost decline continues to period 36",
-    "competing": "High-end premium work may persist",
-    "indicator": "Studio demand trending toward 90",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "unsupported_causal_claims"
-  ],
-  "ms": 876,
-  "A_sizes": {
-   "what_happens": 5,
-   "why": 5,
-   "what_next": 5,
-   "key_assumptions": 5,
-   "monitor": 5,
-   "decisions": 5,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 6,
+  "states": {
+   "active": 8,
+   "repeated_actions": 10,
+   "waiting_for_delayed_effects": 18
   }
  },
  "supply_chain": {
   "periods": 18,
-  "change": "instant",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [
+   "driver_actions"
+  ],
   "B": {
    "waits": 88,
    "actions": 2,
    "all_wait": 16,
    "tail": 14,
-   "drv_err": {
-    "mean": 0,
-    "max": 0
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
    "distinct": 2
   },
   "C": {
@@ -528,154 +148,41 @@
    "actions": 4,
    "all_wait": 15,
    "tail": 11,
-   "drv_err": {
-    "mean": 2.83,
-    "max": 3
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 3,
+   "resource_violations": 0,
    "distinct": 4
   },
   "calls": [
    "ok",
    "ok",
-   "ok",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 1,
-   "waiting_for_delayed_effects": 17
-  },
-  "dec": {
+  "decisions": {
    "select": 3,
    "wait": 7,
    "numeric": 5
   },
-  "rejected": [],
-  "proposals": [],
-  "consequences": [
-   {
-    "period": 1,
-    "order": 1,
-    "cause": "Shipping cost at 160",
-    "mechanism": "Freight cost passes into input costs, then with a lag into consumer prices",
-    "affected": "Manufacturers, Retailers, Households",
-    "time_range": "periods 2-4",
-    "assumption": "Link weights 0.5 and 0.4 hold",
-    "competing": "Retailers absorbing part of cost",
-    "indicator": "Consumer prices index",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 1,
-    "order": 2,
-    "cause": "Rising consumer prices",
-    "mechanism": "Higher prices reduce final demand, which feeds back into producer margins",
-    "affected": "Households, Manufacturers, Government",
-    "time_range": "periods 3-6",
-    "assumption": "Price-demand link -0.4 with lag 2",
-    "competing": "Policy support or wage adjustment",
-    "indicator": "Final demand",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 1,
-    "order": 2,
-    "cause": "Lower delivery reliability",
-    "mechanism": "Unreliable deliveries push retailers to raise buffers, which adds input cost pressure",
-    "affected": "Retailers, Manufacturers",
-    "time_range": "periods 2-5",
-    "assumption": "Reliability-inventory link -0.4",
-    "competing": "Carrier capacity additions",
-    "indicator": "Inventory buffers",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 1,
-    "order": 3,
-    "cause": "Persistent high freight cost",
-    "mechanism": "Nearshoring capacity builds slowly and later improves reliability",
-    "affected": "Manufacturers, Carriers",
-    "time_range": "periods 5-18",
-    "assumption": "Lag 4 and 3 links and late trend",
-    "competing": "Freight cost normalizing early",
-    "indicator": "Nearshoring capacity",
-    "uncertainty": "high",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Manufacturers pass costs into prices",
-    "mechanism": "Higher producer prices flow to consumer prices",
-    "affected": "Consumer prices, Producer margins",
-    "time_range": "periods 7-8",
-    "assumption": "Retailers do not absorb the increase",
-    "competing": "Retailers absorbing part of the cost",
-    "indicator": "Consumer prices index",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Higher consumer prices",
-    "mechanism": "Link from consumer prices to final demand (negative, lag 2) reduces demand",
-    "affected": "Final demand, Households",
-    "time_range": "periods 8-10",
-    "assumption": "Link weight -0.4 holds",
-    "competing": "Pending nearshoring gains easing input costs",
-    "indicator": "Final demand index",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Consumer prices approach household 108 ceiling",
-    "mechanism": "Households may trade down, further lowering demand and prices",
-    "affected": "Households, Retailers",
-    "time_range": "periods 8-12",
-    "assumption": "Pass-through is near full",
-    "competing": "Shipping cost easing via added capacity",
-    "indicator": "Household spending mix",
-    "uncertainty": "high",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "unsupported_causal_claims"
-  ],
-  "ms": 814,
-  "A_sizes": {
-   "what_happens": 5,
-   "why": 5,
-   "what_next": 5,
-   "key_assumptions": 5,
-   "monitor": 5,
-   "decisions": 5,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 7,
+  "states": {
+   "active": 1,
+   "waiting_for_delayed_effects": 17
   }
  },
  "mobile_platform": {
   "periods": 24,
-  "change": "gradual",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [
+   "driver_feedback",
+   "driver_actions"
+  ],
   "B": {
    "waits": 103,
    "actions": 17,
    "all_wait": 13,
    "tail": 11,
-   "drv_err": {
-    "mean": 28.65,
-    "max": 37.22
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 37.22,
+   "resource_violations": 0,
    "distinct": 5
   },
   "C": {
@@ -683,144 +190,43 @@
    "actions": 18,
    "all_wait": 14,
    "tail": 11,
-   "drv_err": {
-    "mean": 27.16,
-    "max": 34.53
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 34.53,
+   "resource_violations": 0,
    "distinct": 6
   },
   "calls": [
    "ok",
    "ok",
-   "ok",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 6,
-   "repeated_actions": 3,
-   "waiting_for_delayed_effects": 15
-  },
-  "dec": {
+  "decisions": {
    "select": 3,
    "accept": 3,
    "wait": 4,
    "numeric": 5
   },
-  "rejected": [],
-  "proposals": [],
-  "consequences": [
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Regulator security standards",
-    "mechanism": "Lower fraud incidents, slight drag on alternative platform share",
-    "affected": "",
-    "time_range": "periods 7-9",
-    "assumption": "Option effects apply as listed",
-    "competing": "Pending share-driven fraud increase",
-    "indicator": "Payment and fraud incidents",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Continued alternative platform growth",
-    "mechanism": "Further pressure on incumbent commission, which lags into lower consumer prices",
-    "affected": "",
-    "time_range": "periods 8-12",
-    "assumption": "Links 0->1 and 1->3 hold",
-    "competing": "Incumbent security warnings slowing share",
-    "indicator": "Incumbent store commission rate",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "New platform budget exhausted by fee discounts",
-    "mechanism": "Limits future actions until inflow replenishes budget",
-    "affected": "",
-    "time_range": "period 7",
-    "assumption": "Flow inflow continues",
-    "competing": "",
-    "indicator": "New platform budget",
-    "uncertainty": "low",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 1,
-    "cause": "Regulator adopts security standards",
-    "mechanism": "Stricter payment security lowers fraud incidents and slightly slows alternative platform growth",
-    "affected": "",
-    "time_range": "periods 13-15",
-    "assumption": "Option effects apply as listed",
-    "competing": "Rising platform share keeps adding fraud pressure via the share-to-fraud link",
-    "indicator": "Payment and fraud incidents",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Continued alternative platform share growth",
-    "mechanism": "Pending negative effects on incumbent commission and revenue keep the incumbent below its goals",
-    "affected": "",
-    "time_range": "periods 13-15",
-    "assumption": "Linear driver trend continues",
-    "competing": "Incumbent defensive actions",
-    "indicator": "Incumbent store revenue",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 12,
-    "order": 2,
-    "cause": "Lower incumbent commission",
-    "mechanism": "Raises developer margins, which supports release volume with a lag",
-    "affected": "",
-    "time_range": "periods 13-16",
-    "assumption": "Commission-to-margin link holds",
-    "competing": "Margins also lower consumer prices via margin-to-price link",
-    "indicator": "Game release volume",
-    "uncertainty": "low",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "extreme_outcome",
-   "unsupported_causal_claims"
-  ],
-  "ms": 503,
-  "A_sizes": {
-   "what_happens": 5,
-   "why": 5,
-   "what_next": 5,
-   "key_assumptions": 5,
-   "monitor": 5,
-   "decisions": 5,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 6,
+  "states": {
+   "active": 6,
+   "repeated_actions": 3,
+   "waiting_for_delayed_effects": 15
   }
  },
  "stable_market": {
   "periods": 24,
-  "change": "instant",
-  "repair": [],
-  "B_issues": [],
+  "contract_issues": [
+   "driver_feedback",
+   "driver_actions"
+  ],
   "B": {
    "waits": 83,
    "actions": 13,
    "all_wait": 15,
    "tail": 3,
-   "drv_err": {
-    "mean": 3.29,
-    "max": 4.07
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 4.07,
+   "resource_violations": 0,
    "distinct": 5
   },
   "C": {
@@ -828,85 +234,26 @@
    "actions": 14,
    "all_wait": 15,
    "tail": 3,
-   "drv_err": {
-    "mean": 3.37,
-    "max": 4.07
-   },
-   "unexpl": 0,
-   "resviol": 0,
+   "driver_err_max": 4.07,
+   "resource_violations": 0,
    "distinct": 6
   },
   "calls": [
    "ok",
-   "ok",
-   "skipped_budget",
-   "skipped_budget"
+   "ok"
   ],
-  "states": {
-   "active": 4,
-   "waiting_for_delayed_effects": 15,
-   "repeated_actions": 5
-  },
-  "dec": {
+  "decisions": {
    "accept": 3,
    "select": 1,
    "numeric": 8
   },
-  "rejected": [],
-  "proposals": [],
-  "consequences": [
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Incumbent loyalty program",
-    "mechanism": "Higher customer loyalty supports demand volume via the loyalty-to-demand link",
-    "affected": "",
-    "time_range": "periods 7-9",
-    "assumption": "Loyalty link weight 0.2 holds",
-    "competing": "Margin cost of -1 offsets part of the cost drive",
-    "indicator": "Customer loyalty and demand volume",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 1,
-    "cause": "Buyers' long-term contract",
-    "mechanism": "Commits volume, lifting supply capacity and loyalty, easing pressure on price",
-    "affected": "",
-    "time_range": "periods 7-10",
-    "assumption": "Producers accept contract terms",
-    "competing": "Lower producer margin may reduce capacity investment",
-    "indicator": "Supply capacity",
-    "uncertainty": "medium",
-    "label": "ai_hypothesis"
-   },
-   {
-    "period": 6,
-    "order": 2,
-    "cause": "Steady input cost trend",
-    "mechanism": "Rising input costs erode producer margin and keep the incumbent below its margin floor",
-    "affected": "",
-    "time_range": "periods 7-24",
-    "assumption": "Linear input cost trend continues",
-    "competing": "Cost efficiency gains",
-    "indicator": "Producer margin",
-    "uncertainty": "low",
-    "label": "ai_hypothesis"
-   }
-  ],
-  "checks": [
-   "unsupported_causal_claims"
-  ],
-  "ms": 433,
-  "A_sizes": {
-   "what_happens": 6,
-   "why": 5,
-   "what_next": 4,
-   "key_assumptions": 4,
-   "monitor": 5,
-   "decisions": 4,
-   "uncertainties": 5
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 3,
+  "states": {
+   "active": 4,
+   "waiting_for_delayed_effects": 15,
+   "repeated_actions": 5
   }
  }
 }

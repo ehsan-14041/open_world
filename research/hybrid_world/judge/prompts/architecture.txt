@@ -1,0 +1,134 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: What happens if AI reduces architectural design costs by 70% over five years?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+## What happens
+- Concept, schematic and documentation work gets much cheaper; firms produce many more design options per project at similar fees.
+- Fee pressure grows on routine work (housing, standard commercial); fixed-fee and commoditized offerings expand.
+- Smaller firms and solo practitioners can take on larger scopes; some mid-size firms consolidate or shrink drafting staff.
+- Junior roles in drafting and documentation shrink or change; demand shifts toward coordination, review and client roles.
+- Total construction cost changes little, since design fees are a small share; savings show up mainly as speed and option count.
+- Permitting, code review and construction become the bottlenecks rather than design throughput.
+
+## Why
+- Much design labor is repetitive production (drawings, schedules, code checks) that AI tools can automate or accelerate.
+- Competitive bidding tends to pass cost savings to clients as lower fees rather than higher margins.
+- Liability and licensing still require a responsible architect, so human review remains a fixed cost.
+- Construction, land and financing dominate project budgets, limiting the effect of cheaper design on total cost.
+- Public approval processes are not automated at the same pace, so they absorb time saved upstream.
+
+## What happens next
+- Firms reprice services: value-based or outcome fees, bundled design-build, or subscription offerings.
+- Professional bodies and regulators revisit standards of care, liability and stamping rules for AI-assisted work.
+- Education and apprenticeship paths adapt as entry-level drafting work declines.
+- Developers and owners may in-house more early design using AI tools, reducing architect involvement at feasibility stage.
+- Pressure grows on permitting authorities to adopt digital or automated code-compliance review.
+
+## Key assumptions
+- The 70% reduction applies to design labor cost, not to construction or approval costs.
+- AI output quality is good enough that review effort does not erase the savings.
+- Liability rules do not block AI-assisted documentation from being stamped and used.
+- Demand for buildings stays roughly stable; cheaper design does not by itself create much new construction.
+- Tool access is broadly available, not limited to a few large firms.
+
+## What to monitor
+- Changes in typical architectural fee levels and fee structures, where data is available.
+- Employment and hiring trends for junior architects and technicians.
+- Insurance and liability guidance on AI-generated drawings from insurers and licensing boards.
+- Permitting backlogs and adoption of automated code review by local authorities.
+- Errors, claims or failures traced to AI-produced design documents.
+
+## Decisions to consider
+- Firms: decide which services to automate and which to reposition as high-value advisory or review work.
+- Firms: decide how to train and develop junior staff when routine production work disappears.
+- Clients: decide whether to use savings for more design exploration, faster delivery, or lower fees.
+- Regulators: decide how to assign responsibility and review requirements for AI-assisted designs.
+- Educators: decide how to rebalance curricula toward judgment, coordination and technical verification.
+
+## Uncertainties
+- Whether a 70% cost cut is realistic across project types, or only for standardized work; this is unknown.
+- How liability and insurance markets will respond to AI-assisted design errors.
+- Whether quality and building performance improve, stay flat, or decline with more automated design.
+- Whether savings accrue to clients, firms, or software vendors.
+- How fast permitting and construction can absorb faster design throughput.
+
+=== Document Y ===
+# AI cuts architectural design cost 70% over five years
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: What happens if AI reduces architectural design costs by 70% over five years?
+Period 20 (quarter)
+
+## What happened
+- Architectural design cost: 100 → 14.49 (-85.51)
+- Demand for architectural services: 100 → 155.321 (+55.321)
+- Construction project starts: 100 → 120.539 (+20.539)
+- AI design tool adoption: 100 → 118 (+18)
+- Design quality and innovation: 100 → 115.751 (+15.751)
+- Architecture firm margins: 100 → 94.588 (-5.412)
+
+## Why (recent actions)
+- Period 15: Large architecture firms — Build in-house AI platform
+- Period 18: Large architecture firms — Shift to value-based pricing on complex projects
+- Period 18: Property developers — Fund rapid AI-led concept studies
+- Period 19: Large architecture firms — Shift to value-based pricing on complex projects
+
+## What might happen next
+- Period 21: Construction project starts 0.945 from Demand for architectural services
+- Period 21: Design quality and innovation 0.455 from Architectural design cost
+- Period 21: Demand for architectural services 0.91 from Architectural design cost
+- Period 21: Architect employment 0.189 from Demand for architectural services
+- Period 22: Construction project starts 0.126 from Demand for architectural services
+- Period 22: Design quality and innovation 0.455 from Architectural design cost
+- Period 21: Architecture firm margins -0.91 from Architectural design cost
+- Period 21: Architect employment 0.408 from Architecture firm margins
+- Period 21: Demand for architectural services 0.079 from Design quality and innovation
+- Period 22: Demand for architectural services 0.91 from Architectural design cost
+- Period 22: Architect employment 0.189 from Demand for architectural services
+- Period 23: Construction project starts 0.126 from Demand for architectural services
+- Period 23: Design quality and innovation 0.455 from Architectural design cost
+- Period 22: Architecture firm margins -0.91 from Architectural design cost
+- Period 22: Architect employment -0.177 from Architecture firm margins
+- Period 22: Demand for architectural services 0.059 from Design quality and innovation
+
+## Assumptions that matter most
+- Architectural design cost → Demand for architectural services: weight -0.4, delay 2 (ai_hypothesis, active)
+- AI design tool adoption → Architect employment: weight -0.4, delay 3 (ai_hypothesis, active)
+- Architectural design cost → Architecture firm margins: weight 0.4, delay 2 (ai_hypothesis, active)
+- AI design tool adoption → Architectural design cost: weight -0.3, delay 1 (ai_hypothesis, active)
+- Demand for architectural services → Architect employment: weight 0.3, delay 2 (ai_hypothesis, active)
+- AI design tool adoption → Liability and regulatory scrutiny: weight 0.3, delay 2 (ai_hypothesis, active)
+
+## What to monitor
+- Architecture firm margins
+- Architect employment
+- Design quality and innovation
+- Liability and regulatory scrutiny
+- Construction project starts
+
+## Decisions available
+- Large architecture firms: recommended Wait; alternatives Build in-house AI platform, Offer bundled design-build services, Shift to value-based pricing on complex projects
+- Small independent practices: recommended Wait; alternatives Adopt subscription AI tools, Specialize in high-craft niches
+- Property developers: recommended Wait; alternatives Push fixed low design fees, Fund rapid AI-led concept studies
+- Building regulators and licensing boards: recommended Wait; alternatives Require licensed sign-off on AI designs, Launch AI plan-review pilot
+
+## Checks
+- [warning] driver_feedback: 1 causal link(s) feed into the driver (from AI design tool adoption), so the driver can drift from the requested path. Remove them if the change is meant to be external.
+- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.
+
+Model calls: 3 of 3 (mode economical)
+

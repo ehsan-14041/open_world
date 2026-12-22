@@ -1,0 +1,410 @@
+{
+    "key": "supply_chain",
+    "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+    "model": "claude-haiku-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 18,
+    "contract": {
+        "direction": "up",
+        "magnitude_pct": 60,
+        "change": "instant",
+        "time_unit": "month",
+        "duration": null,
+        "horizon_periods": 18
+    },
+    "world": {
+        "title": "Shipping cost shock of 60% across several industries",
+        "nodes": [
+            "Shipping cost",
+            "Freight capacity",
+            "Manufacturer input costs",
+            "Retail prices",
+            "Consumer demand",
+            "Delivery reliability"
+        ],
+        "driver": 0,
+        "actors": [
+            "Importers",
+            "Retailers",
+            "Freight carriers",
+            "Trade authority",
+            "Small manufacturers"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Freight and logistics costs rise sharply and quickly, so buyers face higher landed costs for imported goods.",
+            "Carriers and forwarders pass surcharges to shippers, and short-term contracts reprice first.",
+            "Manufacturers and retailers absorb part of the increase, then pass the rest to consumer prices with a lag.",
+            "Low-margin, bulky and time-sensitive goods are hit hardest; high-value or local goods are hit less.",
+            "Some firms reroute, switch suppliers or hold more inventory, which adds working-capital strain."
+        ],
+        "why": [
+            "Shipping is a large share of cost for many goods, so a sudden 60% rise passes through to final prices.",
+            "Capacity is fixed in the short run, so demand shocks and disruptions translate quickly into freight rates.",
+            "Several industries share the same routes, ports and carriers, so the shock spreads across sectors.",
+            "Contracts often lag spot rates, so the full cost effect arrives in stages rather than all at once.",
+            "Exact pass-through rates depend on industry margins and contract terms, which this answer does not quantify."
+        ],
+        "what_next": [
+            "Expect near-term price increases in import-heavy categories and renegotiation of freight contracts.",
+            "Expect firms to shift sourcing closer to home or to alternative routes where feasible, though this takes months.",
+            "Expect margin compression for firms that cannot pass costs on, and possible consolidation or exits among them.",
+            "Expect inflation effects to build over several quarters as cost increases move through the supply chain.",
+            "Timing and magnitude beyond these directions are unknown without current rate, capacity and contract data."
+        ],
+        "key_assumptions": [
+            "The 60% rise is sustained for long enough to affect contracts and sourcing, not a one-day spike.",
+            "Freight is a material cost share for the affected goods; this varies widely by industry.",
+            "Alternative routes or suppliers exist with enough spare capacity to absorb some rerouting.",
+            "Demand for the affected goods does not fall sharply enough to offset the rate increase.",
+            "No specific current data was consulted; the answer relies on general supply-chain reasoning."
+        ],
+        "monitor": [
+            "Spot and contract freight rate indices for container, air and trucking markets.",
+            "Port congestion and vessel waiting times on major trade lanes.",
+            "Producer and import price indices for goods categories with high freight exposure.",
+            "Inventory-to-sales ratios and reported supplier lead times.",
+            "Company guidance on surcharges, margins and sourcing changes in import-heavy sectors."
+        ],
+        "decisions": [
+            "Firms should stress-test landed-cost models against a 60% freight increase and review pricing triggers.",
+            "Buyers should review contract clauses on fuel and freight surcharges and renegotiate where possible.",
+            "Firms should evaluate dual sourcing or nearshoring for the most exposed product lines.",
+            "Policymakers should watch consumer price effects and any bottlenecks at key ports or hubs.",
+            "Investors should check exposure to freight-heavy import margins before reallocating capital."
+        ],
+        "uncertainties": [
+            "The size of pass-through to consumer prices in each industry is unknown without current data.",
+            "How long the shock lasts determines whether firms reroute or simply absorb higher costs.",
+            "Whether capacity exists to reroute freight at reasonable cost is unknown.",
+            "Demand response and any offsetting fall in fuel or other input costs are unknown.",
+            "The cause and scope of the disruption would change the likely outcome and cannot be assumed here."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 75,
+        "actions": 15,
+        "all_wait_periods": 11,
+        "tail_all_wait": 4,
+        "driver_err": {
+            "mean": 7.74,
+            "max": 10.24
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "contract_issues": [
+            "driver_feedback",
+            "driver_actions"
+        ]
+    },
+    "C_hybrid": {
+        "waits": 75,
+        "actions": 15,
+        "all_wait_periods": 11,
+        "tail_all_wait": 4,
+        "driver_err": {
+            "mean": 7.74,
+            "max": 10.24
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 6,
+        "ms": 718,
+        "calls": {
+            "used": 4,
+            "budget": 4,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 1,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 2,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 3,
+            "repeated_actions": 4,
+            "waiting_for_delayed_effects": 11
+        },
+        "reviews": [
+            {
+                "period": 2,
+                "state": "active",
+                "triggers": [
+                    "major_shock"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting is the top-scoring option; rerouting and surcharges carry cost or risk with little gain."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting avoids the price rise; absorbing the surcharge costs margin and raising shelf prices hurts goals."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Redeploying vessels to priority lanes has the best score and lifts freight capacity within budget."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Customs fast-track has the best score and supports delivery reliability within budget."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Joining the shared freight pool is low cost and low risk, with a slight positive score."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Length of the cost shock is unknown; decisions assume it persists beyond the short term."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 3,
+                "state": "active",
+                "triggers": [
+                    "major_shock"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Reroute is the top-scoring affordable option; it lifts delivery reliability toward the 90 goal at low risk."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Absorbing part of the surcharge is the top-scoring option and protects demand without a large price rise."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Redeploying vessels is the top-scoring option and moves freight capacity toward the 120 goal."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Customs fast-track is the best-scoring option within budget and supports the delivery reliability goal."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Stockpiling and freight pooling both score negative and cost heavily; waiting preserves limited cash."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Length of the shock is unknown, so the value of acting now versus waiting is uncertain.",
+                    "Effect sizes on delivery reliability and freight capacity are model estimates, not observed outcomes."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives",
+                    "Carrier capacity plans"
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 7,
+                "state": "repeated_actions",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Accept the recommended wait. Input costs are far above the 105 ceiling, but rerouting costs 4 of budget 42 for a small gain."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Accept the recommended wait. Absorbing the surcharge hurts demand and raising shelf prices risks losing more demand."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Accept the recommended wait. Redeploying vessels costs 6 of budget 44 with a negative score, and the shock's length is unknown."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Accept the recommended wait. Every listed option has a negative score, and the authority has limited data and legal reach."
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Accept joining the shared freight pool: low cost and risk, and the only option with a positive score."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "How long the 60% shipping cost increase lasts is not stated, so the longer-run effects are unclear."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives are not visible to this review.",
+                    "Carrier capacity plans and upstream port throughput data are not in this review."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [],
+        "checks": [
+            "driver_feedback",
+            "driver_actions",
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Shipping cost shock of 60% across several industries\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?\nPeriod 18 (month)\n\n## What happened\n- Freight capacity: 90 → 124 (+34)\n- Consumer demand: 95 → 71.244 (-23.756)\n- Manufacturer input costs: 110 → 128.974 (+18.974)\n- Delivery reliability: 80 → 92.092 (+12.092)\n- Shipping cost: 160 → 149.76 (-10.24)\n- Retail prices: 105 → 106.87 (+1.87)\n\n## Why (recent actions)\n- Period 14: Retailers — Absorb part of surcharge\n\n## What might happen next\n- Period 20: Consumer demand 0.077 from Retail prices\n- Period 19: Retail prices -0.297 from Consumer demand\n\n## Assumptions that matter most\n- Shipping cost → Manufacturer input costs: weight 0.6, delay 1 (ai_hypothesis, active)\n- Freight capacity → Delivery reliability: weight 0.5, delay 1 (ai_hypothesis, active)\n- Manufacturer input costs → Retail prices: weight 0.5, delay 2 (ai_hypothesis, active)\n- Freight capacity → Shipping cost: weight -0.4, delay 2 (ai_hypothesis, active)\n- Retail prices → Consumer demand: weight -0.4, delay 2 (ai_hypothesis, active)\n- Shipping cost → Retail prices: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n\n## Decisions available\n- Importers: recommended Wait; alternatives Reroute to less congested ports, Pass surcharge to buyers\n- Retailers: recommended Absorb part of surcharge; alternatives Raise shelf prices, Wait\n- Freight carriers: recommended Wait; alternatives Add temporary surcharge, Redeploy vessels to priority lanes\n- Trade authority: recommended Wait; alternatives Fund customs fast-track, Temporary tariff relief\n- Small manufacturers: recommended Wait; alternatives Join shared freight pool, Stockpile inputs early\n\n## Checks\n- [warning] driver_feedback: 1 causal link(s) feed into the driver (from Freight capacity), so the driver can drift from the requested path. Remove them if the change is meant to be external.\n- [warning] driver_actions: 4 actor option(s) change the driver directly (Importers: Reroute to less congested ports; Freight carriers: Add temporary surcharge; Trade authority: Fund customs fast-track; Small manufacturers: Join shared freight pool). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.\n\nModel calls: 4 of 4 (mode economical)\n",
+    "pending": []
+}

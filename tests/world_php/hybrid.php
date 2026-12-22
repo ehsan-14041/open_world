@@ -64,6 +64,11 @@ $fb = $model; $fb['edges'][] = [1, 0, -0.3, 1];
 $fw = executeTool('world_import', ['model' => $fb, 'lang' => 'en', 'prompt' => 'x']);
 $fp = executeTool('world_hybrid_setup', ['id' => $fw['id'], 'revision' => 1, 'contract' => $contract]);
 ok(in_array('driver_feedback', array_column($fp['issues'], 'code'), true), 'a link into the driver is flagged (live-run finding)');
+ok(!in_array('driver_actions', array_column($dp['issues'], 'code'), true), 'no driver action warning when no option touches the driver');
+$da = $model; $da['actors'][0]['options'][0][3][] = [0, 'down', 'small'];
+$aw = executeTool('world_import', ['model' => $da, 'lang' => 'en', 'prompt' => 'x']);
+$ap = executeTool('world_hybrid_setup', ['id' => $aw['id'], 'revision' => 1, 'contract' => $contract]);
+ok(in_array('driver_actions', array_column($ap['issues'], 'code'), true), 'an option acting on the driver is flagged (live-run finding)');
 rejects(fn() => hwContract(['question' => 'q', 'driver' => ['label' => 'c'], 'direction' => 'down', 'magnitude_pct' => 120, 'change' => 'gradual', 'duration' => ['value' => 3, 'unit' => 'year']]), 'a decrease above 100% is rejected');
 rejects(fn() => hwContract(['question' => 'q', 'driver' => ['label' => 'c'], 'direction' => 'down', 'magnitude_pct' => 50, 'change' => 'gradual']), 'gradual change without duration is rejected');
 

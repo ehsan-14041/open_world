@@ -97,7 +97,9 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 2,
-        "contract_issues": []
+        "contract_issues": [
+            "driver_actions"
+        ]
     },
     "C_hybrid": {
         "waits": 86,
@@ -111,7 +113,7 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 4,
-        "ms": 814,
+        "ms": 383,
         "calls": {
             "used": 3,
             "budget": 3,
@@ -121,7 +123,7 @@
                     "purpose": "create",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 0
+                    "ms": 1
                 },
                 {
                     "period": 1,
@@ -430,9 +432,10 @@
             }
         ],
         "checks": [
+            "driver_actions",
             "unsupported_causal_claims"
         ]
     },
-    "C_report_markdown": "# Instant 60% shipping cost shock across several industries\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?\nPeriod 18 (month)\n\n## What happened\n- Nearshoring capacity: 100 → 123.41 (+23.41)\n- Input costs: 100 → 117.329 (+17.329)\n- Delivery reliability: 100 → 109.827 (+9.827)\n- Consumer prices: 100 → 107.522 (+7.522)\n- Inventory buffers: 100 → 104.016 (+4.016)\n- Producer margins: 100 → 96.92 (-3.08)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 19: Delivery reliability 0.187 from Nearshoring capacity\n- Period 19: Inventory buffers -0.254 from Delivery reliability\n- Period 20: Delivery reliability 0.199 from Nearshoring capacity\n- Period 20: Inventory buffers -0.27 from Delivery reliability\n- Period 21: Delivery reliability 0.211 from Nearshoring capacity\n\n## Assumptions that matter most\n- Shipping cost → Input costs: weight 0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Producer margins: weight -0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Consumer prices: weight 0.4, delay 2 (ai_hypothesis, active)\n- Consumer prices → Final demand: weight -0.4, delay 2 (ai_hypothesis, active)\n- Delivery reliability → Inventory buffers: weight -0.4, delay 2 (ai_hypothesis, active)\n- Shipping cost → Delivery reliability: weight -0.3, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- Consumer prices index\n- Final demand\n- Inventory buffers\n- Nearshoring capacity\n- Final demand index\n- Household spending mix\n\n## Decisions available\n- Ocean and freight carriers: recommended Wait; alternatives Add vessel capacity, Blank sailings\n- Manufacturers: recommended Wait; alternatives Pass costs into prices, Shift to nearshore suppliers\n- Retailers: recommended Wait; alternatives Build safety stock, Absorb part of cost\n- Government and central bank: recommended Wait; alternatives Tighten monetary policy, Port and logistics support\n- Households: recommended Wait; alternatives Trade down to cheaper goods, Shift to local products\n\n## Checks\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "C_report_markdown": "# Instant 60% shipping cost shock across several industries\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?\nPeriod 18 (month)\n\n## What happened\n- Nearshoring capacity: 100 → 123.41 (+23.41)\n- Input costs: 100 → 117.329 (+17.329)\n- Delivery reliability: 100 → 109.827 (+9.827)\n- Consumer prices: 100 → 107.522 (+7.522)\n- Inventory buffers: 100 → 104.016 (+4.016)\n- Producer margins: 100 → 96.92 (-3.08)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 19: Delivery reliability 0.187 from Nearshoring capacity\n- Period 19: Inventory buffers -0.254 from Delivery reliability\n- Period 20: Delivery reliability 0.199 from Nearshoring capacity\n- Period 20: Inventory buffers -0.27 from Delivery reliability\n- Period 21: Delivery reliability 0.211 from Nearshoring capacity\n\n## Assumptions that matter most\n- Shipping cost → Input costs: weight 0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Producer margins: weight -0.5, delay 1 (ai_hypothesis, active)\n- Input costs → Consumer prices: weight 0.4, delay 2 (ai_hypothesis, active)\n- Consumer prices → Final demand: weight -0.4, delay 2 (ai_hypothesis, active)\n- Delivery reliability → Inventory buffers: weight -0.4, delay 2 (ai_hypothesis, active)\n- Shipping cost → Delivery reliability: weight -0.3, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- Consumer prices index\n- Final demand\n- Inventory buffers\n- Nearshoring capacity\n- Final demand index\n- Household spending mix\n\n## Decisions available\n- Ocean and freight carriers: recommended Wait; alternatives Add vessel capacity, Blank sailings\n- Manufacturers: recommended Wait; alternatives Pass costs into prices, Shift to nearshore suppliers\n- Retailers: recommended Wait; alternatives Build safety stock, Absorb part of cost\n- Government and central bank: recommended Wait; alternatives Tighten monetary policy, Port and logistics support\n- Households: recommended Wait; alternatives Trade down to cheaper goods, Shift to local products\n\n## Checks\n- [warning] driver_actions: 3 actor option(s) change the driver directly (Ocean and freight carriers: Add vessel capacity; Ocean and freight carriers: Blank sailings; Government and central bank: Port and logistics support). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
     "pending": []
 }

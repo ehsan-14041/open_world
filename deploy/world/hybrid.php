@@ -164,6 +164,10 @@ function hwContractIssues($w) {
     // Found in the live run: links into the driver let other variables push it off the requested path.
     $in = array_values(array_filter($w['edges'] ?? [], fn($x) => (int)$x[1] === $n && (float)$x[2] != 0.0));
     if ($in) $out[] = ['code' => 'driver_feedback', 'severity' => 'warning', 'detail' => count($in) . ' causal link(s) feed into the driver (from ' . implode(', ', array_map(fn($x) => $w['nodes'][$x[0]] ?? $x[0], $in)) . '), so the driver can drift from the requested path. Remove them if the change is meant to be external.'];
+    // Also found live: actor options that act on the driver directly move it off the requested path when chosen.
+    $acts = [];
+    foreach ($w['actors'] ?? [] as $ac) foreach ($ac['options'] ?? [] as $o) foreach ($o[3] ?? [] as $fx) if ((int)$fx[0] === $n) $acts[] = $ac['name'] . ': ' . $o[0];
+    if ($acts) $out[] = ['code' => 'driver_actions', 'severity' => 'warning', 'detail' => count($acts) . ' actor option(s) change the driver directly (' . implode('; ', array_slice($acts, 0, 4)) . (count($acts) > 4 ? '; …' : '') . '). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.'];
     if ($c['horizon_periods'] > 520) $out[] = ['code' => 'horizon', 'severity' => 'error', 'detail' => 'Horizon longer than the engine supports.'];
     return $out;
 }

@@ -1,0 +1,120 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+## What happens
+- The new platform shifts from niche to a credible alternative channel; an 80% relative rise from a small base may still leave it well behind the incumbent app stores.
+- Publishers begin listing titles there and run web or alt-store purchase flows to capture lower fees, mainly for high-spending players.
+- Incumbent stores respond with fee adjustments, programs or policy tweaks to retain large publishers, though the size of any response is unknown.
+- Player acquisition and payment flows fragment, raising operational complexity for studios and splitting analytics across channels.
+- Mid-size and large publishers capture most of the margin gain; small studios gain less because discovery on the new platform is limited.
+
+## Why
+- Regulation (e.g., app store rules in the EU and court rulings elsewhere) has opened room for alternative distribution and payments.
+- Publishers want lower platform commissions and a direct relationship with their players and payment data.
+- Growth from a small base is easier in relative terms; 80% does not by itself mean large absolute share.
+- Live-service games with loyal spenders can steer players to cheaper purchase channels via in-game messaging and incentives.
+- Incumbent stores still control default install paths and discovery, which limits how fast any rival can scale.
+
+## What happens next
+- Expect more publishers to test direct web shops and alternative stores as a hedge, if the platform's growth looks durable.
+- Incumbents may compete on fees or features for select partners; timing and depth are unknown.
+- Regulators will likely keep examining store terms, which could speed or slow the shift depending on outcomes.
+- Consolidation among alternative platforms is plausible if many small entrants compete for the same publishers.
+- Ad networks and user-acquisition vendors may add tooling to attribute installs and spend across multiple stores.
+
+## Key assumptions
+- The 80% is relative growth in share, not percentage points, and the starting share is small; the actual base is unknown.
+- Regulatory openings for alternative distribution and payments remain in force over the two years.
+- Players are willing to install or pay through a non-default channel if offered incentives.
+- Incumbent platforms do not block or heavily penalize the new channel through technical or contractual means.
+- Game spending overall is roughly stable, so growth comes mostly from shifting share rather than new demand.
+
+## What to monitor
+- The platform's absolute share and monthly spend, not just growth rate, from publisher disclosures or credible trackers.
+- Incumbent store fee changes, policy updates and anti-steering rules in key markets.
+- Which top-grossing titles list on the new platform and whether they keep their revenue there.
+- Court and regulatory decisions on app store competition in the EU, US, Japan and Korea.
+- Player friction signals: install drop-off, payment conversion and refund or fraud rates on the new channel.
+
+## Decisions to consider
+- Publishers: pilot the new channel with one or two live titles and measure net margin after added acquisition and support costs.
+- Publishers: build a direct web purchase option to reduce dependence on any single store.
+- Platform: prioritize discovery and payment trust to convert relative growth into durable absolute share.
+- Incumbents: decide whether to compete on price and services or rely on default placement and ecosystem lock-in.
+- Investors: evaluate platform exposure by absolute revenue and publisher concentration, not headline growth rates.
+
+## Uncertainties
+- The starting share is unknown, so the real economic impact of 80% growth cannot be sized here.
+- Whether incumbent stores respond with deep fee cuts that erase the new platform's price advantage.
+- Durability of regulatory changes, which may be appealed, narrowed or applied unevenly across countries.
+- Whether growth is driven by a few large publishers that could leave, making it fragile.
+- Long-term player behavior: whether they keep using the alternative channel once incentives end.
+
+=== Document Y ===
+# Alternative mobile game distribution platform gains share over two years
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?
+Period 24 (month)
+
+## What happened
+- Alternative platform share: 100 → 200 (+100)
+- Developer margins: 100 → 140.165 (+40.165)
+- Incumbent store revenue: 100 → 67.498 (-32.502)
+- Incumbent store commission rate: 100 → 78.09 (-21.91)
+- Game release volume: 100 → 119.113 (+19.113)
+- Payment and fraud incidents: 100 → 90.5 (-9.5)
+
+## Why (recent actions)
+
+## What might happen next
+- Period 25: Incumbent store commission rate 0.136 from Incumbent store revenue
+- Period 25: Game release volume 0.06 from Developer margins
+- Period 26: Game release volume 0.058 from Developer margins
+- Period 25: Consumer game prices -0.136 from Incumbent store commission rate
+- Period 27: Game release volume 0.059 from Developer margins
+
+## Assumptions that matter most
+- Incumbent store commission rate → Developer margins: weight -0.5, delay 1 (ai_hypothesis, active)
+- Alternative platform share → Incumbent store revenue: weight -0.5, delay 1 (ai_hypothesis, active)
+- Alternative platform share → Incumbent store commission rate: weight -0.4, delay 3 (ai_hypothesis, active)
+- Developer margins → Game release volume: weight 0.4, delay 3 (ai_hypothesis, active)
+- Alternative platform share → Payment and fraud incidents: weight 0.3, delay 2 (ai_hypothesis, active)
+- Incumbent store commission rate → Consumer game prices: weight 0.3, delay 2 (ai_hypothesis, active)
+
+## What to monitor
+- Payment and fraud incidents
+- Incumbent store commission rate
+- New platform budget
+- Incumbent store revenue
+- Game release volume
+
+## Decisions available
+- Incumbent app store operator: recommended Wait; alternatives Cut commission, Security warnings
+- New distribution platform: recommended Wait; alternatives Exclusive deals, Fee discounts
+- Mid-size game developers: recommended Wait; alternatives Multi-store release
+- Consumer protection regulator: recommended Wait; alternatives Security standards, Interoperability rule
+- Mobile players: recommended Wait; alternatives Switch stores, Stay loyal
+
+## Checks
+- [warning] driver_feedback: 1 causal link(s) feed into the driver (from Payment and fraud incidents), so the driver can drift from the requested path. Remove them if the change is meant to be external.
+- [warning] extreme_outcome: Alternative platform share is at the index bound (200); the result is clipped.
+- [info] unsupported_causal_claims: 9 causal links are model hypotheses with no evidence attached.
+
+Model calls: 3 of 3 (mode economical)
+

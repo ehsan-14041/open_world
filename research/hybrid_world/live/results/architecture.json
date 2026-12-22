@@ -100,7 +100,10 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 5,
-        "contract_issues": []
+        "contract_issues": [
+            "driver_feedback",
+            "driver_actions"
+        ]
     },
     "C_hybrid": {
         "waits": 60,
@@ -114,7 +117,7 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 6,
-        "ms": 394,
+        "ms": 346,
         "calls": {
             "used": 3,
             "budget": 3,
@@ -124,21 +127,21 @@
                     "purpose": "create",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 4
+                    "ms": 1
                 },
                 {
                     "period": 6,
                     "purpose": "central_review",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 2
+                    "ms": 1
                 },
                 {
                     "period": 12,
                     "purpose": "central_review",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 2
+                    "ms": 1
                 },
                 {
                     "period": 18,
@@ -317,7 +320,7 @@
         ],
         "proposals": [
             {
-                "id": "183faffddb86",
+                "id": "9825ebe488f1",
                 "period": 6,
                 "source": "central_review",
                 "history": [
@@ -351,7 +354,7 @@
                 "status": "VALIDATED"
             },
             {
-                "id": "b1e7162e58ff",
+                "id": "d63ade4fad9a",
                 "period": 12,
                 "source": "central_review",
                 "history": [
@@ -478,9 +481,11 @@
             }
         ],
         "checks": [
+            "driver_feedback",
+            "driver_actions",
             "unsupported_causal_claims"
         ]
     },
-    "C_report_markdown": "# AI cuts architectural design cost 70% over five years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if AI reduces architectural design costs by 70% over five years?\nPeriod 20 (quarter)\n\n## What happened\n- Architectural design cost: 100 → 14.49 (-85.51)\n- Demand for architectural services: 100 → 155.321 (+55.321)\n- Construction project starts: 100 → 120.539 (+20.539)\n- AI design tool adoption: 100 → 118 (+18)\n- Design quality and innovation: 100 → 115.751 (+15.751)\n- Architecture firm margins: 100 → 94.588 (-5.412)\n\n## Why (recent actions)\n- Period 15: Large architecture firms — Build in-house AI platform\n- Period 18: Large architecture firms — Shift to value-based pricing on complex projects\n- Period 18: Property developers — Fund rapid AI-led concept studies\n- Period 19: Large architecture firms — Shift to value-based pricing on complex projects\n\n## What might happen next\n- Period 21: Construction project starts 0.945 from Demand for architectural services\n- Period 21: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Demand for architectural services 0.91 from Architectural design cost\n- Period 21: Architect employment 0.189 from Demand for architectural services\n- Period 22: Construction project starts 0.126 from Demand for architectural services\n- Period 22: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Architecture firm margins -0.91 from Architectural design cost\n- Period 21: Architect employment 0.408 from Architecture firm margins\n- Period 21: Demand for architectural services 0.079 from Design quality and innovation\n- Period 22: Demand for architectural services 0.91 from Architectural design cost\n- Period 22: Architect employment 0.189 from Demand for architectural services\n- Period 23: Construction project starts 0.126 from Demand for architectural services\n- Period 23: Design quality and innovation 0.455 from Architectural design cost\n- Period 22: Architecture firm margins -0.91 from Architectural design cost\n- Period 22: Architect employment -0.177 from Architecture firm margins\n- Period 22: Demand for architectural services 0.059 from Design quality and innovation\n\n## Assumptions that matter most\n- Architectural design cost → Demand for architectural services: weight -0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architect employment: weight -0.4, delay 3 (ai_hypothesis, active)\n- Architectural design cost → Architecture firm margins: weight 0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architectural design cost: weight -0.3, delay 1 (ai_hypothesis, active)\n- Demand for architectural services → Architect employment: weight 0.3, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Liability and regulatory scrutiny: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Architecture firm margins\n- Architect employment\n- Design quality and innovation\n- Liability and regulatory scrutiny\n- Construction project starts\n\n## Decisions available\n- Large architecture firms: recommended Wait; alternatives Build in-house AI platform, Offer bundled design-build services, Shift to value-based pricing on complex projects\n- Small independent practices: recommended Wait; alternatives Adopt subscription AI tools, Specialize in high-craft niches\n- Property developers: recommended Wait; alternatives Push fixed low design fees, Fund rapid AI-led concept studies\n- Building regulators and licensing boards: recommended Wait; alternatives Require licensed sign-off on AI designs, Launch AI plan-review pilot\n\n## Checks\n- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "C_report_markdown": "# AI cuts architectural design cost 70% over five years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if AI reduces architectural design costs by 70% over five years?\nPeriod 20 (quarter)\n\n## What happened\n- Architectural design cost: 100 → 14.49 (-85.51)\n- Demand for architectural services: 100 → 155.321 (+55.321)\n- Construction project starts: 100 → 120.539 (+20.539)\n- AI design tool adoption: 100 → 118 (+18)\n- Design quality and innovation: 100 → 115.751 (+15.751)\n- Architecture firm margins: 100 → 94.588 (-5.412)\n\n## Why (recent actions)\n- Period 15: Large architecture firms — Build in-house AI platform\n- Period 18: Large architecture firms — Shift to value-based pricing on complex projects\n- Period 18: Property developers — Fund rapid AI-led concept studies\n- Period 19: Large architecture firms — Shift to value-based pricing on complex projects\n\n## What might happen next\n- Period 21: Construction project starts 0.945 from Demand for architectural services\n- Period 21: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Demand for architectural services 0.91 from Architectural design cost\n- Period 21: Architect employment 0.189 from Demand for architectural services\n- Period 22: Construction project starts 0.126 from Demand for architectural services\n- Period 22: Design quality and innovation 0.455 from Architectural design cost\n- Period 21: Architecture firm margins -0.91 from Architectural design cost\n- Period 21: Architect employment 0.408 from Architecture firm margins\n- Period 21: Demand for architectural services 0.079 from Design quality and innovation\n- Period 22: Demand for architectural services 0.91 from Architectural design cost\n- Period 22: Architect employment 0.189 from Demand for architectural services\n- Period 23: Construction project starts 0.126 from Demand for architectural services\n- Period 23: Design quality and innovation 0.455 from Architectural design cost\n- Period 22: Architecture firm margins -0.91 from Architectural design cost\n- Period 22: Architect employment -0.177 from Architecture firm margins\n- Period 22: Demand for architectural services 0.059 from Design quality and innovation\n\n## Assumptions that matter most\n- Architectural design cost → Demand for architectural services: weight -0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architect employment: weight -0.4, delay 3 (ai_hypothesis, active)\n- Architectural design cost → Architecture firm margins: weight 0.4, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Architectural design cost: weight -0.3, delay 1 (ai_hypothesis, active)\n- Demand for architectural services → Architect employment: weight 0.3, delay 2 (ai_hypothesis, active)\n- AI design tool adoption → Liability and regulatory scrutiny: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Architecture firm margins\n- Architect employment\n- Design quality and innovation\n- Liability and regulatory scrutiny\n- Construction project starts\n\n## Decisions available\n- Large architecture firms: recommended Wait; alternatives Build in-house AI platform, Offer bundled design-build services, Shift to value-based pricing on complex projects\n- Small independent practices: recommended Wait; alternatives Adopt subscription AI tools, Specialize in high-craft niches\n- Property developers: recommended Wait; alternatives Push fixed low design fees, Fund rapid AI-led concept studies\n- Building regulators and licensing boards: recommended Wait; alternatives Require licensed sign-off on AI designs, Launch AI plan-review pilot\n\n## Checks\n- [warning] driver_feedback: 1 causal link(s) feed into the driver (from AI design tool adoption), so the driver can drift from the requested path. Remove them if the change is meant to be external.\n- [warning] driver_actions: 1 actor option(s) change the driver directly (Property developers: Push fixed low design fees). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
     "pending": []
 }

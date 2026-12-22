@@ -1,0 +1,258 @@
+{
+ "software": {
+  "periods": 36,
+  "contract_issues": [],
+  "B": {
+   "waits": 108,
+   "actions": 36,
+   "all_wait": 13,
+   "tail": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
+   "distinct": 7
+  },
+  "C": {
+   "waits": 108,
+   "actions": 36,
+   "all_wait": 13,
+   "tail": 0,
+   "driver_err_max": 0,
+   "resource_violations": 0,
+   "distinct": 7
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "accept": 11,
+   "wait": 1,
+   "numeric": 8
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 16,
+   "repeated_actions": 7,
+   "waiting_for_delayed_effects": 5,
+   "rational_waiting": 8
+  }
+ },
+ "architecture": {
+  "periods": 20,
+  "contract_issues": [
+   "driver_actions"
+  ],
+  "B": {
+   "waits": 66,
+   "actions": 14,
+   "all_wait": 12,
+   "tail": 8,
+   "driver_err_max": 4,
+   "resource_violations": 0,
+   "distinct": 5
+  },
+  "C": {
+   "waits": 66,
+   "actions": 14,
+   "all_wait": 12,
+   "tail": 8,
+   "driver_err_max": 4,
+   "resource_violations": 0,
+   "distinct": 5
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "accept": 8,
+   "wait": 4
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 7,
+   "waiting_for_delayed_effects": 6,
+   "repeated_actions": 1,
+   "rational_waiting": 6
+  }
+ },
+ "video_ads": {
+  "periods": 36,
+  "contract_issues": [
+   "driver_actions"
+  ],
+  "B": {
+   "waits": 117,
+   "actions": 27,
+   "all_wait": 19,
+   "tail": 3,
+   "driver_err_max": 3,
+   "resource_violations": 0,
+   "distinct": 7
+  },
+  "C": {
+   "waits": 117,
+   "actions": 27,
+   "all_wait": 19,
+   "tail": 3,
+   "driver_err_max": 3,
+   "resource_violations": 0,
+   "distinct": 7
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "accept": 12,
+   "numeric": 8
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 9,
+   "repeated_actions": 8,
+   "waiting_for_delayed_effects": 19
+  }
+ },
+ "supply_chain": {
+  "periods": 18,
+  "contract_issues": [
+   "driver_feedback",
+   "driver_actions"
+  ],
+  "B": {
+   "waits": 75,
+   "actions": 15,
+   "all_wait": 11,
+   "tail": 4,
+   "driver_err_max": 10.24,
+   "resource_violations": 0,
+   "distinct": 6
+  },
+  "C": {
+   "waits": 75,
+   "actions": 15,
+   "all_wait": 11,
+   "tail": 4,
+   "driver_err_max": 10.24,
+   "resource_violations": 0,
+   "distinct": 6
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "accept": 14,
+   "wait": 1,
+   "numeric": 5
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 3,
+   "repeated_actions": 4,
+   "waiting_for_delayed_effects": 11
+  }
+ },
+ "mobile_platform": {
+  "periods": 24,
+  "contract_issues": [
+   "driver_actions"
+  ],
+  "B": {
+   "waits": 62,
+   "actions": 34,
+   "all_wait": 3,
+   "tail": 0,
+   "driver_err_max": 36,
+   "resource_violations": 0,
+   "distinct": 6
+  },
+  "C": {
+   "waits": 62,
+   "actions": 34,
+   "all_wait": 3,
+   "tail": 0,
+   "driver_err_max": 36,
+   "resource_violations": 0,
+   "distinct": 6
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "wait": 7,
+   "select": 1,
+   "accept": 4
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 5,
+   "repeated_actions": 16,
+   "waiting_for_delayed_effects": 3
+  }
+ },
+ "stable_market": {
+  "periods": 24,
+  "contract_issues": [
+   "driver_feedback",
+   "driver_actions"
+  ],
+  "B": {
+   "waits": 75,
+   "actions": 21,
+   "all_wait": 10,
+   "tail": 3,
+   "driver_err_max": 11.35,
+   "resource_violations": 0,
+   "distinct": 4
+  },
+  "C": {
+   "waits": 75,
+   "actions": 21,
+   "all_wait": 10,
+   "tail": 3,
+   "driver_err_max": 11.35,
+   "resource_violations": 0,
+   "distinct": 4
+  },
+  "calls": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "decisions": {
+   "accept": 12
+  },
+  "rejected": 0,
+  "proposals": 0,
+  "consequences": 0,
+  "states": {
+   "active": 9,
+   "repeated_actions": 5,
+   "waiting_for_delayed_effects": 10
+  }
+ }
+}

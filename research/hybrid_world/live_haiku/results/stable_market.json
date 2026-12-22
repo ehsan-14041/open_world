@@ -1,0 +1,314 @@
+{
+    "key": "stable_market",
+    "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+    "model": "claude-haiku-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 24,
+    "contract": {
+        "direction": "up",
+        "magnitude_pct": 0,
+        "change": "instant",
+        "time_unit": "month",
+        "duration": null,
+        "horizon_periods": 24
+    },
+    "world": {
+        "title": "Mature stable market: two-year participant behaviour",
+        "nodes": [
+            "Market price",
+            "Supply volume",
+            "Consumer demand",
+            "Producer margin",
+            "Price competition",
+            "Consumer welfare"
+        ],
+        "driver": 0,
+        "actors": [
+            "Incumbent producers",
+            "Mid-size challengers",
+            "Consumer buyer groups",
+            "Competition regulator"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Incumbent sellers keep prices near current levels and compete mainly on service, quality and small promotions.",
+            "Buyers keep their usual purchasing patterns and switch brands only at the margin.",
+            "Producers make incremental efficiency gains and trim costs rather than changing their product mix.",
+            "New entrants face the same margins and barriers, so entry stays limited and gradual.",
+            "Inventory and contract cycles repeat at their normal rhythm with no major shifts."
+        ],
+        "why": [
+            "With no external shock, the main pressures (costs, demand, regulation) stay roughly constant, so participants have little reason to change strategy.",
+            "Established relationships, contracts and switching costs lock in current behaviour.",
+            "Competition at stable prices shifts toward non-price differentiation, which is slower to change.",
+            "Participants optimise within known conditions; large moves would carry risk without a clear payoff."
+        ],
+        "what_next": [
+            "Year one and year two look broadly similar: small adjustments to sourcing, staffing and marketing rather than structural change.",
+            "Gradual drift may occur as input costs or preferences change slowly, which could erode margins over the two years.",
+            "Consolidation or exits happen only among the weakest players, if their margins are persistently thin.",
+            "No assumed price move or demand shock is given here; the magnitude of any drift is unknown from the question alone."
+        ],
+        "key_assumptions": [
+            "The question's 'no external change' is read as no shocks to input costs, technology, regulation or demand.",
+            "Participants are rational and respond to margins and risk in familiar ways.",
+            "No new entrant of major scale appears during the two years.",
+            "The market's structure (number of sellers and buyers) is broadly stable at the start."
+        ],
+        "monitor": [
+            "Gross margins and input cost trends for any slow drift away from stable prices.",
+            "Share changes among major sellers, to detect quiet consolidation or exit.",
+            "Buyer switching rates and contract renewal terms.",
+            "Any early signals of new entry, substitutes or regulatory attention."
+        ],
+        "decisions": [
+            "Sellers decide whether to invest in efficiency, service or marketing rather than price changes.",
+            "Buyers decide whether to renew existing contracts or test alternative suppliers.",
+            "Producers decide on capacity and inventory levels to match stable demand.",
+            "Potential entrants decide whether to enter at current margins, which is usually unattractive."
+        ],
+        "uncertainties": [
+            "The actual size of the market, its participants and its margins are unknown from the question.",
+            "Whether slow drift in costs or preferences will matter over two years is unknown without data.",
+            "How strongly participants react to small competitive moves is unknown.",
+            "No statistics or probabilities are given; any quantitative outcome would require market-specific data."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 75,
+        "actions": 21,
+        "all_wait_periods": 10,
+        "tail_all_wait": 3,
+        "driver_err": {
+            "mean": 10.34,
+            "max": 11.35
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 4,
+        "contract_issues": [
+            "driver_feedback",
+            "driver_actions"
+        ]
+    },
+    "C_hybrid": {
+        "waits": 75,
+        "actions": 21,
+        "all_wait_periods": 10,
+        "tail_all_wait": 3,
+        "driver_err": {
+            "mean": 10.34,
+            "max": 11.35
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 4,
+        "ms": 332,
+        "calls": {
+            "used": 4,
+            "budget": 4,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 0
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                }
+            ]
+        },
+        "states": {
+            "active": 9,
+            "repeated_actions": 5,
+            "waiting_for_delayed_effects": 10
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Hold price is the top-scored option, keeps margin near goal and avoids a price war with low risk."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Undercut scores negative with high risk and limited runway; waiting preserves capital while buyers and incumbents stay stable."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "No option improves on waiting; prices are stable and switching scores negative with a fixed budget."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Prices are stable and margins are not drifting; waiting conserves the limited enforcement budget."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Other actors' budgets and private objectives are unknown to each actor."
+                ],
+                "missing_information": [
+                    "Challenger response speed to any price change is not known."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Numeric recommendation is Wait. Hold price scores negative and delayed effects are still pending, so waiting is preferred."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Numeric recommendation is Wait. Undercut carries high risk and a negative score while effects are pending."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Numeric recommendation is Wait. Bulk buying and switching cost more than they return while effects are pending."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Numeric recommendation is Wait. Monitoring and market study score negatively; stable prices give no reason to intervene yet."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Delayed effects scheduled for periods 13-14 may change the picture once they land."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives are unknown to each actor."
+                ],
+                "contradictions": [
+                    "Regulator goal for Price competition uses operator 'range' with an extra value 130, which is not a listed operator."
+                ]
+            },
+            {
+                "period": 19,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting matches the numeric recommendation; acting costs more than it adds, and price competition is already above the target."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting matches the numeric recommendation; undercutting carries high risk and a low score for limited capital."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": "Bulk buying matches the numeric recommendation; it is the cheapest option with a small positive score."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting matches the numeric recommendation; stable prices with no margin drift need no enforcement spend."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [],
+                "missing_information": [],
+                "contradictions": []
+            }
+        ],
+        "proposals": [],
+        "consequences": [],
+        "checks": [
+            "driver_feedback",
+            "driver_actions",
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Mature stable market: two-year participant behaviour\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: A mature market with stable prices and no external change: what do the participants do over two years?\nPeriod 24 (month)\n\n## What happened\n- Price competition: 100 → 119.483 (+19.483)\n- Consumer welfare: 100 → 119.215 (+19.215)\n- Market price: 100 → 88.868 (-11.132)\n- Consumer demand: 100 → 105.42 (+5.42)\n- Supply volume: 100 → 103.769 (+3.769)\n- Producer margin: 100 → 99.183 (-0.817)\n\n## Why (recent actions)\n- Period 19: Consumer buyer groups — Bulk buying (user decision)\n- Period 21: Incumbent producers — Hold price\n\n## What might happen next\n\n## Assumptions that matter most\n- Consumer demand → Market price: weight 0.5, delay 1 (ai_hypothesis, active)\n- Market price → Producer margin: weight 0.5, delay 1 (ai_hypothesis, active)\n- Price competition → Producer margin: weight -0.5, delay 1 (ai_hypothesis, active)\n- Supply volume → Market price: weight -0.4, delay 1 (ai_hypothesis, active)\n- Producer margin → Supply volume: weight 0.4, delay 2 (ai_hypothesis, active)\n- Producer margin → Price competition: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n\n## Decisions available\n- Incumbent producers: recommended Wait; alternatives Hold price, Add capacity\n- Mid-size challengers: recommended Wait; alternatives Undercut price, Expand sales team\n- Consumer buyer groups: recommended Wait; alternatives Bulk buying, Switch supplier\n- Competition regulator: recommended Wait; alternatives Monitor prices, Market study\n\n## Checks\n- [warning] driver_feedback: 2 causal link(s) feed into the driver (from Supply volume, Consumer demand), so the driver can drift from the requested path. Remove them if the change is meant to be external.\n- [warning] driver_actions: 1 actor option(s) change the driver directly (Mid-size challengers: Undercut price). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 4 of 4 (mode economical)\n",
+    "pending": []
+}

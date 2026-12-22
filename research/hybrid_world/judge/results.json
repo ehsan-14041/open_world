@@ -1,0 +1,246 @@
+{
+ "unblinded": {
+  "software": {
+   "scores": {
+    "C": {
+     "fidelity": 4,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 3,
+     "actors": 2,
+     "indirect": 2,
+     "usefulness": 2
+    },
+    "A": {
+     "fidelity": 3,
+     "consistency": 5,
+     "grounding": 4,
+     "traceability": 4,
+     "actors": 4,
+     "indirect": 4,
+     "usefulness": 4
+    }
+   },
+   "preference": "A",
+   "reason": "Y is coherent, hedged, and gives actor-specific, actionable guidance with explicit assumptions. X has precise but unsourced numbers, sign inconsistencies, and every actor is told to 'Wait'.",
+   "problems": {
+    "C": [
+     "Software production cost → Software supply volume: weight -0.6 yet supply rises +90.15 (sign inconsistent)",
+     "Software prices 100 → 29.224 presented with false precision, all links ai_hypothesis",
+     "All five actors recommended 'Wait' despite a 90% cost collapse; Developer employment -0.488 listed with no outcome"
+    ],
+    "A": [
+     "Does not quantify or time the 90% fall within three years",
+     "Assumes 'total cost of ownership falls less than 90%' without support",
+     "'Pricing models move from per-seat licences toward usage-, outcome- or value-based' asserted without evidence"
+    ]
+   }
+  },
+  "architecture": {
+   "scores": {
+    "A": {
+     "fidelity": 4,
+     "consistency": 5,
+     "grounding": 5,
+     "traceability": 4,
+     "actors": 4,
+     "indirect": 3,
+     "usefulness": 4
+    },
+    "C": {
+     "fidelity": 2,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 3,
+     "actors": 3,
+     "indirect": 2,
+     "usefulness": 2
+    }
+   },
+   "preference": "A",
+   "reason": "X is coherent, hedged and causally explained, with concrete decisions and monitors. Y overshoots the 70% premise (-85.5%), gives falsely precise index values, and recommends Wait for every actor without explanation.",
+   "problems": {
+    "A": [
+     "Does not tie effects to the five-year timing; no sequencing across years",
+     "\"Total construction cost changes little\" is asserted without any figure or source",
+     "\"Competitive bidding tends to pass cost savings to clients\" is stated as general fact"
+    ],
+    "C": [
+     "\"Architectural design cost: 100 → 14.49 (-85.51)\" contradicts the 70% reduction in the question",
+     "\"Demand for architectural services: 100 → 155.321\" is false precision from unevidenced hypotheses",
+     "All actors \"recommended Wait\" despite modelled demand +55% and cost -85%, which contradicts the narrative"
+    ]
+   }
+  },
+  "video_ads": {
+   "scores": {
+    "A": {
+     "fidelity": 4,
+     "consistency": 4,
+     "grounding": 4,
+     "traceability": 4,
+     "actors": 4,
+     "indirect": 3,
+     "usefulness": 4
+    },
+    "C": {
+     "fidelity": 3,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 2,
+     "actors": 2,
+     "indirect": 2,
+     "usefulness": 2
+    }
+   },
+   "preference": "A",
+   "reason": "X is coherent, causal, hedged, and has realistic actor tradeoffs and decisions. Y has precise unsupported indices, an empty Why section, duplicated lines, and a uniform 'Wait' recommendation that gives no real guidance.",
+   "problems": {
+    "A": [
+     "\"Platforms with built-in creative tools capture more of the value chain\" is asserted without support",
+     "\"Attention supply is fixed\" is stated as fact, though it is a simplification",
+     "\"Consolidation among mid-tier production firms\" is not tied to evidence"
+    ],
+    "C": [
+     "\"Volume of video ad creative: 100 → 172.424\" is false precision from hypothesised weights",
+     "Fatigue is already 120.182, yet the monitor says \"Fatigue crossing 120\"",
+     "\"Studio demand trending toward 90\" appears with no starting value or result for studios"
+    ]
+   }
+  },
+  "supply_chain": {
+   "scores": {
+    "C": {
+     "fidelity": 3,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 2,
+     "actors": 2,
+     "indirect": 2,
+     "usefulness": 2
+    },
+    "A": {
+     "fidelity": 4,
+     "consistency": 5,
+     "grounding": 5,
+     "traceability": 4,
+     "actors": 4,
+     "indirect": 4,
+     "usefulness": 4
+    }
+   },
+   "preference": "A",
+   "reason": "Y reasons clearly about pass-through, bullwhip, contract lags and duration with honest uncertainty. X gives index numbers without a readable causal story, an empty Why section, and uniform 'Wait' advice.",
+   "problems": {
+    "C": [
+     "Period 18: Nearshoring capacity 100 → 123.41 with no stated cause",
+     "Every actor 'recommended Wait' despite a 60% immediate shock",
+     "Why (recent actions) section is empty, so the index changes are unexplained"
+    ],
+    "A": [
+     "'For most finished goods that share is modest' is asserted without a source",
+     "Assumes 'Demand is not hit by a simultaneous recession' without justification",
+     "Gives no quantified magnitudes, which limits decision precision"
+    ]
+   }
+  },
+  "mobile_platform": {
+   "scores": {
+    "A": {
+     "fidelity": 4,
+     "consistency": 5,
+     "grounding": 4,
+     "traceability": 3,
+     "actors": 4,
+     "indirect": 3,
+     "usefulness": 4
+    },
+    "C": {
+     "fidelity": 2,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 3,
+     "actors": 3,
+     "indirect": 3,
+     "usefulness": 2
+    }
+   },
+   "preference": "A",
+   "reason": "X treats the 80% as relative growth from an unknown base, names actors and gives usable monitors and decisions. Y's share doubles (+100), not +80%, and it has an empty Why section, uniform Wait advice and false precision.",
+   "problems": {
+    "A": [
+     "Mid-size and large publishers capture most of the margin gain (asserted without support)",
+     "Consolidation among alternative platforms is plausible (no basis given)",
+     "Regulatory openings remain in force (a key assumption, not evidenced)"
+    ],
+    "C": [
+     "Alternative platform share: 100 → 200 (+100) does not match the +80% in the question and is clipped at the bound",
+     "Incumbent store revenue: 100 → 67.498 (-32.502) is a large drop with false three-decimal precision and only hypothesis links",
+     "Why (recent actions) is empty and every actor is recommended Wait, so the decision guidance is thin"
+    ]
+   }
+  },
+  "stable_market": {
+   "scores": {
+    "A": {
+     "fidelity": 4,
+     "consistency": 4,
+     "grounding": 5,
+     "traceability": 4,
+     "actors": 3,
+     "indirect": 2,
+     "usefulness": 4
+    },
+    "C": {
+     "fidelity": 2,
+     "consistency": 2,
+     "grounding": 2,
+     "traceability": 2,
+     "actors": 2,
+     "indirect": 1,
+     "usefulness": 2
+    }
+   },
+   "preference": "A",
+   "reason": "X answers the question with plausible actor behaviour and flags its assumptions. Y shows moves in index values that contradict the no-change premise. Its price falls while costs rise, and its output is sparse.",
+   "problems": {
+    "A": [
+     "\"Weaker or subscale players may exit, be acquired or merge\" is generic and has no support",
+     "\"Margins may narrow gradually if efficiency gains are passed to customers\" sits oddly with margins depending on efficiency"
+    ],
+    "C": [
+     "\"Input costs: 100 → 111 (+11)\" contradicts the stated premise of no external change",
+     "\"Market price: 100 → 96.431 (-3.569)\" contradicts the stable-prices premise, and the figures are falsely precise",
+     "\"Demand volume: 100 → 109.505\" is invented growth in a mature market"
+    ]
+   }
+  }
+ },
+ "preference_counts": {
+  "A": 6,
+  "C": 0,
+  "tie": 0
+ },
+ "mean_scores": {
+  "A": {
+   "fidelity": 3.83,
+   "consistency": 4.67,
+   "grounding": 4.5,
+   "traceability": 3.83,
+   "actors": 3.83,
+   "indirect": 3.17,
+   "usefulness": 4.0
+  },
+  "C": {
+   "fidelity": 2.67,
+   "consistency": 2.0,
+   "grounding": 2.0,
+   "traceability": 2.5,
+   "actors": 2.33,
+   "indirect": 2.0,
+   "usefulness": 2.0
+  }
+ },
+ "judge": "sonnet (Agent tool alias), one call per question",
+ "note": "model judge, not human; n=6"
+}

@@ -1,0 +1,113 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: A mature market with stable prices and no external change: what do the participants do over two years?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+## What happens
+- Incumbents defend share by competing on cost and service rather than price, so headline prices stay roughly flat
+- Firms trim costs and improve operations, so margins depend on efficiency more than on growth
+- Some customers and suppliers renegotiate contracts or consolidate who they buy from to get small gains
+- Weaker or subscale players may exit, be acquired or merge, so concentration may rise slowly
+- Firms differentiate in small ways (bundles, loyalty terms, product tweaks) instead of making big moves
+- Investment shifts toward maintenance, returning cash to owners and testing adjacent markets
+
+## Why
+- With stable prices and no outside shock, growth must come from taking share or cutting cost
+- Repeated interaction among known rivals rewards restraint on price and punishes price wars
+- Mature demand limits volume upside, so efficiency and retention give the best returns
+- Low growth lowers valuations of small players and makes consolidation more attractive
+- Without external triggers, any changes come from inside the market: strategy, cost curves, people
+
+## What happens next
+- Expect slow drift, not sudden breaks, unless one participant changes strategy
+- An entrant, a technology shift or a regulatory change would end the stability; none is assumed here
+- Look for consolidation deals and capacity cuts as the main structural changes
+- Margins may narrow gradually if efficiency gains are passed to customers through non-price terms
+
+## Key assumptions
+- No external change in demand, input costs, regulation or technology over the two years
+- Participants are profit-seeking and know their rivals well
+- Prices are stable because the market is in equilibrium, not because of formal price controls
+- Total demand is flat or growing slowly; the exact rate is unknown
+
+## What to monitor
+- Changes in market share among the leading firms
+- Non-price competition: discounts, contract terms, loyalty programmes, service levels
+- Mergers, acquisitions, exits and capacity changes
+- Margin trends and cost-cutting announcements
+- Any sign of a new entrant or substitute product, which would break the stable-market assumption
+
+## Decisions to consider
+- Focus on cost efficiency and customer retention rather than price cuts
+- Decide whether to be a consolidator, a target or a niche specialist
+- Keep options open in adjacent markets in case the core market stays flat
+- Avoid starting a price war that rivals are likely to match
+
+## Uncertainties
+- How long stability lasts; a two-year horizon without any external change is a strong assumption
+- Whether a participant breaks ranks on price; this depends on actors whose plans are unknown
+- The pace of consolidation and whether regulators would allow it
+- Whether efficiency gains go to customers, owners or reinvestment
+- Specific figures for shares, margins or deal counts are unknown and are not estimated here
+
+=== Document Y ===
+# Mature stable-price market, two-year participant behavior
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: A mature market with stable prices and no external change: what do the participants do over two years?
+Period 24 (month)
+
+## What happened
+- Product differentiation: 100 → 124.072 (+24.072)
+- Competitive intensity: 100 → 118 (+18)
+- Customer loyalty: 100 → 113.759 (+13.759)
+- Input costs: 100 → 111 (+11)
+- Demand volume: 100 → 109.505 (+9.505)
+- Market price: 100 → 96.431 (-3.569)
+
+## Why (recent actions)
+- Period 21: Incumbent leader — Cost efficiency drive
+
+## What might happen next
+- Period 25: Product differentiation 0.376 from Producer margin
+- Period 26: Market price -0.11 from Supply capacity
+- Period 25: Producer margin -0.108 from Input costs
+
+## Assumptions that matter most
+- Market price → Producer margin: weight 0.5, delay 1 (ai_hypothesis, active)
+- Input costs → Producer margin: weight -0.5, delay 1 (ai_hypothesis, active)
+- Demand volume → Market price: weight 0.3, delay 2 (ai_hypothesis, active)
+- Supply capacity → Market price: weight -0.3, delay 2 (ai_hypothesis, active)
+- Competitive intensity → Market price: weight -0.3, delay 2 (ai_hypothesis, active)
+- Market price → Demand volume: weight -0.3, delay 1 (ai_hypothesis, active)
+
+## What to monitor
+- Customer loyalty and demand volume
+- Supply capacity
+- Producer margin
+
+## Decisions available
+- Incumbent leader: recommended Wait; alternatives Loyalty program, Cost efficiency drive
+- Challenger firm: recommended Wait; alternatives Feature launch, Targeted discount
+- Large buyers: recommended Wait; alternatives Multi-sourcing tender, Long-term contract
+- Input suppliers: recommended Wait; alternatives Price increase notice, Volume rebate deal
+
+## Checks
+- [warning] driver_feedback: 3 causal link(s) feed into the driver (from Demand volume, Supply capacity, Competitive intensity), so the driver can drift from the requested path. Remove them if the change is meant to be external.
+- [info] unsupported_causal_claims: 11 causal links are model hypotheses with no evidence attached.
+
+Model calls: 2 of 2 (mode economical)
+

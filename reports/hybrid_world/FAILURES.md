@@ -25,6 +25,14 @@ Found while building and testing on 2026-12-22. Fixed items are listed because t
   failed build gives a readable error. The priority-rule wording in the 1.7 instructions is ambiguous too.
 - **Driver feedback (warning added).** Links into the driver let other variables pull it up to 37 index points off the
   requested path. The contract check now warns; it does not remove the links automatically.
+- **Driver moved by actor options (warning added).** Options that act on the driver directly made Haiku's mobile world
+  drift 36 points with no incoming link. `driver_actions` now warns.
+- **The report loses to a direct answer.** A blind model judge preferred the direct model answer in 6 of 6 questions.
+  The report has an empty "Why" when no one acted recently, shows final-period "Wait" for every actor as if it were
+  advice, prints three-decimal values from hypothesised weights, lists raw pending effects unsorted, and no check
+  covers drift in non-driver variables when the question says nothing changes. None of this is fixed yet.
+- **The hybrid layer adds nothing with a weak model.** With Haiku, every review agreed with the engine, so B and C were
+  identical.
 - **A failed build costs a call.** One build in the second round still failed (a `range` goal in the wrong order).
   Repairing such a field deterministically is not implemented.
 

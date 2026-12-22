@@ -1,0 +1,417 @@
+{
+    "key": "software",
+    "question": "What happens if software production costs fall by 90% over three years?",
+    "model": "claude-haiku-5-5",
+    "execution": "Claude Code session subagents, one fresh context per call; no external provider",
+    "periods": 36,
+    "contract": {
+        "direction": "down",
+        "magnitude_pct": 90,
+        "change": "gradual",
+        "time_unit": "month",
+        "duration": {
+            "value": 3,
+            "unit": "year"
+        },
+        "horizon_periods": 36
+    },
+    "world": {
+        "title": "Software production cost falls 90% over three years",
+        "nodes": [
+            "Software production cost",
+            "Software supply",
+            "Developer adoption",
+            "Startup formation",
+            "Incumbent software margins",
+            "Public digital service capacity",
+            "Developer labor pressure"
+        ],
+        "driver": 0,
+        "actors": [
+            "Established software vendors",
+            "Early-stage founders",
+            "Public agency digital office",
+            "Developer workforce collective"
+        ],
+        "repair": []
+    },
+    "A_direct": {
+        "what_happens": [
+            "Software would become far cheaper to produce, so output and the number of software products would likely rise sharply.",
+            "Competition would intensify as barriers to entry fall, pressuring prices and margins for existing software vendors.",
+            "Demand for software would probably expand, since cheaper builds make more niche and internal tools economical.",
+            "Value would shift toward distribution, proprietary data, integration, trust and maintenance rather than writing code."
+        ],
+        "why": [
+            "Coding labor and tooling are a large share of software cost, so a 90% fall in production cost would change the economics of nearly every product.",
+            "Lower entry costs let more firms build software, which tends to erode pricing power for incumbents.",
+            "Cheaper software makes previously unprofitable custom work viable, which raises total demand."
+        ],
+        "what_next": [
+            "Watch whether vendor prices and margins fall in step with cost, or whether producers keep the savings.",
+            "Track software hiring, outsourcing volumes and the number of new products launched.",
+            "Expect quality, security and maintenance burdens to become the main constraint and cost."
+        ],
+        "key_assumptions": [
+            "The 90% fall applies to fully loaded production cost, including tooling, labor and review, not only raw code generation.",
+            "Demand for software is not capped and grows as software gets cheaper.",
+            "Maintenance, security and integration costs do not fall as fast as creation costs."
+        ],
+        "monitor": [
+            "Software vendor pricing and gross margins.",
+            "Developer employment and software services revenue.",
+            "New software product and app launch counts.",
+            "Incident and security-breach rates in newly built software."
+        ],
+        "decisions": [
+            "Businesses should decide whether to build in-house or buy, based on how far vendor prices actually fall.",
+            "Software firms should decide whether to compete on price or shift toward distribution, data and trust.",
+            "Investors should test whether incumbents' moats rest on code, or on data and customer relationships."
+        ],
+        "uncertainties": [
+            "Unknown how much of the 90% reduction reaches end prices versus being kept by producers.",
+            "Unknown how quickly the cost fall would happen within three years.",
+            "Unknown how regulation, liability and security requirements would limit the speed of change.",
+            "Unknown whether demand growth would offset price declines."
+        ]
+    },
+    "B_engine_on_model_world": {
+        "waits": 108,
+        "actions": 36,
+        "all_wait_periods": 13,
+        "tail_all_wait": 0,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 7,
+        "contract_issues": []
+    },
+    "C_hybrid": {
+        "waits": 108,
+        "actions": 36,
+        "all_wait_periods": 13,
+        "tail_all_wait": 0,
+        "driver_err": {
+            "mean": 0,
+            "max": 0
+        },
+        "unexplained_periods": 0,
+        "resource_violations": 0,
+        "distinct_actions": 7,
+        "ms": 511,
+        "calls": {
+            "used": 4,
+            "budget": 4,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 0
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-haiku-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 24,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 30,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 16,
+            "repeated_actions": 7,
+            "waiting_for_delayed_effects": 5,
+            "rational_waiting": 8
+        },
+        "reviews": [
+            {
+                "period": 7,
+                "state": "repeated_actions",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Bundling AI tooling keeps margins above the 120 goal at acceptable cost and risk."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Numeric recommendation is to wait; the MVP option gains little and formation is near goal."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Affordable options are unavailable within the current budget, so waiting is the only viable choice."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Labor pressure is already at the 80 limit, so waiting avoids added cost and risk."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Speed at which customers switch to cheaper production is unknown."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 13,
+                "state": "waiting_for_delayed_effects",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Margins already above the 120 minimum; cutting prices or bundling costs budget and lowers margins."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Startup formation is already above the 130 minimum; building or raising now has negative score."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Budget is 0, so both capacity actions are unavailable; capacity is below 140 and effects are pending."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Labor pressure is already below the 80 maximum; upskilling and licensing both have negative score."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Speed of customer switching to cheaper production is unknown to the vendors.",
+                    "Investor appetite for startups is unknown to the founders.",
+                    "Public capacity gap to 140 may persist if budgets stay at zero."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 19,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 1,
+                        "numeric_recommendation": 1,
+                        "reason": "Bundling AI tooling has the best score and fits the budget while lifting the margin goal."
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Waiting scores best; the MVP and seed options carry negative expected value for this period."
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Migration and shared platform are unavailable this period, so waiting is the only available choice."
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": "Both listed actions have negative scores; waiting avoids cost and risk while effects are pending."
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0,
+                "uncertainties": [
+                    "Investor appetite and customer switching speed are unknown to the founders and vendors."
+                ],
+                "missing_information": [
+                    "Other actors' budgets and private objectives are not visible to any actor."
+                ],
+                "contradictions": []
+            },
+            {
+                "period": 25,
+                "state": "rational_waiting",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            },
+            {
+                "period": 31,
+                "state": "active",
+                "triggers": [
+                    "scheduled_review"
+                ],
+                "call": "skipped_budget",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 2,
+                        "numeric_recommendation": 2,
+                        "reason": ""
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "option": 0,
+                        "numeric_recommendation": 0,
+                        "reason": ""
+                    }
+                ],
+                "rejected": [],
+                "proposals": 0,
+                "consequences": 0
+            }
+        ],
+        "proposals": [],
+        "consequences": [],
+        "checks": [
+            "unsupported_causal_claims"
+        ]
+    },
+    "C_report_markdown": "# Software production cost falls 90% over three years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if software production costs fall by 90% over three years?\nPeriod 36 (month)\n\n## What happened\n- Software production cost: 100 → 10 (-90)\n- Software supply: 100 → 162.435 (+62.435)\n- Developer adoption: 100 → 160.723 (+60.723)\n- Public digital service capacity: 100 → 150.926 (+50.926)\n- Startup formation: 100 → 148.454 (+48.454)\n- Incumbent software margins: 100 → 124.787 (+24.787)\n\n## Why (recent actions)\n- Period 31: Developer workforce collective — Upskill to AI-assisted work\n- Period 32: Established software vendors — Bundle AI tooling\n- Period 35: Developer workforce collective — Upskill to AI-assisted work\n- Period 36: Established software vendors — Bundle AI tooling\n\n## What might happen next\n- Period 37: Public digital service capacity 0.488 from Software production cost\n- Period 37: Startup formation 0.65 from Software production cost\n- Period 38: Public digital service capacity 0.488 from Software production cost\n- Period 37: Developer labor pressure 0.65 from Software production cost\n- Period 37: Startup formation -0.206 from Incumbent software margins\n- Period 37: Software supply 0.813 from Software production cost\n- Period 37: Developer adoption 0.975 from Software production cost\n- Period 38: Startup formation 0.65 from Software production cost\n- Period 37: Incumbent software margins -1.138 from Software production cost\n- Period 39: Public digital service capacity 0.488 from Software production cost\n- Period 38: Developer labor pressure 0.65 from Software production cost\n- Period 37: Software supply 0.245 from Startup formation\n- Period 38: Startup formation -0.179 from Incumbent software margins\n- Period 37: Incumbent software margins -0.209 from Software supply\n- Period 37: Public digital service capacity 0.369 from Developer adoption\n- Period 37: Developer adoption 0.306 from Developer labor pressure\n- Period 38: Software supply 0.813 from Software production cost\n- Period 38: Developer adoption 0.975 from Software production cost\n- Period 39: Startup formation 0.65 from Software production cost\n- Period 38: Incumbent software margins -1.138 from Software production cost\n- Period 39: Developer labor pressure 0.65 from Software production cost\n- Period 37: Software supply 0.174 from Developer adoption\n- Period 38: Software supply 0.093 from Startup formation\n- Period 39: Startup formation 0.603 from Incumbent software margins\n- Period 38: Incumbent software margins -0.443 from Software supply\n- Period 38: Public digital service capacity 0.174 from Developer adoption\n- Period 38: Developer adoption -0.085 from Developer labor pressure\n\n## Assumptions that matter most\n- Software production cost → Incumbent software margins: weight 0.7, delay 2 (ai_hypothesis, active)\n- Software production cost → Developer adoption: weight -0.6, delay 2 (ai_hypothesis, active)\n- Software production cost → Software supply: weight -0.5, delay 2 (ai_hypothesis, active)\n- Software production cost → Startup formation: weight -0.4, delay 3 (ai_hypothesis, active)\n- Software production cost → Developer labor pressure: weight -0.4, delay 3 (ai_hypothesis, active)\n- Software production cost → Public digital service capacity: weight -0.3, delay 4 (ai_hypothesis, active)\n\n## What to monitor\n\n## Decisions available\n- Established software vendors: recommended Wait; alternatives Cut prices, Bundle AI tooling\n- Early-stage founders: recommended Wait; alternatives Build MVP with low-cost tools, Raise seed for larger team\n- Public agency digital office: recommended Wait; alternatives Migrate legacy systems, Open shared platform\n- Developer workforce collective: recommended Wait; alternatives Upskill to AI-assisted work, Negotiate licensing protections\n\n## Checks\n- [info] unsupported_causal_claims: 12 causal links are model hypotheses with no evidence attached.\n\nModel calls: 4 of 4 (mode economical)\n",
+    "pending": []
+}

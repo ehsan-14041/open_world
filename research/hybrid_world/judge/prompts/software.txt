@@ -1,0 +1,136 @@
+You are an independent reviewer of strategic foresight material. Two documents answer the same question. They were produced by different methods; judge only what is written. Do not reward length or format for its own sake. Numbers in either document are illustrative unless sourced.
+
+Question: What happens if software production costs fall by 90% over three years?
+
+Rate both documents on each criterion from 1 (poor) to 5 (excellent):
+- fidelity: answers the exact question asked, including its size and timing
+- consistency: no internal contradictions; time and quantities hang together
+- grounding: avoids unsupported claims, invented figures or false precision (5 = none)
+- traceability: a reader can see why each conclusion follows
+- actors: realistic stakeholder behaviour and conflicting interests
+- indirect: indirect, cross-industry or unexpected consequences that are plausible
+- usefulness: how useful it is for a decision-maker facing this question
+Then give an overall preference ("X", "Y" or "tie") and list at most 3 specific unsupported or contradictory claims per document, quoted briefly.
+Return ONE JSON object only:
+{"scores":{"X":{"fidelity":0,"consistency":0,"grounding":0,"traceability":0,"actors":0,"indirect":0,"usefulness":0},"Y":{...same keys}},"preference":"X|Y|tie","reason":"<=300 characters","problems":{"X":["..."],"Y":["..."]}}
+
+=== Document X ===
+# Software production costs fall 90% over three years
+
+> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.
+
+Question: What happens if software production costs fall by 90% over three years?
+Period 36 (month)
+
+## What happened
+- Software supply volume: 100 → 190.15 (+90.15)
+- Software production cost: 100 → 10 (-90)
+- Software prices: 100 → 29.224 (-70.776)
+- Small-firm software adoption: 100 → 163.406 (+63.406)
+- Non-tech sector productivity: 100 → 116.047 (+16.047)
+- Incumbent vendor margins: 100 → 91.536 (-8.464)
+
+## Why (recent actions)
+- Period 31: Regulators — Publish voluntary guidelines
+- Period 34: Incumbent software vendors — Bundle AI features
+
+## What might happen next
+- Period 37: Non-tech sector productivity 0.165 from Small-firm software adoption
+- Period 37: Developer employment 0.127 from Software supply volume
+- Period 37: Software prices -0.813 from Software production cost
+- Period 37: Developer employment -0.488 from Software production cost
+- Period 37: Software quality and security risk 0.775 from Software supply volume
+- Period 38: Non-tech sector productivity 0.09 from Small-firm software adoption
+- Period 38: Developer employment 0.517 from Software supply volume
+- Period 37: Software supply volume 0.975 from Software production cost
+- Period 38: Software prices -0.813 from Software production cost
+- Period 38: Developer employment -0.488 from Software production cost
+- Period 37: Software prices -0.254 from Software supply volume
+- Period 37: Incumbent vendor margins -0.416 from Software prices
+- Period 37: Small-firm software adoption 0.347 from Software prices
+- Period 38: Software quality and security risk 0.19 from Software supply volume
+- Period 39: Non-tech sector productivity 0.09 from Small-firm software adoption
+- Period 39: Developer employment 0.127 from Software supply volume
+- Period 38: Software supply volume 0.975 from Software production cost
+- Period 39: Software prices -0.813 from Software production cost
+- Period 39: Developer employment -0.488 from Software production cost
+- Period 38: Software prices -0.254 from Software supply volume
+- Period 38: Incumbent vendor margins -0.72 from Software prices
+- Period 38: Small-firm software adoption 0.6 from Software prices
+- Period 39: Software quality and security risk 0.19 from Software supply volume
+
+## Assumptions that matter most
+- Software production cost → Software supply volume: weight -0.6, delay 2 (ai_hypothesis, active)
+- Software prices → Incumbent vendor margins: weight 0.6, delay 2 (ai_hypothesis, active)
+- Software production cost → Software prices: weight 0.5, delay 3 (ai_hypothesis, active)
+- Software prices → Small-firm software adoption: weight -0.5, delay 2 (ai_hypothesis, active)
+- Software supply volume → Software prices: weight -0.4, delay 2 (ai_hypothesis, active)
+- Small-firm software adoption → Non-tech sector productivity: weight 0.4, delay 4 (ai_hypothesis, active)
+
+## What to monitor
+- Incumbent vendor margins
+- Software quality and security risk
+- Non-tech sector productivity
+
+## Decisions available
+- Incumbent software vendors: recommended Wait; alternatives Bundle AI features, Cut prices
+- New entrant startups: recommended Wait; alternatives Launch low-cost tools, Target niche verticals
+- Software developers: recommended Wait; alternatives Reskill to oversight roles, Push for licensing standards
+- Small businesses: recommended Wait; alternatives Build custom tools in-house, Buy from vetted vendors
+- Regulators: recommended Wait; alternatives Mandate security audits, Publish voluntary guidelines
+
+## Checks
+- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.
+
+Model calls: 3 of 3 (mode economical)
+
+
+=== Document Y ===
+## What happens
+- Much more software gets built: niche, internal and short-lived tools that were not worth building before become worth building.
+- Prices for commodity software services such as basic apps, websites, integrations and outsourced coding come under strong pressure.
+- The bottleneck moves from writing code to specifying requirements, integrating systems, testing, security review and operations.
+- Incumbent SaaS vendors face more build-vs-buy substitution and new low-cost entrants, mostly in simple, low-switching-cost products.
+- Software developer roles shift toward review, architecture, domain modelling and supervising automated tools; the net employment effect is unknown.
+
+## Why
+- When the cost of a good falls sharply, demand for it often grows, because many uses that were uneconomic become viable.
+- Code generation can automate the cheapest part to cut, while trust, data access, compliance and distribution stay costly.
+- Lower entry barriers mean more competitors, which squeezes margins where products are easy to copy.
+- Value moves to scarce inputs: proprietary data, customer relationships, regulatory approval, network effects and reliable operations.
+- Maintenance, security and integration costs may not fall as fast as initial build costs, so total cost of ownership falls less than 90%.
+
+## What happens next
+- Expect a surge in software volume followed by problems: technical debt, security vulnerabilities and fragmented internal tools.
+- Demand grows for verification, testing, observability, security and governance tools and services.
+- Pricing models move from per-seat licences toward usage-, outcome- or value-based pricing.
+- IT outsourcing and offshore development firms must reposition toward integration, domain expertise or managed services.
+- Regulators and buyers may raise standards for software provenance, liability and auditability.
+
+## Key assumptions
+- The 90% fall applies to building software, not necessarily to maintaining, securing or operating it.
+- Quality of cheaply produced software is acceptable for many uses; if not, adoption is slower.
+- Organizations can absorb and govern much more software; this capacity is unknown and may be a limit.
+- Demand for software is elastic enough to grow as costs fall; the size of that elasticity is unknown.
+- No major regulatory, legal or security shock reverses adoption within the three years.
+
+## What to monitor
+- Pricing and margins of SaaS vendors and IT services firms, especially in simple product categories.
+- Software developer job postings and the mix of skills demanded (review, architecture, security vs coding).
+- Rates of security incidents, outages and vulnerabilities linked to automatically generated code.
+- Share of firms building internal tools instead of buying, and churn rates for commodity SaaS.
+- Changes in regulation or liability rules for software defects and AI-generated code.
+
+## Decisions to consider
+- Software vendors: identify which products are easily replicated and invest in data, integration and trust moats.
+- Buyers: revisit build-vs-buy choices and set up governance for the growing volume of internal software.
+- IT services firms: shift offerings from staff-hours coding toward outcomes, integration and managed operations.
+- Workers and educators: emphasize problem specification, systems thinking, domain knowledge, testing and security.
+- Policymakers: consider workforce transition support and clear accountability rules for software quality and security.
+
+## Uncertainties
+- Whether the cost fall is broad across all software types or concentrated in simple, well-specified applications.
+- Net effect on developer employment and wages: more demand may offset productivity gains, or may not; unknown.
+- Whether security and reliability problems grow faster than the tools to manage them.
+- Whether value captured shifts to AI model providers, platforms, incumbents or new entrants.
+- How fast large organizations actually change processes, procurement and staffing in a three-year window.

@@ -99,7 +99,10 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 5,
-        "contract_issues": []
+        "contract_issues": [
+            "driver_feedback",
+            "driver_actions"
+        ]
     },
     "C_hybrid": {
         "waits": 102,
@@ -113,7 +116,7 @@
         "unexplained_periods": 0,
         "resource_violations": 0,
         "distinct_actions": 6,
-        "ms": 503,
+        "ms": 553,
         "calls": {
             "used": 3,
             "budget": 3,
@@ -123,7 +126,7 @@
                     "purpose": "create",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 2
+                    "ms": 1
                 },
                 {
                     "period": 6,
@@ -137,7 +140,7 @@
                     "purpose": "central_review",
                     "status": "ok",
                     "provider": "claude-opus-5-5 (Claude Code session subagent)",
-                    "ms": 1
+                    "ms": 2
                 },
                 {
                     "period": 18,
@@ -419,10 +422,12 @@
             }
         ],
         "checks": [
+            "driver_feedback",
+            "driver_actions",
             "extreme_outcome",
             "unsupported_causal_claims"
         ]
     },
-    "C_report_markdown": "# Alternative mobile game distribution platform gains share over two years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?\nPeriod 24 (month)\n\n## What happened\n- Alternative platform share: 100 → 200 (+100)\n- Developer margins: 100 → 140.165 (+40.165)\n- Incumbent store revenue: 100 → 67.498 (-32.502)\n- Incumbent store commission rate: 100 → 78.09 (-21.91)\n- Game release volume: 100 → 119.113 (+19.113)\n- Payment and fraud incidents: 100 → 90.5 (-9.5)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 25: Incumbent store commission rate 0.136 from Incumbent store revenue\n- Period 25: Game release volume 0.06 from Developer margins\n- Period 26: Game release volume 0.058 from Developer margins\n- Period 25: Consumer game prices -0.136 from Incumbent store commission rate\n- Period 27: Game release volume 0.059 from Developer margins\n\n## Assumptions that matter most\n- Incumbent store commission rate → Developer margins: weight -0.5, delay 1 (ai_hypothesis, active)\n- Alternative platform share → Incumbent store revenue: weight -0.5, delay 1 (ai_hypothesis, active)\n- Alternative platform share → Incumbent store commission rate: weight -0.4, delay 3 (ai_hypothesis, active)\n- Developer margins → Game release volume: weight 0.4, delay 3 (ai_hypothesis, active)\n- Alternative platform share → Payment and fraud incidents: weight 0.3, delay 2 (ai_hypothesis, active)\n- Incumbent store commission rate → Consumer game prices: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Payment and fraud incidents\n- Incumbent store commission rate\n- New platform budget\n- Incumbent store revenue\n- Game release volume\n\n## Decisions available\n- Incumbent app store operator: recommended Wait; alternatives Cut commission, Security warnings\n- New distribution platform: recommended Wait; alternatives Exclusive deals, Fee discounts\n- Mid-size game developers: recommended Wait; alternatives Multi-store release\n- Consumer protection regulator: recommended Wait; alternatives Security standards, Interoperability rule\n- Mobile players: recommended Wait; alternatives Switch stores, Stay loyal\n\n## Checks\n- [warning] extreme_outcome: Alternative platform share is at the index bound (200); the result is clipped.\n- [info] unsupported_causal_claims: 9 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "C_report_markdown": "# Alternative mobile game distribution platform gains share over two years\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?\nPeriod 24 (month)\n\n## What happened\n- Alternative platform share: 100 → 200 (+100)\n- Developer margins: 100 → 140.165 (+40.165)\n- Incumbent store revenue: 100 → 67.498 (-32.502)\n- Incumbent store commission rate: 100 → 78.09 (-21.91)\n- Game release volume: 100 → 119.113 (+19.113)\n- Payment and fraud incidents: 100 → 90.5 (-9.5)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 25: Incumbent store commission rate 0.136 from Incumbent store revenue\n- Period 25: Game release volume 0.06 from Developer margins\n- Period 26: Game release volume 0.058 from Developer margins\n- Period 25: Consumer game prices -0.136 from Incumbent store commission rate\n- Period 27: Game release volume 0.059 from Developer margins\n\n## Assumptions that matter most\n- Incumbent store commission rate → Developer margins: weight -0.5, delay 1 (ai_hypothesis, active)\n- Alternative platform share → Incumbent store revenue: weight -0.5, delay 1 (ai_hypothesis, active)\n- Alternative platform share → Incumbent store commission rate: weight -0.4, delay 3 (ai_hypothesis, active)\n- Developer margins → Game release volume: weight 0.4, delay 3 (ai_hypothesis, active)\n- Alternative platform share → Payment and fraud incidents: weight 0.3, delay 2 (ai_hypothesis, active)\n- Incumbent store commission rate → Consumer game prices: weight 0.3, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Payment and fraud incidents\n- Incumbent store commission rate\n- New platform budget\n- Incumbent store revenue\n- Game release volume\n\n## Decisions available\n- Incumbent app store operator: recommended Wait; alternatives Cut commission, Security warnings\n- New distribution platform: recommended Wait; alternatives Exclusive deals, Fee discounts\n- Mid-size game developers: recommended Wait; alternatives Multi-store release\n- Consumer protection regulator: recommended Wait; alternatives Security standards, Interoperability rule\n- Mobile players: recommended Wait; alternatives Switch stores, Stay loyal\n\n## Checks\n- [warning] driver_feedback: 1 causal link(s) feed into the driver (from Payment and fraud incidents), so the driver can drift from the requested path. Remove them if the change is meant to be external.\n- [warning] driver_actions: 8 actor option(s) change the driver directly (Incumbent app store operator: Cut commission; Incumbent app store operator: Security warnings; New distribution platform: Exclusive deals; New distribution platform: Fee discounts; …). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [warning] extreme_outcome: Alternative platform share is at the index bound (200); the result is clipped.\n- [info] unsupported_causal_claims: 9 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
     "pending": []
 }

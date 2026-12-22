@@ -1,9 +1,24 @@
-# Open World 1.8: first live run (six questions, 30 model calls)
+# Open World 1.8: live runs (Opus, Haiku) and blind rating
 
 Date: 2026-12-22. Branch `feature/hybrid-world-1-8`. Approved by the owner in chat with a cap of about 30 calls.
 Runner: [research/hybrid_world/live.php](../../research/hybrid_world/live.php). Prompts, raw replies and per-question
 results are in [research/hybrid_world/live/](../../research/hybrid_world/live/); the table source is
 [live/summary.json](../../research/hybrid_world/live/summary.json).
+
+## Summary
+
+The live calls were made with Claude Code session models, not the production provider. In total there were 66:
+
+- 30 with Opus
+- 30 with Haiku
+- 6 for a blind rating by Sonnet
+
+The run found and fixed an incomplete creation prompt. It also added two warnings for ways the driver can leave the
+requested path. On the question that matters, the result is negative:
+
+- A blind model judge preferred the model's direct answer to the 1.8 report in 6 of 6 questions, on every criterion.
+- With Opus, the hybrid layer changed the simulation slightly.
+- With Haiku, it changed nothing.
 
 ## How it was run, and what that limits
 
@@ -22,7 +37,7 @@ results are in [research/hybrid_world/live/](../../research/hybrid_world/live/);
 - **Economical mode.** Each question had 4 calls, including creation. Failed builds counted against that budget, so
   five questions got 2 review calls and the stable market got 1.
 
-## Call accounting
+## Call accounting (Opus run; Haiku in Finding 4, judge in Finding 5)
 
 | purpose | calls | valid |
 |---|---|---|
@@ -107,17 +122,98 @@ come from single runs; they do not show better reasoning.
 - **Waiting reasons:** the reviews mostly gave plausible, state-based reasons (budget too low, value above the floor,
   effects pending). This was not rated blind.
 
+## Finding 4: with a weaker model the hybrid layer did nothing
+
+The same six questions were run with `claude-haiku-5-5` (Agent tool alias `haiku`), with the same isolation and the
+corrected creation prompt. The rule was fixed before the run: one creation attempt per question, budget 4 (creation
+plus 3 reviews), and an invalid world recorded as a failure, never retried. It used 30 calls: 6 direct answers,
+6 builds and 18 reviews. Raw data is in [live_haiku/](../../research/hybrid_world/live_haiku/) and
+[live_haiku/summary.json](../../research/hybrid_world/live_haiku/summary.json).
+
+- **All 6 worlds were valid on the first attempt.** With the corrected prompt, the weaker model built valid worlds
+  more reliably than Opus had with the incomplete one.
+- **B and C were identical in all six questions:** every wait, action and driver value matched. Of 75 model decisions,
+  61 accepted the engine's pick, 13 waited (also the engine's pick) and 1 selected another option, which happened to
+  give the same result.
+- **No proposals, no consequences and no rejections.** Haiku used the generative layer only to agree with the
+  deterministic one.
+
+| question | contract warnings | waits B=C | actions B=C | max distance from path |
+|---|---|---|---|---|
+| software | none | 108 | 36 | 0 |
+| architecture | driver_actions | 66 | 14 | 4.0 |
+| video ads | driver_actions | 117 | 27 | 3.0 |
+| supply chain | driver_feedback, driver_actions | 75 | 15 | 10.2 |
+| mobile platform | driver_actions | 62 | 34 | 36.0 |
+| stable market | driver_feedback, driver_actions | 75 | 21 | 11.4 |
+
+Haiku's mobile world had no link into the driver, but still drifted 36 points. The cause was actor options that act
+on the driver directly ("Subsidise top studio launches"). A second warning, `driver_actions`, now flags those. It is
+tested and changes no numbers.
+
+## Finding 5: a blind model judge preferred the direct answer in all six questions
+
+Each question had one pairwise rating of A (the direct answer, rendered as headed lists) against the C report (the
+Markdown export of 1.8).
+
+- **Judge:** Claude Sonnet (Agent tool alias `sonnet`), one fresh context per question. It is a different model from
+  the one that wrote both documents, but the same family.
+- **Blinding:** the order X/Y was set by a hash of the question key and saved in
+  [judge/key.json](../../research/hybrid_world/judge/key.json); it was never shown to the judge. The C report's format
+  ("conditional simulation", index values) makes it recognisable, so blinding is partial.
+- **Rubric:** fixed before any rating; see [judge/make.py](../../research/hybrid_world/judge/make.py).
+- **Raw output:** [judge/results.json](../../research/hybrid_world/judge/results.json).
+
+**Preference: A 6, C 0, tie 0.**
+
+| criterion (1–5) | A mean | C mean |
+|---|---|---|
+| fidelity to the question | 3.83 | 2.67 |
+| consistency | 4.67 | 2.00 |
+| grounding (few unsupported claims) | 4.50 | 2.00 |
+| traceability | 3.83 | 2.50 |
+| actors | 3.83 | 2.33 |
+| indirect consequences | 3.17 | 2.00 |
+| usefulness | 4.00 | 2.00 |
+
+I checked the judge's specific complaints against the reports.
+
+**These are correct and are defects in 1.8's report or world:**
+
+1. **"Why" section empty.** In several reports the "Why (recent actions)" section is empty, because no actor acted in
+   the last five periods. The report gives no reason.
+2. **Every actor shows "recommended Wait".** "Decisions available" shows the engine's recommendation at the final
+   period, which was Wait for every actor in all six. Read as advice, it says "do nothing" after a 90% cost collapse.
+3. **The requested size is missed.** Architecture's driver ends at −85.5% instead of −70%, and mobile platform's at
+   +100% (clipped at the 200 bound) instead of +80%. This is the driver-feedback drift in Finding 2.
+4. **A no-change premise is broken.** In the stable market, input costs rise 11 points and price falls about 3.6,
+   because the model's world contains drift trends. No check flags trends on non-driver variables when the question
+   says nothing changes.
+5. **False precision.** Values such as 29.224 are printed to three decimals from hypothesised link weights.
+6. **Unsorted next-step list.** "What might happen next" is a long, unsorted list of raw pending effects (for example,
+   "Software prices -0.813 from Software production cost" repeated per period).
+
+**This one is a judge error:** it called "cost → supply, weight −0.6, supply rises" a sign inconsistency. Cost falls,
+so a negative weight raises supply; the sign is correct.
+
+**What this means:** with this model and in economical mode, the 1.8 report is a worse answer to the question than
+the model's own direct reply, by a wide margin and on every criterion. This repeats the earlier repository finding
+that the engine did not improve on a direct model answer.
+
+**Limits:** one model judge, six questions, partial blinding, and the judge and the authors share a model family. No
+human rating was done.
+
 ## What this run does not show
 
-- It does not show that C answers the questions better than A or B. A is a structured list of 4–6 items per heading;
-  C is a traced simulation with decisions and checks. Comparing them needs a blind rating, which was not done.
-- It does not test a weaker model or the production provider.
+- It does not include a human rating. The model-judge result above points against C, not for it.
+- It does not test the production provider (AvalAI/Gemini).
 - It does not touch accuracy. Earlier results (forecast test, event backtest) showed the engine did not improve
   forecasts, and this run does not change that.
 
 ## Next steps (each needs approval)
 
-1. Blind rating of A against the C report by someone who did not build the worlds.
-2. Rerun with the production provider after an approved deployment, or with a weaker model.
+1. Fix the report defects listed in Finding 5 before any further rating. They are presentation and checking problems,
+   and fixing them does not make the engine more accurate.
+2. Rerun with the production provider after an approved deployment. The weaker-model run is done (Finding 4).
 3. Make the first-build validation failure cheaper: show the specific invalid field to the user and offer to fix it
    deterministically, instead of spending another call.
