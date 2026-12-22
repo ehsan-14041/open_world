@@ -105,7 +105,7 @@ function schema($fields){
  'long'=>['type'=>'string','minLength'=>1,'maxLength'=>3000],
  'text'=>['type'=>'string','minLength'=>1,'maxLength'=>800],
  'id'=>['type'=>'string','pattern'=>'^[a-f0-9]{24}$'],
- default=>['type'=>'string','enum'=>match($type){'scenario'=>array_keys(models()),'spread'=>['low','central','high'],'lang'=>['fa','en'],'provider'=>['avalai','gemini']}]
+ default=>['type'=>'string','enum'=>match($type){'scenario'=>array_keys(models()),'spread'=>['low','central','high'],'lang'=>['fa','en'],'provider'=>['avalai','gemini'],'mode'=>['offline','economical','balanced','deep']}]
  };
  }
  return ['type'=>'object','properties'=>(object)$p,'required'=>$r,'additionalProperties'=>false];

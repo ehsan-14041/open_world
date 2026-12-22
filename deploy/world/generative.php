@@ -6,8 +6,9 @@ require_once __DIR__.'/dynamics.php';
 require_once __DIR__.'/reactions.php';
 require_once __DIR__.'/strategy.php';
 require_once __DIR__.'/sensitivity.php';
+require_once __DIR__.'/hybrid.php';
 function gwSpec(){
- return snSpec()+dynSpec()+arSpec()+evSpec()+[
+ return snSpec()+dynSpec()+arSpec()+evSpec()+hwSpec()+[
  'world_outlook'=>['Read-only comparison. Plan from first option vs forced inactivity for this actor for the whole horizon. Free actors replan each step. Optional peers first-period choices, announce=true exposes picks on the first step. No model calls.',['id'=>'id','revision'=>'int','actor'=>'int','option'=>'int','peers?'=>'array','announce?'=>'boolean']],
  'world_plan'=>['Read-only. Compare simultaneous vs announced manual choices before a step, without AI review. Use world_step with announce=true to apply.',['id'=>'id','revision'=>'int','choices'=>'array']],
  'world_reactions'=>['Read-only. Compare an option vs waiting for the current horizon. Pass zero-based actor and option. Other actors wait initially except optional peers [[actor,option]]. Then peers respond myopically and focal actor waits. Picks index world_preview menus.',['id'=>'id','revision'=>'int','actor'=>'int','option'=>'int','peers?'=>'array']],
@@ -265,6 +266,7 @@ function gwSave($w,$fork=false){
 function gwTool($n,$a){
  global $db,$owner;
  $db->exec('CREATE TABLE IF NOT EXISTS universes(id TEXT PRIMARY KEY,owner TEXT,root TEXT,parent TEXT,title TEXT,last_turn INTEGER,rev INTEGER,updated INTEGER);CREATE TABLE IF NOT EXISTS world_frames(id TEXT,t INTEGER,state TEXT,PRIMARY KEY(id,t))');
+ if(isset(hwSpec()[$n]))return hwTool($n,$a);
  if($n==='world_list')return sql('SELECT id,root,parent,title,last_turn,rev,updated FROM universes WHERE owner=? ORDER BY updated DESC,rowid DESC LIMIT 200',$owner)->fetchAll(PDO::FETCH_ASSOC);
  if($n==='world_import')return gwSave(gwInit($a['model'],$a['prompt'],$a['lang'],'user'));
  if($n==='world_create')return gwSave(gwCreate($a));
