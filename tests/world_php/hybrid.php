@@ -210,6 +210,17 @@ $queue = ['{"title":"broken"'];
 rejects(fn() => executeTool('world_hybrid_create', ['prompt' => 'q', 'lang' => 'en', 'mode' => 'economical', 'contract' => $contract]), 'malformed creation reply saves nothing', 'creation failed');
 rejects(fn() => executeTool('world_hybrid_create', ['prompt' => 'q', 'lang' => 'en', 'mode' => 'economical', 'contract' => array_replace($contract, ['confirmed' => false])]), 'unconfirmed contract cannot be built', 'Confirm');
 
+// ---- guests cannot spend the administrator's provider unless enabled; nothing is counted as a call
+$saved = $hwProvider; $hwProvider = null;
+$db->exec('CREATE TABLE IF NOT EXISTS prefs(k TEXT PRIMARY KEY, v TEXT)'); $db->exec('CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, n INTEGER, t INTEGER)');
+$gw = executeTool('world_import', ['model' => $calm, 'lang' => 'en', 'prompt' => 'guest world']);
+$owner = 'guest-1';
+$gw = executeTool('world_import', ['model' => $calm, 'lang' => 'en', 'prompt' => 'guest world']);
+$gs = executeTool('world_hybrid_setup', ['id' => $gw['id'], 'revision' => 1, 'mode' => 'deep', 'commit' => true]);
+$g1 = executeTool('world_hybrid_step', ['id' => $gs['id'], 'revision' => $gs['revision'], 'force_review' => true]);
+ok(end($g1['hybrid']['log'])['status'] === 'blocked' && $g1['hybrid']['used'] === 0, 'guest without AI permission: call blocked, budget untouched, period still ran');
+$owner = 'local'; $hwProvider = $saved;
+
 // ---- ownership isolation
 $owner = 'someone-else';
 rejects(fn() => executeTool('world_export_report', ['id' => $hid]), 'another owner cannot read the world', 'not found');

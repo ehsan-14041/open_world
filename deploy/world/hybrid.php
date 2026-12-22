@@ -65,6 +65,7 @@ function hwWords($s) {
 
 function hwParse($text, $lang) {
     $s = hwWords(hwFa2En($text));
+    $fa = $lang === 'fa';
     $c = ['question' => $text, 'driver' => ['label' => null, 'node' => null], 'direction' => null, 'magnitude_pct' => null, 'change' => 'gradual',
         'duration' => null, 'time_unit' => 'month', 'horizon_periods' => null, 'start_period' => 1,
         'scope' => ['geography' => null, 'industry' => null], 'outcomes' => [], 'assumptions' => [], 'exclusions' => [], 'confirmed' => false, 'notes' => []];
@@ -81,15 +82,15 @@ function hwParse($text, $lang) {
     }
     if (preg_match('/(overnight|suddenly|immediately|instant|tomorrow|at once)/i', $s) || preg_match('/(ناگهان|یک‌شبه|یکشبه|فردا|فوراً|فورا)/u', $s)) {
         $c['change'] = 'instant';
-        $c['notes'][] = 'Read as an instantaneous change because of wording such as "overnight" or "tomorrow".';
+        $c['notes'][] = $fa ? 'به‌خاطر واژه‌هایی مثل «ناگهان» یا «فردا» تغییر ناگهانی فرض شد.' : 'Read as an instantaneous change because of wording such as "overnight" or "tomorrow".';
     }
     if ($c['duration'] === null) {
-        $c['notes'][] = $c['change'] === 'instant' ? 'No duration needed for an instantaneous change.' : 'No duration found. Set it before running; a gradual change needs one.';
+        $c['notes'][] = $c['change'] === 'instant' ? ($fa ? 'تغییر ناگهانی به مدت نیاز ندارد.' : 'No duration needed for an instantaneous change.') : ($fa ? 'مدت تغییر پیدا نشد. پیش از اجرا تعیینش کن؛ تغییر تدریجی به مدت نیاز دارد.' : 'No duration found. Set it before running; a gradual change needs one.');
         $c['horizon_periods'] = $c['change'] === 'instant' ? 12 : null;
     }
     if (preg_match('/(cost|price|fee|wage|demand|supply|production|هزینه|قیمت|تقاضا|عرضه|تولید|دستمزد)[^.,،؟?]{0,40}/iu', $text, $m)) $c['driver']['label'] = trim($m[0]);
-    if ($c['driver']['label'] === null) $c['notes'][] = 'No primary driver recognised. Name it before creating a world.';
-    if ($c['magnitude_pct'] === null) $c['notes'][] = 'No magnitude found. Add one or leave the change qualitative.';
+    if ($c['driver']['label'] === null) $c['notes'][] = $fa ? 'متغیر محرک اصلی شناخته نشد. پیش از ساخت جهان نامش را بنویس.' : 'No primary driver recognised. Name it before creating a world.';
+    if ($c['magnitude_pct'] === null) $c['notes'][] = $fa ? 'اندازهٔ تغییر پیدا نشد. اضافه‌اش کن یا تغییر را کیفی نگه دار.' : 'No magnitude found. Add one or leave the change qualitative.';
     return $c;
 }
 
@@ -329,12 +330,17 @@ function hwCall(&$w, $purpose, $prompt) {
     $entry = ['period' => $w['turn'], 'purpose' => $purpose, 'status' => null, 'provider' => null, 'ms' => 0];
     if ($h['mode'] === 'offline') { $entry['status'] = 'skipped_offline'; $h['log'][] = $entry; return null; }
     if ($h['used'] >= $h['budget']) { $entry['status'] = 'skipped_budget'; $h['log'][] = $entry; return null; }
+    global $hwProvider, $owner;
+    if (!is_callable($hwProvider) && $owner !== 'admin') {
+        // Same gate as gwAI: guests use the administrator's default provider only when enabled, 10 calls per hour.
+        try { check(kv('guest_story') === 'yes' && ($h['provider'] ?? null) === null, 'Guest AI disabled'); limitCalls('guest-story-' . $owner, 10, 3600); }
+        catch (Throwable $ex) { $entry['status'] = 'blocked'; $entry['error'] = message($ex); $h['log'][] = $entry; $h['degraded'] = true; return null; }
+    }
     $h['used']++;
     $t = microtime(true);
     try {
-        global $hwProvider;
         if (is_callable($hwProvider)) { $r = $hwProvider($prompt, $purpose); $text = $r['text']; $entry['provider'] = $r['provider'] ?? 'fixture'; }
-        else { $r = llm(kv('default'), $prompt, true); $text = $r['text']; $entry['provider'] = $r['provider'] . ' / ' . $r['model']; }
+        else { $r = llm($h['provider'] ?? kv('default'), $prompt, true); $text = $r['text']; $entry['provider'] = $r['provider'] . ' / ' . $r['model']; }
         $p = strpos($text, '{'); $e = strrpos($text, '}');
         $obj = $p === false || $e === false ? null : json_decode(substr($text, $p, $e - $p + 1), true, 24);
         if (!is_array($obj)) { $entry['status'] = 'malformed'; $h['degraded'] = true; $obj = null; }
@@ -956,7 +962,7 @@ function hwCreate($a) {
     $p = gwInstructions($a['lang']) . 'Build a world at time zero for this research question. The confirmed scenario contract below is binding: one node must be the primary driver named in the contract, at its level BEFORE the change. '
         . ($c['change'] === 'gradual' ? 'Give that node a top-level trend over the contract horizon; do not shift its initial level. ' : 'Start the driver at its post-change level and give it no trend. ')
         . 'Use the contract time unit as the period ("unit"). Return {"title":"brief","unit":"' . $c['time_unit'] . '","context":"assumptions and exclusions","driver":nodeIndex,"nodes":[["label",100]],"edges":[[0,1,-0.4,1]],"trends":[],"actors":[],"relations":[]}. 5–8 nodes, 5–12 links, 3–5 actors with divergent incentives. Contract: ' . $contractText . ' Question: ' . json_encode($a['prompt'], JSON_UNESCAPED_UNICODE);
-    $w = ['turn' => 0, 'hybrid' => ['mode' => $mode, 'budget' => $budget, 'used' => 0, 'degraded' => false, 'log' => [], 'requests' => [], 'auto_accept' => []], 'lang' => $a['lang']];
+    $w = ['turn' => 0, 'hybrid' => ['mode' => $mode, 'budget' => $budget, 'used' => 0, 'degraded' => false, 'log' => [], 'requests' => [], 'auto_accept' => [], 'provider' => $a['provider'] ?? null], 'lang' => $a['lang']];
     $raw = hwCall($w, 'create', $p);
     check($raw !== null, 'World creation failed: the model call ' . (end($w['hybrid']['log'])['status'] ?? 'failed') . '. Nothing was saved; try again or import a world offline.');
     $hybrid = $w['hybrid'];
