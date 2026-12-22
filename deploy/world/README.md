@@ -1,4 +1,4 @@
-# Open World 1.6.1 beta
+# Open World 1.7.0 beta
 
 Upload the PHP, JS, CSS and .htaccess files in this directory to one folder. For first install rename config-start.php to config.php and set a random admin password of at least 16 characters. Keep config.php and private storage when upgrading. Back up the database first. Use HTTPS, PHP 8.1+, sessions, PDO SQLite and curl for providers. The storage folder must be writable and outside the public web root. Keep the installation path stable for automatic storage discovery. Use Settings for AvalAI, Gemini and the MCP bearer token. Use mcp.php for Streamable HTTP. Never commit secrets.
 
@@ -63,3 +63,11 @@ The default view shows the largest changes, contributing actions and the next pe
 Run history shows up to 60 entries for the current owner. MCP operations share the admin history. The SQLite journal in private storage is created automatically. Entries expire after seven days and are pruned on the next logged operation, with a shared cap of 1000. JSON exports contain operation, time, stage, provider/model, transport timing and error codes. They omit scenario text, model output and keys. Check metadata before sharing.
 
 HTTP 0 means no HTTP status was received. Inspect cURL and timing in the report. Provider HTTP 429 and the installation limit (40 model attempts per hour, including failed attempts) are separate. No automatic retry. Connection and total limits are 8 and 40 seconds. A shorter hosting timeout can interrupt processing. Stage polling uses the same PHP host without contacting the model and requires a free PHP worker.
+
+## Industry futures
+
+The home screen opens with a question and a horizon. Free simulation remains in the adjacent tab. The bilingual video advertising example is static and needs no provider. For a custom comparison, configure the existing provider and call the paid MCP tool once, for example:
+
+    world_foresight {"question":"How would a halving of production costs affect small video studios in Iran?","years":3,"lang":"en"}
+
+Choose 1, 3, 5 or 10 years. Optional context accepts 800 characters of observations or assumptions. The result is a qualitative model response, with no external retrieval or calibrated probabilities. The client keeps the latest report in memory until reload or logout. Print to retain a copy. Transferring a path prepares an editable scenario with its condition. Creating the world requires a separate call. The simulation defines its own time step and does not verify the forecast.

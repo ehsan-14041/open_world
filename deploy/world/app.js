@@ -31,7 +31,7 @@ function layout(){
  nav.innerHTML=(home?btn('home',t('جهان‌ها','Worlds'))+btn('runs',t('گزارش‌ها','Runs'))+(home.admin?btn('settings',t('تنظیمات','Settings')):'')+btn('logout',t('خروج','Sign out')):'')+btn('lang',t('EN','فارسی'));
 }
 function login(){
- home=null;layout();app.innerHTML='<div class="login"><div class="hero"><span class="tag">OPEN WORLD / 1.6.1</span><h1>'+t('اگر مسیر عوض شود؟','What if things change?')+'</h1><p>'+t('فرض‌ها را تغییر بده، زمان را جلو ببر و مسیرها را مقایسه کن.','Change assumptions, advance time and compare scenarios.')+'</p></div>'+panel(field('pass',t('رمز مدیر یا کد آزمایش','Admin password or tester code'),'password')+btn('login',t('ورود به آزمایشگاه','Enter the lab'),'primary'))+'</div>';
+ fsReset();home=null;layout();app.innerHTML='<div class="login"><div class="hero"><span class="tag">OPEN WORLD / 1.7.0</span><h1>'+t('اگر مسیر عوض شود؟','What if things change?')+'</h1><p>'+t('فرض‌ها را تغییر بده، زمان را جلو ببر و مسیرها را مقایسه کن.','Change assumptions, advance time and compare scenarios.')+'</p></div>'+panel(field('pass',t('رمز مدیر یا کد آزمایش','Admin password or tester code'),'password')+btn('login',t('ورود به آزمایشگاه','Enter the lab'),'primary'))+'</div>';
 }
 function art(i){
  const [bg,ink,accent]=[['#113947','#66cdb4','#ffcb71'],['#253058','#aaa9fb','#f6ac91'],['#14494a','#80d7cb','#d7ec82']][i];
@@ -108,6 +108,7 @@ async function show(x){
 }
 async function action(op){
  const [k,v]=op.split(':'),base=b?{branch:b.id,revision:b.revision}:{};
+ if($('fsQ')&&!k.startsWith('fs'))fsCapture();
  if($('idea'))sessionStorage.setItem('ow-idea',$('idea').value);
  if($('seed'))sessionStorage.setItem('ow-seed',$('seed').value);
  if(k==='runs')return runLog();
@@ -119,6 +120,7 @@ async function action(op){
   if(!advanced){evolve=live=false;declaredPlan=null}
   gwRender();scrollTo(0,0);return;
  }
+ if(k.startsWith('fs'))return fsAction(k,v);
  if(k.startsWith('gw'))return gwAction(k,v);
  if(k==='labHome')return labHome();
  if(k==='legacy')return landing();
@@ -128,7 +130,7 @@ async function action(op){
  case 'guestAI':if(v==='yes'&&!confirm(t('هزینهٔ مدل مهمان از حساب تو کم می‌شود. فعال شود؟','Guest calls use your paid account. Enable?')))return;await api('guest_story',{enable:v==='yes'});return settings();
  case 'lang':en=!en;localStorage.setItem('ow-lang',en?'en':'fa');layout();if(!home)return login();if(view==='worldHome')return worldHome();if(view==='universe')return gwRender();if(view==='edit'){collect(false);return editor()}if(view==='lab')return inspect(lab);if(view==='story'){const text=$('decision').value;storyDraw();$('decision').value=text;return}if(view==='play')return draw();if(view==='setup')return setup(m.id);if(view==='settings')return settings();return labHome();
  case 'login':await api('login',{password:$('pass').value});return worldHome();
- case 'logout':universe=null;chosen={};sessionStorage.removeItem('ow-seed');sessionStorage.removeItem('ow-idea');story=null;await api('logout');b=null;return login();
+ case 'logout':fsReset();universe=null;chosen={};sessionStorage.removeItem('ow-seed');sessionStorage.removeItem('ow-idea');story=null;await api('logout');b=null;return login();
  case 'home':return worldHome();
  case 'settings':return settings();
  case 'setup':return setup(v);

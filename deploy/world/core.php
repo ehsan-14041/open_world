@@ -78,8 +78,10 @@ function persist($b){
 }
 require_once __DIR__.'/lab.php';
 require_once __DIR__.'/generative.php';
+require_once __DIR__.'/foresight.php';
 function toolspec(){
  return gwSpec()+labSpecs()+storySpec()+[
+ 'world_foresight'=>['Paid. Compare three conditional industry futures without live data. Include market and changes in question.',['question'=>'long','years'=>'years','context?'=>'text','lang'=>'lang','provider?'=>'provider']],
  'list_scenarios'=>['List scenarios, roles and goals',[]],
  'scenario_rules'=>['Get bilingual labels, action indices (0–4), assumptions, actors, links and goals',['scenario'=>'scenario']],
  'list_branches'=>['List saved branches in your workspace',[]],
@@ -97,6 +99,7 @@ function schema($fields){
  foreach($fields as $k=>$type){
  $key=rtrim($k,'?');if($key===$k)$r[]=$key;
  $p[$key]=match($type){
+ 'years'=>['type'=>'integer','enum'=>[1,3,5,10],'maximum'=>10],
  'action','turn','int'=>['type'=>'integer','minimum'=>0,'maximum'=>$type==='int'?1000000:4],
  'boolean','array','object'=>['type'=>$type],
  'long'=>['type'=>'string','minLength'=>1,'maxLength'=>3000],
@@ -121,6 +124,7 @@ function executeTool($name,$a){
  if(isset($p['enum']))check(in_array($x,$p['enum'],true));
  if(isset($p['pattern']))check(preg_match('/^[a-f0-9]{24}$/D',$x));}
  }
+ if($name==='world_foresight')return fsRun($a);
  if(isset(gwSpec()[$name]))return gwTool($name,$a);
  if(isset(labSpecs()[$name]))return labTool($name,$a);
  if(isset(storySpec()[$name]))return storyTool($name,$a);

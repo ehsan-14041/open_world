@@ -2,7 +2,7 @@
 let advanced=localStorage.getItem('ow-advanced')==='yes', logRows=[];
 function processName(n){
  return ({
-  world_create:t('ساخت جهان','Creating world'),world_step:t('اجرای دوره','Advancing world'),world_import:t('ساخت نمونه','Loading example'),
+  world_foresight:t('مقایسهٔ آینده‌های صنعت','Comparing industry scenarios'),world_create:t('ساخت جهان','Creating world'),world_step:t('اجرای دوره','Advancing world'),world_import:t('ساخت نمونه','Loading example'),
   world_preview:t('باز کردن جهان','Opening world'),world_review:t('بازبینی جهان','Reviewing world'),world_refresh:t('پیشنهاد انتخاب‌های تازه','Refreshing choices'),
   world_discover:t('جست‌وجوی بازیگر تازه','Finding stakeholders'),world_design:t('طراحی تغییر','Drafting change'),world_edit:t('بررسی تغییر','Checking edit'),
   world_rules:t('بررسی قواعد','Checking rules'),world_sensitivity:t('مقایسهٔ مسیرها','Comparing paths'),world_screen:t('بررسی فرض‌ها','Screening assumptions'),
