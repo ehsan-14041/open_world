@@ -1,0 +1,77 @@
+{
+  "_note": "Authored test worlds for the Open World 1.8 offline evaluation. Written by hand for this evaluation, not model output and not calibrated to data. Index 100 = level before the change. The first node is the primary driver.",
+  "scenarios": [
+    {
+      "key": "software", "question": "What happens if software production costs fall by 90% over three years?",
+      "contract": {"driver": {"label": "Software production cost", "node": 0}, "direction": "down", "magnitude_pct": 90, "change": "gradual", "duration": {"value": 3, "unit": "year"}, "time_unit": "month"},
+      "model": {"title": "Software production costs fall", "unit": "month", "context": "Authored evaluation world.",
+        "nodes": [["Software production cost", 100], ["Software demand", 100], ["Developer employment", 100], ["Software firm revenue", 100], ["Small-business access to software", 100], ["Retraining need", 100]],
+        "edges": [[0, 1, -0.5, 1], [0, 4, -0.4, 2], [1, 3, 0.4, 1], [1, 2, 0.3, 2], [0, 2, 0.35, 2], [2, 5, -0.4, 1], [0, 3, 0.2, 1]],
+        "actors": [
+          {"name": "Software firms", "intent": "Keep margins as prices fall", "belief": "Cheaper output expands demand", "budget": 12, "risk": 5, "flow": [2, 1, 1], "goals": [[3, 110, "min"]], "options": [["Automate delivery", 4, 2, [[3, "up", "medium"]]], ["Cut prices", 2, 3, [[1, "up", "small"], [3, "down", "tiny"]]]]},
+          {"name": "Developers", "intent": "Keep employment", "belief": "Roles shift to review and integration", "budget": 6, "risk": 4, "flow": [1, 1, 1], "goals": [[2, 95, "min"]], "options": [["Retrain", 3, 1, [[2, "up", "small"], [5, "down", "small"]]], ["Freelance for small firms", 2, 3, [[4, "up", "tiny"], [2, "up", "tiny"]]]]},
+          {"name": "Universities", "intent": "Keep programmes relevant", "belief": "Curricula lag tools", "budget": 8, "risk": 3, "flow": [1, 1, 2], "goals": [[5, 105, "max"]], "options": [["Short courses", 3, 2, [[5, "down", "small"]]], ["Redesign degrees", 6, 4, [[5, "down", "medium"], [2, "up", "tiny"]]]]}
+        ]}
+    },
+    {
+      "key": "architecture", "question": "What happens if AI reduces architectural design costs by 70% over five years?",
+      "contract": {"driver": {"label": "Architectural design cost", "node": 0}, "direction": "down", "magnitude_pct": 70, "change": "gradual", "duration": {"value": 5, "unit": "year"}, "time_unit": "quarter"},
+      "model": {"title": "Architectural design becomes cheaper", "unit": "quarter", "context": "Authored evaluation world.",
+        "nodes": [["Architectural design cost", 100], ["Design commissions", 100], ["Architect employment", 100], ["Firm revenue", 100], ["Design quality concerns", 100], ["Regulatory review load", 100]],
+        "edges": [[0, 1, -0.4, 1], [1, 3, 0.4, 1], [0, 2, 0.4, 2], [1, 5, 0.3, 2], [0, 4, -0.3, 2], [4, 5, 0.3, 1]],
+        "actors": [
+          {"name": "Architecture firms", "intent": "Protect fees", "belief": "Clients will pay for judgement", "budget": 10, "risk": 5, "flow": [2, 1, 1], "goals": [[3, 105, "min"]], "options": [["Offer design-plus-supervision", 4, 3, [[3, "up", "medium"]]], ["Adopt AI drafting", 3, 2, [[3, "up", "small"], [4, "up", "tiny"]]]]},
+          {"name": "Professional body", "intent": "Maintain standards", "belief": "Quality risks rise with volume", "budget": 7, "risk": 2, "flow": [1, 1, 2], "goals": [[4, 105, "max"]], "options": [["Issue AI design guidance", 3, 1, [[4, "down", "small"]]], ["Require sign-off", 5, 3, [[4, "down", "medium"], [5, "up", "small"]]]]},
+          {"name": "Municipal regulators", "intent": "Keep permits moving", "belief": "Review capacity is fixed", "budget": 6, "risk": 3, "flow": [1, 1, 1], "goals": [[5, 110, "max"]], "options": [["Automate permit checks", 4, 3, [[5, "down", "medium"]]], ["Hire reviewers", 5, 1, [[5, "down", "small"]]]]}
+        ]}
+    },
+    {
+      "key": "video_ads", "question": "What happens if video advertising production costs fall by 50% over three years?",
+      "contract": {"driver": {"label": "Video ad production cost", "node": 0}, "direction": "down", "magnitude_pct": 50, "change": "gradual", "duration": {"value": 3, "unit": "year"}, "time_unit": "month"},
+      "model": {"title": "Cheaper video ad production", "unit": "month", "context": "Authored evaluation world.",
+        "nodes": [["Video ad production cost", 100], ["Video ad volume", 100], ["Agency production revenue", 100], ["Creator income", 100], ["Ad slot prices", 100], ["Audience fatigue", 100]],
+        "edges": [[0, 1, -0.5, 1], [0, 2, 0.4, 1], [1, 4, 0.3, 1], [1, 5, 0.4, 2], [5, 4, -0.3, 1], [1, 3, 0.2, 2]],
+        "actors": [
+          {"name": "Agencies", "intent": "Replace lost production fees", "belief": "Strategy and testing still pay", "budget": 9, "risk": 5, "flow": [2, 1, 1], "goals": [[2, 95, "min"]], "options": [["Sell creative testing", 3, 2, [[2, "up", "small"]]], ["Bundle media buying", 5, 4, [[2, "up", "medium"], [4, "up", "tiny"]]]]},
+          {"name": "Creators", "intent": "Keep income", "belief": "Brands will pay for audiences", "budget": 5, "risk": 6, "flow": [1, 1, 1], "goals": [[3, 105, "min"]], "options": [["Offer branded series", 3, 3, [[3, "up", "small"], [5, "up", "tiny"]]], ["Raise rates", 1, 4, [[3, "up", "tiny"]]]]},
+          {"name": "Platforms", "intent": "Keep ad prices and attention", "belief": "Volume can erode attention", "budget": 12, "risk": 3, "flow": [2, 1, 1], "goals": [[5, 105, "max"], [4, 100, "min"]], "options": [["Cap ad load", 4, 2, [[5, "down", "small"], [4, "up", "small"]]], ["Launch self-serve ads", 3, 3, [[1, "up", "small"]]]]}
+        ]}
+    },
+    {
+      "key": "supply_chain", "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+      "contract": {"driver": {"label": "Shipping cost", "node": 0}, "direction": "up", "magnitude_pct": 60, "change": "instant", "time_unit": "month", "horizon_periods": 18},
+      "model": {"title": "Supply-chain disruption", "unit": "month", "context": "Authored evaluation world.",
+        "nodes": [["Shipping cost", 160], ["Component availability", 100], ["Manufacturing output", 100], ["Retail prices", 100], ["Inventory buffers", 100], ["Manufacturing employment", 100]],
+        "edges": [[0, 1, -0.4, 1], [0, 3, 0.3, 2], [1, 2, 0.5, 1], [2, 5, 0.4, 2], [1, 4, 0.3, 1], [4, 2, 0.3, 1]],
+        "actors": [
+          {"name": "Manufacturers", "intent": "Keep lines running", "belief": "The disruption lasts months", "budget": 10, "risk": 5, "flow": [2, 1, 1], "goals": [[2, 95, "min"]], "options": [["Dual-source components", 5, 3, [[1, "up", "medium"]]], ["Build safety stock", 3, 2, [[4, "up", "small"]]]]},
+          {"name": "Retailers", "intent": "Keep shelves stocked", "belief": "Customers accept some price rises", "budget": 8, "risk": 4, "flow": [2, 1, 1], "goals": [[3, 108, "max"]], "options": [["Absorb costs", 4, 3, [[3, "down", "small"]]], ["Shift to local suppliers", 5, 4, [[0, "down", "tiny"], [3, "up", "tiny"]]]]},
+          {"name": "Governments", "intent": "Protect employment", "belief": "Temporary support prevents layoffs", "budget": 9, "risk": 2, "flow": [1, 1, 2], "goals": [[5, 95, "min"]], "options": [["Short-time work subsidy", 5, 2, [[5, "up", "small"]]], ["Port capacity investment", 7, 3, [[0, "down", "small"]]]]}
+        ]}
+    },
+    {
+      "key": "mobile_platform", "question": "What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?",
+      "contract": {"driver": {"label": "Alternative platform share", "node": 0}, "direction": "up", "magnitude_pct": 80, "change": "gradual", "duration": {"value": 2, "unit": "year"}, "time_unit": "month"},
+      "model": {"title": "A new mobile game platform", "unit": "month", "context": "Authored evaluation world.",
+        "nodes": [["Alternative platform share", 100], ["Store fees paid by studios", 100], ["Studio margins", 100], ["User acquisition cost", 100], ["Player spending", 100], ["Incumbent store revenue", 100]],
+        "edges": [[0, 1, -0.3, 1], [1, 2, -0.4, 1], [0, 3, 0.2, 2], [3, 2, -0.3, 1], [0, 5, -0.3, 1], [0, 4, 0.1, 2]],
+        "actors": [
+          {"name": "Game studios", "intent": "Raise margins", "belief": "Players follow games, not stores", "budget": 9, "risk": 6, "flow": [2, 1, 1], "goals": [[2, 110, "min"]], "options": [["Ship on the new platform", 4, 4, [[0, "up", "small"], [2, "up", "small"]]], ["Direct web sales", 3, 3, [[1, "down", "small"]]]]},
+          {"name": "Incumbent store", "intent": "Defend revenue", "belief": "Convenience keeps players", "budget": 14, "risk": 3, "flow": [3, 1, 1], "goals": [[5, 95, "min"]], "options": [["Cut fees", 5, 2, [[1, "down", "small"], [5, "down", "tiny"], [0, "down", "tiny"]]], ["Exclusive deals", 6, 4, [[5, "up", "small"], [0, "down", "small"]]]]},
+          {"name": "Ad networks", "intent": "Grow installs", "belief": "Fragmentation raises acquisition spend", "budget": 7, "risk": 4, "flow": [1, 1, 1], "goals": [[3, 105, "min"]], "options": [["Cross-store campaigns", 3, 2, [[3, "up", "small"]]], ["Rewarded-ad bundles", 2, 2, [[4, "up", "tiny"], [3, "up", "tiny"]]]]}
+        ]}
+    },
+    {
+      "key": "stable_market", "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+      "contract": {"driver": {"label": "Market price", "node": 0}, "direction": "up", "magnitude_pct": 0, "change": "instant", "time_unit": "month", "horizon_periods": 24},
+      "model": {"title": "A stable mature market", "unit": "month", "context": "Authored evaluation world. Goals start satisfied; rational inactivity is the expected behaviour.",
+        "nodes": [["Market price", 100], ["Sales volume", 100], ["Producer margin", 100], ["Customer satisfaction", 100]],
+        "edges": [[0, 1, -0.2, 1], [0, 2, 0.3, 1], [1, 2, 0.2, 1], [0, 3, -0.2, 1]],
+        "actors": [
+          {"name": "Producers", "intent": "Hold margins", "belief": "Nothing is changing", "budget": 6, "risk": 4, "flow": [1, 1, 0], "goals": [[2, 95, "min"]], "options": [["Promote", 3, 2, [[1, "up", "small"]]], ["Raise prices", 2, 4, [[0, "up", "small"]]]]},
+          {"name": "Customers", "intent": "Keep value", "belief": "Prices are fair", "budget": 5, "risk": 3, "flow": [1, 1, 0], "goals": [[3, 90, "min"]], "options": [["Switch brands", 3, 3, [[1, "down", "small"]]], ["Bulk buy", 2, 1, [[1, "up", "tiny"]]]]},
+          {"name": "Distributors", "intent": "Keep volume", "belief": "Steady demand", "budget": 5, "risk": 3, "flow": [1, 1, 0], "goals": [[1, 92, "min"]], "options": [["Discount shipping", 3, 2, [[1, "up", "small"], [2, "down", "tiny"]]], ["Expand range", 3, 3, [[1, "up", "tiny"], [3, "up", "tiny"]]]]}
+        ]}
+    }
+  ]
+}

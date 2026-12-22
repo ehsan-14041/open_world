@@ -289,7 +289,8 @@ function hwState($w, $menus) {
     $trend = (bool)array_filter($w['trends'] ?? [], fn($t) => $t[4] + $t[2] > $w['turn']);
     if (in_array('unexplained', $codes, true)) return ['class' => 'broken_structure', 'gaps' => $gaps];
     if (!$allWait) return ['class' => in_array('repeated', $codes, true) ? 'repeated_actions' : 'active', 'gaps' => $gaps];
-    if ($distance < 1) return ['class' => 'equilibrium', 'gaps' => $gaps];
+    // Goals met: equilibrium only when nothing is still moving; otherwise waiting is a rational choice, not a steady state.
+    if ($distance < 1) return ['class' => ($soon || $trend) ? 'rational_waiting' : 'equilibrium', 'gaps' => $gaps];
     if (count(array_filter($gaps, fn($g) => $g['code'] === 'budget')) === count($w['actors'])) return ['class' => 'resource_exhaustion', 'gaps' => $gaps];
     if ($soon || $trend) return ['class' => 'waiting_for_delayed_effects', 'gaps' => $gaps];
     if (in_array('blocked', $codes, true)) return ['class' => 'missing_actions', 'gaps' => $gaps];
@@ -976,13 +977,19 @@ function hwCreate($a) {
     $world['contract'] = $c;
     $world['hybrid'] = $hybrid + ['created_with_call' => true];
     $world = hwEnsure($world);
+    return hwRepairDriver($world);
+}
+
+// Deterministic repair at time zero: a gradual change starts the driver at its pre-change level (100) and follows
+// the contract trend; an instantaneous change keeps the built level and drops any trend. Logged as a change.
+function hwRepairDriver($world) {
+    $c = $world['contract'];
+    $driver = $c['driver']['node'];
     $issues = array_filter(hwContractIssues($world), fn($x) => $x['severity'] === 'error');
-    if ($issues) {
-        // Deterministic repair: reset the driver to 100 when the change is gradual and enforce the contract trend.
-        if ($c['change'] === 'gradual') { $world['values'][$driver] = 100.0; $world['initial_values'][$driver] = 100.0; $world['pending'] = array_values(array_filter($world['pending'], fn($p) => $p[1] !== $driver)); }
-        $world = hwRepairTrend($world);
-        $world['changes'][] = ['turn' => 0, 'note' => 'Contract repair: ' . implode('; ', array_column($issues, 'code')), 'offsets' => [], 'weights' => [], 'budgets' => []];
-    }
+    if (!$issues || $world['turn'] !== 0) return $world;
+    if ($c['change'] === 'gradual') { $world['values'][$driver] = 100.0; $world['initial_values'][$driver] = 100.0; $world['pending'] = array_values(array_filter($world['pending'], fn($p) => $p[1] !== $driver)); }
+    $world = hwRepairTrend($world);
+    $world['changes'][] = ['turn' => 0, 'note' => 'Contract repair: ' . implode('; ', array_column($issues, 'code')), 'offsets' => [], 'weights' => [], 'budgets' => []];
     return $world;
 }
 

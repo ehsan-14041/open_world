@@ -1,0 +1,950 @@
+{
+    "generated": "2026-12-22T08:31:10+00:00",
+    "php": "8.3.30",
+    "live_model_calls": 0,
+    "note": "Offline. Worlds are authored test fixtures; model replies are scripted. No result here measures real-world accuracy.",
+    "scenarios": [
+        {
+            "key": "software",
+            "question": "What happens if software production costs fall by 90% over three years?",
+            "contract": {
+                "direction": "down",
+                "magnitude_pct": 90,
+                "change": "gradual",
+                "time_unit": "month",
+                "duration": {
+                    "value": 3,
+                    "unit": "year"
+                },
+                "horizon_periods": 36
+            },
+            "periods_run": 36,
+            "B_engine_faithful": {
+                "waits": 102,
+                "actions": 6,
+                "all_wait_periods": 30,
+                "tail_all_wait": 6,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 4.6,
+                "final": [
+                    10,
+                    128.5,
+                    94.9,
+                    113.8,
+                    122.1,
+                    92.2
+                ]
+            },
+            "B_engine_shock_build": {
+                "waits": 101,
+                "actions": 7,
+                "all_wait_periods": 31,
+                "tail_all_wait": 19,
+                "driver_abs_error": {
+                    "mean": 43.75,
+                    "max": 87.5,
+                    "midpoint": 42.5
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 3.1,
+                "final": [
+                    10,
+                    129.3,
+                    97.2,
+                    113.9,
+                    123.4,
+                    88.7
+                ]
+            },
+            "C_contract_issues_on_shock_build": [
+                "trajectory_missing"
+            ],
+            "C_contract_issues_after_repair": [],
+            "C_hybrid_offline_after_repair": {
+                "waits": 102,
+                "actions": 6,
+                "all_wait_periods": 30,
+                "tail_all_wait": 6,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 6,
+                    "rational_waiting": 30
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 7,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    10,
+                    128.5,
+                    94.9,
+                    113.8,
+                    122.1,
+                    92.2
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 99,
+                "actions": 9,
+                "all_wait_periods": 27,
+                "tail_all_wait": 5,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 6,
+                    "rational_waiting": 30
+                },
+                "ai_decisions": 7,
+                "rejected": 6,
+                "ms": 10.4,
+                "calls": {
+                    "used": 10,
+                    "budget": 10,
+                    "status": {
+                        "ok": 5,
+                        "malformed": 3,
+                        "failed": 2,
+                        "skipped_budget": 1
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 2
+                },
+                "consequences": 3,
+                "degraded": true,
+                "final": [
+                    10,
+                    128.5,
+                    94.9,
+                    126.8,
+                    122.1,
+                    92.2
+                ]
+            }
+        },
+        {
+            "key": "architecture",
+            "question": "What happens if AI reduces architectural design costs by 70% over five years?",
+            "contract": {
+                "direction": "down",
+                "magnitude_pct": 70,
+                "change": "gradual",
+                "time_unit": "quarter",
+                "duration": {
+                    "value": 5,
+                    "unit": "year"
+                },
+                "horizon_periods": 20
+            },
+            "periods_run": 20,
+            "B_engine_faithful": {
+                "waits": 56,
+                "actions": 4,
+                "all_wait_periods": 16,
+                "tail_all_wait": 0,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 2.5,
+                "final": [
+                    30,
+                    117.3,
+                    83.6,
+                    110.3,
+                    103.3,
+                    104.1
+                ]
+            },
+            "B_engine_shock_build": {
+                "waits": 57,
+                "actions": 3,
+                "all_wait_periods": 17,
+                "tail_all_wait": 17,
+                "driver_abs_error": {
+                    "mean": 33.25,
+                    "max": 66.5,
+                    "midpoint": 31.5
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 1.7,
+                "final": [
+                    30,
+                    118.2,
+                    81.8,
+                    110.7,
+                    104.7,
+                    107.5
+                ]
+            },
+            "C_contract_issues_on_shock_build": [
+                "trajectory_missing"
+            ],
+            "C_contract_issues_after_repair": [],
+            "C_hybrid_offline_after_repair": {
+                "waits": 56,
+                "actions": 4,
+                "all_wait_periods": 16,
+                "tail_all_wait": 0,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 4,
+                    "rational_waiting": 16
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 3.7,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    30,
+                    117.3,
+                    83.6,
+                    110.3,
+                    103.3,
+                    104.1
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 53,
+                "actions": 7,
+                "all_wait_periods": 13,
+                "tail_all_wait": 0,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 4,
+                    "rational_waiting": 16
+                },
+                "ai_decisions": 5,
+                "rejected": 3,
+                "ms": 5.7,
+                "calls": {
+                    "used": 7,
+                    "budget": 10,
+                    "status": {
+                        "ok": 3,
+                        "malformed": 2,
+                        "failed": 2
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 1
+                },
+                "consequences": 2,
+                "degraded": true,
+                "final": [
+                    30,
+                    117.3,
+                    83.6,
+                    126.3,
+                    103.3,
+                    104.1
+                ]
+            }
+        },
+        {
+            "key": "video_ads",
+            "question": "What happens if video advertising production costs fall by 50% over three years?",
+            "contract": {
+                "direction": "down",
+                "magnitude_pct": 50,
+                "change": "gradual",
+                "time_unit": "month",
+                "duration": {
+                    "value": 3,
+                    "unit": "year"
+                },
+                "horizon_periods": 36
+            },
+            "periods_run": 36,
+            "B_engine_faithful": {
+                "waits": 102,
+                "actions": 6,
+                "all_wait_periods": 30,
+                "tail_all_wait": 2,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 4.4,
+                "final": [
+                    50,
+                    115.8,
+                    96.4,
+                    106.9,
+                    102.8,
+                    104.9
+                ]
+            },
+            "B_engine_shock_build": {
+                "waits": 104,
+                "actions": 4,
+                "all_wait_periods": 34,
+                "tail_all_wait": 34,
+                "driver_abs_error": {
+                    "mean": 24.31,
+                    "max": 48.61,
+                    "midpoint": 23.61
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 3.1,
+                "final": [
+                    50,
+                    116.3,
+                    96,
+                    106.1,
+                    103.2,
+                    105.2
+                ]
+            },
+            "C_contract_issues_on_shock_build": [
+                "trajectory_missing"
+            ],
+            "C_contract_issues_after_repair": [],
+            "C_hybrid_offline_after_repair": {
+                "waits": 102,
+                "actions": 6,
+                "all_wait_periods": 30,
+                "tail_all_wait": 2,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 6,
+                    "rational_waiting": 28,
+                    "waiting_for_delayed_effects": 2
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 7.1,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    50,
+                    115.8,
+                    96.4,
+                    106.9,
+                    102.8,
+                    104.9
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 101,
+                "actions": 7,
+                "all_wait_periods": 29,
+                "tail_all_wait": 8,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 3,
+                    "rational_waiting": 31,
+                    "waiting_for_delayed_effects": 2
+                },
+                "ai_decisions": 7,
+                "rejected": 6,
+                "ms": 9.9,
+                "calls": {
+                    "used": 10,
+                    "budget": 10,
+                    "status": {
+                        "ok": 5,
+                        "malformed": 3,
+                        "failed": 2,
+                        "skipped_budget": 1
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 2
+                },
+                "consequences": 3,
+                "degraded": true,
+                "final": [
+                    50,
+                    115.8,
+                    106.4,
+                    106.9,
+                    102.8,
+                    104.9
+                ]
+            }
+        },
+        {
+            "key": "supply_chain",
+            "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+            "contract": {
+                "direction": "up",
+                "magnitude_pct": 60,
+                "change": "instant",
+                "time_unit": "month",
+                "duration": null,
+                "horizon_periods": 18
+            },
+            "periods_run": 18,
+            "B_engine_faithful": {
+                "waits": 53,
+                "actions": 1,
+                "all_wait_periods": 17,
+                "tail_all_wait": 16,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 1.6,
+                "final": [
+                    160,
+                    84.4,
+                    94.3,
+                    108.7,
+                    97,
+                    98.5
+                ]
+            },
+            "C_contract_issues_on_build": [],
+            "C_hybrid_offline": {
+                "waits": 53,
+                "actions": 1,
+                "all_wait_periods": 17,
+                "tail_all_wait": 16,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 1,
+                    "equilibrium": 13,
+                    "rational_waiting": 4
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 2.5,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    160,
+                    84.4,
+                    94.3,
+                    108.7,
+                    97,
+                    98.5
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 50,
+                "actions": 4,
+                "all_wait_periods": 14,
+                "tail_all_wait": 10,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 2,
+                    "equilibrium": 10,
+                    "rational_waiting": 6
+                },
+                "ai_decisions": 5,
+                "rejected": 5,
+                "ms": 4,
+                "calls": {
+                    "used": 8,
+                    "budget": 10,
+                    "status": {
+                        "ok": 4,
+                        "malformed": 2,
+                        "failed": 2
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 1
+                },
+                "consequences": 2,
+                "degraded": true,
+                "final": [
+                    160,
+                    84.4,
+                    110.3,
+                    108.7,
+                    97,
+                    102.7
+                ]
+            }
+        },
+        {
+            "key": "mobile_platform",
+            "question": "What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?",
+            "contract": {
+                "direction": "up",
+                "magnitude_pct": 80,
+                "change": "gradual",
+                "time_unit": "month",
+                "duration": {
+                    "value": 2,
+                    "unit": "year"
+                },
+                "horizon_periods": 24
+            },
+            "periods_run": 24,
+            "B_engine_faithful": {
+                "waits": 63,
+                "actions": 9,
+                "all_wait_periods": 18,
+                "tail_all_wait": 5,
+                "driver_abs_error": {
+                    "mean": 6.38,
+                    "max": 9,
+                    "midpoint": 9
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 3,
+                "final": [
+                    183,
+                    84.5,
+                    112.8,
+                    115.8,
+                    104.9,
+                    93.5
+                ]
+            },
+            "B_engine_shock_build": {
+                "waits": 64,
+                "actions": 8,
+                "all_wait_periods": 20,
+                "tail_all_wait": 8,
+                "driver_abs_error": {
+                    "mean": 37.46,
+                    "max": 76.67,
+                    "midpoint": 36.67
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 2.2,
+                "final": [
+                    177,
+                    85,
+                    110.4,
+                    113,
+                    105,
+                    97
+                ]
+            },
+            "C_contract_issues_on_shock_build": [
+                "trajectory_missing"
+            ],
+            "C_contract_issues_after_repair": [],
+            "C_hybrid_offline_after_repair": {
+                "waits": 63,
+                "actions": 9,
+                "all_wait_periods": 18,
+                "tail_all_wait": 5,
+                "driver_abs_error": {
+                    "mean": 6.38,
+                    "max": 9,
+                    "midpoint": 9
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 3,
+                    "rational_waiting": 13,
+                    "repeated_actions": 3,
+                    "waiting_for_delayed_effects": 5
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 4.6,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    183,
+                    84.5,
+                    112.8,
+                    115.8,
+                    104.9,
+                    93.5
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 61,
+                "actions": 11,
+                "all_wait_periods": 15,
+                "tail_all_wait": 3,
+                "driver_abs_error": {
+                    "mean": 3.25,
+                    "max": 6,
+                    "midpoint": 3
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "active": 5,
+                    "rational_waiting": 16,
+                    "repeated_actions": 2,
+                    "waiting_for_delayed_effects": 1
+                },
+                "ai_decisions": 5,
+                "rejected": 5,
+                "ms": 6.6,
+                "calls": {
+                    "used": 8,
+                    "budget": 10,
+                    "status": {
+                        "ok": 4,
+                        "malformed": 2,
+                        "failed": 2
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 1
+                },
+                "consequences": 2,
+                "degraded": true,
+                "final": [
+                    177,
+                    85.6,
+                    125.7,
+                    115,
+                    104.5,
+                    94.6
+                ]
+            }
+        },
+        {
+            "key": "stable_market",
+            "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+            "contract": {
+                "direction": "up",
+                "magnitude_pct": 0,
+                "change": "instant",
+                "time_unit": "month",
+                "duration": null,
+                "horizon_periods": 24
+            },
+            "periods_run": 24,
+            "B_engine_faithful": {
+                "waits": 72,
+                "actions": 0,
+                "all_wait_periods": 24,
+                "tail_all_wait": 24,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": [],
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 1.9,
+                "final": [
+                    100,
+                    100,
+                    100,
+                    100
+                ]
+            },
+            "C_contract_issues_on_build": [],
+            "C_hybrid_offline": {
+                "waits": 72,
+                "actions": 0,
+                "all_wait_periods": 24,
+                "tail_all_wait": 24,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "equilibrium": 24
+                },
+                "ai_decisions": 0,
+                "rejected": 0,
+                "ms": 3,
+                "calls": {
+                    "used": 0,
+                    "budget": 0,
+                    "status": []
+                },
+                "proposals": [],
+                "consequences": 0,
+                "degraded": false,
+                "final": [
+                    100,
+                    100,
+                    100,
+                    100
+                ]
+            },
+            "C_hybrid_balanced_fixture": {
+                "waits": 70,
+                "actions": 2,
+                "all_wait_periods": 22,
+                "tail_all_wait": 8,
+                "driver_abs_error": {
+                    "mean": 0,
+                    "max": 0,
+                    "midpoint": 0
+                },
+                "unexplained_periods": 0,
+                "resource_violations": 0,
+                "states": {
+                    "equilibrium": 24
+                },
+                "ai_decisions": 4,
+                "rejected": 4,
+                "ms": 4,
+                "calls": {
+                    "used": 7,
+                    "budget": 10,
+                    "status": {
+                        "ok": 3,
+                        "malformed": 2,
+                        "failed": 2
+                    }
+                },
+                "proposals": {
+                    "VALIDATED": 1,
+                    "REJECTED": 1
+                },
+                "consequences": 2,
+                "degraded": true,
+                "final": [
+                    100,
+                    100,
+                    106,
+                    100
+                ]
+            }
+        }
+    ],
+    "luna_archived_world": {
+        "nodes": [
+            [
+                "اشتغال توسعه‌دهندگان",
+                85
+            ],
+            [
+                "تقاضا برای نرم‌افزار",
+                145
+            ],
+            [
+                "نیاز به بازآموزی",
+                155
+            ],
+            [
+                "درآمد شرکت‌های نرم‌افزاری",
+                120
+            ],
+            [
+                "دسترسی کسب‌وکارهای کوچک",
+                150
+            ],
+            [
+                "ظرفیت آموزشی دانشگاه‌ها",
+                110
+            ],
+            [
+                "تمرکز بازار",
+                130
+            ]
+        ],
+        "unit": "هفته",
+        "issues": [
+            {
+                "code": "driver_missing",
+                "severity": "error",
+                "detail": "The contract names no existing driver variable."
+            }
+        ],
+        "shifted_at_time_zero": [
+            {
+                "node": "اشتغال توسعه‌دهندگان",
+                "level": 85
+            },
+            {
+                "node": "تقاضا برای نرم‌افزار",
+                "level": 145
+            },
+            {
+                "node": "نیاز به بازآموزی",
+                "level": 155
+            },
+            {
+                "node": "درآمد شرکت‌های نرم‌افزاری",
+                "level": 120
+            },
+            {
+                "node": "دسترسی کسب‌وکارهای کوچک",
+                "level": 150
+            },
+            {
+                "node": "ظرفیت آموزشی دانشگاه‌ها",
+                "level": 110
+            },
+            {
+                "node": "تمرکز بازار",
+                "level": 130
+            }
+        ]
+    },
+    "performance_tool_path": [
+        {
+            "key": "software",
+            "periods": 12,
+            "ms_total": 4.7,
+            "remaining": 0
+        },
+        {
+            "key": "architecture",
+            "periods": 12,
+            "ms_total": 4.4,
+            "remaining": 0
+        },
+        {
+            "key": "video_ads",
+            "periods": 12,
+            "ms_total": 4.5,
+            "remaining": 0
+        },
+        {
+            "key": "supply_chain",
+            "periods": 12,
+            "ms_total": 4.9,
+            "remaining": 0
+        },
+        {
+            "key": "mobile_platform",
+            "periods": 12,
+            "ms_total": 5,
+            "remaining": 0
+        },
+        {
+            "key": "stable_market",
+            "periods": 12,
+            "ms_total": 4,
+            "remaining": 0
+        }
+    ]
+}
