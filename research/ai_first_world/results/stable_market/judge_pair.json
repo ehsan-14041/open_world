@@ -1,0 +1,202 @@
+{
+    "pair": [
+        {
+            "pair": "D-A",
+            "judge": "sonnet",
+            "X": "D",
+            "Y": "A",
+            "raw": {
+                "scores": {
+                    "X": {
+                        "fidelity": 3,
+                        "driver_preservation": 3,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 4,
+                        "counterforces": 4,
+                        "structural_adaptation": 4,
+                        "novel_insights": 4,
+                        "traceability": 4,
+                        "unsupported_claims": 3,
+                        "contradictions": 3,
+                        "decision_usefulness": 3
+                    },
+                    "Y": {
+                        "fidelity": 4,
+                        "driver_preservation": 4,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 4,
+                        "counterforces": 4,
+                        "structural_adaptation": 3,
+                        "novel_insights": 3,
+                        "traceability": 4,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 4
+                    }
+                },
+                "preference": "Y",
+                "reason": "Y stays with the stated stable, no-change premise and treats triggers as uncertainties. X builds its main storyline on an invented challenger trigger, which it admits nothing in the market forces, so its core narrative is less grounded. X's mechanisms are sharper, but Y is more usable."
+            },
+            "winner": "A",
+            "scores": {
+                "D": {
+                    "fidelity": 3,
+                    "driver_preservation": 3,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 4,
+                    "unsupported_claims": 3,
+                    "contradictions": 3,
+                    "decision_usefulness": 3
+                },
+                "A": {
+                    "fidelity": 4,
+                    "driver_preservation": 4,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 3,
+                    "novel_insights": 3,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                }
+            },
+            "pending": false
+        },
+        {
+            "pair": "D-E",
+            "judge": "sonnet",
+            "X": "D",
+            "Y": "E",
+            "raw": {
+                "scores": {
+                    "X": {
+                        "fidelity": 3,
+                        "driver_preservation": 3,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 4,
+                        "counterforces": 4,
+                        "structural_adaptation": 3,
+                        "novel_insights": 3,
+                        "traceability": 4,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 4
+                    },
+                    "Y": {
+                        "fidelity": 4,
+                        "driver_preservation": 4,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 5,
+                        "counterforces": 5,
+                        "structural_adaptation": 4,
+                        "novel_insights": 4,
+                        "traceability": 4,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 4
+                    }
+                },
+                "preference": "Y",
+                "reason": "Y treats the stable market as given and branches on market structure. X builds its base case on an invented challenger trigger that the question doesn't contain. Y also has richer counterforces and second-order effects, such as fee extraction, regulatory attention and buyer tools."
+            },
+            "winner": "E",
+            "scores": {
+                "D": {
+                    "fidelity": 3,
+                    "driver_preservation": 3,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 3,
+                    "novel_insights": 3,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                },
+                "E": {
+                    "fidelity": 4,
+                    "driver_preservation": 4,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 5,
+                    "counterforces": 5,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                }
+            },
+            "pending": false
+        }
+    ],
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1069,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 729,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1331,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 938,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1191,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

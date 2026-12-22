@@ -1,0 +1,202 @@
+{
+    "pair": [
+        {
+            "pair": "D-A",
+            "judge": "sonnet",
+            "X": "A",
+            "Y": "D",
+            "raw": {
+                "scores": {
+                    "X": {
+                        "fidelity": 4,
+                        "driver_preservation": 4,
+                        "time_consistency": 3,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 4,
+                        "counterforces": 4,
+                        "structural_adaptation": 4,
+                        "novel_insights": 3,
+                        "traceability": 4,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 4
+                    },
+                    "Y": {
+                        "fidelity": 5,
+                        "driver_preservation": 5,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 5,
+                        "actor_realism": 5,
+                        "indirect_consequences": 5,
+                        "counterforces": 4,
+                        "structural_adaptation": 5,
+                        "novel_insights": 4,
+                        "traceability": 5,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 5
+                    }
+                },
+                "preference": "Y",
+                "reason": "Y ties the 90% cost fall to an explicit output-versus-labor identity, sequences effects over time, and makes upkeep conditionality and the attacker-side effect explicit. X is sound but more generic, with less timing and weaker traceability."
+            },
+            "winner": "D",
+            "scores": {
+                "A": {
+                    "fidelity": 4,
+                    "driver_preservation": 4,
+                    "time_consistency": 3,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 4,
+                    "novel_insights": 3,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                },
+                "D": {
+                    "fidelity": 5,
+                    "driver_preservation": 5,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 5,
+                    "actor_realism": 5,
+                    "indirect_consequences": 5,
+                    "counterforces": 4,
+                    "structural_adaptation": 5,
+                    "novel_insights": 4,
+                    "traceability": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 5
+                }
+            },
+            "pending": false
+        },
+        {
+            "pair": "D-E",
+            "judge": "sonnet",
+            "X": "E",
+            "Y": "D",
+            "raw": {
+                "scores": {
+                    "X": {
+                        "fidelity": 4,
+                        "driver_preservation": 4,
+                        "time_consistency": 3,
+                        "resource_consistency": 4,
+                        "causal_coherence": 4,
+                        "actor_realism": 4,
+                        "indirect_consequences": 4,
+                        "counterforces": 5,
+                        "structural_adaptation": 4,
+                        "novel_insights": 4,
+                        "traceability": 4,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 4
+                    },
+                    "Y": {
+                        "fidelity": 5,
+                        "driver_preservation": 4,
+                        "time_consistency": 4,
+                        "resource_consistency": 4,
+                        "causal_coherence": 5,
+                        "actor_realism": 5,
+                        "indirect_consequences": 4,
+                        "counterforces": 4,
+                        "structural_adaptation": 4,
+                        "novel_insights": 4,
+                        "traceability": 5,
+                        "unsupported_claims": 4,
+                        "contradictions": 4,
+                        "decision_usefulness": 5
+                    }
+                },
+                "preference": "Y",
+                "reason": "Y anchors on the 90% arithmetic (output up several-fold or labour squeezed), gives early timing, and ties actions to explicit conditions. X is broader and stronger on counterforces, but less sharply tied to the stated change and timing."
+            },
+            "winner": "D",
+            "scores": {
+                "E": {
+                    "fidelity": 4,
+                    "driver_preservation": 4,
+                    "time_consistency": 3,
+                    "resource_consistency": 4,
+                    "causal_coherence": 4,
+                    "actor_realism": 4,
+                    "indirect_consequences": 4,
+                    "counterforces": 5,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 4
+                },
+                "D": {
+                    "fidelity": 5,
+                    "driver_preservation": 4,
+                    "time_consistency": 4,
+                    "resource_consistency": 4,
+                    "causal_coherence": 5,
+                    "actor_realism": 5,
+                    "indirect_consequences": 4,
+                    "counterforces": 4,
+                    "structural_adaptation": 4,
+                    "novel_insights": 4,
+                    "traceability": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4,
+                    "decision_usefulness": 5
+                }
+            },
+            "pending": false
+        }
+    ],
+    "render_stats": {
+        "A": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1093,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "B": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 771,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "E": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1398,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "C": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1139,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        },
+        "D": {
+            "truncated_items": 0,
+            "dropped_items": 0,
+            "words": 1223,
+            "unexplained_empty": [],
+            "scrub_count": 0
+        }
+    },
+    "pending": []
+}

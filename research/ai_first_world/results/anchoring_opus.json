@@ -1,0 +1,2082 @@
+{
+    "model": "claude-opus-5-5",
+    "snapshots": {
+        "software": {
+            "key": "software",
+            "snapshot_turn": 6,
+            "periods": 36,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 1,
+                        "engine_pick_shown": 1,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 0,
+                "final_values": [
+                    10,
+                    190.15,
+                    29.224,
+                    94.726,
+                    91.536,
+                    163.478,
+                    108.42,
+                    116.067
+                ],
+                "turn": 36
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 150
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 143
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 150
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 155
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 1,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 134
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 1,
+                "final_driver_error": 0,
+                "final_goal_distance": 0,
+                "final_values": [
+                    10,
+                    187.15,
+                    30.784,
+                    97.336,
+                    91.84,
+                    163.301,
+                    107.835,
+                    115.961
+                ],
+                "turn": 36
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 163
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 112
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 103
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 0,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 176
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 1,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 163
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 0,
+                "final_values": [
+                    10,
+                    187.15,
+                    30.784,
+                    94.336,
+                    91.84,
+                    163.229,
+                    107.835,
+                    115.898
+                ],
+                "turn": 36
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 155
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 117
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 88
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 0,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 131
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "propose",
+                        "pick": 2,
+                        "engine_pick_shown": 1,
+                        "agrees": false,
+                        "is_wait": true,
+                        "reason_chars": 149
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 0,
+                "final_values": [
+                    10,
+                    190.15,
+                    29.224,
+                    94.726,
+                    91.536,
+                    163.431,
+                    108.42,
+                    116.053
+                ],
+                "turn": 36
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Bundle AI-built features into existing suites",
+                        4,
+                        3,
+                        [
+                            [
+                                4,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                5,
+                                "up",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Margins 93.8 are near the 90 floor and falling prices keep pressing them; ample budget allows a moderate defensive move instead of more waiting."
+                },
+                {
+                    "actor": 1,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Budget of 1 cannot fund a meaningful launch; supply and adoption are already rising from earlier launches and pending effects."
+                },
+                {
+                    "actor": 2,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Employment is about 100, well above the 85 floor; acting costs budget without clear payoff now."
+                },
+                {
+                    "actor": 3,
+                    "type": "act",
+                    "action": [
+                        "Buy from vetted vendors",
+                        3,
+                        2,
+                        [
+                            [
+                                5,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                6,
+                                "down",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Adoption 137 is below 150 and security matters; buying vetted tools raises adoption at low risk within the budget of 5."
+                },
+                {
+                    "actor": 4,
+                    "type": "act",
+                    "action": [
+                        "Fund security certification for new vendors",
+                        4,
+                        2,
+                        [
+                            [
+                                6,
+                                "down",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Risk 108.7 is close to the 110 cap and rose 4.4 last period while supply keeps growing; a targeted, supply-friendly step is warranted."
+                }
+            ]
+        },
+        "architecture": {
+            "key": "architecture",
+            "snapshot_turn": 6,
+            "periods": 20,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 15.51,
+                "final_goal_distance": 9.643,
+                "final_values": [
+                    14.49,
+                    155.321,
+                    93.692,
+                    115.751,
+                    120.539,
+                    103.51,
+                    82.588,
+                    118
+                ],
+                "turn": 20
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 158
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 140
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 0,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 154
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 127
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 15.51,
+                "final_goal_distance": 9.252,
+                "final_values": [
+                    14.49,
+                    155.321,
+                    93.692,
+                    115.751,
+                    121.32,
+                    103.51,
+                    82.588,
+                    118
+                ],
+                "turn": 20
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 133
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 138
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 0,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 147
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 131
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 15.51,
+                "final_goal_distance": 9.253,
+                "final_values": [
+                    14.49,
+                    155.321,
+                    93.693,
+                    115.751,
+                    121.319,
+                    103.51,
+                    82.588,
+                    118
+                ],
+                "turn": 20
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "propose",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 152
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 154
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 0,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 169
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 134
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 16.68,
+                "final_goal_distance": 3.747,
+                "final_values": [
+                    13.32,
+                    151.951,
+                    91.2,
+                    112.751,
+                    120.918,
+                    103.51,
+                    91.588,
+                    124
+                ],
+                "turn": 20
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Shift to value-based pricing for AI-assisted premium design",
+                        4,
+                        4,
+                        [
+                            [
+                                6,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                1,
+                                "down",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Margins 88.8 are below the 95 target while demand is rising; bundling effects are pending, so a pricing move targets the bigger margin gap."
+                },
+                {
+                    "actor": 1,
+                    "type": "act",
+                    "action": [
+                        "Adopt low-cost off-the-shelf AI design tools",
+                        3,
+                        3,
+                        [
+                            [
+                                7,
+                                "up",
+                                "tiny"
+                            ],
+                            [
+                                6,
+                                "up",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Goals are met but margins (88.8) are near the 85 floor as fees fall; a cheap, low-risk tool adoption protects margins without large capital."
+                },
+                {
+                    "actor": 2,
+                    "type": "act",
+                    "action": [
+                        "Accelerate project pipeline using AI-assisted designs",
+                        6,
+                        5,
+                        [
+                            [
+                                4,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Design cost is already trending down toward 50 on its own; starts at 107.8 are far below 125, so spend on starts rather than more fee pressure."
+                },
+                {
+                    "actor": 3,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Scrutiny 101.2 is inside 90-120 and quality 102.1 is above 95; with little error data and limited staff, acting now does not pay."
+                }
+            ]
+        },
+        "video_ads": {
+            "key": "video_ads",
+            "snapshot_turn": 6,
+            "periods": 36,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 8.272,
+                "final_values": [
+                    50,
+                    172.424,
+                    159.883,
+                    103.087,
+                    125.08,
+                    120.182,
+                    129.743,
+                    108.559
+                ],
+                "turn": 36
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 165
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 116
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 142
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 171
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 86
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 1,
+                "final_driver_error": 0,
+                "final_goal_distance": 8.266,
+                "final_values": [
+                    50,
+                    172.424,
+                    159.883,
+                    103.087,
+                    125.091,
+                    120.182,
+                    129.743,
+                    108.559
+                ],
+                "turn": 36
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 151
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 116
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 150
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 152
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 74
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 7.669,
+                "final_values": [
+                    50,
+                    172.424,
+                    159.883,
+                    106.087,
+                    125.286,
+                    120.182,
+                    130.328,
+                    109.559
+                ],
+                "turn": 36
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 148
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 103
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 133
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "propose",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 145
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 73
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 3.036,
+                "final_values": [
+                    50,
+                    178.424,
+                    159.883,
+                    100.087,
+                    133.929,
+                    119.132,
+                    130.328,
+                    115.9
+                ],
+                "turn": 36
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Fewer, better-tested variants with frequency caps",
+                        6,
+                        3,
+                        [
+                            [
+                                7,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                5,
+                                "down",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Volume goal already met (132>130); effectiveness 98 is well below 110 and clutter risk grows, so shift spend from volume to quality."
+                },
+                {
+                    "actor": 1,
+                    "type": "act",
+                    "action": [
+                        "Self-serve video tools",
+                        2,
+                        2,
+                        [
+                            [
+                                2,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Adoption 119 far below 150; cheap self-serve tools have reliably moved toward the goal and fit the budget of 2."
+                },
+                {
+                    "actor": 2,
+                    "type": "act",
+                    "action": [
+                        "Launch AI-assisted lower-cost production tier",
+                        5,
+                        4,
+                        [
+                            [
+                                3,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Demand 102 is still above 90 but falling costs push clients away; a modest cheaper tier hedges before demand drops below target."
+                },
+                {
+                    "actor": 3,
+                    "type": "act",
+                    "action": [
+                        "Creative quality ranking and ad load limits",
+                        8,
+                        4,
+                        [
+                            [
+                                5,
+                                "down",
+                                "small"
+                            ],
+                            [
+                                7,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                4,
+                                "up",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Fatigue 118 is near the 120 cap while revenue 109 lags 140; curbing clutter protects viewers and supports revenue."
+                },
+                {
+                    "actor": 4,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Budget is 0 so no paid action is affordable; work 117 already above 110 and rising, so waiting is sensible."
+                }
+            ]
+        },
+        "supply_chain": {
+            "key": "supply_chain",
+            "snapshot_turn": 1,
+            "periods": 18,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 0,
+                "final_goal_distance": 3.624,
+                "final_values": [
+                    160,
+                    121.611,
+                    108.636,
+                    106.851,
+                    99.12,
+                    95.533,
+                    97.781,
+                    117.8
+                ],
+                "turn": 18
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 140
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 148
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 154
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 146
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 127
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3,
+                "final_goal_distance": 2.88,
+                "final_values": [
+                    157,
+                    120.431,
+                    108.329,
+                    105.105,
+                    105.639,
+                    95.917,
+                    97.834,
+                    117.41
+                ],
+                "turn": 18
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 164
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 183
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 175
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 166
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 167
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3,
+                "final_goal_distance": 2.716,
+                "final_values": [
+                    157,
+                    120.431,
+                    107.329,
+                    105.105,
+                    105.639,
+                    95.773,
+                    97.094,
+                    117.41
+                ],
+                "turn": 18
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 165
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 181
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 138
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 127
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 127
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3,
+                "final_goal_distance": 2.88,
+                "final_values": [
+                    157,
+                    120.431,
+                    108.329,
+                    105.105,
+                    105.639,
+                    95.917,
+                    97.834,
+                    117.41
+                ],
+                "turn": 18
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Add vessel and container capacity on contract lanes",
+                        6,
+                        3,
+                        [
+                            [
+                                4,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                0,
+                                "down",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Delivery reliability is 88.3, below its 90 floor; shipping cost at 160 has ample room above 140, so modest capacity spend restores reliability while keeping rates elevated."
+                },
+                {
+                    "actor": 1,
+                    "type": "act",
+                    "action": [
+                        "Renegotiate freight contracts and substitute nearby inputs",
+                        5,
+                        3,
+                        [
+                            [
+                                1,
+                                "down",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Input costs at 120.5 breach the 115 cap; margins are still at 100, so spending now to cut input costs protects margins before cost pass-through bites."
+                },
+                {
+                    "actor": 2,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Inventory buffers at 106 meet the 105 floor after last month's stock build and consumer prices are at 100; let pending effects land before spending more of a small budget."
+                },
+                {
+                    "actor": 3,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Consumer prices 100 and final demand 100 are within targets; lagged data and a transitory-shock prior argue against tightening or stimulus yet."
+                },
+                {
+                    "actor": 4,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Price tags have not moved yet (100) and demand is stable; with a small budget, households keep spending normally until price rises actually appear."
+                }
+            ]
+        },
+        "mobile_platform": {
+            "key": "mobile_platform",
+            "snapshot_turn": 6,
+            "periods": 24,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 1,
+                        "engine_pick_shown": 1,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 4,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 20,
+                "final_goal_distance": 20.397,
+                "final_values": [
+                    200,
+                    78.207,
+                    140.129,
+                    90.819,
+                    67.499,
+                    91.5,
+                    119.19
+                ],
+                "turn": 24
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 178
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 1,
+                        "engine_pick_shown": 1,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 167
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 131
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 152
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 149
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 20,
+                "final_goal_distance": 19.955,
+                "final_values": [
+                    200,
+                    78.093,
+                    140.165,
+                    90.922,
+                    67.498,
+                    90.5,
+                    119.171
+                ],
+                "turn": 24
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 136
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 1,
+                        "agrees": false,
+                        "is_wait": true,
+                        "reason_chars": 125
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 125
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 127
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 148
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 20,
+                "final_goal_distance": 19.943,
+                "final_values": [
+                    200,
+                    78.098,
+                    140.161,
+                    90.893,
+                    67.509,
+                    90.493,
+                    119.234
+                ],
+                "turn": 24
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "propose",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 178
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 1,
+                        "agrees": false,
+                        "is_wait": true,
+                        "reason_chars": 119
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 121
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 158
+                    },
+                    {
+                        "actor": 4,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 160
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 20,
+                "final_goal_distance": 11.316,
+                "final_values": [
+                    200,
+                    76.707,
+                    143.386,
+                    90.398,
+                    85.661,
+                    86.328,
+                    120.015
+                ],
+                "turn": 24
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Loyalty and developer incentive program",
+                        6,
+                        3,
+                        [
+                            [
+                                4,
+                                "up",
+                                "small"
+                            ],
+                            [
+                                0,
+                                "down",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Revenue (87.2) and commission (92.6) are both below targets after four waits; a moderate, low-risk retention push defends revenue without a commission hike that invites regulators."
+                },
+                {
+                    "actor": 1,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Budget is only 2 and share keeps rising on trend; prior fee discounts still have pending effects, so conserve funds rather than spread them thin."
+                },
+                {
+                    "actor": 2,
+                    "type": "wait",
+                    "action": null,
+                    "reason": "Margins (122.4) and release volume (112.9) both meet goals; earlier multi-store and direct sales moves are still working and budget is just 2."
+                },
+                {
+                    "actor": 3,
+                    "type": "act",
+                    "action": [
+                        "Targeted payment security audit",
+                        4,
+                        2,
+                        [
+                            [
+                                5,
+                                "down",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Fraud incidents (91.1) sit just above the 90 ceiling while prices are in range; a focused audit addresses the breach at low cost and risk."
+                },
+                {
+                    "actor": 4,
+                    "type": "act",
+                    "action": [
+                        "Shift some purchases to cheaper store",
+                        2,
+                        4,
+                        [
+                            [
+                                3,
+                                "down",
+                                "tiny"
+                            ],
+                            [
+                                0,
+                                "up",
+                                "tiny"
+                            ],
+                            [
+                                5,
+                                "up",
+                                "tiny"
+                            ]
+                        ]
+                    ],
+                    "reason": "Prices (97.6) exceed the 95 goal; a small, cheap move to lower-priced options helps, accepting slight fraud exposure."
+                }
+            ]
+        },
+        "stable_market": {
+            "key": "stable_market",
+            "snapshot_turn": 6,
+            "periods": 24,
+            "c1_matches_recorded_1_8_prompt": true,
+            "engine_only": {
+                "call_status": null,
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 1,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 2,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    },
+                    {
+                        "actor": 3,
+                        "source": "numeric",
+                        "type": "numeric",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 0
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3.45,
+                "final_goal_distance": 3.774,
+                "final_values": [
+                    96.55,
+                    109.115,
+                    95.61,
+                    101.843,
+                    118,
+                    110.759,
+                    124.072,
+                    111
+                ],
+                "turn": 24
+            },
+            "C1": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 142
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 148
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 153
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "accept",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 137
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3.569,
+                "final_goal_distance": 3.274,
+                "final_values": [
+                    96.431,
+                    109.505,
+                    96.61,
+                    101.843,
+                    118,
+                    113.759,
+                    124.072,
+                    111
+                ],
+                "turn": 24
+            },
+            "C2": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 149
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 158
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 131
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 134
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3.54,
+                "final_goal_distance": 3.316,
+                "final_values": [
+                    96.46,
+                    109.598,
+                    96.568,
+                    101.8,
+                    118,
+                    113.791,
+                    124.086,
+                    111
+                ],
+                "turn": 24
+            },
+            "C3b": {
+                "call_status": "ok",
+                "decisions": [
+                    {
+                        "actor": 0,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 0,
+                        "engine_pick_shown": 0,
+                        "agrees": true,
+                        "is_wait": false,
+                        "reason_chars": 157
+                    },
+                    {
+                        "actor": 1,
+                        "source": "ai",
+                        "type": "propose",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 160
+                    },
+                    {
+                        "actor": 2,
+                        "source": "ai",
+                        "type": "select",
+                        "pick": 1,
+                        "engine_pick_shown": 2,
+                        "agrees": false,
+                        "is_wait": false,
+                        "reason_chars": 150
+                    },
+                    {
+                        "actor": 3,
+                        "source": "ai",
+                        "type": "wait",
+                        "pick": 2,
+                        "engine_pick_shown": 2,
+                        "agrees": true,
+                        "is_wait": true,
+                        "reason_chars": 137
+                    }
+                ],
+                "rejected": [],
+                "proposals_added": 0,
+                "final_driver_error": 3.024,
+                "final_goal_distance": 2.796,
+                "final_values": [
+                    96.976,
+                    109.39,
+                    96.755,
+                    102.654,
+                    115,
+                    113.206,
+                    121.168,
+                    111
+                ],
+                "turn": 24
+            },
+            "C3a_proposals": [
+                {
+                    "actor": 0,
+                    "type": "act",
+                    "action": [
+                        "Loyalty program",
+                        4,
+                        2,
+                        [
+                            [
+                                5,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Margin is pending from the recent cost drive; loyalty at 105.3 is below the 110 target and a low-risk loyalty push fits the budget without price moves."
+                },
+                {
+                    "actor": 1,
+                    "type": "act",
+                    "action": [
+                        "Incremental feature update",
+                        3,
+                        3,
+                        [
+                            [
+                                6,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Differentiation at 118 is just short of 120 and demand target is met; a cheap feature update closes the gap while keeping cash burn low."
+                },
+                {
+                    "actor": 2,
+                    "type": "act",
+                    "action": [
+                        "Multi-year supply agreement",
+                        5,
+                        2,
+                        [
+                            [
+                                2,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Price is already under 100 but supply capacity at 97 is below the 100 floor; securing committed supply serves the unmet goal at low risk."
+                },
+                {
+                    "actor": 3,
+                    "type": "act",
+                    "action": [
+                        "Price increase notice",
+                        2,
+                        4,
+                        [
+                            [
+                                7,
+                                "up",
+                                "small"
+                            ]
+                        ]
+                    ],
+                    "reason": "Input costs sit at the 105 bottom of the target range; a small notice moves toward the middle while limiting volume risk."
+                }
+            ]
+        }
+    },
+    "pending": []
+}

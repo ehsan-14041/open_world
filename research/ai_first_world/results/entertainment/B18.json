@@ -1,0 +1,211 @@
+{
+    "key": "entertainment",
+    "question": "What happens if AI cuts the cost of producing entertainment content (video, music, games) by 95% over three years, while the total time people spend on entertainment stays the same?",
+    "model": "claude-opus-5-5",
+    "periods": 36,
+    "world": {
+        "title": "AI cuts entertainment production cost 95% over three years with fixed total attention",
+        "nodes": [
+            "Entertainment content production cost",
+            "Volume of content released",
+            "Average attention per title",
+            "Incumbent studio revenue",
+            "Creative sector employment",
+            "Platform and distribution gatekeeper power",
+            "Audience discovery difficulty",
+            "Consumer spending on entertainment"
+        ],
+        "actors": [
+            "Major studios and labels",
+            "Streaming and distribution platforms",
+            "Independent creators",
+            "Creative workers' unions and guilds"
+        ]
+    },
+    "C_hybrid": {
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 2
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 24,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 30,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 10,
+            "repeated_actions": 2,
+            "rational_waiting": 11,
+            "waiting_for_delayed_effects": 13
+        },
+        "proposals": [
+            {
+                "id": "ecb3f757dc08",
+                "period": 12,
+                "source": "central_review",
+                "history": [
+                    {
+                        "status": "PROPOSED",
+                        "period": 12
+                    },
+                    {
+                        "status": "REJECTED",
+                        "period": 12
+                    }
+                ],
+                "kind": "assumption",
+                "status": "REJECTED",
+                "rejection": "Invalid assumption (2–2)",
+                "raw": "{\"kind\":\"assumption\",\"data\":{\"label\":\"Brand loyalty does not offset per-title attention dilution\",\"description\":\"Fixed total time plus rising volume lowers attention per title even for franchise titles unless discovery is concentrated.\"},\"why\":\"Studios' belief that brands keep audiences loyal is untested while volume rises and attention per title is falling.\",\"contributors\":[\"Volume of content rel"
+            }
+        ],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Production cost falling (84.2, trending to 5)",
+                "mechanism": "Cheaper production raises volume of content released (link 0->1)",
+                "affected": "",
+                "time_range": "months 6-18",
+                "assumption": "Linear cost trend continues",
+                "competing": "Studios may restrict output to protect premium pricing",
+                "indicator": "Volume of content released",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Rising volume with fixed total time",
+                "mechanism": "Attention per title falls and discovery difficulty rises (links 1->2, 1->6)",
+                "affected": "",
+                "time_range": "months 7-24",
+                "assumption": "Total entertainment time stays constant",
+                "competing": "Niche communities may concentrate attention",
+                "indicator": "Average attention per title",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 3,
+                "cause": "Lower attention per title and gatekeeper gains",
+                "mechanism": "Incumbent revenue erodes, then employment follows (links 2->3, 5->3, 3->4)",
+                "affected": "",
+                "time_range": "months 12-36",
+                "assumption": "Link weights stay as modeled",
+                "competing": "New low-cost production may absorb displaced workers",
+                "indicator": "Incumbent studio revenue; creative sector employment",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Production cost keeps falling linearly",
+                "mechanism": "Cheaper production raises volume released via link 0->1",
+                "affected": "Volume of content released",
+                "time_range": "periods 13-24",
+                "assumption": "Linear cost trend continues",
+                "competing": "Union AI usage limits could slow volume growth",
+                "indicator": "Volume of content released",
+                "uncertainty": "low",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Rising volume with fixed total time",
+                "mechanism": "Attention per title falls, then incumbent revenue falls via link 2->3",
+                "affected": "Major studios and labels",
+                "time_range": "periods 13-30",
+                "assumption": "Total entertainment time stays the same",
+                "competing": "Premium franchise concentration may hold attention for top titles",
+                "indicator": "Average attention per title; Incumbent studio revenue",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Rising discovery difficulty",
+                "mechanism": "Harder discovery strengthens platform gatekeeper power via link 6->5",
+                "affected": "Streaming and distribution platforms; Independent creators",
+                "time_range": "periods 13-36",
+                "assumption": "Audiences rely on platforms to find content",
+                "competing": "Niche fan communities may bypass platform ranking",
+                "indicator": "Audience discovery difficulty; Platform and distribution gatekeeper power",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 3,
+                "cause": "Gatekeeper power rising",
+                "mechanism": "Stronger platforms take margin from studios via link 5->3",
+                "affected": "Incumbent studio revenue",
+                "time_range": "periods 18-36",
+                "assumption": "Platforms convert power into revenue share",
+                "competing": "User trust limits on platform extraction",
+                "indicator": "Incumbent studio revenue",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Production cost decline",
+                "mechanism": "Lower cost reduces creative employment via lagged link 0->4",
+                "affected": "Creative workers' unions and guilds",
+                "time_range": "periods 13-36",
+                "assumption": "Model link sign holds as cost falls",
+                "competing": "New low-cost production may absorb displaced workers",
+                "indicator": "Creative sector employment",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "ms": 355
+    },
+    "C_report_markdown": "# AI cuts entertainment production cost 95% over three years with fixed total attention\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if AI cuts the cost of producing entertainment content (video, music, games) by 95% over three years, while the total time people spend on entertainment stays the same?\nPeriod 36 (month)\n\n## What happened\n- Entertainment content production cost: 100 → 5 (-95)\n- Volume of content released: 100 → 140.986 (+40.986)\n- Platform and distribution gatekeeper power: 100 → 133.863 (+33.863)\n- Consumer spending on entertainment: 100 → 83.009 (-16.991)\n- Creative sector employment: 100 → 85.811 (-14.189)\n- Incumbent studio revenue: 100 → 87.381 (-12.619)\n\n## Why (recent actions)\n- Period 33: Major studios and labels — Concentrate on premium franchises\n- Period 33: Creative workers' unions and guilds — Strike for AI usage limits\n- Period 36: Creative workers' unions and guilds — Negotiate reskilling and credit deals\n\n## What might happen next\n- Period 37: Creative sector employment -0.686 from Entertainment content production cost\n- Period 37: Consumer spending on entertainment -0.515 from Entertainment content production cost\n- Period 37: Volume of content released 1.029 from Entertainment content production cost\n- Period 37: Incumbent studio revenue -0.109 from Average attention per title\n- Period 38: Creative sector employment -0.686 from Entertainment content production cost\n- Period 37: Platform and distribution gatekeeper power 0.087 from Audience discovery difficulty\n- Period 38: Consumer spending on entertainment -0.515 from Entertainment content production cost\n- Period 37: Creative sector employment 0.143 from Incumbent studio revenue\n- Period 38: Volume of content released 1.029 from Entertainment content production cost\n- Period 37: Average attention per title -0.334 from Volume of content released\n- Period 38: Incumbent studio revenue -0.109 from Average attention per title\n- Period 39: Creative sector employment -0.686 from Entertainment content production cost\n- Period 37: Audience discovery difficulty 0.334 from Volume of content released\n- Period 38: Platform and distribution gatekeeper power 0.087 from Audience discovery difficulty\n- Period 39: Consumer spending on entertainment -0.515 from Entertainment content production cost\n- Period 37: Incumbent studio revenue -0.134 from Consumer spending on entertainment\n- Period 38: Creative sector employment -0.181 from Incumbent studio revenue\n\n## Assumptions that matter most\n- Entertainment content production cost → Volume of content released: weight -0.6, delay 2 (ai_hypothesis, active)\n- Volume of content released → Average attention per title: weight -0.5, delay 1 (ai_hypothesis, active)\n- Average attention per title → Incumbent studio revenue: weight 0.5, delay 2 (ai_hypothesis, active)\n- Volume of content released → Audience discovery difficulty: weight 0.5, delay 1 (ai_hypothesis, active)\n- Entertainment content production cost → Creative sector employment: weight 0.4, delay 3 (ai_hypothesis, active)\n- Audience discovery difficulty → Platform and distribution gatekeeper power: weight 0.4, delay 2 (ai_hypothesis, active)\n\n## What to monitor\n- Volume of content released\n- Average attention per title\n- Incumbent studio revenue; creative sector employment\n- Average attention per title; Incumbent studio revenue\n- Audience discovery difficulty; Platform and distribution gatekeeper power\n- Incumbent studio revenue\n- Creative sector employment\n\n## Decisions available\n- Major studios and labels: recommended Wait; alternatives Concentrate on premium franchises, Mass-produce low-cost catalog\n- Streaming and distribution platforms: recommended Wait; alternatives Upgrade recommendation systems, Bundle AI creation tools for creators\n- Independent creators: recommended Wait; alternatives Build niche fan communities, Publish at high volume\n- Creative workers' unions and guilds: recommended Wait; alternatives Strike for AI usage limits, Negotiate reskilling and credit deals\n\n## Checks\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "source": "Open World 1.8 hwCreate/hwStep/hwReport, unchanged"
+}

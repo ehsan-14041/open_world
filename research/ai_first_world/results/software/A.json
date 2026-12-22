@@ -1,0 +1,209 @@
+{
+    "arm": "A",
+    "scenario": "software",
+    "report": {
+        "executive_answer": {
+            "text": "A 90% fall in software production cost makes building software cheap but leaves deciding what to build, distributing it, integrating it and being accountable for it expensive. Expect far more software, much more custom and internal tooling, falling prices for commodity apps, pressure on per-seat SaaS and outsourced development, and a shift of value toward data, distribution, trust, domain knowledge and operations. Demand will grow a lot, so total software spending probably moves less than unit costs.",
+            "basis": []
+        },
+        "developments": [
+            {
+                "text": "Many more custom and internal tools get built by small teams and non-specialists, because ideas that were not worth funding at old costs now clear the bar easily.",
+                "basis": []
+            },
+            {
+                "text": "Prices for generic, easily copied applications fall sharply, because competitors and customers themselves can rebuild similar features quickly and cheaply.",
+                "basis": []
+            },
+            {
+                "text": "Outsourcing and staff-augmentation firms that bill by effort face shrinking margins, because clients can produce routine code with far fewer paid hours.",
+                "basis": []
+            },
+            {
+                "text": "Spending shifts from writing code toward testing, security review, integration and maintenance, because these remain slower and riskier than generation.",
+                "basis": []
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Lower cost per feature expands demand, as with past cost collapses in computing, because many previously uneconomic uses suddenly become worth doing.",
+                "basis": []
+            },
+            {
+                "text": "Coding stops being the bottleneck, so the scarce inputs become clear requirements, reliable data, user attention and the ability to verify that software is correct.",
+                "basis": []
+            },
+            {
+                "text": "Easy replication weakens moats built on feature breadth, because a determined buyer or rival can approximate a feature set much faster than before.",
+                "basis": []
+            },
+            {
+                "text": "Maintenance and complexity grow with the volume of code, because every system still needs updates, ownership and fixes after it is built.",
+                "basis": []
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Large software vendors bundle, lean on data and integrations, and move toward usage or outcome pricing, because per-seat licences for replicable features become hard to defend.",
+                "basis": []
+            },
+            {
+                "text": "Enterprises bring more development in-house and trim vendor portfolios, because building fitted tools becomes cheaper than adapting to off-the-shelf products.",
+                "basis": []
+            },
+            {
+                "text": "Developers move toward architecture, product judgement, review and domain roles, because routine implementation work is increasingly automated.",
+                "basis": []
+            },
+            {
+                "text": "Regulators and auditors push for accountability on software in safety, finance and privacy settings, because a flood of quickly built systems raises failure risks.",
+                "basis": []
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Security and reliability problems rise in the short run, because more code is shipped by people with less review capacity and less understanding of what was produced.",
+                "basis": []
+            },
+            {
+                "text": "Entry-level programming jobs shrink, weakening the traditional training path for senior engineers, because the simple tasks juniors learned on get automated.",
+                "basis": []
+            },
+            {
+                "text": "Software-adjacent sectors such as logistics, healthcare administration and small business operations gain, because cheap tailored software reaches organisations that previously could not afford it.",
+                "basis": []
+            },
+            {
+                "text": "Technical debt and tool sprawl grow inside organisations, because building is easy while retiring and consolidating systems is not.",
+                "basis": []
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Verification, compliance and integration costs fall much less than coding costs, because they depend on organisational knowledge, testing in real conditions and legal accountability.",
+                "basis": []
+            },
+            {
+                "text": "Network effects, data ownership and switching costs protect incumbent platforms, because cheaper code does not recreate users, records or trust.",
+                "basis": []
+            },
+            {
+                "text": "Organisational change is slow, because procurement, change management and staff skills adapt over years, not months, limiting how fast savings are realised.",
+                "basis": []
+            },
+            {
+                "text": "Hidden costs of AI tooling, cloud compute and quality failures may eat part of the gains, because faster generation often requires more review and rework.",
+                "basis": []
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "Whether the 90% fall covers the full lifecycle or only initial code writing, because maintenance, security and operation dominate lifetime cost for many systems.",
+                "basis": []
+            },
+            {
+                "text": "How much demand expands relative to the cost fall, because this decides whether developer employment and total spending rise, stay flat or decline.",
+                "basis": []
+            },
+            {
+                "text": "Whether cheaply produced software proves reliable enough for critical uses, because serious failures could trigger strict regulation or buyer caution.",
+                "basis": []
+            },
+            {
+                "text": "Who captures the savings: tool providers, software buyers, or end customers, because pricing power over the underlying AI and platforms is still unsettled.",
+                "basis": []
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Abundance: demand expands strongly, software spreads into every small business and process, and total employment in software-related work grows while shifting toward design, review and domain roles.",
+                "basis": []
+            },
+            {
+                "text": "Consolidation: a few platform and AI-tool providers capture most savings through pricing power, while application vendors and service firms are squeezed and many developer roles disappear.",
+                "basis": []
+            },
+            {
+                "text": "Quality backlash: a wave of security incidents and failures slows adoption in regulated sectors, creating a two-speed market of cheap casual software and expensive certified software.",
+                "basis": []
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Changes in per-seat SaaS pricing and renewals, because a sustained move to usage or outcome pricing signals that feature moats are eroding.",
+                "basis": []
+            },
+            {
+                "text": "Hiring trends for junior versus senior engineers and for testing and security roles, because they show where the remaining bottleneck lies.",
+                "basis": []
+            },
+            {
+                "text": "Frequency and severity of security incidents tied to rapidly generated code, because rising incidents would point toward the backlash path.",
+                "basis": []
+            },
+            {
+                "text": "Revenue growth of outsourcing firms and the share of enterprise software built in-house, because these track where production work is moving.",
+                "basis": []
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Firms can offer verification, testing, security and maintenance services for rapidly built software, because these needs grow with code volume and stay harder to automate.",
+                "basis": []
+            },
+            {
+                "text": "Domain experts can build specialised tools for niche markets previously too small to serve, because development costs no longer block small addressable markets.",
+                "basis": []
+            },
+            {
+                "text": "Policymakers can fund retraining and new apprenticeship routes for software roles, because the traditional junior pathway is weakening and needs a replacement.",
+                "basis": []
+            },
+            {
+                "text": "Incumbents can turn proprietary data and integrations into products, because those assets keep value when code itself is cheap.",
+                "basis": []
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Audit which of your products rely on feature breadth alone and redirect investment toward data, distribution, integrations or service, because feature-only advantages erode fastest.",
+                "basis": []
+            },
+            {
+                "text": "Run small pilots measuring full lifecycle costs, not just build speed, before restructuring teams, because savings outside coding are uncertain.",
+                "basis": []
+            },
+            {
+                "text": "Set governance for internally built tools now, including ownership, review and retirement rules, because tool sprawl and security exposure grow quickly otherwise.",
+                "basis": []
+            },
+            {
+                "text": "Rebalance hiring toward people who can specify, review and own systems, because those skills become the constraint when generation is cheap.",
+                "basis": []
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "The cost fall applies only to initial code writing while lifecycle costs barely change, because then most of the described market shifts would be much smaller.",
+                "basis": []
+            },
+            {
+                "text": "Demand turns out to be saturated so cheaper software mainly cuts jobs rather than expanding use, because the abundance-driven effects assumed here would not appear.",
+                "basis": []
+            },
+            {
+                "text": "Major reliability or legal failures lead to strict certification rules for most software, because that would keep production costs high in practice.",
+                "basis": []
+            },
+            {
+                "text": "Incumbents successfully lock in customers through bundling and data control, because then price pressure on established vendors would stay limited.",
+                "basis": []
+            }
+        ]
+    },
+    "problems": [],
+    "calls": [
+        "01_direct"
+    ],
+    "runtime_ms_local": 1
+}

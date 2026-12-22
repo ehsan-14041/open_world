@@ -1,0 +1,3211 @@
+{
+    "arm": "CD",
+    "scenario": "software",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "What happens if software production costs fall by 90% over three years?",
+        "restated": "Software production costs fall 90% gradually over three years; what happens to producers, buyers, workers and markets?",
+        "industry": "software production",
+        "geography": "not specified; assume a global software market",
+        "initial_conditions": [
+            "software built mainly by paid professional developers",
+            "large vendors and SaaS subscriptions dominate business software",
+            "AI coding tools already in widespread use"
+        ],
+        "drivers": [
+            {
+                "id": "d1",
+                "name": "Software production cost",
+                "meaning": "cost to produce a given unit of working software, not the price charged to buyers",
+                "variable": "v1",
+                "direction": "down",
+                "magnitude_pct": 90,
+                "start_month": 0,
+                "duration_months": 36,
+                "shape": "linear"
+            }
+        ],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 48,
+        "assumptions": [
+            "no change in demand, regulation or hardware costs is stated",
+            "cause of the cost fall is not stated"
+        ],
+        "exclusions": [
+            "specific AI model releases",
+            "semiconductor supply changes",
+            "new software regulation"
+        ],
+        "variables_of_interest": [
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v7"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                18
+            ],
+            "proposed": 4,
+            "accepted": 4,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                18,
+                36
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                36,
+                48
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "cheap_clones",
+            "event_type": "market_entry",
+            "proposed_time": 6,
+            "time_range": [
+                3,
+                10
+            ],
+            "description": "Startups launch low-priced alternatives to common SaaS tools, built quickly with cheaper production",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3",
+                "a5"
+            ],
+            "preconditions": [
+                "production cost down about 15%"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Lower build cost lets small teams replicate core features of mid-market SaaS and price below incumbents",
+            "direct_effects": [
+                {
+                    "target": "v8",
+                    "to": "high"
+                },
+                {
+                    "target": "v3",
+                    "change": 8
+                },
+                {
+                    "target": "v2",
+                    "change": -3
+                }
+            ],
+            "indirect_effects": [
+                "platform providers see rising hosting usage from entrants",
+                "buyers gain leverage in renewal talks"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "funding",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev2",
+                "as1",
+                "as2"
+            ],
+            "assumptions": [
+                "distribution remains the main barrier, not building"
+            ],
+            "counterforces": [
+                "limited distribution",
+                "buyer trust in incumbents",
+                "switching costs"
+            ],
+            "observable_indicators": [
+                "more product launches in crowded SaaS categories",
+                "lower list prices from new vendors"
+            ],
+            "invalidation_conditions": [
+                "entrants fail to win any paying customers"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "junior_hiring_cut",
+            "event_type": "demand_shift",
+            "proposed_time": 8,
+            "time_range": [
+                4,
+                12
+            ],
+            "description": "Employers slow junior developer hiring as each developer produces more working software",
+            "initiating_actors": [
+                "a1",
+                "a3"
+            ],
+            "affected_actors": [
+                "a4"
+            ],
+            "preconditions": [
+                "visible productivity gains per developer"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Same output needs fewer hours; firms cut entry-level roles first while keeping senior reviewers",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "change": -3
+                },
+                {
+                    "target": "a4",
+                    "strategy": "move toward architecture, review and domain-specific roles"
+                }
+            ],
+            "indirect_effects": [
+                "weaker pipeline of future senior developers",
+                "growing demand for review and security skills"
+            ],
+            "resource_requirements": [],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "as1",
+                "as5"
+            ],
+            "assumptions": [
+                "demand growth does not yet offset productivity gains"
+            ],
+            "counterforces": [
+                "expanding software demand",
+                "maintenance work falls less than production"
+            ],
+            "observable_indicators": [
+                "fewer junior job postings",
+                "higher share of senior roles in postings"
+            ],
+            "invalidation_conditions": [
+                "junior postings rise with output"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "selective_inhouse",
+            "event_type": "strategic_decision",
+            "proposed_time": 11,
+            "time_range": [
+                8,
+                15
+            ],
+            "description": "Buyers build simple internal tools in-house and use cheaper alternatives to renegotiate vendor renewals",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2",
+                "a4"
+            ],
+            "preconditions": [
+                "credible cheaper alternatives exist"
+            ],
+            "caused_by": [
+                "d1",
+                "cheap_clones"
+            ],
+            "mechanism": "Cheaper builds and new entrants give buyers credible outside options for narrow workflow tools",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "text": "mostly buy core systems; build simple internal tools; renegotiate SaaS renewals"
+                },
+                {
+                    "target": "a3",
+                    "resource": "IT budget",
+                    "change": -4
+                }
+            ],
+            "indirect_effects": [
+                "maintenance and security load grows for buyer IT teams",
+                {
+                    "target": "v6",
+                    "to": "high",
+                    "delay_months": 6
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "IT budget",
+                    "amount": 4,
+                    "type": "spend"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "as3",
+                "cheap_clones"
+            ],
+            "assumptions": [
+                "buyers lack capacity to replace core systems yet"
+            ],
+            "counterforces": [
+                "maintenance and security capacity",
+                "multi-year contracts"
+            ],
+            "observable_indicators": [
+                "more internal tool projects",
+                "shorter renewal terms and discounts"
+            ],
+            "invalidation_conditions": [
+                "in-house projects abandoned at high rates"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "incumbent_repricing",
+            "event_type": "market_response",
+            "proposed_time": 15,
+            "time_range": [
+                12,
+                18
+            ],
+            "description": "Incumbents discount renewals and bundle more features to hold customers against cheaper entrants",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "visible churn or renewal pressure"
+            ],
+            "caused_by": [
+                "cheap_clones",
+                "selective_inhouse"
+            ],
+            "mechanism": "Rising margins from lower costs let incumbents cut prices selectively while bundling to raise switching costs",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "to": "moderate"
+                },
+                {
+                    "target": "v2",
+                    "change": -5
+                },
+                {
+                    "target": "a1",
+                    "strategy": "discount renewals, bundle features, emphasise integration and security"
+                }
+            ],
+            "indirect_effects": [
+                "entrants face tougher competition in bundled categories"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "cheap_clones",
+                "selective_inhouse"
+            ],
+            "assumptions": [
+                "incumbents prefer selective discounts over list price cuts"
+            ],
+            "counterforces": [
+                "shareholder margin expectations",
+                "contract lock-in reduces urgency"
+            ],
+            "observable_indicators": [
+                "larger renewal discounts",
+                "new bundles at unchanged list prices"
+            ],
+            "invalidation_conditions": [
+                "incumbent prices and churn stay flat"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "maintenance_assurance_roles",
+            "event_type": "new_profession",
+            "proposed_time": 22,
+            "time_range": [
+                19,
+                26
+            ],
+            "description": "Buyers hire or contract specialists to maintain, secure and audit the growing stock of in-house tools and cheap clones",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a4",
+                "n_assurance"
+            ],
+            "preconditions": [
+                "in-house tool count has grown",
+                "maintenance cost falls less than production cost"
+            ],
+            "caused_by": [
+                "selective_inhouse",
+                "cheap_clones"
+            ],
+            "mechanism": "Cheap building creates many small systems; upkeep and security do not fall as fast, so oversight work becomes a distinct paid role",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "change": 2
+                },
+                {
+                    "target": "v7",
+                    "text": "buy core systems; build many internal tools; pay specialists to maintain and secure them"
+                },
+                {
+                    "target": "a3",
+                    "resource": "IT budget",
+                    "change": -3
+                },
+                {
+                    "target": "a4",
+                    "strategy": "move into software assurance, maintenance and security review roles"
+                }
+            ],
+            "indirect_effects": [
+                "buyers count maintenance cost before approving new internal builds",
+                {
+                    "target": "v6",
+                    "to": "moderate",
+                    "delay_months": 8
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "IT budget",
+                    "amount": 3,
+                    "type": "spend"
+                }
+            ],
+            "new_entities": [
+                {
+                    "id": "n_assurance",
+                    "kind": "profession",
+                    "name": "Software assurance specialist",
+                    "description": "maintains, audits and secures cheaply built internal and third-party software",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "selective_inhouse",
+                        "d1"
+                    ],
+                    "affects_assumptions": [
+                        "as3"
+                    ],
+                    "evidence_needed": "job postings for software maintenance and assurance roles rise"
+                }
+            ],
+            "supporting_evidence": [
+                "as3",
+                "as2",
+                "selective_inhouse"
+            ],
+            "assumptions": [
+                "security incidents in internal tools become visible"
+            ],
+            "counterforces": [
+                "buyers retire tools instead of maintaining them",
+                "vendors bundle maintenance"
+            ],
+            "observable_indicators": [
+                "assurance job titles appear",
+                "internal tool audits become routine"
+            ],
+            "invalidation_conditions": [
+                "maintenance cost falls as fast as production cost"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "usage_based_pricing",
+            "event_type": "business_model_change",
+            "proposed_time": 27,
+            "time_range": [
+                24,
+                32
+            ],
+            "description": "Incumbents shift from per-seat subscriptions toward usage and outcome pricing with bundled support and compliance",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a3",
+                "a2"
+            ],
+            "preconditions": [
+                "seat discounts failed to stop churn"
+            ],
+            "caused_by": [
+                "incumbent_repricing",
+                "d1"
+            ],
+            "mechanism": "Production is no longer scarce, so vendors charge for trust, integration, support and liability that buyers cannot cheaply replicate",
+            "direct_effects": [
+                {
+                    "target": "v2",
+                    "change": -6
+                },
+                {
+                    "target": "v5",
+                    "to": "low"
+                },
+                {
+                    "target": "a1",
+                    "strategy": "price on usage and outcomes; sell integration, support, compliance and liability"
+                }
+            ],
+            "indirect_effects": [
+                "shareholders question incumbent growth forecasts",
+                {
+                    "target": "v3",
+                    "change": 5,
+                    "delay_months": 6
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "customer base and data",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "as2",
+                "incumbent_repricing"
+            ],
+            "assumptions": [
+                "buyers value support and liability over raw features"
+            ],
+            "counterforces": [
+                "multi-year contracts slow the change",
+                "revenue unpredictability"
+            ],
+            "observable_indicators": [
+                "vendors announce usage-based plans",
+                "seat-based list prices dropped"
+            ],
+            "invalidation_conditions": [
+                "incumbents hold seat prices without churn"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "entrant_acquisitions",
+            "event_type": "consolidation",
+            "proposed_time": 31,
+            "time_range": [
+                28,
+                36
+            ],
+            "description": "Incumbents acquire entrants with traction but weak distribution, while many undifferentiated clone makers fail",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2"
+            ],
+            "preconditions": [
+                "entrant funding tightens as clone margins shrink"
+            ],
+            "caused_by": [
+                "cheap_clones",
+                "usage_based_pricing"
+            ],
+            "mechanism": "Clones compete on price alone; incumbents use cash to buy customers and features cheaply, entrants seek exits",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "resource": "cash",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a2",
+                    "strategy": "specialise in narrow niches or position for acquisition"
+                }
+            ],
+            "indirect_effects": [
+                "entry stays cheap so new clones keep appearing despite consolidation"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "cheap_clones",
+                "as2"
+            ],
+            "assumptions": [
+                "distribution and trust remain costly for entrants"
+            ],
+            "counterforces": [
+                "competition regulators",
+                "entrants grow fast enough to stay independent"
+            ],
+            "observable_indicators": [
+                "acquisition announcements of small SaaS firms",
+                "startup shutdowns rise"
+            ],
+            "invalidation_conditions": [
+                "entrants win distribution through platforms"
+            ],
+            "uncertainty": "high",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "platform_managed_apps",
+            "event_type": "business_model_change",
+            "proposed_time": 38,
+            "time_range": [
+                36,
+                42
+            ],
+            "description": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee",
+            "initiating_actors": [
+                "a5"
+            ],
+            "affected_actors": [
+                "a3",
+                "n_assurance",
+                "a2"
+            ],
+            "preconditions": [
+                "large stock of buyer-built internal tools",
+                "buyers paying specialists for upkeep"
+            ],
+            "caused_by": [
+                "d1",
+                "selective_inhouse",
+                "maintenance_assurance_roles"
+            ],
+            "mechanism": "Upkeep of scattered internal tools now costs more than building them; platforms bundle hosting, patching and access control to capture that spend",
+            "direct_effects": [
+                {
+                    "target": "a5",
+                    "strategy": "host, secure and govern buyer-built internal apps; charge for usage and compliance features"
+                }
+            ],
+            "indirect_effects": [
+                "some assurance work shifts from in-house specialists to platform defaults",
+                "buyers face new platform lock-in"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a5",
+                    "resource": "platform reach",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [
+                {
+                    "id": "n_managed_apps",
+                    "kind": "channel",
+                    "name": "Managed internal app platform",
+                    "description": "hosted environment that runs, patches and governs buyer-built internal software",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "d1",
+                        "maintenance_assurance_roles"
+                    ],
+                    "affects_assumptions": [
+                        "as3"
+                    ],
+                    "evidence_needed": "platforms marketing governed hosting for internally built apps"
+                }
+            ],
+            "supporting_evidence": [
+                "as3",
+                "ev2",
+                "maintenance_assurance_roles"
+            ],
+            "assumptions": [
+                "maintenance costs fall less than production costs"
+            ],
+            "counterforces": [
+                "buyers distrust lock-in",
+                "incumbents bundle similar governance"
+            ],
+            "observable_indicators": [
+                "platform offers for internal app governance",
+                "internal apps migrated onto managed hosts"
+            ],
+            "invalidation_conditions": [
+                "maintenance costs fall as fast as production costs"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "tool_rationalisation",
+            "event_type": "delayed_consequence",
+            "proposed_time": 42,
+            "time_range": [
+                40,
+                46
+            ],
+            "description": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "n_assurance",
+                "a1",
+                "a5"
+            ],
+            "preconditions": [
+                "years of cheap internal builds",
+                "audits reveal duplicate and unmaintained tools"
+            ],
+            "caused_by": [
+                "selective_inhouse",
+                "maintenance_assurance_roles"
+            ],
+            "mechanism": "Cheap building produced many overlapping tools; cumulative maintenance and audit burden pushes buyers to consolidate and standardise",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "text": "buy core systems; build fewer, governed internal tools; retire duplicates; specialists and platforms maintain them"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "govern internal builds centrally, retire duplicates, renegotiate core vendor contracts"
+                }
+            ],
+            "indirect_effects": [
+                "demand for assurance specialists steadies rather than keeps rising",
+                "some retired tools replaced by incumbent modules"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "IT budget",
+                    "amount": 3,
+                    "type": "spend"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "as3",
+                "selective_inhouse",
+                "maintenance_assurance_roles"
+            ],
+            "assumptions": [
+                "unmaintained tools create visible cost or risk"
+            ],
+            "counterforces": [
+                "business units resist central control",
+                "rationalisation projects stall"
+            ],
+            "observable_indicators": [
+                "internal tool inventories and retirement programmes",
+                "governance policies for in-house software"
+            ],
+            "invalidation_conditions": [
+                "maintenance cost proves negligible"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "domain_software_demand",
+            "event_type": "cross_industry",
+            "proposed_time": 45,
+            "time_range": [
+                42,
+                48
+            ],
+            "description": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a4",
+                "a5",
+                "a2"
+            ],
+            "preconditions": [
+                "production cost at a tenth of starting level",
+                "specialists available to build and maintain"
+            ],
+            "caused_by": [
+                "d1",
+                "maintenance_assurance_roles"
+            ],
+            "mechanism": "Very low production cost makes small, specialised projects pay; price-elastic latent demand turns into new work",
+            "direct_effects": [
+                {
+                    "target": "v3",
+                    "change": 7
+                },
+                {
+                    "target": "v4",
+                    "change": 2
+                }
+            ],
+            "indirect_effects": [
+                "developer roles shift toward domain-embedded work",
+                "hosting usage rises for platform providers"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "IT budget",
+                    "amount": 4,
+                    "type": "commit",
+                    "until_month": 48
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "as5"
+            ],
+            "assumptions": [
+                "software demand is meaningfully price elastic"
+            ],
+            "counterforces": [
+                "maintenance burden limits new projects",
+                "budgets stay flat"
+            ],
+            "observable_indicators": [
+                "developer postings at non-software firms rise",
+                "custom software projects in operations grow"
+            ],
+            "invalidation_conditions": [
+                "demand proves inelastic"
+            ],
+            "uncertainty": "high",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "cheap_clones",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "junior_hiring_cut",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "selective_inhouse",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "incumbent_repricing",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "maintenance_assurance_roles",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "usage_based_pricing",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "entrant_acquisitions",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "platform_managed_apps",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "tool_rationalisation",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "domain_software_demand",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [
+        {
+            "t": 22,
+            "event": "maintenance_assurance_roles",
+            "entity": "n_assurance",
+            "kind": "profession",
+            "name": "Software assurance specialist",
+            "what_changed": "maintains, audits and secures cheaply built internal and third-party software",
+            "why_possible": "Cheap building creates many small systems; upkeep and security do not fall as fast, so oversight work becomes a distinct paid role",
+            "contributors": [
+                "selective_inhouse",
+                "d1",
+                "cheap_clones"
+            ],
+            "assumptions_affected": [
+                "as3"
+            ],
+            "new_consequences": [
+                "buyers count maintenance cost before approving new internal builds",
+                "{\"target\":\"v6\",\"to\":\"moderate\",\"delay_months\":8}"
+            ],
+            "evidence_needed": "job postings for software maintenance and assurance roles rise",
+            "classification": "plausible"
+        },
+        {
+            "t": 38,
+            "event": "platform_managed_apps",
+            "entity": "n_managed_apps",
+            "kind": "channel",
+            "name": "Managed internal app platform",
+            "what_changed": "hosted environment that runs, patches and governs buyer-built internal software",
+            "why_possible": "Upkeep of scattered internal tools now costs more than building them; platforms bundle hosting, patching and access control to capture that spend",
+            "contributors": [
+                "d1",
+                "maintenance_assurance_roles",
+                "selective_inhouse"
+            ],
+            "assumptions_affected": [
+                "as3"
+            ],
+            "new_consequences": [
+                "some assurance work shifts from in-house specialists to platform defaults",
+                "buyers face new platform lock-in"
+            ],
+            "evidence_needed": "platforms marketing governed hosting for internally built apps",
+            "classification": "plausible"
+        }
+    ],
+    "notes": [
+        {
+            "t": 6,
+            "event": "cheap_clones",
+            "text": "platform providers see rising hosting usage from entrants"
+        },
+        {
+            "t": 6,
+            "event": "cheap_clones",
+            "text": "buyers gain leverage in renewal talks"
+        },
+        {
+            "t": 8,
+            "event": "junior_hiring_cut",
+            "text": "weaker pipeline of future senior developers"
+        },
+        {
+            "t": 8,
+            "event": "junior_hiring_cut",
+            "text": "growing demand for review and security skills"
+        },
+        {
+            "t": 11,
+            "event": "selective_inhouse",
+            "text": "maintenance and security load grows for buyer IT teams"
+        },
+        {
+            "t": 15,
+            "event": "incumbent_repricing",
+            "text": "entrants face tougher competition in bundled categories"
+        },
+        {
+            "t": 22,
+            "event": "maintenance_assurance_roles",
+            "text": "buyers count maintenance cost before approving new internal builds"
+        },
+        {
+            "t": 27,
+            "event": "usage_based_pricing",
+            "text": "shareholders question incumbent growth forecasts"
+        },
+        {
+            "t": 31,
+            "event": "entrant_acquisitions",
+            "text": "entry stays cheap so new clones keep appearing despite consolidation"
+        },
+        {
+            "t": 38,
+            "event": "platform_managed_apps",
+            "text": "some assurance work shifts from in-house specialists to platform defaults"
+        },
+        {
+            "t": 38,
+            "event": "platform_managed_apps",
+            "text": "buyers face new platform lock-in"
+        },
+        {
+            "t": 42,
+            "event": "tool_rationalisation",
+            "text": "demand for assurance specialists steadies rather than keeps rising"
+        },
+        {
+            "t": 42,
+            "event": "tool_rationalisation",
+            "text": "some retired tools replaced by incumbent modules"
+        },
+        {
+            "t": 45,
+            "event": "domain_software_demand",
+            "text": "developer roles shift toward domain-embedded work"
+        },
+        {
+            "t": 45,
+            "event": "domain_software_demand",
+            "text": "hosting usage rises for platform providers"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            6,
+            "event cheap_clones"
+        ],
+        [
+            8,
+            "event junior_hiring_cut"
+        ],
+        [
+            9,
+            "milestone d1"
+        ],
+        [
+            11,
+            "event selective_inhouse"
+        ],
+        [
+            15,
+            "event incumbent_repricing"
+        ],
+        [
+            17,
+            "scheduled_effect selective_inhouse"
+        ],
+        [
+            18,
+            "window end"
+        ],
+        [
+            22,
+            "event maintenance_assurance_roles"
+        ],
+        [
+            27,
+            "event usage_based_pricing"
+        ],
+        [
+            30,
+            "scheduled_effect maintenance_assurance_roles"
+        ],
+        [
+            31,
+            "event entrant_acquisitions"
+        ],
+        [
+            33,
+            "scheduled_effect usage_based_pricing"
+        ],
+        [
+            36,
+            "window end"
+        ],
+        [
+            38,
+            "event platform_managed_apps"
+        ],
+        [
+            42,
+            "event tool_rationalisation"
+        ],
+        [
+            45,
+            "event domain_software_demand"
+        ],
+        [
+            48,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 48,
+        "horizon_months": 48,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "Software production cost",
+                "class": "exogenous",
+                "representation": "quantity",
+                "value": 10,
+                "unit": "index (start = 100)",
+                "driver": "d1",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "Software price to buyers",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 86,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v3",
+                "name": "Software output volume",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 120,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v4",
+                "name": "Professional developer employment",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 101,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v5",
+                "name": "Incumbent vendor pricing power",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "low",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high",
+                    "very_high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "Software quality and security risk",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v7",
+                "name": "Build versus buy balance",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "buy core systems; build fewer, governed internal tools; retire duplicates; specialists and platforms maintain them",
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Market entry competition",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high",
+                    "very_high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "Incumbent software vendors",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "protect revenue and margins",
+                    "keep customers locked in"
+                ],
+                "incentives": [
+                    "lower costs raise margins if prices hold"
+                ],
+                "constraints": [
+                    "existing pricing models",
+                    "shareholder growth expectations"
+                ],
+                "beliefs": [
+                    "integration and trust protect them"
+                ],
+                "information": [
+                    "own costs",
+                    "customer churn",
+                    "competitor pricing"
+                ],
+                "commitments": [
+                    "multi-year contracts",
+                    "subscription pricing"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "price on usage and outcomes; sell integration, support, compliance and liability",
+                "adaptation": "medium",
+                "resources": {
+                    "customer base and data": "level very_high",
+                    "cash": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 8,
+                        "role": "initiated",
+                        "event": "junior_hiring_cut",
+                        "text": "Employers slow junior developer hiring as each developer produces more working software"
+                    },
+                    {
+                        "t": 11,
+                        "role": "affected",
+                        "event": "selective_inhouse",
+                        "text": "Buyers build simple internal tools in-house and use cheaper alternatives to renegotiate vendor renewals"
+                    },
+                    {
+                        "t": 15,
+                        "role": "initiated",
+                        "event": "incumbent_repricing",
+                        "text": "Incumbents discount renewals and bundle more features to hold customers against cheaper entrants"
+                    },
+                    {
+                        "t": 27,
+                        "role": "initiated",
+                        "event": "usage_based_pricing",
+                        "text": "Incumbents shift from per-seat subscriptions toward usage and outcome pricing with bundled support and compliance"
+                    },
+                    {
+                        "t": 31,
+                        "role": "initiated",
+                        "event": "entrant_acquisitions",
+                        "text": "Incumbents acquire entrants with traction but weak distribution, while many undifferentiated clone makers fail"
+                    },
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "tool_rationalisation",
+                        "text": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Startups and new entrants",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "win market share quickly"
+                ],
+                "incentives": [
+                    "cheap production lowers entry barriers"
+                ],
+                "constraints": [
+                    "limited distribution",
+                    "customer trust"
+                ],
+                "beliefs": [
+                    "incumbents are overpriced"
+                ],
+                "information": [
+                    "public prices",
+                    "own costs"
+                ],
+                "commitments": [
+                    "investor milestones"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "specialise in narrow niches or position for acquisition",
+                "adaptation": "high",
+                "resources": {
+                    "funding": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 11,
+                        "role": "affected",
+                        "event": "selective_inhouse",
+                        "text": "Buyers build simple internal tools in-house and use cheaper alternatives to renegotiate vendor renewals"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "incumbent_repricing",
+                        "text": "Incumbents discount renewals and bundle more features to hold customers against cheaper entrants"
+                    },
+                    {
+                        "t": 27,
+                        "role": "affected",
+                        "event": "usage_based_pricing",
+                        "text": "Incumbents shift from per-seat subscriptions toward usage and outcome pricing with bundled support and compliance"
+                    },
+                    {
+                        "t": 31,
+                        "role": "affected",
+                        "event": "entrant_acquisitions",
+                        "text": "Incumbents acquire entrants with traction but weak distribution, while many undifferentiated clone makers fail"
+                    },
+                    {
+                        "t": 38,
+                        "role": "affected",
+                        "event": "platform_managed_apps",
+                        "text": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee"
+                    },
+                    {
+                        "t": 45,
+                        "role": "affected",
+                        "event": "domain_software_demand",
+                        "text": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Business software buyers",
+                "kind": "organisation group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "lower software spend",
+                    "fit software to needs"
+                ],
+                "incentives": [
+                    "in-house builds become cheaper"
+                ],
+                "constraints": [
+                    "maintenance and security capacity",
+                    "switching costs"
+                ],
+                "beliefs": [
+                    "vendors charge too much"
+                ],
+                "information": [
+                    "vendor quotes",
+                    "own needs"
+                ],
+                "commitments": [
+                    "existing vendor contracts"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "govern internal builds centrally, retire duplicates, renegotiate core vendor contracts",
+                "adaptation": "medium",
+                "resources": {
+                    "IT budget": "79 hypothetical relative budget units"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "incumbent_repricing",
+                        "text": "Incumbents discount renewals and bundle more features to hold customers against cheaper entrants"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "maintenance_assurance_roles",
+                        "text": "Buyers hire or contract specialists to maintain, secure and audit the growing stock of in-house tools and cheap clones"
+                    },
+                    {
+                        "t": 27,
+                        "role": "affected",
+                        "event": "usage_based_pricing",
+                        "text": "Incumbents shift from per-seat subscriptions toward usage and outcome pricing with bundled support and compliance"
+                    },
+                    {
+                        "t": 38,
+                        "role": "affected",
+                        "event": "platform_managed_apps",
+                        "text": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee"
+                    },
+                    {
+                        "t": 42,
+                        "role": "initiated",
+                        "event": "tool_rationalisation",
+                        "text": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly"
+                    },
+                    {
+                        "t": 45,
+                        "role": "initiated",
+                        "event": "domain_software_demand",
+                        "text": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Professional developers",
+                "kind": "worker group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "keep income and employment"
+                ],
+                "incentives": [
+                    "shift to higher-value design and oversight work"
+                ],
+                "constraints": [
+                    "skills mismatch",
+                    "fewer junior roles"
+                ],
+                "beliefs": [
+                    "demand for software will expand"
+                ],
+                "information": [
+                    "job postings",
+                    "own productivity"
+                ],
+                "commitments": [
+                    "employment contracts"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "move into software assurance, maintenance and security review roles",
+                "adaptation": "medium",
+                "resources": {
+                    "specialised skills": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 8,
+                        "role": "affected",
+                        "event": "junior_hiring_cut",
+                        "text": "Employers slow junior developer hiring as each developer produces more working software"
+                    },
+                    {
+                        "t": 11,
+                        "role": "affected",
+                        "event": "selective_inhouse",
+                        "text": "Buyers build simple internal tools in-house and use cheaper alternatives to renegotiate vendor renewals"
+                    },
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "maintenance_assurance_roles",
+                        "text": "Buyers hire or contract specialists to maintain, secure and audit the growing stock of in-house tools and cheap clones"
+                    },
+                    {
+                        "t": 45,
+                        "role": "affected",
+                        "event": "domain_software_demand",
+                        "text": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand"
+                    }
+                ]
+            },
+            {
+                "id": "a5",
+                "name": "Tooling and platform providers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "capture value from cheaper production"
+                ],
+                "incentives": [
+                    "more software means more tool and hosting usage"
+                ],
+                "constraints": [
+                    "competition among providers"
+                ],
+                "beliefs": [
+                    "value moves to platforms"
+                ],
+                "information": [
+                    "usage data across customers"
+                ],
+                "commitments": [
+                    "platform roadmaps"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "host, secure and govern buyer-built internal apps; charge for usage and compliance features",
+                "adaptation": "high",
+                "resources": {
+                    "platform reach": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "cheap_clones",
+                        "text": "Startups launch low-priced alternatives to common SaaS tools, built quickly with cheaper production"
+                    },
+                    {
+                        "t": 38,
+                        "role": "initiated",
+                        "event": "platform_managed_apps",
+                        "text": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee"
+                    },
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "tool_rationalisation",
+                        "text": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly"
+                    },
+                    {
+                        "t": 45,
+                        "role": "affected",
+                        "event": "domain_software_demand",
+                        "text": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand"
+                    }
+                ]
+            },
+            {
+                "id": "n_assurance",
+                "name": "Software assurance specialist",
+                "kind": "profession",
+                "status": "active",
+                "origin": "maintenance_assurance_roles",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "maintains, audits and secures cheaply built internal and third-party software",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "maintenance_assurance_roles",
+                        "text": "Buyers hire or contract specialists to maintain, secure and audit the growing stock of in-house tools and cheap clones"
+                    },
+                    {
+                        "t": 38,
+                        "role": "affected",
+                        "event": "platform_managed_apps",
+                        "text": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee"
+                    },
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "tool_rationalisation",
+                        "text": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly"
+                    }
+                ]
+            },
+            {
+                "id": "n_managed_apps",
+                "name": "Managed internal app platform",
+                "kind": "channel",
+                "status": "active",
+                "origin": "platform_managed_apps",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "hosted environment that runs, patches and governs buyer-built internal software",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": []
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a1",
+                "to": "a3",
+                "type": "sells_to",
+                "description": "vendors sell licences and subscriptions to buyers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "a2",
+                "to": "a1",
+                "type": "competes_with",
+                "description": "entrants challenge incumbent products",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "a4",
+                "to": "a1",
+                "type": "works_for",
+                "description": "developers employed by vendors",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a5",
+                "to": "a2",
+                "type": "supplies",
+                "description": "platforms supply tools and hosting to entrants",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "v1",
+                "to": "v8",
+                "type": "influences",
+                "description": "lower production cost lowers entry barriers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "a3",
+                "to": "v7",
+                "type": "decides",
+                "description": "buyers choose to build or buy",
+                "origin": "initial",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "Production cost falls 90% linearly over 36 months",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Distribution, trust and support costs are not part of production cost",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Maintenance and security work fall less than production cost",
+                "status": "hypothetical",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "No other external change is stated",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "Demand for software is price elastic to an unknown degree",
+                "status": "hypothetical",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "The question states a 90% cost fall over three years",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "AI coding assistants were widely adopted by developers by 2025",
+                "kind": "general_knowledge",
+                "as_of": "2025"
+            },
+            {
+                "id": "ev3",
+                "text": "Subscription SaaS is a dominant business software pricing model",
+                "kind": "general_knowledge",
+                "as_of": "2025"
+            },
+            {
+                "id": "ev4",
+                "text": "Cause of the cost fall is unspecified",
+                "kind": "assumption",
+                "as_of": "question"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "cheap_clones",
+                "time": 6,
+                "type": "market_entry",
+                "description": "Startups launch low-priced alternatives to common SaaS tools, built quickly with cheaper production",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "junior_hiring_cut",
+                "time": 8,
+                "type": "demand_shift",
+                "description": "Employers slow junior developer hiring as each developer produces more working software",
+                "initiating_actors": [
+                    "a1",
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "selective_inhouse",
+                "time": 11,
+                "type": "strategic_decision",
+                "description": "Buyers build simple internal tools in-house and use cheaper alternatives to renegotiate vendor renewals",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "incumbent_repricing",
+                "time": 15,
+                "type": "market_response",
+                "description": "Incumbents discount renewals and bundle more features to hold customers against cheaper entrants",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "maintenance_assurance_roles",
+                "time": 22,
+                "type": "new_profession",
+                "description": "Buyers hire or contract specialists to maintain, secure and audit the growing stock of in-house tools and cheap clones",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "usage_based_pricing",
+                "time": 27,
+                "type": "business_model_change",
+                "description": "Incumbents shift from per-seat subscriptions toward usage and outcome pricing with bundled support and compliance",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "entrant_acquisitions",
+                "time": 31,
+                "type": "consolidation",
+                "description": "Incumbents acquire entrants with traction but weak distribution, while many undifferentiated clone makers fail",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "platform_managed_apps",
+                "time": 38,
+                "type": "business_model_change",
+                "description": "Platform providers offer managed environments that host, secure and govern buyer-built internal apps for a usage fee",
+                "initiating_actors": [
+                    "a5"
+                ]
+            },
+            {
+                "event_id": "tool_rationalisation",
+                "time": 42,
+                "type": "delayed_consequence",
+                "description": "Buyers inventory sprawling internal tools, retire duplicates and set governance rules after upkeep and security reviews grow costly",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "domain_software_demand",
+                "time": 45,
+                "type": "cross_industry",
+                "description": "Non-software firms commission custom software for operations and products that was previously uneconomic, expanding output and developer demand",
+                "initiating_actors": [
+                    "a3"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "cheap_clones",
+            "junior_hiring_cut",
+            "selective_inhouse",
+            "incumbent_repricing",
+            "maintenance_assurance_roles",
+            "usage_based_pricing",
+            "entrant_acquisitions",
+            "platform_managed_apps",
+            "tool_rationalisation",
+            "domain_software_demand"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "Software production cost",
+            "definition": "Index of cost to produce a fixed unit of working software",
+            "class": "exogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": "d1",
+            "external": 10,
+            "endogenous": 0,
+            "value": 10,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    6,
+                    85,
+                    "contract path"
+                ],
+                [
+                    8,
+                    80,
+                    "contract path"
+                ],
+                [
+                    9,
+                    77.5,
+                    "contract path"
+                ],
+                [
+                    11,
+                    72.5,
+                    "contract path"
+                ],
+                [
+                    15,
+                    62.5,
+                    "contract path"
+                ],
+                [
+                    17,
+                    57.5,
+                    "contract path"
+                ],
+                [
+                    18,
+                    55,
+                    "contract path"
+                ],
+                [
+                    22,
+                    45,
+                    "contract path"
+                ],
+                [
+                    27,
+                    32.5,
+                    "contract path"
+                ],
+                [
+                    30,
+                    25,
+                    "contract path"
+                ],
+                [
+                    31,
+                    22.5,
+                    "contract path"
+                ],
+                [
+                    33,
+                    17.5,
+                    "contract path"
+                ],
+                [
+                    36,
+                    10,
+                    "contract path"
+                ],
+                [
+                    38,
+                    10,
+                    "contract path"
+                ],
+                [
+                    42,
+                    10,
+                    "contract path"
+                ],
+                [
+                    45,
+                    10,
+                    "contract path"
+                ],
+                [
+                    48,
+                    10,
+                    "contract path"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "Software price to buyers",
+            "definition": "Index of prices buyers pay for software products and services",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 86,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    6,
+                    97,
+                    "cheap_clones"
+                ],
+                [
+                    15,
+                    92,
+                    "incumbent_repricing"
+                ],
+                [
+                    27,
+                    86,
+                    "usage_based_pricing"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Software output volume",
+            "definition": "Index of amount of software produced and deployed",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 120,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    6,
+                    108,
+                    "cheap_clones"
+                ],
+                [
+                    33,
+                    113,
+                    "usage_based_pricing (delayed)"
+                ],
+                [
+                    45,
+                    120,
+                    "domain_software_demand"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Professional developer employment",
+            "definition": "Index of paid developer headcount",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 101,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    8,
+                    97,
+                    "junior_hiring_cut"
+                ],
+                [
+                    22,
+                    99,
+                    "maintenance_assurance_roles"
+                ],
+                [
+                    45,
+                    101,
+                    "domain_software_demand"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "Incumbent vendor pricing power",
+            "definition": "Ability of established vendors to hold prices against new entrants and in-house builds",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high",
+                "very_high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "low",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "high",
+                    "initial"
+                ],
+                [
+                    15,
+                    "moderate",
+                    "incumbent_repricing"
+                ],
+                [
+                    27,
+                    "low",
+                    "usage_based_pricing"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "Software quality and security risk",
+            "definition": "Level of defects, maintenance burden and security exposure in deployed software",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ],
+                [
+                    17,
+                    "high",
+                    "selective_inhouse (delayed)"
+                ],
+                [
+                    30,
+                    "moderate",
+                    "maintenance_assurance_roles (delayed)"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "Build versus buy balance",
+            "definition": "Whether organisations mostly buy packaged software or build their own",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "buy core systems; build fewer, governed internal tools; retire duplicates; specialists and platforms maintain them",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "mostly buy packaged and SaaS software",
+                    "initial"
+                ],
+                [
+                    11,
+                    "mostly buy core systems; build simple internal tools; renegotiate SaaS renewals",
+                    "selective_inhouse"
+                ],
+                [
+                    22,
+                    "buy core systems; build many internal tools; pay specialists to maintain and secure them",
+                    "maintenance_assurance_roles"
+                ],
+                [
+                    42,
+                    "buy core systems; build fewer, governed internal tools; retire duplicates; specialists and platforms maintain them",
+                    "tool_rationalisation"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Market entry competition",
+            "definition": "Intensity of new entrants competing in software markets",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high",
+                "very_high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ],
+                [
+                    6,
+                    "high",
+                    "cheap_clones"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "Cheap production shifts value from writing code to distribution, trust, integration and upkeep. Expect a wave of low-priced entrants, buyer leverage over vendors, fewer junior developer jobs, and incumbents moving to usage-based pricing and acquisitions. Buyers build many internal tools, then rein them in once maintenance and security costs bite. Prices to buyers fall far less than production costs. Later, latent demand may expand software work, but its size is speculative and depends on how price-elastic demand proves.",
+            "basis": [
+                "d1",
+                "as2",
+                "as3",
+                "as5",
+                "cheap_clones",
+                "selective_inhouse",
+                "usage_based_pricing",
+                "tool_rationalisation",
+                "domain_software_demand",
+                "v2",
+                "v4"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Within the first year, startups launch cheap copies of common business software tools, because lower build costs let small teams replicate core features of mid-market products and price below incumbents.",
+                "basis": [
+                    "cheap_clones",
+                    "d1",
+                    "a2",
+                    "v8"
+                ]
+            },
+            {
+                "text": "Buyers build simple internal tools themselves and use cheaper alternatives to win discounts at renewal, because they now have credible outside options for narrow workflow tools.",
+                "basis": [
+                    "selective_inhouse",
+                    "cheap_clones",
+                    "a3",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Incumbents move from per-seat subscriptions to usage and outcome pricing, bundling support and compliance, because writing code is no longer scarce but trust and liability still are.",
+                "basis": [
+                    "usage_based_pricing",
+                    "incumbent_repricing",
+                    "a1",
+                    "v5"
+                ]
+            },
+            {
+                "text": "Prices to buyers fall only modestly while production costs fall sharply, because distribution, trust and support costs are not part of production cost and incumbents keep some pricing power through bundling.",
+                "basis": [
+                    "v1",
+                    "v2",
+                    "as2",
+                    "incumbent_repricing"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Lower build costs remove the barrier to entry, because replicating features becomes cheap, so competition shifts to distribution, customer trust and switching costs.",
+                "basis": [
+                    "d1",
+                    "r5",
+                    "v8",
+                    "cheap_clones",
+                    "as2"
+                ]
+            },
+            {
+                "text": "Maintenance and security work fall less than building does, because upkeep accumulates across many small systems, so cheap building creates a growing oversight burden.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "tool_rationalisation",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Each developer produces more, so employers cut entry-level roles first while keeping senior reviewers, because the same output needs fewer hours of routine coding.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Very low costs make small specialised projects worthwhile, because previously uneconomic custom software now pays off; how much new work this creates depends on unknown demand elasticity.",
+                "basis": [
+                    "domain_software_demand",
+                    "as5",
+                    "v3"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbent vendors discount renewals, bundle features, then reprice around usage and buy promising entrants, because they hold large customer bases and cash but face shareholder growth pressure.",
+                "basis": [
+                    "a1",
+                    "incumbent_repricing",
+                    "usage_based_pricing",
+                    "entrant_acquisitions"
+                ]
+            },
+            {
+                "text": "Startups either specialise in narrow niches or position themselves for acquisition, because competing on price alone fails against bundled incumbents and many undifferentiated clone makers shut down.",
+                "basis": [
+                    "a2",
+                    "entrant_acquisitions"
+                ]
+            },
+            {
+                "text": "Buyers first build freely, then centralise governance and retire duplicate tools, because cumulative maintenance and audit costs grow faster than expected.",
+                "basis": [
+                    "a3",
+                    "selective_inhouse",
+                    "tool_rationalisation"
+                ]
+            },
+            {
+                "text": "Developers move toward architecture, review, security and domain-embedded roles, because routine production is cheap while oversight and domain knowledge remain scarce.",
+                "basis": [
+                    "a4",
+                    "junior_hiring_cut",
+                    "maintenance_assurance_roles",
+                    "n_assurance"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "The pipeline of future senior developers weakens, because junior hiring is cut first and fewer people gain the experience that review and architecture roles require.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4"
+                ]
+            },
+            {
+                "text": "A new profession of software assurance specialists emerges to maintain, audit and secure many small systems, because upkeep does not get cheaper as fast as building.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "n_assurance",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Platform providers gain a new revenue stream and buyers face new lock-in, because managed hosting for internally built apps captures maintenance spend that buyers struggle to handle.",
+                "basis": [
+                    "platform_managed_apps",
+                    "n_managed_apps",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Shareholders question incumbent growth forecasts, because usage-based pricing and lower prices make revenue less predictable and weaken pricing power.",
+                "basis": [
+                    "usage_based_pricing",
+                    "v5",
+                    "a1"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Multi-year contracts and switching costs slow buyer defections, because existing commitments delay the point at which cheaper alternatives can actually replace incumbents.",
+                "basis": [
+                    "selective_inhouse",
+                    "incumbent_repricing",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Limited distribution and buyer trust hold back entrants, because buyers still favour vendors with track records for integration, security and support.",
+                "basis": [
+                    "cheap_clones",
+                    "a2",
+                    "as2"
+                ]
+            },
+            {
+                "text": "Maintenance and security burden caps how much buyers build, because each new tool adds upkeep that IT teams must fund and staff.",
+                "basis": [
+                    "tool_rationalisation",
+                    "as3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Business units may resist central governance, because they value quick self-built tools, which could stall rationalisation efforts.",
+                "basis": [
+                    "tool_rationalisation"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How price-elastic software demand really is remains unknown, because it decides whether developer employment and output grow strongly or stay flat after the cost fall.",
+                "basis": [
+                    "as5",
+                    "v3",
+                    "v4",
+                    "domain_software_demand"
+                ]
+            },
+            {
+                "text": "Whether maintenance costs also fall sharply is unknown, because the whole assurance and governance story assumes upkeep falls less than building.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles"
+                ]
+            },
+            {
+                "text": "The cause of the cost fall is unspecified, because a fall driven by AI tools could behave differently from one driven by other changes in tooling or labour.",
+                "basis": [
+                    "ev4",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Whether entrants stay independent or are absorbed is highly uncertain, because outcomes hinge on distribution access and regulators' stance on acquisitions.",
+                "basis": [
+                    "entrant_acquisitions"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Managed abundance: buyers build widely but under central governance and managed platforms, incumbents adapt through usage pricing, and employment holds roughly steady, because oversight absorbs much of the saved effort.",
+                "basis": [
+                    "tool_rationalisation",
+                    "platform_managed_apps",
+                    "usage_based_pricing",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Demand boom: highly elastic demand turns cheap production into a surge of custom software across non-software firms, expanding developer work beyond today, because many uneconomic projects become viable.",
+                "basis": [
+                    "domain_software_demand",
+                    "as5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Sprawl and backlash: maintenance and security failures in cheaply built tools push buyers back to incumbents' bundled modules, because quality risk outweighs savings.",
+                "basis": [
+                    "v6",
+                    "selective_inhouse",
+                    "tool_rationalisation",
+                    "as3"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Watch junior versus senior developer job postings, because a falling junior share signals the hiring shift and a weakening future talent pipeline.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Track renewal discounts, shorter contract terms and vendors dropping seat-based prices, because these show eroding incumbent pricing power and the move to usage pricing.",
+                "basis": [
+                    "incumbent_repricing",
+                    "usage_based_pricing",
+                    "v5"
+                ]
+            },
+            {
+                "text": "Watch for assurance job titles and internal tool audits, because they show whether maintenance burden is becoming a distinct paid function.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "n_assurance"
+                ]
+            },
+            {
+                "text": "Monitor developer postings at non-software firms, because a rise would confirm that latent demand is turning into new software work.",
+                "basis": [
+                    "domain_software_demand",
+                    "as5"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Firms can offer maintenance, audit and security services for cheaply built software, because upkeep and assurance become a growing, paid need as internal tool stocks expand.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "n_assurance",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Platform providers can sell governed hosting for buyer-built apps, because buyers struggle to patch and control scattered internal tools themselves.",
+                "basis": [
+                    "platform_managed_apps",
+                    "n_managed_apps",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Buyers can renegotiate vendor contracts now, because credible cheap alternatives and in-house options strengthen their leverage at renewal.",
+                "basis": [
+                    "selective_inhouse",
+                    "cheap_clones",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Policymakers can fund training that replaces lost junior roles, because cutting entry-level hiring threatens the future supply of senior reviewers.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Buyers should count lifetime maintenance and security cost before approving each internal build, because upkeep, not building, becomes the dominant cost of cheap software.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "tool_rationalisation",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Vendors should prepare pricing around usage, integration, compliance and liability rather than seats, because production is no longer what buyers pay for.",
+                "basis": [
+                    "usage_based_pricing",
+                    "as2",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Employers should keep a deliberate junior development track paired with review work, because cutting entry roles saves now but starves the senior pipeline later.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Buyers should set up a central inventory and governance rules for internal tools early, because later rationalisation is costlier once duplicates and risk accumulate.",
+                "basis": [
+                    "tool_rationalisation",
+                    "selective_inhouse",
+                    "v6"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "If maintenance and security costs fall as fast as production costs, the assurance, governance and managed platform effects would largely disappear.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "platform_managed_apps"
+                ]
+            },
+            {
+                "text": "If entrants win no paying customers, because trust and distribution matter even more than assumed, buyer leverage and incumbent repricing would be much weaker.",
+                "basis": [
+                    "cheap_clones",
+                    "as2"
+                ]
+            },
+            {
+                "text": "If junior postings rise with output, because demand expands fast enough, the hiring cut and talent pipeline concerns would not apply.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "as5"
+                ]
+            },
+            {
+                "text": "If incumbents hold seat prices without losing customers, because lock-in proves strong, the shift to usage pricing and falling pricing power would not occur.",
+                "basis": [
+                    "usage_based_pricing",
+                    "incumbent_repricing",
+                    "v5"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 44,
+        "with_basis": 44,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v1",
+                    "v3",
+                    "v4",
+                    "d1"
+                ],
+                "issue": "Production cost falls to 10 while output reaches only 120 and developer employment 101. That implies roughly 16% productivity gain, not a 90% cost fall; the numbers cannot all hold unless wages collapse.",
+                "severity": "high",
+                "revision": "State the arithmetic: either output rises several-fold, or employment and/or developer wages fall sharply. Make clear which, and treat 120/101 as inconsistent with d1."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v2",
+                    "v5",
+                    "v8",
+                    "as2",
+                    "usage_based_pricing"
+                ],
+                "issue": "With entry competition high and incumbent pricing power low, buyer prices falling only 14% is hard to reconcile. Low pricing power plus cheap entry should push prices toward much lower costs.",
+                "severity": "high",
+                "revision": "Either raise v5 (bundling and lock-in keep real pricing power) or show larger price falls. Explain what share of price production cost was, and give a range for v2."
+            },
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "platform_managed_apps",
+                    "tool_rationalisation"
+                ],
+                "issue": "Maintenance, patching and security review are themselves software production. If working-software cost falls 90%, upkeep probably falls a lot too. Three events rest on hypothetical as3.",
+                "severity": "high",
+                "revision": "Present the assurance, platform and rationalisation chain as conditional on as3. Add a branch where upkeep also gets much cheaper and the sprawl backlash is mild."
+            },
+            {
+                "category": "too_pessimistic",
+                "refs": [
+                    "domain_software_demand",
+                    "v3",
+                    "as5"
+                ],
+                "issue": "Latent custom-software demand from non-software firms first appears at month 45. Buyers already build in-house at month 11, so previously uneconomic projects should start much earlier as costs fall.",
+                "severity": "medium",
+                "revision": "Start demand expansion in year one and let it grow with the cost fall. The open question should be its size, not whether it arrives late."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a4",
+                    "junior_hiring_cut",
+                    "a1"
+                ],
+                "issue": "The scenario leaves out IT services and outsourcing firms, and offshore developer labour markets. Their labour-arbitrage model is hit hardest by a 90% cost fall, and they employ much of the workforce.",
+                "severity": "medium",
+                "revision": "Add IT services/outsourcing firms as an actor. Note pressure on billable-hour models, a shift to fixed-price or outcome contracts, and regional employment effects."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "v6",
+                    "platform_managed_apps",
+                    "maintenance_assurance_roles"
+                ],
+                "issue": "Attackers also get 90% cheaper tooling, exploits and malware. Yet security risk ends at moderate, eased only by defender-side roles and platforms.",
+                "severity": "medium",
+                "revision": "Add attackers as a counterforce: cheaper offensive software raises attack volume. Keep v6 at high or give it a wide range unless defensive automation is shown to keep pace."
+            },
+            {
+                "category": "ignored_incentive",
+                "refs": [
+                    "a1",
+                    "incumbent_repricing",
+                    "entrant_acquisitions"
+                ],
+                "issue": "Incumbents also get the 90% cost fall. They can clone entrants' features, rebuild products and ship faster themselves, which weakens the case for acquiring entrants.",
+                "severity": "medium",
+                "revision": "Show incumbents using cheap production directly: fast feature-matching, rewrites, aggressive bundling. Frame acquisitions mainly as buying customers, not features."
+            },
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "usage_based_pricing",
+                    "v3"
+                ],
+                "issue": "A delayed +5 output effect is attached to incumbents switching to usage pricing. No mechanism links a pricing-model change to more software being produced.",
+                "severity": "low",
+                "revision": "Remove the v3 effect from usage_based_pricing, or state a mechanism, e.g. lower entry price lets smaller buyers adopt more tools."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "Cheap production moves value from writing code to distribution, trust, integration and upkeep. Expect cheap entrants, stronger buyer leverage, fewer junior and outsourced coding jobs, and incumbents copying fast and shifting to usage pricing. A 90% cost fall means either software output rises several-fold or developer employment and pay fall sharply; which one depends on demand elasticity. Prices fall meaningfully but less than costs. Upkeep and security burdens are likely but conditional.",
+            "basis": [
+                "d1",
+                "as2",
+                "as3",
+                "as5",
+                "cheap_clones",
+                "selective_inhouse",
+                "usage_based_pricing",
+                "domain_software_demand",
+                "v2",
+                "v3",
+                "v4"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Within the first year, startups launch cheap copies of common business tools, because lower build costs let small teams replicate core features of mid-market products and price below incumbents.",
+                "basis": [
+                    "cheap_clones",
+                    "d1",
+                    "a2",
+                    "v8"
+                ]
+            },
+            {
+                "text": "Non-software firms start commissioning previously uneconomic custom software early and steadily more as costs fall, because each cost drop makes more small projects pay; the open question is how large this becomes.",
+                "basis": [
+                    "domain_software_demand",
+                    "selective_inhouse",
+                    "as5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Incumbents use cheap production themselves to match entrant features quickly, then move from per-seat to usage and outcome pricing, because code is no longer scarce but trust, integration and liability still are.",
+                "basis": [
+                    "incumbent_repricing",
+                    "usage_based_pricing",
+                    "a1",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Prices to buyers fall meaningfully but well short of 90%, plausibly a modest-to-large range, because distribution, support and liability are not production costs and bundling plus lock-in preserve some pricing power.",
+                "basis": [
+                    "v2",
+                    "v5",
+                    "as2",
+                    "incumbent_repricing"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "A 90% cost fall must show up somewhere: either output rises several-fold, or developer headcount and pay fall sharply, because the same spend now buys roughly ten times the working software.",
+                "basis": [
+                    "d1",
+                    "v1",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Lower build costs remove the barrier to entry, because replicating features becomes cheap, so competition shifts to distribution, customer trust and switching costs, where incumbents keep an edge.",
+                "basis": [
+                    "d1",
+                    "r5",
+                    "v8",
+                    "cheap_clones",
+                    "as2"
+                ]
+            },
+            {
+                "text": "If upkeep and security fall less than building, cheap building creates a growing oversight burden, because maintenance accumulates across many small systems; if upkeep also becomes cheap, this burden stays mild.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "tool_rationalisation",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Employers cut entry-level and billable-hour coding first while keeping senior reviewers, because the same output needs far fewer hours of routine coding.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4",
+                    "v4"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbent vendors clone entrant features, rebuild products and bundle aggressively, and buy entrants mainly for their customers, because they enjoy the same cost fall plus large customer bases and cash.",
+                "basis": [
+                    "a1",
+                    "incumbent_repricing",
+                    "entrant_acquisitions",
+                    "d1"
+                ]
+            },
+            {
+                "text": "IT services and outsourcing firms face the hardest squeeze and shift from billable hours to fixed-price or outcome contracts, because their labour-arbitrage model loses value when coding hours become cheap.",
+                "basis": [
+                    "d1",
+                    "a4",
+                    "junior_hiring_cut"
+                ]
+            },
+            {
+                "text": "Buyers build freely at first, then centralise governance and retire duplicate tools, because cumulative maintenance and audit costs grow faster than expected, if upkeep stays relatively costly.",
+                "basis": [
+                    "a3",
+                    "selective_inhouse",
+                    "tool_rationalisation",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Developers move toward architecture, review, security and domain-embedded roles, because routine production is cheap while oversight and domain knowledge remain scarce.",
+                "basis": [
+                    "a4",
+                    "maintenance_assurance_roles",
+                    "domain_software_demand",
+                    "n_assurance"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "The pipeline of future senior developers weakens, because junior hiring is cut first and fewer people gain the experience that review and architecture roles require.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Regions that depend on offshore development work face employment and income pressure, because outsourcing demand built on cheaper labour hours shrinks when coding itself becomes cheap.",
+                "basis": [
+                    "d1",
+                    "a4",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Attack volume likely rises, because attackers also gain much cheaper tooling, exploits and malware, keeping security risk high unless defensive automation keeps pace.",
+                "basis": [
+                    "v6",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Platform providers gain a revenue stream and buyers face new lock-in, because managed hosting for internally built apps captures upkeep spend buyers struggle to handle.",
+                "basis": [
+                    "platform_managed_apps",
+                    "n_managed_apps",
+                    "a5"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Multi-year contracts and switching costs slow buyer defections, because existing commitments delay the point at which cheaper alternatives can replace incumbents.",
+                "basis": [
+                    "selective_inhouse",
+                    "incumbent_repricing",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Limited distribution and buyer trust hold back entrants, and incumbents matching features quickly erodes their advantage, because buyers favour vendors with track records for integration, security and support.",
+                "basis": [
+                    "cheap_clones",
+                    "entrant_acquisitions",
+                    "a2",
+                    "as2"
+                ]
+            },
+            {
+                "text": "Cheaper offensive tools for attackers limit how much buyers can safely build, because every new internal tool expands the attack surface that must be secured.",
+                "basis": [
+                    "v6",
+                    "d1",
+                    "selective_inhouse"
+                ]
+            },
+            {
+                "text": "Business units may resist central governance, because they value quick self-built tools, which could stall rationalisation efforts.",
+                "basis": [
+                    "tool_rationalisation"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How price-elastic software demand is remains unknown, because it decides whether the cost fall becomes a several-fold output rise or a sharp cut in developer jobs and pay.",
+                "basis": [
+                    "as5",
+                    "v3",
+                    "v4",
+                    "domain_software_demand"
+                ]
+            },
+            {
+                "text": "Whether maintenance and security work also get much cheaper is unknown, because upkeep is itself software work; the assurance, platform and rationalisation effects depend on it falling less.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "platform_managed_apps",
+                    "tool_rationalisation"
+                ]
+            },
+            {
+                "text": "How far buyer prices fall is highly uncertain, because it depends on what share of price production cost was and how much lock-in and bundling protect incumbents.",
+                "basis": [
+                    "v2",
+                    "v5",
+                    "as2"
+                ]
+            },
+            {
+                "text": "Whether defence or attack benefits more from cheap software is unknown, because both sides gain the same cost fall and outcomes depend on who automates faster.",
+                "basis": [
+                    "v6",
+                    "d1"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Demand boom: elastic demand turns cheap production into a surge of custom software across non-software firms, output rises several-fold and developer work holds or grows, because many uneconomic projects become viable.",
+                "basis": [
+                    "domain_software_demand",
+                    "as5",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Labour squeeze: demand proves inelastic, so output grows modestly while developer and outsourcing employment and pay fall sharply, because the same software needs far fewer paid hours.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "as5",
+                    "v4",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Governed sprawl or easy upkeep: if upkeep stays costly, buyers rein in tools via governance and managed platforms; if upkeep also gets cheap, sprawl persists with mild backlash, because maintenance cost decides the build limit.",
+                "basis": [
+                    "as3",
+                    "tool_rationalisation",
+                    "platform_managed_apps",
+                    "v6"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Watch total developer employment and pay alongside software output, because their divergence shows whether the cost fall is becoming more software or fewer, cheaper developers.",
+                "basis": [
+                    "v3",
+                    "v4",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Track renewal discounts, shorter contract terms and dropped seat-based prices, because these show how fast incumbent pricing power erodes.",
+                "basis": [
+                    "incumbent_repricing",
+                    "usage_based_pricing",
+                    "v5",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Watch outsourcing firms' shift to fixed-price contracts and junior posting shares, because they show where labour displacement lands first.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Monitor maintenance cost per internal tool and security incident volumes, because they show whether upkeep and attacks keep pace with cheap building.",
+                "basis": [
+                    "as3",
+                    "v6",
+                    "maintenance_assurance_roles"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Firms can offer maintenance, audit and security services for cheaply built software, because assurance becomes a paid need if upkeep falls more slowly than building.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "n_assurance",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Firms can sell custom domain software to non-software businesses early, because falling costs unlock previously uneconomic projects well before the market is crowded.",
+                "basis": [
+                    "domain_software_demand",
+                    "as5"
+                ]
+            },
+            {
+                "text": "Buyers can renegotiate vendor contracts now, because credible cheap alternatives and in-house options strengthen their leverage at renewal.",
+                "basis": [
+                    "selective_inhouse",
+                    "cheap_clones",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Policymakers can fund retraining and junior pathways, especially in outsourcing-dependent regions, because entry-level and billable coding work shrinks first.",
+                "basis": [
+                    "junior_hiring_cut",
+                    "a4",
+                    "v4"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Buyers should count lifetime maintenance and security cost before approving each internal build, because upkeep, not building, may become the dominant cost of cheap software.",
+                "basis": [
+                    "maintenance_assurance_roles",
+                    "tool_rationalisation",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Vendors should prepare pricing around usage, integration, compliance and liability rather than seats, and use cheap production to match rivals fast, because code itself is no longer what buyers pay for.",
+                "basis": [
+                    "usage_based_pricing",
+                    "incumbent_repricing",
+                    "as2",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Outsourcing firms should move contracts from billable hours to fixed-price or outcome terms now, because hourly revenue shrinks as coding hours become cheap.",
+                "basis": [
+                    "d1",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Security leaders should plan for higher attack volume and automate defence, because attackers gain the same cheap tooling as builders.",
+                "basis": [
+                    "v6",
+                    "d1"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "If maintenance and security costs fall as fast as production costs, the assurance, governance and managed platform effects would largely disappear, because the upkeep burden driving them would vanish.",
+                "basis": [
+                    "as3",
+                    "maintenance_assurance_roles",
+                    "platform_managed_apps"
+                ]
+            },
+            {
+                "text": "If output rises several-fold while developer employment and pay stay steady, the labour squeeze view is wrong, because elastic demand would absorb the productivity gain.",
+                "basis": [
+                    "as5",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "If entrants win no paying customers, buyer leverage and incumbent repricing would be much weaker, because trust and distribution would matter even more than assumed.",
+                "basis": [
+                    "cheap_clones",
+                    "as2"
+                ]
+            },
+            {
+                "text": "If incumbents hold seat prices without losing customers, the shift to usage pricing would not occur, because lock-in would prove stronger than cheap alternatives.",
+                "basis": [
+                    "usage_based_pricing",
+                    "incumbent_repricing",
+                    "v5"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "mechanisms",
+            "before": "Employment and output were implied to stay roughly flat with modest growth.",
+            "after": "A 90% cost fall requires either several-fold output growth or sharp falls in developer employment and pay; flat figures are inconsistent.",
+            "issue": 0
+        },
+        {
+            "section": "developments",
+            "before": "Prices to buyers fall only modestly.",
+            "after": "Prices fall meaningfully but well short of 90%, within a wide range, because bundling and lock-in keep some pricing power.",
+            "issue": 1
+        },
+        {
+            "section": "uncertainties",
+            "before": "The assurance and governance story assumed upkeep falls less than building.",
+            "after": "Assurance, platform and rationalisation effects are explicitly conditional, with an alternative where upkeep also gets cheap and backlash is mild.",
+            "issue": 2
+        },
+        {
+            "section": "developments",
+            "before": "Latent custom-software demand appeared late and was speculative.",
+            "after": "Demand expansion starts early and grows with the cost fall; only its size is uncertain.",
+            "issue": 3
+        },
+        {
+            "section": "actor_responses",
+            "before": "IT services and outsourcing firms were not considered.",
+            "after": "Outsourcing firms face the hardest squeeze, shift to fixed-price contracts, with regional employment effects.",
+            "issue": 4
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "Security risk was eased by defender roles and platforms.",
+            "after": "Attackers also gain cheap tooling, so attack volume likely rises and security risk stays high unless defence keeps pace.",
+            "issue": 5
+        },
+        {
+            "section": "actor_responses",
+            "before": "Incumbents acquired entrants for features and customers.",
+            "after": "Incumbents clone and rebuild with cheap production themselves; acquisitions mainly buy customers.",
+            "issue": 6
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "Usage pricing was linked to shareholder concern, with an implied output effect.",
+            "after": "No output growth is attributed to the pricing-model change; output growth is tied to demand elasticity and new custom projects.",
+            "issue": 7
+        }
+    ],
+    "rejected_issues": [],
+    "trace_D": {
+        "items": 44,
+        "with_basis": 44,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise",
+        "07_revise_retry"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 10,
+        "proposals_rejected": 0,
+        "structural_changes": 2,
+        "emergence": {
+            "plausible": 2
+        },
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 21
+}

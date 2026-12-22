@@ -1,0 +1,2402 @@
+{
+    "arm": "CD",
+    "scenario": "stable_market",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "A mature market with stable prices and no external change: what do the participants do over two years?",
+        "restated": "A mature market with stable prices and no external change: what do the participants do over two years?",
+        "industry": "not specified; a generic mature product market",
+        "geography": "not specified; assume a typical national market",
+        "initial_conditions": [
+            "market is mature",
+            "prices are stable",
+            "no external change occurs"
+        ],
+        "drivers": [],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 24,
+        "assumptions": [
+            "no external cost, demand, regulatory or technology change is stated",
+            "participants remain free to act within the market"
+        ],
+        "exclusions": [
+            "macroeconomic shocks",
+            "new regulation",
+            "technology disruption",
+            "input cost changes"
+        ],
+        "variables_of_interest": [
+            "v1",
+            "v3",
+            "v4",
+            "v5"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                8
+            ],
+            "proposed": 2,
+            "accepted": 2,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                8,
+                16
+            ],
+            "proposed": 2,
+            "accepted": 2,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                16,
+                24
+            ],
+            "proposed": 2,
+            "accepted": 2,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "challenger_promos",
+            "event_type": "strategic_decision",
+            "proposed_time": 3,
+            "time_range": [
+                1,
+                6
+            ],
+            "description": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3",
+                "a4"
+            ],
+            "preconditions": [
+                "challengers can fund short promotions",
+                "retailers accept promotional terms"
+            ],
+            "caused_by": [],
+            "mechanism": "Flat demand means growth only comes from share; narrow discounts limit cash burn and avoid triggering broad incumbent retaliation",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "to": "high"
+                },
+                {
+                    "target": "v6",
+                    "to": "moderate"
+                }
+            ],
+            "indirect_effects": [
+                "incumbent margins face mild pressure in contested niches",
+                "retailers use challenger offers to negotiate better incumbent terms"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "low"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "as3",
+                "as5"
+            ],
+            "assumptions": [
+                "some customers respond to clearly better offers"
+            ],
+            "counterforces": [
+                "thin challenger cash",
+                "customer habit and switching costs",
+                "incumbent matching"
+            ],
+            "observable_indicators": [
+                "more niche promotions in retail",
+                "small challenger share gains"
+            ],
+            "invalidation_conditions": [
+                "incumbents match immediately and customers do not switch"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "incumbent_loyalty",
+            "event_type": "market_response",
+            "proposed_time": 6,
+            "time_range": [
+                4,
+                8
+            ],
+            "description": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3",
+                "a4"
+            ],
+            "preconditions": [
+                "challenger promotions visibly take some share"
+            ],
+            "caused_by": [
+                "challenger_promos"
+            ],
+            "mechanism": "Incumbents believe rivals match price cuts, so non-price defence preserves list prices while retaining at-risk customers",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "change": -3
+                },
+                {
+                    "target": "a1",
+                    "strategy": "defend share via loyalty rewards and retailer promotion funding, holding list prices"
+                }
+            ],
+            "indirect_effects": [
+                "challenger share gains slow",
+                "retailers gain bargaining leverage at annual renewals"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "as4",
+                "challenger_promos"
+            ],
+            "assumptions": [
+                "loyalty rewards are cheaper than broad price cuts"
+            ],
+            "counterforces": [
+                "shareholder pressure on margins",
+                "retailers demanding more funding"
+            ],
+            "observable_indicators": [
+                "new loyalty programmes",
+                "list prices unchanged",
+                "more trade promotion spend"
+            ],
+            "invalidation_conditions": [
+                "incumbents cut list prices instead"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "retailer_terms_squeeze",
+            "event_type": "market_response",
+            "proposed_time": 10,
+            "time_range": [
+                8,
+                12
+            ],
+            "description": "At annual renewals retailers use rival promotion offers to demand more promotion funding and better terms from incumbents",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "annual supplier agreements come up for renewal",
+                "both incumbents and challengers are funding promotions"
+            ],
+            "caused_by": [
+                "challenger_promos",
+                "incumbent_loyalty"
+            ],
+            "mechanism": "Retailers see sell-through across suppliers; competing promotion offers raise their bargaining power over shelf and channel space",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "change": -2
+                },
+                {
+                    "target": "a4",
+                    "strategy": "auction promotional shelf space and extract higher supplier promotion funding at renewals"
+                }
+            ],
+            "indirect_effects": [
+                "incumbents question the return on retailer promotion funding",
+                "challengers struggle to match funding demands"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "channel access",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as3",
+                "challenger_promos",
+                "incumbent_loyalty"
+            ],
+            "assumptions": [
+                "renewals fall within this window",
+                "retailers can credibly reallocate space"
+            ],
+            "counterforces": [
+                "retailers depend on incumbent brands for traffic",
+                "limited challenger capacity"
+            ],
+            "observable_indicators": [
+                "higher trade spend ratios",
+                "more paid promotional placements"
+            ],
+            "invalidation_conditions": [
+                "multi-year agreements lock terms",
+                "incumbents refuse and retailers back down"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "challenger_niche_pivot",
+            "event_type": "strategic_decision",
+            "proposed_time": 13,
+            "time_range": [
+                11,
+                16
+            ],
+            "description": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3",
+                "a4"
+            ],
+            "preconditions": [
+                "promotions failed to win broad share against funded loyalty schemes",
+                "challenger cash remains low"
+            ],
+            "caused_by": [
+                "incumbent_loyalty",
+                "retailer_terms_squeeze"
+            ],
+            "mechanism": "Matching incumbent and retailer funding demands is unaffordable; niche differentiation offers share without a funding contest",
+            "direct_effects": [
+                {
+                    "target": "a2",
+                    "strategy": "niche specialisation with differentiated variants; selective rather than broad discounting"
+                }
+            ],
+            "indirect_effects": [
+                "some customers in niche segments switch for product fit rather than price",
+                "incumbents consider niche variants of their own later"
+            ],
+            "resource_requirements": [],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as5",
+                "incumbent_loyalty",
+                "retailer_terms_squeeze"
+            ],
+            "assumptions": [
+                "unserved niche needs exist",
+                "challengers can adapt products quickly"
+            ],
+            "counterforces": [
+                "incumbents copy successful niche variants",
+                "retailers limit shelf space for niche items"
+            ],
+            "observable_indicators": [
+                "fewer challenger price promotions",
+                "more niche product launches by smaller firms"
+            ],
+            "invalidation_conditions": [
+                "challenger promotions start winning share",
+                "challengers exit instead of pivoting"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "incumbent_flankers",
+            "event_type": "market_response",
+            "proposed_time": 18,
+            "time_range": [
+                16,
+                21
+            ],
+            "description": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3",
+                "a4"
+            ],
+            "preconditions": [
+                "challenger niche variants visibly gaining sell-through",
+                "incumbents hold spare capacity and cash"
+            ],
+            "caused_by": [
+                "challenger_niche_pivot"
+            ],
+            "mechanism": "Loyalty schemes bind less in niches, so incumbents copy niche variants using scale and shelf relationships instead of cutting list prices",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "to": "high"
+                },
+                {
+                    "target": "v5",
+                    "change": -2
+                },
+                {
+                    "target": "a1",
+                    "strategy": "hold list prices; defend core with loyalty and contest niches with flanker variants"
+                }
+            ],
+            "indirect_effects": [
+                "retailers gain more variants to allocate scarce shelf space",
+                "challenger niche share growth slows"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "production capacity",
+                    "amount": 5,
+                    "type": "commit",
+                    "until_month": 24
+                },
+                {
+                    "actor": "a1",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "as5",
+                "challenger_niche_pivot"
+            ],
+            "assumptions": [
+                "incumbents can develop variants within months",
+                "niche demand is large enough to matter to incumbents"
+            ],
+            "counterforces": [
+                "cannibalisation of core lines",
+                "niche customers distrust big brands"
+            ],
+            "observable_indicators": [
+                "new incumbent-branded niche SKUs on shelves",
+                "challenger niche sales plateau"
+            ],
+            "invalidation_conditions": [
+                "incumbents ignore niches as too small"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "challenger_shakeout",
+            "event_type": "consolidation",
+            "proposed_time": 22,
+            "time_range": [
+                20,
+                24
+            ],
+            "description": "Some cash-strained challengers squeezed by flankers sell their niche brands to incumbents or quietly leave weak channels",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2",
+                "a4"
+            ],
+            "preconditions": [
+                "challenger cash remains low",
+                "flankers cut challenger niche margins"
+            ],
+            "caused_by": [
+                "incumbent_flankers",
+                "challenger_niche_pivot"
+            ],
+            "mechanism": "Low cash and contested niches leave weaker challengers unable to fund promotions; buying their brands is cheaper for incumbents than fighting",
+            "direct_effects": [
+                {
+                    "target": "v8",
+                    "text": "a few established incumbents with niche brand portfolios plus fewer, more specialised challengers"
+                },
+                {
+                    "target": "v4",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a2",
+                    "strategy": "surviving challengers defend core niches; some sell brands or exit marginal channels"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v5",
+                    "change": 2,
+                    "delay_months": 2
+                },
+                "retailers lose some bargaining leverage at next renewals"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as4",
+                "incumbent_flankers"
+            ],
+            "assumptions": [
+                "challenger brands retain value to acquirers",
+                "no competition authority objection to small deals"
+            ],
+            "counterforces": [
+                "surviving challengers find loyal niche customers",
+                "retailers support challengers to keep supplier choice"
+            ],
+            "observable_indicators": [
+                "announced brand acquisitions",
+                "fewer challenger SKUs listed"
+            ],
+            "invalidation_conditions": [
+                "challengers raise new funding",
+                "flankers fail to win niche customers"
+            ],
+            "uncertainty": "high",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "challenger_promos",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "incumbent_loyalty",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "retailer_terms_squeeze",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "challenger_niche_pivot",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "incumbent_flankers",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "challenger_shakeout",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [],
+    "notes": [
+        {
+            "t": 3,
+            "event": "challenger_promos",
+            "text": "incumbent margins face mild pressure in contested niches"
+        },
+        {
+            "t": 3,
+            "event": "challenger_promos",
+            "text": "retailers use challenger offers to negotiate better incumbent terms"
+        },
+        {
+            "t": 6,
+            "event": "incumbent_loyalty",
+            "text": "challenger share gains slow"
+        },
+        {
+            "t": 6,
+            "event": "incumbent_loyalty",
+            "text": "retailers gain bargaining leverage at annual renewals"
+        },
+        {
+            "t": 10,
+            "event": "retailer_terms_squeeze",
+            "text": "incumbents question the return on retailer promotion funding"
+        },
+        {
+            "t": 10,
+            "event": "retailer_terms_squeeze",
+            "text": "challengers struggle to match funding demands"
+        },
+        {
+            "t": 13,
+            "event": "challenger_niche_pivot",
+            "text": "some customers in niche segments switch for product fit rather than price"
+        },
+        {
+            "t": 13,
+            "event": "challenger_niche_pivot",
+            "text": "incumbents consider niche variants of their own later"
+        },
+        {
+            "t": 18,
+            "event": "incumbent_flankers",
+            "text": "retailers gain more variants to allocate scarce shelf space"
+        },
+        {
+            "t": 18,
+            "event": "incumbent_flankers",
+            "text": "challenger niche share growth slows"
+        },
+        {
+            "t": 22,
+            "event": "challenger_shakeout",
+            "text": "retailers lose some bargaining leverage at next renewals"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            3,
+            "event challenger_promos"
+        ],
+        [
+            6,
+            "event incumbent_loyalty"
+        ],
+        [
+            8,
+            "window end"
+        ],
+        [
+            10,
+            "event retailer_terms_squeeze"
+        ],
+        [
+            13,
+            "event challenger_niche_pivot"
+        ],
+        [
+            16,
+            "window end"
+        ],
+        [
+            18,
+            "event incumbent_flankers"
+        ],
+        [
+            22,
+            "event challenger_shakeout"
+        ],
+        [
+            24,
+            "scheduled_effect challenger_shakeout"
+        ],
+        [
+            24,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 24,
+        "horizon_months": 24,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "Market price level",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 100,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "Total market demand",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 100,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v3",
+                "name": "Market share concentration",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "fragmented",
+                    "moderate",
+                    "concentrated"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v4",
+                "name": "Competitive intensity",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v5",
+                "name": "Incumbent profit margin",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 95,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "Customer switching",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v7",
+                "name": "Product differentiation",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Market structure",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "a few established incumbents with niche brand portfolios plus fewer, more specialised challengers",
+                "status": "inferred",
+                "uncertainty": "medium"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "Leading incumbents",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "protect share and margins"
+                ],
+                "incentives": [
+                    "avoid price wars that hurt everyone"
+                ],
+                "constraints": [
+                    "flat demand limits growth",
+                    "shareholder pressure for returns"
+                ],
+                "beliefs": [
+                    "rivals will match price cuts"
+                ],
+                "information": [
+                    "own sales and costs",
+                    "public rival prices"
+                ],
+                "commitments": [
+                    "existing supplier and distribution contracts"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "hold list prices; defend core with loyalty and contest niches with flanker variants",
+                "adaptation": "medium",
+                "resources": {
+                    "cash": "level high",
+                    "production capacity": "95 hypothetical capacity units"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 3,
+                        "role": "affected",
+                        "event": "challenger_promos",
+                        "text": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand"
+                    },
+                    {
+                        "t": 6,
+                        "role": "initiated",
+                        "event": "incumbent_loyalty",
+                        "text": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share"
+                    },
+                    {
+                        "t": 10,
+                        "role": "affected",
+                        "event": "retailer_terms_squeeze",
+                        "text": "At annual renewals retailers use rival promotion offers to demand more promotion funding and better terms from incumbents"
+                    },
+                    {
+                        "t": 13,
+                        "role": "affected",
+                        "event": "challenger_niche_pivot",
+                        "text": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less"
+                    },
+                    {
+                        "t": 18,
+                        "role": "initiated",
+                        "event": "incumbent_flankers",
+                        "text": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "challenger_shakeout",
+                        "text": "Some cash-strained challengers squeezed by flankers sell their niche brands to incumbents or quietly leave weak channels"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Smaller challengers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "gain share from incumbents"
+                ],
+                "incentives": [
+                    "growth only possible by taking share"
+                ],
+                "constraints": [
+                    "limited scale and cash"
+                ],
+                "beliefs": [
+                    "incumbents are slow to respond"
+                ],
+                "information": [
+                    "own sales",
+                    "public rival prices"
+                ],
+                "commitments": [
+                    "thin margins"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "surviving challengers defend core niches; some sell brands or exit marginal channels",
+                "adaptation": "high",
+                "resources": {
+                    "cash": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 3,
+                        "role": "initiated",
+                        "event": "challenger_promos",
+                        "text": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand"
+                    },
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "incumbent_loyalty",
+                        "text": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share"
+                    },
+                    {
+                        "t": 10,
+                        "role": "affected",
+                        "event": "retailer_terms_squeeze",
+                        "text": "At annual renewals retailers use rival promotion offers to demand more promotion funding and better terms from incumbents"
+                    },
+                    {
+                        "t": 13,
+                        "role": "initiated",
+                        "event": "challenger_niche_pivot",
+                        "text": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less"
+                    },
+                    {
+                        "t": 18,
+                        "role": "affected",
+                        "event": "incumbent_flankers",
+                        "text": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate"
+                    },
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "challenger_shakeout",
+                        "text": "Some cash-strained challengers squeezed by flankers sell their niche brands to incumbents or quietly leave weak channels"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Customers",
+                "kind": "consumer group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "good value with little effort"
+                ],
+                "incentives": [
+                    "switch only if clearly better offer"
+                ],
+                "constraints": [
+                    "switching costs and habit"
+                ],
+                "beliefs": [
+                    "offers are broadly similar"
+                ],
+                "information": [
+                    "posted prices",
+                    "promotions",
+                    "word of mouth"
+                ],
+                "commitments": [
+                    "existing contracts or habits"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "repeat purchase, occasional comparison",
+                "adaptation": "medium",
+                "resources": {
+                    "purchasing budget": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 3,
+                        "role": "affected",
+                        "event": "challenger_promos",
+                        "text": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand"
+                    },
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "incumbent_loyalty",
+                        "text": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share"
+                    },
+                    {
+                        "t": 13,
+                        "role": "affected",
+                        "event": "challenger_niche_pivot",
+                        "text": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less"
+                    },
+                    {
+                        "t": 18,
+                        "role": "affected",
+                        "event": "incumbent_flankers",
+                        "text": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Distributors and retailers",
+                "kind": "intermediary group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "maximise margin per shelf or channel"
+                ],
+                "incentives": [
+                    "favour suppliers offering better terms"
+                ],
+                "constraints": [
+                    "limited shelf or channel space"
+                ],
+                "beliefs": [
+                    "suppliers are substitutable"
+                ],
+                "information": [
+                    "sell-through data across suppliers"
+                ],
+                "commitments": [
+                    "annual supplier agreements"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "auction promotional shelf space and extract higher supplier promotion funding at renewals",
+                "adaptation": "medium",
+                "resources": {
+                    "channel access": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 3,
+                        "role": "affected",
+                        "event": "challenger_promos",
+                        "text": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand"
+                    },
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "incumbent_loyalty",
+                        "text": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share"
+                    },
+                    {
+                        "t": 10,
+                        "role": "initiated",
+                        "event": "retailer_terms_squeeze",
+                        "text": "At annual renewals retailers use rival promotion offers to demand more promotion funding and better terms from incumbents"
+                    },
+                    {
+                        "t": 13,
+                        "role": "affected",
+                        "event": "challenger_niche_pivot",
+                        "text": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less"
+                    },
+                    {
+                        "t": 18,
+                        "role": "affected",
+                        "event": "incumbent_flankers",
+                        "text": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate"
+                    },
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "challenger_shakeout",
+                        "text": "Some cash-strained challengers squeezed by flankers sell their niche brands to incumbents or quietly leave weak channels"
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a1",
+                "to": "a2",
+                "type": "competes",
+                "description": "incumbents and challengers fight for fixed demand",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "a1",
+                "to": "a4",
+                "type": "supplies",
+                "description": "incumbents sell through distributors",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "a2",
+                "to": "a4",
+                "type": "supplies",
+                "description": "challengers seek channel access",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a4",
+                "to": "a3",
+                "type": "serves",
+                "description": "distributors sell to customers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "a1",
+                "to": "v1",
+                "type": "sets",
+                "description": "incumbents largely set price level",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "a3",
+                "to": "v6",
+                "type": "determines",
+                "description": "customer behaviour sets switching rates",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r7",
+                "from": "a2",
+                "to": "v4",
+                "type": "influences",
+                "description": "challenger moves raise or lower rivalry",
+                "origin": "initial",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "No external change occurs during the horizon",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Prices are stable at month 0",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Total demand is roughly flat in a mature market",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "A few incumbents hold most share",
+                "status": "hypothetical",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "Firms can change price, promotion and product offers",
+                "status": "inferred",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "The question states a mature market, stable prices, no external change",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "Mature markets typically show low growth and share-based competition",
+                "kind": "general_knowledge",
+                "as_of": "before 2026-12-22"
+            },
+            {
+                "id": "ev3",
+                "text": "Oligopolistic incumbents often avoid price wars and compete on non-price factors",
+                "kind": "general_knowledge",
+                "as_of": "before 2026-12-22"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "challenger_promos",
+                "time": 3,
+                "type": "strategic_decision",
+                "description": "Challengers run targeted promotions in selected niches and channels to win share from incumbents in flat demand",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "incumbent_loyalty",
+                "time": 6,
+                "type": "market_response",
+                "description": "Incumbents answer with loyalty schemes and retailer promotion funding rather than list price cuts, protecting share",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "retailer_terms_squeeze",
+                "time": 10,
+                "type": "market_response",
+                "description": "At annual renewals retailers use rival promotion offers to demand more promotion funding and better terms from incumbents",
+                "initiating_actors": [
+                    "a4"
+                ]
+            },
+            {
+                "event_id": "challenger_niche_pivot",
+                "time": 13,
+                "type": "strategic_decision",
+                "description": "Cash-strained challengers scale back broad discounting and concentrate on differentiated niche variants where loyalty schemes bind less",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "incumbent_flankers",
+                "time": 18,
+                "type": "market_response",
+                "description": "Incumbents launch their own niche flanker variants to contest the segments where challengers now concentrate",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "challenger_shakeout",
+                "time": 22,
+                "type": "consolidation",
+                "description": "Some cash-strained challengers squeezed by flankers sell their niche brands to incumbents or quietly leave weak channels",
+                "initiating_actors": [
+                    "a1"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "challenger_promos",
+            "incumbent_loyalty",
+            "retailer_terms_squeeze",
+            "challenger_niche_pivot",
+            "incumbent_flankers",
+            "challenger_shakeout"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "Market price level",
+            "definition": "Index of typical selling price, set by incumbent firms",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 100,
+            "source": "question",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "Total market demand",
+            "definition": "Index of units bought per month across the market",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 100,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Market share concentration",
+            "definition": "How much of sales the largest incumbents hold",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "fragmented",
+                "moderate",
+                "concentrated"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Competitive intensity",
+            "definition": "Strength of rivalry on price, promotion and features",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ],
+                [
+                    3,
+                    "high",
+                    "challenger_promos"
+                ],
+                [
+                    22,
+                    "moderate",
+                    "challenger_shakeout"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "Incumbent profit margin",
+            "definition": "Index of average incumbent operating margin",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 95,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    6,
+                    97,
+                    "incumbent_loyalty"
+                ],
+                [
+                    10,
+                    95,
+                    "retailer_terms_squeeze"
+                ],
+                [
+                    18,
+                    93,
+                    "incumbent_flankers"
+                ],
+                [
+                    24,
+                    95,
+                    "challenger_shakeout (delayed)"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "Customer switching",
+            "definition": "How readily customers change supplier",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    3,
+                    "moderate",
+                    "challenger_promos"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "Product differentiation",
+            "definition": "How distinct competing offers appear to customers",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ],
+                [
+                    18,
+                    "high",
+                    "incumbent_flankers"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Market structure",
+            "definition": "Who supplies most of the market",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "a few established incumbents with niche brand portfolios plus fewer, more specialised challengers",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "a few established incumbents plus smaller niche firms",
+                    "initial"
+                ],
+                [
+                    22,
+                    "a few established incumbents with niche brand portfolios plus fewer, more specialised challengers",
+                    "challenger_shakeout"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "Even with stable prices and no outside change, the market will not stand still. Challengers chase share with narrow promotions, incumbents defend with loyalty and retailer funding rather than price cuts, and retailers squeeze both. Challengers then retreat into differentiated niches, incumbents copy them with flanker variants, and some weak challengers sell or leave. List prices likely stay flat while incumbent margins erode modestly, product variety rises, and the market ends somewhat more consolidated around incumbent brand portfolios.",
+            "basis": [
+                "challenger_promos",
+                "incumbent_loyalty",
+                "retailer_terms_squeeze",
+                "challenger_niche_pivot",
+                "incumbent_flankers",
+                "challenger_shakeout",
+                "v1",
+                "v5",
+                "v7",
+                "v8",
+                "as1",
+                "as3"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Smaller challengers run targeted niche and channel promotions early on, because flat demand means growth can only come from taking share.",
+                "basis": [
+                    "challenger_promos",
+                    "a2",
+                    "as3",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Incumbents hold list prices but spend more on loyalty schemes and retailer promotion funding, because they expect any price cut to be matched.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "v1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Challengers shift from broad discounting to differentiated niche variants, and incumbents follow with their own flanker products, because funding contests are unaffordable for challengers and niches are where loyalty binds least.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "incumbent_flankers",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Toward the end of two years, some weak challengers sell niche brands to incumbents or exit marginal channels, because cash is thin and flankers contest their niches.",
+                "basis": [
+                    "challenger_shakeout",
+                    "v8",
+                    "v3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Competition moves away from list price toward promotion, loyalty and product variety, because incumbents believe price cuts will be matched and want to avoid a price war.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "incumbent_flankers",
+                    "a1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Retailers gain leverage because they see sell-through across all suppliers and can use rival promotion offers to demand more funding at annual renewals.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Cash asymmetry decides the contest because challengers cannot match incumbent and retailer funding demands, pushing them into niches and eventually toward sale or exit.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbents defend the core with loyalty and trade funding, then contest niches with flankers and buy weak challenger brands, because that is cheaper than cutting list prices.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "incumbent_flankers",
+                    "challenger_shakeout",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Challengers move from discounting to niche specialisation, and survivors concentrate on defensible core niches, because their cash and scale are limited.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Retailers auction promotional shelf space and extract higher supplier funding, because competing supplier offers strengthen their bargaining position.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Customers mostly keep repeat-buying, with moderate switching in niches driven by product fit rather than price, because habit and switching costs persist.",
+                "basis": [
+                    "a3",
+                    "v6",
+                    "challenger_niche_pivot"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Incumbent margins erode modestly even though list prices never move, because promotion, loyalty and flanker costs accumulate; partial recovery is possible after the shakeout.",
+                "basis": [
+                    "v5",
+                    "v1",
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "challenger_shakeout"
+                ]
+            },
+            {
+                "text": "Product ranges become more crowded and differentiated, because both challengers and incumbents launch niche variants competing for limited shelf space.",
+                "basis": [
+                    "v7",
+                    "incumbent_flankers",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Retailer leverage likely peaks mid-period and weakens later, because fewer challengers means fewer rival offers to play against incumbents.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "challenger_shakeout",
+                    "a4"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Surviving challengers may hold loyal niche customers who distrust big brands, because niche buyers choose on product fit, limiting flanker success.",
+                "basis": [
+                    "challenger_shakeout",
+                    "incumbent_flankers",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Retailers may deliberately support challengers to keep supplier choice, because their bargaining power depends on having alternatives to incumbents.",
+                "basis": [
+                    "challenger_shakeout",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Flankers risk cannibalising incumbents' core lines, because niche variants can pull existing customers rather than win new ones, tempering incumbent enthusiasm.",
+                "basis": [
+                    "incumbent_flankers",
+                    "a1"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "Whether the shakeout actually happens is the least certain step, because challengers could raise new funding or flankers could fail to win niche customers.",
+                "basis": [
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            },
+            {
+                "text": "How far incumbent margins fall is unclear, because the cost of retailer funding and loyalty schemes depends on renewal negotiations not yet observed.",
+                "basis": [
+                    "v5",
+                    "retailer_terms_squeeze"
+                ]
+            },
+            {
+                "text": "The scenario assumes a few incumbents hold most share; a more fragmented starting market could produce a sharper price contest, because no player could anchor prices.",
+                "basis": [
+                    "as4",
+                    "v3",
+                    "r5"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Quiet consolidation: incumbents absorb niche brands, prices stay flat and the market ends more concentrated, because challengers run out of cash before niches pay off.",
+                "basis": [
+                    "challenger_shakeout",
+                    "v8",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Durable niche coexistence: challengers keep loyal niche customers with retailer support, and incumbents settle for core markets, because flankers fail to win trust.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "incumbent_flankers",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Price war: an incumbent cuts list prices instead of using non-price defence, rivals match, and margins fall sharply for all, because the no-price-war belief breaks.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "v1",
+                    "ev3"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Trade promotion spend ratios and paid promotional placements at retailers, because rising figures signal the retailer squeeze is under way.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Whether list prices stay unchanged while loyalty programmes expand, because that confirms non-price defence rather than price competition.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "v1"
+                ]
+            },
+            {
+                "text": "New incumbent-branded niche products on shelves and plateauing challenger niche sales, because they mark the flanker phase.",
+                "basis": [
+                    "incumbent_flankers",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Announced brand acquisitions and fewer challenger products listed, because they show the shakeout and consolidation beginning.",
+                "basis": [
+                    "challenger_shakeout",
+                    "v8"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Incumbents can acquire proven niche brands cheaply late in the period, because cash-strained challengers become willing sellers once flankers contest their niches.",
+                "basis": [
+                    "challenger_shakeout",
+                    "a1",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Challengers can build defensible positions in niches where loyalty schemes bind least, because customers there switch for product fit rather than price.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Retailers can monetise shelf and promotional space during the contested phase, because supplier competition for placement peaks mid-period.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Incumbents: commit to non-price defence and measure the return on retailer funding before renewals, because funding demands rise while list prices stay fixed.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Challengers: move early from broad discounts to differentiated niches and conserve cash, because a funding contest with incumbents and retailers is unwinnable.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Incumbents: prepare a niche flanker and acquisition plan now, because niches are where share is lost and brands may become cheaply available.",
+                "basis": [
+                    "incumbent_flankers",
+                    "challenger_shakeout",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Retailers: consider multi-year terms with valued challengers, because keeping supplier choice preserves bargaining power after the shakeout.",
+                "basis": [
+                    "challenger_shakeout",
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "An external shock to costs, demand, regulation or technology would invalidate this, because the analysis assumes none occurs over two years.",
+                "basis": [
+                    "as1",
+                    "ev1"
+                ]
+            },
+            {
+                "text": "If incumbents cut list prices instead of using loyalty and funding, the whole sequence changes, because it rests on their belief that rivals match price cuts.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "If challengers raise new funding or their promotions win share early, the pivot and shakeout would not follow, because both depend on challenger cash constraints.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 38,
+        "with_basis": 38,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "challenger_promos",
+                    "as1",
+                    "as2",
+                    "ev1"
+                ],
+                "issue": "The opening promotion wave has no cause (caused_by empty). The market was stable with no external change, so why challengers suddenly break an existing equilibrium at month 3 is never explained.",
+                "severity": "high",
+                "revision": "Present continued quiet stability as the base case. Treat the promotion-led sequence as one plausible path that needs a trigger, such as a challenger cash injection or new management, and name that trigger."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v1",
+                    "challenger_promos",
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "v5"
+                ],
+                "issue": "The report says prices stay flat (v1=100), yet promotions, loyalty rewards and trade funding all cut net transaction prices. Only list prices are stable; effective prices fall.",
+                "severity": "high",
+                "revision": "Separate list price from net price. Say list prices hold but effective prices paid by customers and retailers fall modestly, which is why v5 erodes."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v3",
+                    "v8",
+                    "challenger_shakeout"
+                ],
+                "issue": "The report claims the market ends more consolidated, but v3 concentration stays 'moderate' throughout and no event changes it. The executive answer and the state disagree.",
+                "severity": "medium",
+                "revision": "Either update v3 toward concentrated after the shakeout, or describe consolidation as slight and limited to brand ownership, with overall concentration little changed."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a1",
+                    "incumbent_loyalty",
+                    "incumbent_flankers"
+                ],
+                "issue": "Incumbents are modelled as one bloc. Rivalry and the incentive for one incumbent to defect from non-price competition, a classic source of instability in oligopoly, are ignored.",
+                "severity": "medium",
+                "revision": "Split incumbents or note intra-incumbent competition. Flankers and loyalty spend may be aimed at each other as much as at challengers, and one defection could trigger price moves."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "a4",
+                    "retailer_terms_squeeze",
+                    "incumbent_flankers"
+                ],
+                "issue": "Retailers' strongest lever in mature markets is missing: their own private-label products, which compete with both incumbents and challengers and raise retailer leverage.",
+                "severity": "medium",
+                "revision": "Add retailer private label as a plausible response to crowded shelves and supplier squeezes. It could cap incumbent pricing power and take the niche space challengers vacate."
+            },
+            {
+                "category": "too_pessimistic",
+                "refs": [
+                    "challenger_shakeout",
+                    "incumbent_flankers",
+                    "a2"
+                ],
+                "issue": "A shakeout by month 22, only four months after flankers launch, is fast for a market with no shocks. Niche brands with loyal customers usually take longer to fail or sell.",
+                "severity": "medium",
+                "revision": "Treat the shakeout as beginning or possible near the end of the horizon rather than as a main outcome. Durable niche coexistence is at least as likely within two years."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "challenger_shakeout",
+                    "a1",
+                    "v8"
+                ],
+                "issue": "Acquisitions of challenger brands by incumbents in a concentrated market would face existing competition and merger review. This is ongoing law, not new regulation, yet it is ignored.",
+                "severity": "low",
+                "revision": "Note that existing merger review may block or slow acquisitions by leading incumbents, making exit or sale to non-incumbent buyers more likely."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "a3",
+                    "v6",
+                    "incumbent_loyalty"
+                ],
+                "issue": "Customers are passive. Their likely learned response, waiting for deals and switching between promotions, which raises the cost of promotions for everyone, is absent.",
+                "severity": "low",
+                "revision": "Add that customers may become more deal-sensitive as promotions spread. This pushes up promotion costs and margin erosion and makes it harder for suppliers to pull back."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "Quiet stability is a credible base case. If a challenger decides to chase share, competition moves away from list price: incumbents defend with loyalty and retailer funding, retailers demand more, challengers retreat into niches and incumbents copy them. List prices likely hold, but effective prices and incumbent margins slip modestly and variety rises. By the end some weak challengers may start selling brands or leaving channels, but overall concentration changes little.",
+            "basis": [
+                "challenger_promos",
+                "incumbent_loyalty",
+                "retailer_terms_squeeze",
+                "challenger_niche_pivot",
+                "incumbent_flankers",
+                "challenger_shakeout",
+                "v1",
+                "v3",
+                "v5",
+                "v7",
+                "as1",
+                "as2",
+                "as3"
+            ]
+        },
+        "developments": [
+            {
+                "text": "If a challenger gets a reason to push, such as new cash or new management, it runs targeted niche and channel promotions, because flat demand means growth can only come from taking share.",
+                "basis": [
+                    "challenger_promos",
+                    "a2",
+                    "as3",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Incumbents hold list prices but spend more on loyalty schemes and retailer funding, so the effective prices buyers pay fall modestly, because incumbents expect any list price cut to be matched.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "v1",
+                    "v5",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Challengers shift from broad discounts to differentiated niche variants and incumbents follow with flanker products, because funding contests are unaffordable for challengers and niches are where loyalty schemes bind least.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "incumbent_flankers",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Near the end of two years some weak challengers may begin selling niche brands or leaving marginal channels, because cash is thin and flankers contest their niches; most niche brands likely survive the period.",
+                "basis": [
+                    "challenger_shakeout",
+                    "challenger_niche_pivot",
+                    "v8",
+                    "a2"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Competition moves from list price to promotion, loyalty and product variety, because incumbents believe price cuts will be matched; this lowers net prices while list prices stay unchanged.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "incumbent_flankers",
+                    "a1",
+                    "v1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Retailers gain leverage because they see sell-through across all suppliers and can play rival promotion offers against each other at annual renewals.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Cash asymmetry shapes the contest, because challengers cannot match incumbent and retailer funding demands, which pushes them into niches and, for the weakest, toward sale or exit.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Promotions tend to feed on themselves, because customers who learn to wait for deals switch between offers, raising promotion costs for everyone and making it hard for any supplier to pull back.",
+                "basis": [
+                    "a3",
+                    "v6",
+                    "incumbent_loyalty"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbents defend the core with loyalty and trade funding, then contest niches with flankers, because this is cheaper than cutting list prices; much of this spend is also aimed at each other, not only at challengers.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "incumbent_flankers",
+                    "a1",
+                    "r1"
+                ]
+            },
+            {
+                "text": "Challengers move from discounting to niche specialisation and survivors concentrate on defensible core niches, because their cash and scale are limited.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Retailers auction promotional space, extract higher supplier funding and may expand their own-label ranges, because competing supplier offers and crowded shelves strengthen their bargaining position.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "incumbent_flankers",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Customers mostly keep repeat-buying but become more deal-sensitive as promotions spread, and some switch in niches for product fit, because habit persists while visible offers reward waiting and comparing.",
+                "basis": [
+                    "a3",
+                    "v6",
+                    "challenger_niche_pivot"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Incumbent margins erode modestly although list prices never move, because effective prices fall through promotion, loyalty and flanker costs; partial recovery is possible if rivalry eases later.",
+                "basis": [
+                    "v5",
+                    "v1",
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "challenger_shakeout"
+                ]
+            },
+            {
+                "text": "Product ranges become more crowded and differentiated, because challengers, incumbents and possibly retailers' own labels all launch niche variants competing for limited shelf space.",
+                "basis": [
+                    "v7",
+                    "incumbent_flankers",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Ownership of some niche brands may shift toward incumbents while overall concentration changes little, because only a few weak challengers are likely to sell within two years.",
+                "basis": [
+                    "challenger_shakeout",
+                    "v3",
+                    "v8"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Surviving challengers may keep loyal niche customers who distrust big brands, because niche buyers choose on product fit, which limits flanker success.",
+                "basis": [
+                    "challenger_shakeout",
+                    "incumbent_flankers",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Retailer own-label products could take niche space challengers vacate and cap incumbent pricing power, because retailers control shelves and see from sales data which niches are worth entering.",
+                "basis": [
+                    "a4",
+                    "retailer_terms_squeeze",
+                    "incumbent_flankers"
+                ]
+            },
+            {
+                "text": "Existing competition and merger review may slow or block leading incumbents buying challenger brands, because such deals add to already large shares; sale to other buyers or exit then becomes more likely.",
+                "basis": [
+                    "challenger_shakeout",
+                    "a1",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Flankers risk cannibalising incumbents' core lines, because niche variants can pull existing customers rather than win new ones, which tempers incumbent enthusiasm.",
+                "basis": [
+                    "incumbent_flankers",
+                    "a1"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "Whether the contest starts at all is unclear, because nothing in a stable market forces a challenger to disturb it; it needs a trigger such as new funding, new management or a deliberate growth push.",
+                "basis": [
+                    "challenger_promos",
+                    "as1",
+                    "as2",
+                    "ev1"
+                ]
+            },
+            {
+                "text": "Whether incumbents stay disciplined is unknown, because they are rivals too and one defecting with a list price cut could set off matching cuts across the market.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "The pace of any shakeout is uncertain, because niche brands with loyal customers often take longer than two years to fail or sell.",
+                "basis": [
+                    "challenger_shakeout",
+                    "incumbent_flankers",
+                    "a2"
+                ]
+            },
+            {
+                "text": "How far incumbent margins fall is unclear, because the cost of retailer funding and loyalty depends on renewal negotiations and on how deal-sensitive customers become.",
+                "basis": [
+                    "v5",
+                    "retailer_terms_squeeze",
+                    "a3"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Quiet stability: no challenger pushes, prices and shares barely move and firms make only routine product and promotion tweaks, because nothing external disturbs a settled market and incumbents avoid provoking rivals.",
+                "basis": [
+                    "as1",
+                    "as2",
+                    "ev1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Contested niches with coexistence: promotions and funding demands push challengers into niches, incumbents flank them, and most niche brands survive with a few starting to sell, because loyal niche buyers and retailer support sustain them.",
+                "basis": [
+                    "challenger_promos",
+                    "challenger_niche_pivot",
+                    "incumbent_flankers",
+                    "challenger_shakeout",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Price war: one incumbent cuts list prices instead of using non-price defence, rivals match and margins fall sharply for all, because the shared belief that price cuts never pay breaks down.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "v1",
+                    "ev3"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Challenger funding rounds, leadership changes or announced growth strategies, because these are the likely triggers that turn a quiet market into a promotion contest.",
+                "basis": [
+                    "challenger_promos",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Trade promotion spend ratios and the gap between list and net prices, because a widening gap with unchanged list prices confirms non-price competition and margin erosion.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "v1",
+                    "v5"
+                ]
+            },
+            {
+                "text": "New incumbent-branded niche products and retailer own-label launches in the same niches, because they mark the flanker phase and rising retailer leverage.",
+                "basis": [
+                    "incumbent_flankers",
+                    "v7",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Announced brand acquisitions, competition review of them, and fewer challenger products listed, because these show whether any shakeout is actually beginning.",
+                "basis": [
+                    "challenger_shakeout",
+                    "v8"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Incumbents can acquire proven niche brands late in the period where competition review allows, because cash-strained challengers become more willing sellers once flankers contest their niches.",
+                "basis": [
+                    "challenger_shakeout",
+                    "a1",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Challengers can build defensible positions in niches where loyalty schemes bind least, because customers there switch for product fit rather than price.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Retailers can monetise promotional space and develop own-label niche lines during the contested phase, because supplier competition for placement peaks mid-period.",
+                "basis": [
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Incumbents: track net prices and the return on retailer funding, not just list prices, before renewals, because margin erosion hides behind unchanged list prices.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "retailer_terms_squeeze",
+                    "a1",
+                    "v5"
+                ]
+            },
+            {
+                "text": "Challengers: decide deliberately whether to disturb the market at all, and if so move quickly to differentiated niches and conserve cash, because a funding contest with incumbents and retailers is unwinnable.",
+                "basis": [
+                    "challenger_promos",
+                    "challenger_niche_pivot",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Incumbents: prepare a niche flanker plan and screen any acquisition for competition review risk now, because niches are where share is lost and deals may be slowed or blocked.",
+                "basis": [
+                    "incumbent_flankers",
+                    "challenger_shakeout",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Retailers: weigh multi-year terms with valued challengers against building own-label niche lines, because both preserve bargaining power if supplier choice narrows.",
+                "basis": [
+                    "challenger_shakeout",
+                    "retailer_terms_squeeze",
+                    "a4"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "An external shock to costs, demand, regulation or technology would invalidate this, because the analysis assumes none occurs over two years.",
+                "basis": [
+                    "as1",
+                    "ev1"
+                ]
+            },
+            {
+                "text": "If an incumbent cuts list prices instead of using loyalty and funding, the sequence changes, because it rests on the shared belief that rivals match price cuts.",
+                "basis": [
+                    "incumbent_loyalty",
+                    "a1",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "If challengers raise substantial new funding or early promotions win clear share, the niche retreat and any shakeout would not follow, because both depend on challenger cash constraints.",
+                "basis": [
+                    "challenger_niche_pivot",
+                    "challenger_shakeout",
+                    "a2"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "executive_answer",
+            "before": "The market will not stand still; challengers chase share with promotions.",
+            "after": "Quiet stability is a credible base case; the promotion-led sequence is one path that needs a challenger trigger.",
+            "issue": 0
+        },
+        {
+            "section": "alternative_futures",
+            "before": "Quiet consolidation, durable niche coexistence, price war.",
+            "after": "Quiet stability added as a distinct future; consolidation folded into contested-niche coexistence.",
+            "issue": 0
+        },
+        {
+            "section": "uncertainties",
+            "before": "Fragmented starting market as key uncertainty.",
+            "after": "Whether the contest starts at all, needing a trigger such as new funding or management.",
+            "issue": 0
+        },
+        {
+            "section": "developments",
+            "before": "List prices stay flat.",
+            "after": "List prices hold but effective prices paid fall modestly through promotion, loyalty and trade funding.",
+            "issue": 1
+        },
+        {
+            "section": "executive_answer",
+            "before": "The market ends somewhat more consolidated around incumbent brand portfolios.",
+            "after": "Some brand ownership may shift, but overall concentration changes little.",
+            "issue": 2
+        },
+        {
+            "section": "uncertainties",
+            "before": "Incumbents treated as one bloc.",
+            "after": "Incumbent discipline is uncertain; one defecting with a list price cut could trigger matching cuts; their spend also targets each other.",
+            "issue": 3
+        },
+        {
+            "section": "counterforces",
+            "before": "No retailer own-label response.",
+            "after": "Retailer own-label could take vacated niches and cap incumbent pricing power.",
+            "issue": 4
+        },
+        {
+            "section": "developments",
+            "before": "Weak challengers sell or exit toward the end of two years.",
+            "after": "Some may begin selling or exiting near the end; most niche brands likely survive the period.",
+            "issue": 5
+        },
+        {
+            "section": "counterforces",
+            "before": "Incumbents buy weak challenger brands without obstacle.",
+            "after": "Existing competition and merger review may slow or block such deals.",
+            "issue": 6
+        },
+        {
+            "section": "mechanisms",
+            "before": "Customers mostly passive repeat buyers.",
+            "after": "Customers become more deal-sensitive, raising promotion costs and making pullback hard.",
+            "issue": 7
+        }
+    ],
+    "rejected_issues": [],
+    "trace_D": {
+        "items": 41,
+        "with_basis": 41,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 6,
+        "proposals_rejected": 0,
+        "structural_changes": 0,
+        "emergence": [],
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 9
+}

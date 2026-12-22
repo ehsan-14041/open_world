@@ -1,0 +1,179 @@
+{
+    "key": "energy_storage",
+    "question": "What happens if the cost of battery energy storage falls by 60% over four years, changing when electricity is consumed and where energy-intensive industry locates?",
+    "model": "claude-opus-5-5",
+    "periods": 36,
+    "world": {
+        "title": "Battery storage cost falls 60% over four years: load timing and industrial siting",
+        "nodes": [
+            "Battery energy storage cost",
+            "Grid-scale storage deployment",
+            "Peak-hour electricity price",
+            "Share of consumption shifted off-peak",
+            "Renewable curtailment",
+            "Energy-intensive industry in renewable-rich regions",
+            "Grid reliability",
+            "Gas peaker plant revenue"
+        ],
+        "actors": [
+            "Grid storage developers",
+            "Gas peaker operators",
+            "Energy-intensive manufacturers",
+            "Grid operator and regulator",
+            "Households and commercial consumers"
+        ]
+    },
+    "C_hybrid": {
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 24,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 30,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 5,
+            "repeated_actions": 5,
+            "waiting_for_delayed_effects": 2,
+            "rational_waiting": 24
+        },
+        "proposals": [],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Continued storage build-out",
+                "mechanism": "More storage discharges at peak, lowering peak-hour price (link 1->2)",
+                "affected": "",
+                "time_range": "next 2-6 months",
+                "assumption": "Link weights stay as specified",
+                "competing": "Industry relocation raises regional demand and peak price (link 5->2)",
+                "indicator": "Peak-hour electricity price",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Lower peak-hour price",
+                "mechanism": "Peaker revenue tracks peak price (link 2->7) and drifts toward the 90 floor",
+                "affected": "",
+                "time_range": "next 6-12 months",
+                "assumption": "No capacity payment reform",
+                "competing": "Regulator mandating firm capacity would support peaker revenue",
+                "indicator": "Gas peaker plant revenue",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Storage absorbing surplus renewable output",
+                "mechanism": "Curtailment declines (link 1->4) and likely crosses below 70",
+                "affected": "",
+                "time_range": "next 2-4 months",
+                "assumption": "Recent per-period decline continues",
+                "competing": "Narrowing arbitrage spreads could slow new storage",
+                "indicator": "Renewable curtailment",
+                "uncertainty": "low",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Storage deployment with long lag",
+                "mechanism": "Industry gradually relocates to renewable-rich regions (link 1->5, lag 5)",
+                "affected": "",
+                "time_range": "6-24 months",
+                "assumption": "Regional tariffs remain favourable",
+                "competing": "Moving costs and tariff uncertainty may deter relocation",
+                "indicator": "Energy-intensive industry in renewable-rich regions",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Pending storage-driven relocation to renewable-rich regions",
+                "mechanism": "Link 5->2 (+0.2) adds peak demand in host regions",
+                "affected": "",
+                "time_range": "periods 13-20",
+                "assumption": "Relocation effects land as scheduled",
+                "competing": "Off-peak shifting (3->2, -0.3) may offset the rise",
+                "indicator": "Peak-hour electricity price",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Continued storage deployment growth",
+                "mechanism": "Lower peak prices feed through link 2->7 to cut gas peaker revenue",
+                "affected": "",
+                "time_range": "periods 14-30",
+                "assumption": "Battery cost trend continues linearly to period 48",
+                "competing": "Relocation-driven peak demand raises prices and supports peaker revenue",
+                "indicator": "Gas peaker plant revenue",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Peak price nearing the consumer cap",
+                "mechanism": "Consumers enroll in demand response, raising off-peak shifting and easing peak price",
+                "affected": "",
+                "time_range": "periods 15-30",
+                "assumption": "Price approaches 85",
+                "competing": "Tariff reform by the regulator could achieve the same shift",
+                "indicator": "Share of consumption shifted off-peak",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "ms": 526
+    },
+    "C_report_markdown": "# Battery storage cost falls 60% over four years: load timing and industrial siting\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if the cost of battery energy storage falls by 60% over four years, changing when electricity is consumed and where energy-intensive industry locates?\nPeriod 36 (month)\n\n## What happened\n- Grid-scale storage deployment: 100 → 173.346 (+73.346)\n- Renewable curtailment: 100 → 50.53 (-49.47)\n- Battery energy storage cost: 100 → 55 (-45)\n- Energy-intensive industry in renewable-rich regions: 100 → 136.332 (+36.332)\n- Share of consumption shifted off-peak: 100 → 135.655 (+35.655)\n- Peak-hour electricity price: 100 → 79.496 (-20.504)\n\n## Why (recent actions)\n\n## What might happen next\n- Period 37: Energy-intensive industry in renewable-rich regions 0.148 from Grid-scale storage deployment\n- Period 38: Energy-intensive industry in renewable-rich regions 0.148 from Grid-scale storage deployment\n- Period 37: Grid reliability 0.111 from Grid-scale storage deployment\n- Period 39: Energy-intensive industry in renewable-rich regions 0.148 from Grid-scale storage deployment\n- Period 37: Grid-scale storage deployment 0.569 from Battery energy storage cost\n- Period 37: Peak-hour electricity price -0.148 from Grid-scale storage deployment\n- Period 37: Renewable curtailment -0.185 from Grid-scale storage deployment\n- Period 38: Grid reliability 0.111 from Grid-scale storage deployment\n- Period 38: Grid-scale storage deployment 0.569 from Battery energy storage cost\n- Period 38: Peak-hour electricity price -0.148 from Grid-scale storage deployment\n- Period 37: Share of consumption shifted off-peak 0.185 from Grid-scale storage deployment\n- Period 38: Renewable curtailment -0.185 from Grid-scale storage deployment\n- Period 39: Grid reliability 0.111 from Grid-scale storage deployment\n- Period 37: Gas peaker plant revenue -0.058 from Peak-hour electricity price\n- Trend on Battery energy storage cost continues until period 48\n\n## Assumptions that matter most\n- Battery energy storage cost → Grid-scale storage deployment: weight -0.7, delay 2 (ai_hypothesis, active)\n- Peak-hour electricity price → Gas peaker plant revenue: weight 0.6, delay 1 (ai_hypothesis, active)\n- Grid-scale storage deployment → Share of consumption shifted off-peak: weight 0.5, delay 1 (ai_hypothesis, active)\n- Grid-scale storage deployment → Renewable curtailment: weight -0.5, delay 2 (ai_hypothesis, active)\n- Grid-scale storage deployment → Peak-hour electricity price: weight -0.4, delay 2 (ai_hypothesis, active)\n- Grid-scale storage deployment → Energy-intensive industry in renewable-rich regions: weight 0.4, delay 5 (ai_hypothesis, active)\n\n## What to monitor\n- Peak-hour electricity price\n- Gas peaker plant revenue\n- Renewable curtailment\n- Energy-intensive industry in renewable-rich regions\n- Share of consumption shifted off-peak\n\n## Decisions available\n- Grid storage developers: recommended Wait; alternatives Build utility-scale projects, Pilot co-located storage at solar sites\n- Gas peaker operators: recommended Wait; alternatives Lobby for capacity payments, Retrofit sites as gas-storage hybrids\n- Energy-intensive manufacturers: recommended Wait; alternatives Relocate plant to renewable hub, Install on-site batteries for load shifting\n- Grid operator and regulator: recommended Wait; alternatives Reform time-of-use tariffs, Mandate firm capacity procurement\n- Households and commercial consumers: recommended Wait; alternatives Adopt home batteries, Enroll in demand response\n\n## Checks\n- [info] unsupported_causal_claims: 9 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "source": "Open World 1.8 hwCreate/hwStep/hwReport, unchanged"
+}

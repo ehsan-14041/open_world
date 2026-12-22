@@ -1,0 +1,212 @@
+{
+    "key": "construction",
+    "question": "What happens if industrialized prefabrication reduces building construction costs by 40% over five years, while the supply of urban land stays constrained?",
+    "model": "claude-opus-5-5",
+    "periods": 20,
+    "world": {
+        "title": "Prefab cuts building costs 40% while urban land stays scarce",
+        "nodes": [
+            "Building construction cost",
+            "Urban land price",
+            "Housing starts",
+            "Housing affordability",
+            "Developer margins",
+            "On-site construction employment",
+            "Prefab factory capacity"
+        ],
+        "actors": [
+            "Prefab developers",
+            "Urban landowners",
+            "City government",
+            "Construction trade unions",
+            "Renter households"
+        ]
+    },
+    "C_hybrid": {
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 4,
+            "repeated_actions": 14,
+            "waiting_for_delayed_effects": 2
+        },
+        "proposals": [
+            {
+                "id": "e955512494f9",
+                "period": 12,
+                "source": "central_review",
+                "history": [
+                    {
+                        "status": "PROPOSED",
+                        "period": 12
+                    },
+                    {
+                        "status": "VALIDATED",
+                        "period": 12
+                    }
+                ],
+                "kind": "qualitative",
+                "data": {
+                    "from": "Building construction cost",
+                    "to": "Urban land price",
+                    "description": "With land supply fixed, part of construction savings may be capitalized into land prices via higher residual land values."
+                },
+                "why": "Land price rose to 146.8 while cost fell to 76 and affordability stayed near 89.",
+                "contributors": [
+                    "Urban land price moved +6.87 (period 9)"
+                ],
+                "affected": [
+                    0,
+                    1,
+                    2,
+                    4
+                ],
+                "support": "assumption: residual land valuation under constrained supply",
+                "speculative": true,
+                "invalidated_by": "Land price flattening while construction cost keeps falling",
+                "status": "VALIDATED"
+            }
+        ],
+        "consequences": [
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Upzoning by City government",
+                "mechanism": "More buildable land eases land scarcity, lowering land price",
+                "affected": "",
+                "time_range": "1-2 quarters",
+                "assumption": "Upzoning is implemented and land supply responds",
+                "competing": "Continued land banking pushes land price up",
+                "indicator": "Urban land price",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 2,
+                "cause": "Lower land price and continued construction cost decline",
+                "mechanism": "Cheaper inputs raise housing starts, which later improve affordability",
+                "affected": "",
+                "time_range": "2-5 quarters",
+                "assumption": "Developers pass savings into new supply rather than margin",
+                "competing": "Land price capture absorbs cost savings",
+                "indicator": "Housing starts, Housing affordability",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 1,
+                "cause": "Repeated land banking",
+                "mechanism": "Withheld land raises land price and suppresses starts",
+                "affected": "",
+                "time_range": "1-2 quarters",
+                "assumption": "Land supply stays constrained",
+                "competing": "Upzoning offsets scarcity",
+                "indicator": "Urban land price",
+                "uncertainty": "low",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 6,
+                "order": 3,
+                "cause": "Falling starts despite cheaper construction",
+                "mechanism": "Weak margins slow factory expansion, limiting further cost cuts",
+                "affected": "",
+                "time_range": "4+ quarters",
+                "assumption": "Margin link to factory capacity holds",
+                "competing": "Pilot projects keep demand for factory output",
+                "indicator": "Prefab factory capacity",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 1,
+                "cause": "Construction cost down 24% so far",
+                "mechanism": "Lower cost raises housing starts (link 0->2, lag 2)",
+                "affected": "Housing starts, developers",
+                "time_range": "periods 13-15",
+                "assumption": "Link weights hold",
+                "competing": "Rising land price suppresses starts (link 1->2)",
+                "indicator": "Housing starts",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "Higher starts",
+                "mechanism": "Starts raise land demand and land price (link 2->1), capturing savings",
+                "affected": "Landowners, renters",
+                "time_range": "periods 14-18",
+                "assumption": "Urban land supply stays fixed",
+                "competing": "Upzoning lowers land price",
+                "indicator": "Urban land price",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 2,
+                "cause": "City upzoning",
+                "mechanism": "Reduces land price, easing affordability (link 1->3) and margins pressure (link 1->4)",
+                "affected": "City, renters, developers, landowners",
+                "time_range": "periods 13-16",
+                "assumption": "Upzoning effect size as listed",
+                "competing": "Land banking by landowners",
+                "indicator": "Housing affordability",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 12,
+                "order": 3,
+                "cause": "Margins feed factory capacity (link 4->6, lag 4)",
+                "mechanism": "More factory capacity lowers on-site employment (link 6->5, lag 3)",
+                "affected": "Unions, city",
+                "time_range": "periods 16-20",
+                "assumption": "Margins recover",
+                "competing": "Retraining deal",
+                "indicator": "On-site construction employment",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "ms": 256
+    },
+    "C_report_markdown": "# Prefab cuts building costs 40% while urban land stays scarce\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if industrialized prefabrication reduces building construction costs by 40% over five years, while the supply of urban land stays constrained?\nPeriod 20 (quarter)\n\n## What happened\n- Urban land price: 100 → 147.579 (+47.579)\n- Building construction cost: 100 → 59.976 (-40.024)\n- Housing starts: 100 → 106.479 (+6.479)\n- Developer margins: 100 → 95.196 (-4.804)\n- Housing affordability: 100 → 96.569 (-3.431)\n- Prefab factory capacity: 100 → 98.64 (-1.36)\n\n## Why (recent actions)\n- Period 15: Prefab developers — Pilot modular project\n- Period 15: Renter households — Move to cheaper outskirts\n- Period 17: Prefab developers — Pilot modular project\n- Period 18: Renter households — Housing advocacy\n- Period 19: Urban landowners — Sell parcels\n- Period 20: Prefab developers — Pilot modular project\n\n## What might happen next\n- Period 21: Prefab factory capacity 0.086 from Developer margins\n- Period 21: Housing affordability 0.29 from Housing starts\n- Period 21: On-site construction employment -0.077 from Prefab factory capacity\n- Period 21: Housing starts 0.65 from Building construction cost\n- Period 21: Urban land price 1.186 from Housing starts\n- Period 22: Housing affordability 0.712 from Housing starts\n- Period 21: Housing affordability 0.583 from Urban land price\n- Period 21: Building construction cost 0.057 from Prefab factory capacity\n- Period 22: On-site construction employment 0.057 from Prefab factory capacity\n- Period 23: Prefab factory capacity 0.076 from Developer margins\n- Period 22: Housing starts 0.675 from Building construction cost\n- Period 21: Housing starts -0.126 from Urban land price\n- Period 22: Urban land price 1.338 from Housing starts\n- Period 21: Developer margins 0.405 from Building construction cost\n- Period 21: Developer margins -0.126 from Urban land price\n- Period 23: Housing affordability 0.803 from Housing starts\n- Period 22: Housing affordability -0.157 from Urban land price\n\n## Assumptions that matter most\n- Building construction cost → Housing starts: weight -0.5, delay 2 (ai_hypothesis, active)\n- Housing starts → Urban land price: weight 0.5, delay 2 (ai_hypothesis, active)\n- Urban land price → Housing affordability: weight -0.5, delay 2 (ai_hypothesis, active)\n- Urban land price → Housing starts: weight -0.4, delay 1 (ai_hypothesis, active)\n- Urban land price → Developer margins: weight -0.4, delay 1 (ai_hypothesis, active)\n- Building construction cost → Developer margins: weight -0.3, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- Urban land price\n- Housing starts, Housing affordability\n- Prefab factory capacity\n- Housing starts\n- Housing affordability\n- On-site construction employment\n\n## Decisions available\n- Prefab developers: recommended Wait; alternatives Expand factory, Pilot modular project\n- Urban landowners: recommended Wait; alternatives Land banking, Sell parcels\n- City government: recommended Wait; alternatives Upzoning, Land value tax\n- Construction trade unions: recommended Wait; alternatives Retraining deal, Resist modular permits\n- Renter households: recommended Wait; alternatives Housing advocacy\n\n## Checks\n- [warning] driver_feedback: 1 causal link(s) feed into the driver (from Prefab factory capacity), so the driver can drift from the requested path. Remove them if the change is meant to be external.\n- [warning] driver_actions: 2 actor option(s) change the driver directly (Prefab developers: Expand factory; Construction trade unions: Resist modular permits). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "source": "Open World 1.8 hwCreate/hwStep/hwReport, unchanged"
+}

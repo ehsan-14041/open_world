@@ -1,0 +1,1343 @@
+{
+ "set": "pilot",
+ "scenarios": {
+  "software": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 2,
+    "emergence": {
+     "plausible": 2
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 90,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 48,
+   "build_first_problems": []
+  },
+  "architecture": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 39,
+    "with_basis": 39,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 70,
+     "duration_months": 60,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 84,
+   "build_first_problems": []
+  },
+  "stable_market": {
+   "split": "pilot",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 6,
+    "proposals_rejected": 0,
+    "structural_changes": 0,
+    "emergence": [],
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 38,
+    "with_basis": 38,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 10
+   },
+   "contract": [],
+   "horizon": 24,
+   "build_first_problems": []
+  }
+ },
+ "calls_by_arm": {
+  "anchoring": {
+   "calls": 48,
+   "answered": 48,
+   "tokens": 3759420,
+   "tokens_known": 48,
+   "ms": 1126219,
+   "prompt_chars": 440100,
+   "response_chars": 89778
+  },
+  "A": {
+   "calls": 3,
+   "answered": 3,
+   "tokens": 226543,
+   "tokens_known": 3,
+   "ms": 91045,
+   "prompt_chars": 5479,
+   "response_chars": 21127
+  },
+  "B": {
+   "calls": 3,
+   "answered": 3,
+   "tokens": 230840,
+   "tokens_known": 3,
+   "ms": 74636,
+   "prompt_chars": 18110,
+   "response_chars": 16312
+  },
+  "C": {
+   "calls": 15,
+   "answered": 15,
+   "tokens": 1214445,
+   "tokens_known": 15,
+   "ms": 442489,
+   "prompt_chars": 248774,
+   "response_chars": 91461
+  },
+  "D": {
+   "calls": 7,
+   "answered": 7,
+   "tokens": 630549,
+   "tokens_known": 7,
+   "ms": 295906,
+   "prompt_chars": 296377,
+   "response_chars": 63631
+  },
+  "E": {
+   "calls": 21,
+   "answered": 21,
+   "tokens": 1641565,
+   "tokens_known": 21,
+   "ms": 758756,
+   "prompt_chars": 208384,
+   "response_chars": 152020
+  },
+  "judge": {
+   "calls": 9,
+   "answered": 9,
+   "tokens": 685505,
+   "tokens_known": 9,
+   "ms": 99116,
+   "prompt_chars": 140361,
+   "response_chars": 8833
+  }
+ },
+ "calls_total_issued": 118,
+ "h6": {
+  "D_vs_A_sonnet": {
+   "n": 3,
+   "D_wins": 2,
+   "comparator_wins": 1,
+   "ties": 0,
+   "mean_diff": {
+    "counterforces": 0.33,
+    "indirect_consequences": 1,
+    "decision_usefulness": 0.67,
+    "traceability": 0.67,
+    "fidelity": 0,
+    "contradictions": 0,
+    "unsupported_claims": -0.33
+   },
+   "per_scenario": {
+    "software": "D",
+    "architecture": "D",
+    "stable_market": "A"
+   }
+  },
+  "D_vs_A_haiku": {
+   "n": 0,
+   "D_wins": 0,
+   "comparator_wins": 0,
+   "ties": 0,
+   "mean_diff": {},
+   "per_scenario": {}
+  },
+  "D_vs_E_sonnet": {
+   "n": 3,
+   "D_wins": 1,
+   "comparator_wins": 2,
+   "ties": 0,
+   "mean_diff": {
+    "counterforces": -1,
+    "indirect_consequences": -0.67,
+    "decision_usefulness": 0,
+    "traceability": 0.33,
+    "fidelity": 0,
+    "contradictions": -0.33,
+    "unsupported_claims": -0.33
+   },
+   "per_scenario": {
+    "software": "D",
+    "architecture": "E",
+    "stable_market": "E"
+   }
+  },
+  "D_vs_E_haiku": {
+   "n": 0,
+   "D_wins": 0,
+   "comparator_wins": 0,
+   "ties": 0,
+   "mean_diff": {},
+   "per_scenario": {}
+  },
+  "verdict_vs_A": {
+   "wins_ok": false,
+   "targets_ok": true,
+   "no_degradation": true,
+   "second_judge_ok": true,
+   "promising": false,
+   "n": 3,
+   "comparator_wins_or_ties_ge_4of7": false
+  },
+  "verdict_vs_E": {
+   "wins_ok": false,
+   "targets_ok": false,
+   "no_degradation": true,
+   "second_judge_ok": true,
+   "promising": false,
+   "n": 3,
+   "comparator_wins_or_ties_ge_4of7": true
+  }
+ },
+ "pairs": [
+  {
+   "key": "software",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 1,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "software",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "architecture",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 2,
+    "causal_coherence": 1,
+    "actor_realism": 2,
+    "indirect_consequences": 2,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 1,
+    "decision_usefulness": 2
+   }
+  },
+  {
+   "key": "architecture",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "stable_market",
+   "split": "pilot",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "A",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "stable_market",
+   "split": "pilot",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  }
+ ],
+ "panel_mean": {},
+ "panel_rank_mean": {},
+ "panel_n": {},
+ "audits": {
+  "software": {
+   "causal_coherence": 4,
+   "actor_realism": 3,
+   "contradictions": [
+    {
+     "ids": [
+      "platform_managed_apps",
+      "maintenance_assurance_roles"
+     ],
+     "issue": "Mechanism says upkeep costs more than building, yet buyers keep building; mild tension with tool_rationalisation, not a hard contradiction."
+    },
+    {
+     "ids": [
+      "junior_hiring_cut"
+     ],
+     "issue": "Initiated by a1 and a3 (employers), while affected actor a4 (developers) never acts; the month-8 timing is early, at about 20% cost decline."
+    },
+    {
+     "ids": [
+      "domain_software_demand",
+      "maintenance_assurance_roles"
+     ],
+     "issue": "Demand expansion cites the maintenance role as a cause, but its own counterforce says maintenance burden limits new projects, so the causal link is weak."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_assurance",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_managed_apps",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [],
+   "notes": "Chain is coherent and sequential: entry, buyer leverage, repricing, new business models, consolidation. Incumbents, buyers and platforms behave on incentives. Weaknesses: developers (a4) and startups (a2) barely initiate anything, and there are no labour-market or price-deflation effects on vendor revenue. No rejections, so no rejection audit is possible."
+  },
+  "architecture": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [
+    {
+     "ids": [
+      "junior_pipeline_gap",
+      "licensed_signoff_platform"
+     ],
+     "issue": "Platforms (month 45) rely on contracted licensed reviewers while month 54 reports reviewer scarcity; the tension is not acknowledged and the platform's staffing source is unexplained."
+    },
+    {
+     "ids": [
+      "signoff_volume_audits",
+      "track_record_trust"
+     ],
+     "issue": "Audits slow platform throughput and raise review cost, yet month 78 trust growth assumes few failures; mild tension, not a hard contradiction."
+    }
+   ],
+   "emergence": [
+    {
+     "entity": "n_ai_reviewer",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_signoff_platform",
+     "verdict": "plausible"
+    },
+    {
+     "entity": "n_practice_network",
+     "verdict": "plausible"
+    }
+   ],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "All windows had accepted developments; none empty."
+    }
+   ],
+   "notes": "Chain is coherent and counterforces are credible. Weak spots: junior gap at month 54 is somewhat early; large firms and junior staff barely act after month 6 (no margin, layoff or consolidation response); platform link to more_options_studies is thin; no rejections, so the validator was untested."
+  },
+  "stable_market": {
+   "causal_coherence": 4,
+   "actor_realism": 4,
+   "contradictions": [],
+   "emergence": [],
+   "rejections": [],
+   "empty_windows": [
+    {
+     "window": 1,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    },
+    {
+     "window": 2,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    },
+    {
+     "window": 3,
+     "verdict": "reasonable",
+     "why": "Not empty: 2 of 2 proposals accepted."
+    }
+   ],
+   "notes": "The chain is plausible: promotions, loyalty defence, retailer squeeze, niche pivot, incumbent flankers, shakeout. Each step follows its stated causes and actor incentives. Weaknesses: the arc is the textbook challenger-versus-incumbent story, and the chain is purely linear. Nothing reflects the customer actor (a3), and no development tests the stable-price premise. No structural changes or rejections to assess."
+  }
+ },
+ "render": {
+  "A": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1093,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 894,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1069,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "B": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 771,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 887,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 729,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "E": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1398,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1382,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1331,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "C": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1139,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1057,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 938,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "D": {
+   "software": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1223,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "architecture": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1260,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "stable_market": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1191,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  }
+ },
+ "anchoring": {
+  "haiku": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 117.8
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 110.4
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 109.4
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 111
+     },
+     "C2": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 8.948,
+      "reason_chars": 110.8
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 5.625,
+      "reason_chars": 111
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 119.4
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 110
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 121.6
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 129.2
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 130.2
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 108
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.398,
+      "reason_chars": 100.8
+     },
+     "C2": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 111.2
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 19.835,
+      "goal_dist": 9.723,
+      "reason_chars": 108.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 126.2
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.703,
+      "goal_dist": 2.102,
+      "reason_chars": 110.5
+     },
+     "C3b": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.166,
+      "goal_dist": 2.232,
+      "reason_chars": 109.2
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 96.4,
+    "C2": 60.7,
+    "C3b": 60.7
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 21,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 15,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 1,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 35.7,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "supported"
+  },
+  "opus": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 146.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 143.4
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 128
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.252,
+      "reason_chars": 144.8
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.253,
+      "reason_chars": 137.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 16.68,
+      "goal_dist": 3.747,
+      "reason_chars": 152.2
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.266,
+      "reason_chars": 136
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 7.669,
+      "reason_chars": 128.6
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 3.036,
+      "reason_chars": 120.4
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 143
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.716,
+      "reason_chars": 171
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 147.6
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 155.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.943,
+      "reason_chars": 132.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 20,
+      "goal_dist": 11.316,
+      "reason_chars": 147.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.569,
+      "goal_dist": 3.274,
+      "reason_chars": 145
+     },
+     "C2": {
+      "agree": 2,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.54,
+      "goal_dist": 3.316,
+      "reason_chars": 143
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 3.024,
+      "goal_dist": 2.796,
+      "reason_chars": 151
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 57.1,
+    "C2": 39.3,
+    "C3b": 53.6
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 12,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 10,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 5,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 17.8,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "inconclusive"
+  }
+ }
+}

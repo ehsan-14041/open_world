@@ -1,0 +1,207 @@
+{
+    "key": "ad_regulation",
+    "question": "What happens if a new regulation requires explicit opt-in for behavioral ad targeting in consumer apps, cutting the share of ad impressions that can be behaviorally targeted by 70% immediately?",
+    "model": "claude-opus-5-5",
+    "periods": 24,
+    "world": {
+        "title": "Opt-in rule cuts behaviorally targetable app ad impressions by 70%",
+        "nodes": [
+            "Behaviorally targetable ad impressions",
+            "App ad pricing (CPM)",
+            "Independent app publisher ad revenue",
+            "Contextual and first-party ad spend",
+            "Free app availability and quality",
+            "Consumer privacy protection",
+            "Large platform ad market share",
+            "Advertiser campaign ROI"
+        ],
+        "actors": [
+            "Independent app publishers",
+            "Large platforms",
+            "Advertisers",
+            "Privacy regulator"
+        ]
+    },
+    "C_hybrid": {
+        "calls": {
+            "used": 3,
+            "budget": 3,
+            "log": [
+                {
+                    "period": 0,
+                    "purpose": "create",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 1,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 1
+                },
+                {
+                    "period": 2,
+                    "purpose": "central_review",
+                    "status": "ok",
+                    "provider": "claude-opus-5-5 (Claude Code session subagent)",
+                    "ms": 0
+                },
+                {
+                    "period": 3,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 6,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 12,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                },
+                {
+                    "period": 18,
+                    "purpose": "central_review",
+                    "status": "skipped_budget",
+                    "provider": null,
+                    "ms": 0
+                }
+            ]
+        },
+        "states": {
+            "active": 4,
+            "repeated_actions": 1,
+            "waiting_for_delayed_effects": 2,
+            "rational_waiting": 17
+        },
+        "proposals": [
+            {
+                "id": "40959163cb80",
+                "period": 2,
+                "source": "central_review",
+                "history": [
+                    {
+                        "status": "PROPOSED",
+                        "period": 2
+                    },
+                    {
+                        "status": "VALIDATED",
+                        "period": 2
+                    }
+                ],
+                "kind": "qualitative",
+                "data": {
+                    "from": "Large platforms gain from consent shift",
+                    "to": "Regulator scrutiny of first-party data",
+                    "description": "Repeated first-party data expansion lowers privacy and may draw regulator attention to platform data use."
+                },
+                "why": "Platform action has -3 privacy effect while regulator still sits below its privacy target.",
+                "contributors": [
+                    "Expand first-party data use (periods 1-2)",
+                    "Strict consent enforcement (period 1)"
+                ],
+                "affected": [
+                    1,
+                    3
+                ],
+                "support": "actor options effects and public objectives",
+                "speculative": true,
+                "invalidated_by": "Privacy protection reaching 140 without further regulator action",
+                "status": "VALIDATED"
+            }
+        ],
+        "consequences": [
+            {
+                "period": 1,
+                "order": 1,
+                "cause": "70% cut in targetable impressions",
+                "mechanism": "Lower targeting share reduces CPMs, which flow into publisher revenue after a lag",
+                "affected": "Independent app publishers",
+                "time_range": "months 2-4",
+                "assumption": "Link weights 0.5 and 0.7 hold",
+                "competing": "Faster contextual adoption could offset part of the drop",
+                "indicator": "App ad pricing (CPM), publisher ad revenue",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 1,
+                "order": 2,
+                "cause": "Publisher revenue decline",
+                "mechanism": "Lower revenue reduces free app availability and quality with a 3-period lag",
+                "affected": "Consumers, Privacy regulator",
+                "time_range": "months 4-8",
+                "assumption": "Revenue stays below prior level",
+                "competing": "Contextual and first-party spend recovery",
+                "indicator": "Free app availability and quality",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 1,
+                "order": 2,
+                "cause": "Platforms expand first-party data",
+                "mechanism": "Logged-in data advantage shifts share to large platforms, which weighs on independent publisher revenue",
+                "affected": "Independent app publishers, Large platforms",
+                "time_range": "months 3-8",
+                "assumption": "Regulator does not target first-party data use",
+                "competing": "Regulator scrutiny of first-party data",
+                "indicator": "Large platform ad market share",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 2,
+                "order": 1,
+                "cause": "Strict consent enforcement",
+                "mechanism": "Fewer targetable impressions lower CPM, which feeds publisher revenue",
+                "affected": "",
+                "time_range": "1-3 months",
+                "assumption": "Link 0->1 and 1->2 remain active",
+                "competing": "Contextual spend growth supporting CPM via link 3->1",
+                "indicator": "App ad pricing (CPM)",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 2,
+                "order": 2,
+                "cause": "Platform market share rising",
+                "mechanism": "Higher platform share reduces independent publisher revenue with a 4-period lag",
+                "affected": "",
+                "time_range": "4-6 months",
+                "assumption": "Link 6->2 weight -0.2 holds",
+                "competing": "Publisher contextual ad adoption",
+                "indicator": "Independent app publisher ad revenue",
+                "uncertainty": "medium",
+                "label": "ai_hypothesis"
+            },
+            {
+                "period": 2,
+                "order": 3,
+                "cause": "Publisher revenue falling below 90",
+                "mechanism": "Lower revenue reduces free app availability with a 3-period lag",
+                "affected": "",
+                "time_range": "6-12 months",
+                "assumption": "Link 2->4 weight 0.5 holds",
+                "competing": "Recovery of consent rates",
+                "indicator": "Free app availability and quality",
+                "uncertainty": "high",
+                "label": "ai_hypothesis"
+            }
+        ],
+        "ms": 254
+    },
+    "C_report_markdown": "# Opt-in rule cuts behaviorally targetable app ad impressions by 70%\n\n> Conditional simulation with illustrative index values, not a forecast. Model-generated items are hypotheses unless evidence marks them verified.\n\nQuestion: What happens if a new regulation requires explicit opt-in for behavioral ad targeting in consumer apps, cutting the share of ad impressions that can be behaviorally targeted by 70% immediately?\nPeriod 24 (month)\n\n## What happened\n- Contextual and first-party ad spend: 100 → 186.05 (+86.05)\n- Consumer privacy protection: 100 → 147.86 (+47.86)\n- Large platform ad market share: 100 → 132.43 (+32.43)\n- App ad pricing (CPM): 100 → 91.518 (-8.482)\n- Advertiser campaign ROI: 100 → 95.76 (-4.24)\n- Behaviorally targetable ad impressions: 30 → 26 (-4)\n\n## Why (recent actions)\n\n## What might happen next\n\n## Assumptions that matter most\n- App ad pricing (CPM) → Independent app publisher ad revenue: weight 0.7, delay 1 (ai_hypothesis, active)\n- Behaviorally targetable ad impressions → Consumer privacy protection: weight -0.6, delay 1 (ai_hypothesis, active)\n- Behaviorally targetable ad impressions → App ad pricing (CPM): weight 0.5, delay 1 (ai_hypothesis, active)\n- Behaviorally targetable ad impressions → Contextual and first-party ad spend: weight -0.5, delay 2 (ai_hypothesis, active)\n- Independent app publisher ad revenue → Free app availability and quality: weight 0.5, delay 3 (ai_hypothesis, active)\n- Behaviorally targetable ad impressions → Advertiser campaign ROI: weight 0.4, delay 1 (ai_hypothesis, active)\n\n## What to monitor\n- App ad pricing (CPM), publisher ad revenue\n- Free app availability and quality\n- Large platform ad market share\n- App ad pricing (CPM)\n- Independent app publisher ad revenue\n\n## Decisions available\n- Independent app publishers: recommended Wait; alternatives Redesign consent prompts, Adopt contextual ads\n- Large platforms: recommended Wait; alternatives Expand first-party data use, Launch privacy-safe ad tools\n- Advertisers: recommended Wait; alternatives Shift budget to contextual ads, Cut app ad spend\n- Privacy regulator: recommended Wait; alternatives Strict consent enforcement, Issue consent design guidance\n\n## Checks\n- [warning] driver_actions: 3 actor option(s) change the driver directly (Independent app publishers: Redesign consent prompts; Privacy regulator: Strict consent enforcement; Privacy regulator: Issue consent design guidance). If chosen, the driver leaves the requested path; remove those effects if the change is meant to be external.\n- [info] unsupported_causal_claims: 10 causal links are model hypotheses with no evidence attached.\n\nModel calls: 3 of 3 (mode economical)\n",
+    "source": "Open World 1.8 hwCreate/hwStep/hwReport, unchanged"
+}

@@ -9,7 +9,7 @@ const AF_MAX_RELATIONSHIPS = 20;
 const AF_MAX_VARIABLES = 14;
 const AF_MEMORY = 6;
 
-function afIdOk($id): bool { return is_string($id) && preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,23}$/', $id) === 1; }
+function afIdOk($id): bool { return is_string($id) && preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,47}$/', $id) === 1; }
 
 // Returns [world, problems]. The world is only usable when problems is empty.
 function afWorldFromBuild(array $build, array $scenario): array {
@@ -22,7 +22,7 @@ function afWorldFromBuild(array $build, array $scenario): array {
         'notes' => [], 'structural' => [], 'warnings' => []];
     $seen = [];
     $claim = function ($id, $what) use (&$seen, &$p) {
-        if (!afIdOk($id)) { $p[] = "$what id " . json_encode($id) . ' must match [A-Za-z][A-Za-z0-9_-]{0,23}'; return false; }
+        if (!afIdOk($id)) { $p[] = "$what id " . json_encode($id) . ' must match [A-Za-z][A-Za-z0-9_-]{0,47}'; return false; }
         if (isset($seen[$id])) { $p[] = "duplicate id $id"; return false; }
         $seen[$id] = true; return true;
     };

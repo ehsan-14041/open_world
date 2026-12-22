@@ -14,19 +14,25 @@ $owner = 'live';
 $n = 0;
 $hwProvider = function ($prompt, $purpose) use ($key, &$n) {
     $n++;
-    return ['text' => afAsk("$key/B18", sprintf('%02d_%s', $n, $purpose), $prompt), 'provider' => AF_MODEL . ' (Claude Code session subagent)'];
+    // The 1.8 engine turns any provider exception into a "model call failed" outcome, so an unanswered prompt
+    // must be flagged here and checked after every engine call; otherwise a pending reply would be recorded as a failure.
+    try { return ['text' => afAsk("$key/B18", sprintf('%02d_%s', $n, $purpose), $prompt), 'provider' => AF_MODEL . ' (Claude Code session subagent)']; }
+    catch (AfPending $e) { $GLOBALS['B18_PENDING'] = $e->getMessage(); throw $e; }
 };
 try {
+    $chk = function () { if (!empty($GLOBALS['B18_PENDING'])) throw new AfPending($GLOBALS['B18_PENDING']); };
     try { $created = hwCreate(['prompt' => $s['question'], 'lang' => 'en', 'mode' => 'economical', 'budget' => 3, 'contract' => $s['contract_18'] + ['question' => $s['question'], 'confirmed' => true]]); }
     catch (InvalidArgumentException $e) {
+        $chk();
         afSave(__DIR__ . "/results/$key/B18.json", ['key' => $key, 'question' => $s['question'], 'model' => AF_MODEL, 'world_failed' => $e->getMessage(), 'C_report_markdown' => null]);
         echo json_encode(['done' => $key, 'world_failed' => $e->getMessage()]), "\n"; exit(0);
     }
+    $chk();
     $c = $created['contract'];
     $periods = min(36, $c['horizon_periods']);
     $w = $created; $frames = [];
     $t0 = microtime(true);
-    for ($k = 0; $k < $periods; $k++) { $w = hwStep($w); $frames[] = $w; }
+    for ($k = 0; $k < $periods; $k++) { $w = hwStep($w); $chk(); $frames[] = $w; }
     $ms = (int)round((microtime(true) - $t0) * 1000);
 } catch (AfPending $e) { echo json_encode(['pending' => $e->getMessage()]), "\n"; exit(3); }
 preg_match("/\\\$db->exec\('(CREATE TABLE IF NOT EXISTS universes.*?)'\);/", file_get_contents(__DIR__ . '/../../deploy/world/generative.php'), $schema);

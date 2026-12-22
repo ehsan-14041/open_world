@@ -314,4 +314,8 @@ known limitation is that model weights contain post-cutoff history, so a histori
 
 ## Amendment log
 
-(none yet)
+1. **2026-12-22, pilot, validator bug.** Event and entity ids were limited to 24 characters, a limit no prompt stated.
+   In the software and architecture pilots it rejected two otherwise valid window-2 developments
+   (`maintenance_assurance_roles`, `licensed_signoff_platform`). This was a false rejection by an arbitrary format
+   rule. The limit was raised to 48 characters. The two correction prompts it had generated were never sent, so they
+   were deleted and do not count as calls. No prompt text changed. Holdout outputs did not exist at the time.
