@@ -1,0 +1,3332 @@
+{
+    "arm": "CD",
+    "scenario": "construction",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "What happens if industrialized prefabrication reduces building construction costs by 40% over five years, while the supply of urban land stays constrained?",
+        "restated": "Industrialized prefabrication cuts building construction costs 40% gradually over five years while urban land supply stays constrained; what happens?",
+        "industry": "building construction and urban real estate",
+        "geography": "not specified; assume a typical large urban housing market",
+        "initial_conditions": [
+            "most buildings built on site by conventional contractors",
+            "urban land scarce and expensive",
+            "prefabrication a small share of output"
+        ],
+        "drivers": [
+            {
+                "id": "d1",
+                "name": "Building construction cost",
+                "meaning": "cost to build a unit of floor area, excluding land; not the sale price or rent",
+                "variable": "v1",
+                "direction": "down",
+                "magnitude_pct": 40,
+                "start_month": 0,
+                "duration_months": 60,
+                "shape": "linear"
+            }
+        ],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 84,
+        "assumptions": [
+            "urban land supply stays constrained throughout",
+            "no change in zoning, interest rates or demand is stated"
+        ],
+        "exclusions": [
+            "changes to zoning or planning law",
+            "interest rate or credit shocks",
+            "population or income shocks"
+        ],
+        "variables_of_interest": [
+            "v3",
+            "v4",
+            "v5",
+            "v6"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                30
+            ],
+            "proposed": 4,
+            "accepted": 4,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                30,
+                60
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                60,
+                84
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "prefab_capacity_push",
+            "event_type": "strategic_decision",
+            "proposed_time": 8,
+            "time_range": [
+                4,
+                14
+            ],
+            "description": "Prefab manufacturers expand factories and sign multi-project supply frameworks with larger developers to secure steady order volume",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a2",
+                "a4"
+            ],
+            "preconditions": [
+                "visible early cost declines",
+                "developers willing to commit pipelines"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Falling unit costs need factory volume; framework deals smooth lumpy demand and justify fixed capacity investment",
+            "direct_effects": [
+                {
+                    "target": "a3",
+                    "resource": "factory capacity",
+                    "change": 4
+                },
+                {
+                    "target": "v7",
+                    "to": "emerging"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "scale factories via multi-project developer framework agreements"
+                }
+            ],
+            "indirect_effects": [
+                "larger developers gain cost edge over small ones",
+                "conventional contractors lose some repeat-format projects"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "capital",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev4",
+                "as2"
+            ],
+            "assumptions": [
+                "developers trust factory quality enough to commit"
+            ],
+            "counterforces": [
+                "transport limits on module size",
+                "order shortfalls if land stays blocked"
+            ],
+            "observable_indicators": [
+                "new factory announcements",
+                "framework supply contracts reported"
+            ],
+            "invalidation_conditions": [
+                "developers refuse multi-project commitments"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "land_capitalization",
+            "event_type": "market_response",
+            "proposed_time": 18,
+            "time_range": [
+                12,
+                26
+            ],
+            "description": "Developers bid part of build-cost savings into land; landowners raise asking prices for scarce urban sites",
+            "initiating_actors": [
+                "a1",
+                "a2"
+            ],
+            "affected_actors": [
+                "a5"
+            ],
+            "preconditions": [
+                "build costs down roughly 10-15%",
+                "land supply still constrained"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Higher residual land value lets developers outbid rivals; fixed land supply means savings flow to landowners",
+            "direct_effects": [
+                {
+                    "target": "v3",
+                    "change": 6
+                },
+                {
+                    "target": "a1",
+                    "strategy": "hold sites longer and demand prices reflecting cheaper construction"
+                }
+            ],
+            "indirect_effects": [
+                "developer margins gains are partly competed away",
+                "household prices fall far less than build costs"
+            ],
+            "resource_requirements": [],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as1",
+                "as3"
+            ],
+            "assumptions": [
+                "land market is competitive among developers"
+            ],
+            "counterforces": [
+                "developers lack capital to bid higher",
+                "slow land transactions"
+            ],
+            "observable_indicators": [
+                "land price indices rise faster than housing prices",
+                "residual land valuations climb"
+            ],
+            "invalidation_conditions": [
+                "land prices flat despite falling build costs"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "module_installers",
+            "event_type": "new_profession",
+            "proposed_time": 22,
+            "time_range": [
+                14,
+                30
+            ],
+            "description": "Specialized module assembly and connection crews emerge; some trades retrain while general on-site labour demand slips",
+            "initiating_actors": [
+                "a3",
+                "a4"
+            ],
+            "affected_actors": [
+                "a2"
+            ],
+            "preconditions": [
+                "prefab adoption emerging",
+                "enough projects using modules"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Factory components need fast precise site assembly; trades with adaptable skills shift into installation and connections work",
+            "direct_effects": [
+                {
+                    "target": "v6",
+                    "change": -3
+                },
+                {
+                    "target": "v9",
+                    "text": "fragmented local contractors plus emerging factory suppliers and specialist module installers"
+                }
+            ],
+            "indirect_effects": [
+                "union disputes over job classification",
+                "training programs for module connection work"
+            ],
+            "resource_requirements": [],
+            "new_entities": [
+                {
+                    "id": "n_module_installer",
+                    "kind": "profession",
+                    "name": "Module installer",
+                    "description": "crews craning, connecting and finishing factory-built modules on site",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "d1"
+                    ],
+                    "affects_assumptions": [
+                        "as2"
+                    ],
+                    "evidence_needed": "job postings and training courses for modular installation"
+                }
+            ],
+            "supporting_evidence": [
+                "ev1",
+                "ev4"
+            ],
+            "assumptions": [
+                "some trades workers willing to retrain"
+            ],
+            "counterforces": [
+                "union resistance",
+                "low prefab volumes"
+            ],
+            "observable_indicators": [
+                "module installer job postings",
+                "on-site employment flat or slightly down"
+            ],
+            "invalidation_conditions": [
+                "prefab volumes stay too small for specialist crews"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "modest_completion_rise",
+            "event_type": "market_response",
+            "proposed_time": 24,
+            "time_range": [
+                18,
+                30
+            ],
+            "description": "Completions rise modestly as cheaper, faster prefab builds make marginal sites and infill projects viable",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a5",
+                "a6"
+            ],
+            "preconditions": [
+                "prefab capacity available",
+                "permits available within existing zoning"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Lower build cost and shorter schedules make previously marginal projects pencil, bounded by scarce land and unchanged zoning",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "change": 4
+                },
+                {
+                    "target": "v4",
+                    "change": -1
+                }
+            ],
+            "indirect_effects": [
+                "permit queues lengthen at city planning offices",
+                "small infill sites gain developer interest"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "capital",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev2",
+                "as4",
+                "as5"
+            ],
+            "assumptions": [
+                "some sites were held back only by build cost"
+            ],
+            "counterforces": [
+                "land price rises absorb savings",
+                "planning approval bottlenecks"
+            ],
+            "observable_indicators": [
+                "completions up few percent",
+                "more small infill permits"
+            ],
+            "invalidation_conditions": [
+                "completions flat while land prices rise"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "land_equity_jv",
+            "event_type": "cooperation",
+            "proposed_time": 36,
+            "time_range": [
+                32,
+                42
+            ],
+            "description": "Some landowners contribute sites into joint ventures with developers for an equity share instead of selling outright",
+            "initiating_actors": [
+                "a1",
+                "a2"
+            ],
+            "affected_actors": [
+                "a5"
+            ],
+            "preconditions": [
+                "land asking prices rising faster than developer bids",
+                "developers short of land bank"
+            ],
+            "caused_by": [
+                "land_capitalization",
+                "d1"
+            ],
+            "mechanism": "Equity lets landowners capture ongoing build-cost savings without fixing a price; developers gain sites without large upfront land capital",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "strategy": "contribute scarce sites to developer joint ventures for equity in project profits"
+                },
+                {
+                    "target": "v3",
+                    "change": 3
+                }
+            ],
+            "indirect_effects": [
+                "land transactions become less visible as fewer sites trade openly",
+                "developers with weak land banks gain access to sites"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "buildable land",
+                    "min_level": "high"
+                },
+                {
+                    "actor": "a2",
+                    "resource": "capital",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [
+                {
+                    "id": "n_land_jv",
+                    "kind": "relationship",
+                    "name": "Land-for-equity joint venture",
+                    "description": "landowner supplies site, developer builds with prefab, profits shared",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "land_capitalization",
+                        "d1"
+                    ],
+                    "affects_assumptions": [
+                        "as3"
+                    ],
+                    "evidence_needed": "growth in land-contribution partnership announcements",
+                    "from": "a1",
+                    "to": "a2",
+                    "type": "joint venture"
+                }
+            ],
+            "supporting_evidence": [
+                "ev3",
+                "as1",
+                "as3",
+                "land_capitalization"
+            ],
+            "assumptions": [
+                "landowners expect costs to keep falling"
+            ],
+            "counterforces": [
+                "landowner aversion to construction risk",
+                "complex profit-sharing terms"
+            ],
+            "observable_indicators": [
+                "fewer outright urban land sales",
+                "more announced land partnerships"
+            ],
+            "invalidation_conditions": [
+                "landowners keep selling at high asking prices"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "prefab_mainstream",
+            "event_type": "technology_adoption",
+            "proposed_time": 42,
+            "time_range": [
+                38,
+                48
+            ],
+            "description": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale",
+            "initiating_actors": [
+                "a3",
+                "a2"
+            ],
+            "affected_actors": [
+                "a4",
+                "n_module_installer",
+                "a6"
+            ],
+            "preconditions": [
+                "construction cost index near 75",
+                "framework orders steady"
+            ],
+            "caused_by": [
+                "d1",
+                "prefab_capacity_push",
+                "module_installers"
+            ],
+            "mechanism": "Cumulative cost and speed advantage plus trained installer crews make prefab the default choice for repetitive building types",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "to": "mainstream"
+                },
+                {
+                    "target": "v5",
+                    "change": 3
+                },
+                {
+                    "target": "v6",
+                    "change": -3
+                },
+                {
+                    "target": "a3",
+                    "resource": "factory capacity",
+                    "change": 4
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v6",
+                    "change": -2,
+                    "delay_months": 8
+                },
+                "demand for module installers rises",
+                "city inspectors face more factory-built approvals"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "capital",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev4",
+                "prefab_capacity_push",
+                "module_installers",
+                "modest_completion_rise"
+            ],
+            "assumptions": [
+                "developers trust prefab quality after early projects"
+            ],
+            "counterforces": [
+                "transport limits on module size",
+                "lumpy demand idling factories",
+                "land scarcity caps project starts"
+            ],
+            "observable_indicators": [
+                "prefab share of housing starts rises",
+                "new factory openings"
+            ],
+            "invalidation_conditions": [
+                "quality failures in early prefab buildings"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "contractor_retrofit_pivot",
+            "event_type": "business_model_change",
+            "proposed_time": 50,
+            "time_range": [
+                44,
+                56
+            ],
+            "description": "Conventional contractors shift toward renovation, retrofit and complex bespoke sites where factory modules fit poorly",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a2",
+                "a5"
+            ],
+            "preconditions": [
+                "prefab mainstream in new-build housing"
+            ],
+            "caused_by": [
+                "prefab_mainstream",
+                "module_installers"
+            ],
+            "mechanism": "Losing repetitive new-build work, contractors redeploy on-site skills to existing stock and irregular infill where craft labour keeps an edge",
+            "direct_effects": [
+                {
+                    "target": "a4",
+                    "strategy": "specialize in renovation, retrofit and complex bespoke sites"
+                },
+                {
+                    "target": "v6",
+                    "change": 1
+                },
+                {
+                    "target": "v9",
+                    "text": "factory suppliers and module installers dominate new-build; local contractors concentrate on renovation and bespoke work"
+                }
+            ],
+            "indirect_effects": [
+                "renovation of existing urban stock becomes cheaper and more available",
+                "union resistance to prefab softens"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "skilled workforce",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "prefab_mainstream",
+                "module_installers",
+                "as1"
+            ],
+            "assumptions": [
+                "existing stock needs ongoing renovation"
+            ],
+            "counterforces": [
+                "renovation demand limited by household budgets",
+                "skills mismatch for retrofit"
+            ],
+            "observable_indicators": [
+                "contractor revenue mix shifts to renovation",
+                "renovation permits rise"
+            ],
+            "invalidation_conditions": [
+                "contractors instead exit or merge into prefab firms"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "prefab_consolidation",
+            "event_type": "consolidation",
+            "proposed_time": 66,
+            "time_range": [
+                62,
+                72
+            ],
+            "description": "With cost declines plateauing, larger prefab manufacturers acquire smaller factories and lock in long developer frameworks to protect utilization",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a2",
+                "n_module_installer"
+            ],
+            "preconditions": [
+                "construction cost fall flattens after month 60",
+                "prefab adoption mainstream"
+            ],
+            "caused_by": [
+                "d1",
+                "prefab_mainstream"
+            ],
+            "mechanism": "Further cost gains now come from scale and utilization; subscale factories with lumpy orders sell out to bigger players",
+            "direct_effects": [
+                {
+                    "target": "v9",
+                    "text": "a few large factory groups with long developer frameworks dominate new-build; local contractors focus on renovation and bespoke work"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "consolidate factories and secure multi-year developer volume commitments to keep plants full"
+                }
+            ],
+            "indirect_effects": [
+                "developers gain fewer supplier options and weaker price bargaining",
+                "installer crews increasingly tied to specific factory groups"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "capital",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "prefab_capacity_push",
+                "prefab_mainstream",
+                "ev1"
+            ],
+            "assumptions": [
+                "factory economics reward high utilization"
+            ],
+            "counterforces": [
+                "competition authority scrutiny",
+                "developers dual-sourcing"
+            ],
+            "observable_indicators": [
+                "prefab factory acquisitions",
+                "fewer independent module suppliers"
+            ],
+            "invalidation_conditions": [
+                "new entrants keep fragmenting supply"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "periurban_prefab_shift",
+            "event_type": "demand_shift",
+            "proposed_time": 70,
+            "time_range": [
+                64,
+                78
+            ],
+            "description": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable",
+            "initiating_actors": [
+                "a5",
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a6"
+            ],
+            "preconditions": [
+                "core land prices still rising",
+                "prefab homes cheap to deliver beyond core"
+            ],
+            "caused_by": [
+                "land_capitalization",
+                "prefab_mainstream"
+            ],
+            "mechanism": "Build savings are capitalized into scarce core land but not into cheaper edge land, so prefab affordability shows up at the fringe",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "change": 2
+                },
+                {
+                    "target": "a5",
+                    "strategy": "trade commute length for cheaper prefab homes on edge land"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v4",
+                    "change": -1,
+                    "delay_months": 6
+                },
+                "commuting and infrastructure demand rises at the urban edge"
+            ],
+            "resource_requirements": [],
+            "new_entities": [
+                {
+                    "id": "n_edge_prefab",
+                    "kind": "segment",
+                    "name": "Edge-area prefab housing",
+                    "description": "low-cost factory-built homes on cheaper land outside constrained urban core",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "prefab_mainstream",
+                        "d1"
+                    ],
+                    "affects_assumptions": [
+                        "as1",
+                        "as5"
+                    ],
+                    "evidence_needed": "rising prefab completions and sales in fringe areas"
+                }
+            ],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as1",
+                "as3"
+            ],
+            "assumptions": [
+                "edge land is less constrained than core land"
+            ],
+            "counterforces": [
+                "long commutes",
+                "weak edge transport and services"
+            ],
+            "observable_indicators": [
+                "fringe completions share rises",
+                "core-to-edge household moves increase"
+            ],
+            "invalidation_conditions": [
+                "edge land also fully capitalizes savings"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "land_value_scrutiny",
+            "event_type": "institutional_reaction",
+            "proposed_time": 76,
+            "time_range": [
+                70,
+                84
+            ],
+            "description": "City governments, seeing build costs fall while land prices rise and rents stay flat, add land-value levies on new development approvals",
+            "initiating_actors": [
+                "a6"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "public price statistics show flat housing prices despite cheaper building"
+            ],
+            "caused_by": [
+                "land_capitalization",
+                "land_equity_jv"
+            ],
+            "mechanism": "Visible capture of savings by land creates political pressure; levies recover part of land gains without changing zoning",
+            "direct_effects": [
+                {
+                    "target": "a6",
+                    "strategy": "incremental approvals plus land-value levies to fund affordability programmes"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v3",
+                    "change": -1,
+                    "delay_months": 6
+                },
+                "landowners lobby against levies"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "planning authority",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "as3",
+                "land_capitalization"
+            ],
+            "assumptions": [
+                "cities can levy charges on approvals without rezoning"
+            ],
+            "counterforces": [
+                "landowner opposition",
+                "fear of slowing completions"
+            ],
+            "observable_indicators": [
+                "new development charges tied to land value",
+                "council debates on land capture"
+            ],
+            "invalidation_conditions": [
+                "levies blocked politically or legally"
+            ],
+            "uncertainty": "high",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "prefab_capacity_push",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "land_capitalization",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "module_installers",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "modest_completion_rise",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "land_equity_jv",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "prefab_mainstream",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "contractor_retrofit_pivot",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "prefab_consolidation",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "periurban_prefab_shift",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "land_value_scrutiny",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [
+        {
+            "t": 22,
+            "event": "module_installers",
+            "entity": "n_module_installer",
+            "kind": "profession",
+            "name": "Module installer",
+            "what_changed": "crews craning, connecting and finishing factory-built modules on site",
+            "why_possible": "Factory components need fast precise site assembly; trades with adaptable skills shift into installation and connections work",
+            "contributors": [
+                "d1"
+            ],
+            "assumptions_affected": [
+                "as2"
+            ],
+            "new_consequences": [
+                "union disputes over job classification",
+                "training programs for module connection work"
+            ],
+            "evidence_needed": "job postings and training courses for modular installation",
+            "classification": "plausible"
+        },
+        {
+            "t": 36,
+            "event": "land_equity_jv",
+            "entity": "n_land_jv",
+            "kind": "relationship",
+            "name": "Land-for-equity joint venture",
+            "what_changed": "landowner supplies site, developer builds with prefab, profits shared",
+            "why_possible": "Equity lets landowners capture ongoing build-cost savings without fixing a price; developers gain sites without large upfront land capital",
+            "contributors": [
+                "land_capitalization",
+                "d1"
+            ],
+            "assumptions_affected": [
+                "as3"
+            ],
+            "new_consequences": [
+                "land transactions become less visible as fewer sites trade openly",
+                "developers with weak land banks gain access to sites"
+            ],
+            "evidence_needed": "growth in land-contribution partnership announcements",
+            "classification": "plausible"
+        },
+        {
+            "t": 70,
+            "event": "periurban_prefab_shift",
+            "entity": "n_edge_prefab",
+            "kind": "segment",
+            "name": "Edge-area prefab housing",
+            "what_changed": "low-cost factory-built homes on cheaper land outside constrained urban core",
+            "why_possible": "Build savings are capitalized into scarce core land but not into cheaper edge land, so prefab affordability shows up at the fringe",
+            "contributors": [
+                "prefab_mainstream",
+                "d1",
+                "land_capitalization"
+            ],
+            "assumptions_affected": [
+                "as1",
+                "as5"
+            ],
+            "new_consequences": [
+                "{\"target\":\"v4\",\"change\":-1,\"delay_months\":6}",
+                "commuting and infrastructure demand rises at the urban edge"
+            ],
+            "evidence_needed": "rising prefab completions and sales in fringe areas",
+            "classification": "plausible"
+        }
+    ],
+    "notes": [
+        {
+            "t": 8,
+            "event": "prefab_capacity_push",
+            "text": "larger developers gain cost edge over small ones"
+        },
+        {
+            "t": 8,
+            "event": "prefab_capacity_push",
+            "text": "conventional contractors lose some repeat-format projects"
+        },
+        {
+            "t": 18,
+            "event": "land_capitalization",
+            "text": "developer margins gains are partly competed away"
+        },
+        {
+            "t": 18,
+            "event": "land_capitalization",
+            "text": "household prices fall far less than build costs"
+        },
+        {
+            "t": 22,
+            "event": "module_installers",
+            "text": "union disputes over job classification"
+        },
+        {
+            "t": 22,
+            "event": "module_installers",
+            "text": "training programs for module connection work"
+        },
+        {
+            "t": 24,
+            "event": "modest_completion_rise",
+            "text": "permit queues lengthen at city planning offices"
+        },
+        {
+            "t": 24,
+            "event": "modest_completion_rise",
+            "text": "small infill sites gain developer interest"
+        },
+        {
+            "t": 36,
+            "event": "land_equity_jv",
+            "text": "land transactions become less visible as fewer sites trade openly"
+        },
+        {
+            "t": 36,
+            "event": "land_equity_jv",
+            "text": "developers with weak land banks gain access to sites"
+        },
+        {
+            "t": 42,
+            "event": "prefab_mainstream",
+            "text": "demand for module installers rises"
+        },
+        {
+            "t": 42,
+            "event": "prefab_mainstream",
+            "text": "city inspectors face more factory-built approvals"
+        },
+        {
+            "t": 50,
+            "event": "contractor_retrofit_pivot",
+            "text": "renovation of existing urban stock becomes cheaper and more available"
+        },
+        {
+            "t": 50,
+            "event": "contractor_retrofit_pivot",
+            "text": "union resistance to prefab softens"
+        },
+        {
+            "t": 66,
+            "event": "prefab_consolidation",
+            "text": "developers gain fewer supplier options and weaker price bargaining"
+        },
+        {
+            "t": 66,
+            "event": "prefab_consolidation",
+            "text": "installer crews increasingly tied to specific factory groups"
+        },
+        {
+            "t": 70,
+            "event": "periurban_prefab_shift",
+            "text": "commuting and infrastructure demand rises at the urban edge"
+        },
+        {
+            "t": 76,
+            "event": "land_value_scrutiny",
+            "text": "landowners lobby against levies"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            8,
+            "event prefab_capacity_push"
+        ],
+        [
+            15,
+            "milestone d1"
+        ],
+        [
+            18,
+            "event land_capitalization"
+        ],
+        [
+            22,
+            "event module_installers"
+        ],
+        [
+            24,
+            "event modest_completion_rise"
+        ],
+        [
+            30,
+            "window end"
+        ],
+        [
+            36,
+            "event land_equity_jv"
+        ],
+        [
+            42,
+            "event prefab_mainstream"
+        ],
+        [
+            50,
+            "scheduled_effect prefab_mainstream"
+        ],
+        [
+            50,
+            "event contractor_retrofit_pivot"
+        ],
+        [
+            60,
+            "window end"
+        ],
+        [
+            66,
+            "event prefab_consolidation"
+        ],
+        [
+            70,
+            "event periurban_prefab_shift"
+        ],
+        [
+            76,
+            "scheduled_effect periurban_prefab_shift"
+        ],
+        [
+            76,
+            "event land_value_scrutiny"
+        ],
+        [
+            82,
+            "scheduled_effect land_value_scrutiny"
+        ],
+        [
+            84,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 84,
+        "horizon_months": 84,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "Construction cost",
+                "class": "exogenous",
+                "representation": "quantity",
+                "value": 60,
+                "unit": "index (start = 100)",
+                "driver": "d1",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "Urban land supply",
+                "class": "exogenous",
+                "representation": "quantity",
+                "value": 100,
+                "unit": "index (start = 100)",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v3",
+                "name": "Urban land prices",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 108,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v4",
+                "name": "Housing prices and rents",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 98,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v5",
+                "name": "New building completions",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 109,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "On-site construction employment",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 93,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v7",
+                "name": "Prefabrication adoption",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "mainstream",
+                "scale": [
+                    "marginal",
+                    "emerging",
+                    "mainstream",
+                    "dominant"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Density intensity",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v9",
+                "name": "Construction industry structure",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "a few large factory groups with long developer frameworks dominate new-build; local contractors focus on renovation and bespoke work",
+                "status": "inferred",
+                "uncertainty": "medium"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "Urban landowners",
+                "kind": "asset owner group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "maximize land value"
+                ],
+                "incentives": [
+                    "cheaper building raises residual land value"
+                ],
+                "constraints": [
+                    "fixed land holdings"
+                ],
+                "beliefs": [
+                    "land scarcity protects value"
+                ],
+                "information": [
+                    "land transaction prices",
+                    "developer bids"
+                ],
+                "commitments": [
+                    "existing leases"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "contribute scarce sites to developer joint ventures for equity in project profits",
+                "adaptation": "low",
+                "resources": {
+                    "buildable land": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 18,
+                        "role": "initiated",
+                        "event": "land_capitalization",
+                        "text": "Developers bid part of build-cost savings into land; landowners raise asking prices for scarce urban sites"
+                    },
+                    {
+                        "t": 36,
+                        "role": "initiated",
+                        "event": "land_equity_jv",
+                        "text": "Some landowners contribute sites into joint ventures with developers for an equity share instead of selling outright"
+                    },
+                    {
+                        "t": 70,
+                        "role": "affected",
+                        "event": "periurban_prefab_shift",
+                        "text": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable"
+                    },
+                    {
+                        "t": 76,
+                        "role": "affected",
+                        "event": "land_value_scrutiny",
+                        "text": "City governments, seeing build costs fall while land prices rise and rents stay flat, add land-value levies on new development approvals"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Property developers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "profit per project"
+                ],
+                "incentives": [
+                    "lower build cost raises margins or allows bidding more for land"
+                ],
+                "constraints": [
+                    "land access",
+                    "financing",
+                    "planning approval"
+                ],
+                "beliefs": [
+                    "buyers pay what market bears"
+                ],
+                "information": [
+                    "build costs",
+                    "sale prices",
+                    "land offers"
+                ],
+                "commitments": [
+                    "contracts with existing builders"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "compete for scarce sites, build denser where allowed",
+                "adaptation": "high",
+                "resources": {
+                    "capital": "level moderate",
+                    "land bank": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 36,
+                        "role": "initiated",
+                        "event": "land_equity_jv",
+                        "text": "Some landowners contribute sites into joint ventures with developers for an equity share instead of selling outright"
+                    },
+                    {
+                        "t": 42,
+                        "role": "initiated",
+                        "event": "prefab_mainstream",
+                        "text": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale"
+                    },
+                    {
+                        "t": 50,
+                        "role": "affected",
+                        "event": "contractor_retrofit_pivot",
+                        "text": "Conventional contractors shift toward renovation, retrofit and complex bespoke sites where factory modules fit poorly"
+                    },
+                    {
+                        "t": 66,
+                        "role": "affected",
+                        "event": "prefab_consolidation",
+                        "text": "With cost declines plateauing, larger prefab manufacturers acquire smaller factories and lock in long developer frameworks to protect utilization"
+                    },
+                    {
+                        "t": 70,
+                        "role": "initiated",
+                        "event": "periurban_prefab_shift",
+                        "text": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable"
+                    },
+                    {
+                        "t": 76,
+                        "role": "affected",
+                        "event": "land_value_scrutiny",
+                        "text": "City governments, seeing build costs fall while land prices rise and rents stay flat, add land-value levies on new development approvals"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Prefabrication manufacturers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "scale output and market share"
+                ],
+                "incentives": [
+                    "factory volume lowers unit cost"
+                ],
+                "constraints": [
+                    "high fixed factory costs",
+                    "transport limits",
+                    "lumpy demand"
+                ],
+                "beliefs": [
+                    "demand will follow lower costs"
+                ],
+                "information": [
+                    "order books",
+                    "own costs"
+                ],
+                "commitments": [
+                    "factory investments"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "consolidate factories and secure multi-year developer volume commitments to keep plants full",
+                "adaptation": "medium",
+                "resources": {
+                    "factory capacity": "18 hypothetical capacity units",
+                    "capital": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 8,
+                        "role": "initiated",
+                        "event": "prefab_capacity_push",
+                        "text": "Prefab manufacturers expand factories and sign multi-project supply frameworks with larger developers to secure steady order volume"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "module_installers",
+                        "text": "Specialized module assembly and connection crews emerge; some trades retrain while general on-site labour demand slips"
+                    },
+                    {
+                        "t": 42,
+                        "role": "initiated",
+                        "event": "prefab_mainstream",
+                        "text": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale"
+                    },
+                    {
+                        "t": 66,
+                        "role": "initiated",
+                        "event": "prefab_consolidation",
+                        "text": "With cost declines plateauing, larger prefab manufacturers acquire smaller factories and lock in long developer frameworks to protect utilization"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Conventional contractors and trades",
+                "kind": "firm and worker group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "protect work and wages"
+                ],
+                "incentives": [
+                    "resist or adapt to factory methods"
+                ],
+                "constraints": [
+                    "skills tied to on-site work"
+                ],
+                "beliefs": [
+                    "prefab quality is limited"
+                ],
+                "information": [
+                    "local project pipeline"
+                ],
+                "commitments": [
+                    "existing contracts",
+                    "union agreements"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "specialize in renovation, retrofit and complex bespoke sites",
+                "adaptation": "low",
+                "resources": {
+                    "skilled workforce": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 8,
+                        "role": "affected",
+                        "event": "prefab_capacity_push",
+                        "text": "Prefab manufacturers expand factories and sign multi-project supply frameworks with larger developers to secure steady order volume"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "module_installers",
+                        "text": "Specialized module assembly and connection crews emerge; some trades retrain while general on-site labour demand slips"
+                    },
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "prefab_mainstream",
+                        "text": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale"
+                    },
+                    {
+                        "t": 50,
+                        "role": "initiated",
+                        "event": "contractor_retrofit_pivot",
+                        "text": "Conventional contractors shift toward renovation, retrofit and complex bespoke sites where factory modules fit poorly"
+                    }
+                ]
+            },
+            {
+                "id": "a5",
+                "name": "Households",
+                "kind": "consumer group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "affordable housing near jobs"
+                ],
+                "incentives": [
+                    "buy or rent when prices fall"
+                ],
+                "constraints": [
+                    "income",
+                    "credit access"
+                ],
+                "beliefs": [
+                    "urban housing is too expensive"
+                ],
+                "information": [
+                    "listed prices and rents"
+                ],
+                "commitments": [
+                    "leases and mortgages"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "trade commute length for cheaper prefab homes on edge land",
+                "adaptation": "medium",
+                "resources": {
+                    "housing budget": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 18,
+                        "role": "affected",
+                        "event": "land_capitalization",
+                        "text": "Developers bid part of build-cost savings into land; landowners raise asking prices for scarce urban sites"
+                    },
+                    {
+                        "t": 24,
+                        "role": "affected",
+                        "event": "modest_completion_rise",
+                        "text": "Completions rise modestly as cheaper, faster prefab builds make marginal sites and infill projects viable"
+                    },
+                    {
+                        "t": 36,
+                        "role": "affected",
+                        "event": "land_equity_jv",
+                        "text": "Some landowners contribute sites into joint ventures with developers for an equity share instead of selling outright"
+                    },
+                    {
+                        "t": 50,
+                        "role": "affected",
+                        "event": "contractor_retrofit_pivot",
+                        "text": "Conventional contractors shift toward renovation, retrofit and complex bespoke sites where factory modules fit poorly"
+                    },
+                    {
+                        "t": 70,
+                        "role": "initiated",
+                        "event": "periurban_prefab_shift",
+                        "text": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable"
+                    }
+                ]
+            },
+            {
+                "id": "a6",
+                "name": "City governments",
+                "kind": "public authority",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "affordability",
+                    "tax revenue",
+                    "political support"
+                ],
+                "incentives": [
+                    "respond to housing pressure and incumbent voters"
+                ],
+                "constraints": [
+                    "zoning politics",
+                    "infrastructure capacity"
+                ],
+                "beliefs": [
+                    "supply is limited by land"
+                ],
+                "information": [
+                    "permit data",
+                    "price statistics"
+                ],
+                "commitments": [
+                    "existing zoning plans"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "incremental approvals plus land-value levies to fund affordability programmes",
+                "adaptation": "low",
+                "resources": {
+                    "planning authority": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 24,
+                        "role": "affected",
+                        "event": "modest_completion_rise",
+                        "text": "Completions rise modestly as cheaper, faster prefab builds make marginal sites and infill projects viable"
+                    },
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "prefab_mainstream",
+                        "text": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale"
+                    },
+                    {
+                        "t": 70,
+                        "role": "affected",
+                        "event": "periurban_prefab_shift",
+                        "text": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable"
+                    },
+                    {
+                        "t": 76,
+                        "role": "initiated",
+                        "event": "land_value_scrutiny",
+                        "text": "City governments, seeing build costs fall while land prices rise and rents stay flat, add land-value levies on new development approvals"
+                    }
+                ]
+            },
+            {
+                "id": "n_module_installer",
+                "name": "Module installer",
+                "kind": "profession",
+                "status": "active",
+                "origin": "module_installers",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "crews craning, connecting and finishing factory-built modules on site",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 42,
+                        "role": "affected",
+                        "event": "prefab_mainstream",
+                        "text": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale"
+                    },
+                    {
+                        "t": 66,
+                        "role": "affected",
+                        "event": "prefab_consolidation",
+                        "text": "With cost declines plateauing, larger prefab manufacturers acquire smaller factories and lock in long developer frameworks to protect utilization"
+                    }
+                ]
+            },
+            {
+                "id": "n_edge_prefab",
+                "name": "Edge-area prefab housing",
+                "kind": "segment",
+                "status": "active",
+                "origin": "periurban_prefab_shift",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "low-cost factory-built homes on cheaper land outside constrained urban core",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": []
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a2",
+                "to": "a1",
+                "type": "buys from",
+                "description": "developers bid for scarce land",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "a3",
+                "to": "a2",
+                "type": "supplies",
+                "description": "factories sell building components to developers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "a4",
+                "to": "a2",
+                "type": "supplies",
+                "description": "contractors build on site for developers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a2",
+                "to": "a5",
+                "type": "sells to",
+                "description": "developers sell or rent units to households",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "a6",
+                "to": "v8",
+                "type": "constrains",
+                "description": "zoning limits how densely land can be built",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "v2",
+                "to": "v3",
+                "type": "influences",
+                "description": "constrained land supply supports land prices",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r7",
+                "from": "v1",
+                "to": "a2",
+                "type": "influences",
+                "description": "lower build cost changes developer margins and land bids",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "n_land_jv",
+                "from": "a1",
+                "to": "a2",
+                "type": "joint venture",
+                "description": "landowner supplies site, developer builds with prefab, profits shared",
+                "origin": "land_equity_jv",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "Urban land supply stays constrained for the whole horizon",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Cost fall is gradual over five years",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Land is a large share of urban housing cost",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "Zoning rules are unchanged unless actors change them",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "Housing demand is otherwise stable",
+                "status": "hypothetical",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "The question states a 40% construction cost fall over five years",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "The question states urban land supply stays constrained",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev3",
+                "text": "In land-scarce cities, land often accounts for a large share of housing prices",
+                "kind": "general_knowledge",
+                "as_of": "before 2026-12-22"
+            },
+            {
+                "id": "ev4",
+                "text": "Modular and prefabricated construction has held a small share of building in most markets",
+                "kind": "general_knowledge",
+                "as_of": "before 2026-12-22"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "prefab_capacity_push",
+                "time": 8,
+                "type": "strategic_decision",
+                "description": "Prefab manufacturers expand factories and sign multi-project supply frameworks with larger developers to secure steady order volume",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "land_capitalization",
+                "time": 18,
+                "type": "market_response",
+                "description": "Developers bid part of build-cost savings into land; landowners raise asking prices for scarce urban sites",
+                "initiating_actors": [
+                    "a1",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "module_installers",
+                "time": 22,
+                "type": "new_profession",
+                "description": "Specialized module assembly and connection crews emerge; some trades retrain while general on-site labour demand slips",
+                "initiating_actors": [
+                    "a3",
+                    "a4"
+                ]
+            },
+            {
+                "event_id": "modest_completion_rise",
+                "time": 24,
+                "type": "market_response",
+                "description": "Completions rise modestly as cheaper, faster prefab builds make marginal sites and infill projects viable",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "land_equity_jv",
+                "time": 36,
+                "type": "cooperation",
+                "description": "Some landowners contribute sites into joint ventures with developers for an equity share instead of selling outright",
+                "initiating_actors": [
+                    "a1",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "prefab_mainstream",
+                "time": 42,
+                "type": "technology_adoption",
+                "description": "Prefabrication becomes a mainstream method for mid-rise housing as factory costs and framework orders reach scale",
+                "initiating_actors": [
+                    "a3",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "contractor_retrofit_pivot",
+                "time": 50,
+                "type": "business_model_change",
+                "description": "Conventional contractors shift toward renovation, retrofit and complex bespoke sites where factory modules fit poorly",
+                "initiating_actors": [
+                    "a4"
+                ]
+            },
+            {
+                "event_id": "prefab_consolidation",
+                "time": 66,
+                "type": "consolidation",
+                "description": "With cost declines plateauing, larger prefab manufacturers acquire smaller factories and lock in long developer frameworks to protect utilization",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "periurban_prefab_shift",
+                "time": 70,
+                "type": "demand_shift",
+                "description": "Some households priced out of core urban land move to cheaper-land edge areas where low-cost prefab homes are affordable",
+                "initiating_actors": [
+                    "a5",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "land_value_scrutiny",
+                "time": 76,
+                "type": "institutional_reaction",
+                "description": "City governments, seeing build costs fall while land prices rise and rents stay flat, add land-value levies on new development approvals",
+                "initiating_actors": [
+                    "a6"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "prefab_capacity_push",
+            "land_capitalization",
+            "module_installers",
+            "modest_completion_rise",
+            "land_equity_jv",
+            "prefab_mainstream",
+            "contractor_retrofit_pivot",
+            "prefab_consolidation",
+            "periurban_prefab_shift",
+            "land_value_scrutiny"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "Construction cost",
+            "definition": "Index of cost per unit floor area built, excluding land",
+            "class": "exogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": "d1",
+            "external": 60,
+            "endogenous": 0,
+            "value": 60,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    8,
+                    94.6667,
+                    "contract path"
+                ],
+                [
+                    15,
+                    90,
+                    "contract path"
+                ],
+                [
+                    18,
+                    88,
+                    "contract path"
+                ],
+                [
+                    22,
+                    85.3333,
+                    "contract path"
+                ],
+                [
+                    24,
+                    84,
+                    "contract path"
+                ],
+                [
+                    30,
+                    80,
+                    "contract path"
+                ],
+                [
+                    36,
+                    76,
+                    "contract path"
+                ],
+                [
+                    42,
+                    72,
+                    "contract path"
+                ],
+                [
+                    50,
+                    66.6667,
+                    "contract path"
+                ],
+                [
+                    60,
+                    60,
+                    "contract path"
+                ],
+                [
+                    66,
+                    60,
+                    "contract path"
+                ],
+                [
+                    70,
+                    60,
+                    "contract path"
+                ],
+                [
+                    76,
+                    60,
+                    "contract path"
+                ],
+                [
+                    82,
+                    60,
+                    "contract path"
+                ],
+                [
+                    84,
+                    60,
+                    "contract path"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "Urban land supply",
+            "definition": "Index of buildable urban land available",
+            "class": "exogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 100,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Urban land prices",
+            "definition": "Index of price per unit of buildable urban land",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 108,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    18,
+                    106,
+                    "land_capitalization"
+                ],
+                [
+                    36,
+                    109,
+                    "land_equity_jv"
+                ],
+                [
+                    82,
+                    108,
+                    "land_value_scrutiny (delayed)"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Housing prices and rents",
+            "definition": "Index of sale prices and rents for urban dwellings",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 98,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    24,
+                    99,
+                    "modest_completion_rise"
+                ],
+                [
+                    76,
+                    98,
+                    "periurban_prefab_shift (delayed)"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "New building completions",
+            "definition": "Index of floor area completed per month in urban areas",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 109,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    24,
+                    104,
+                    "modest_completion_rise"
+                ],
+                [
+                    42,
+                    107,
+                    "prefab_mainstream"
+                ],
+                [
+                    70,
+                    109,
+                    "periurban_prefab_shift"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "On-site construction employment",
+            "definition": "Index of workers employed in conventional on-site building",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 93,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    22,
+                    97,
+                    "module_installers"
+                ],
+                [
+                    42,
+                    94,
+                    "prefab_mainstream"
+                ],
+                [
+                    50,
+                    92,
+                    "prefab_mainstream (delayed)"
+                ],
+                [
+                    50,
+                    93,
+                    "contractor_retrofit_pivot"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "Prefabrication adoption",
+            "definition": "Share of new building using industrialized prefabrication",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "marginal",
+                "emerging",
+                "mainstream",
+                "dominant"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "mainstream",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "marginal",
+                    "initial"
+                ],
+                [
+                    8,
+                    "emerging",
+                    "prefab_capacity_push"
+                ],
+                [
+                    42,
+                    "mainstream",
+                    "prefab_mainstream"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Density intensity",
+            "definition": "Typical floor area built per unit of land",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "moderate",
+                    "initial"
+                ]
+            ]
+        },
+        "v9": {
+            "id": "v9",
+            "name": "Construction industry structure",
+            "definition": "Who mainly delivers new buildings",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "a few large factory groups with long developer frameworks dominate new-build; local contractors focus on renovation and bespoke work",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "fragmented local contractors and subcontractors",
+                    "initial"
+                ],
+                [
+                    22,
+                    "fragmented local contractors plus emerging factory suppliers and specialist module installers",
+                    "module_installers"
+                ],
+                [
+                    50,
+                    "factory suppliers and module installers dominate new-build; local contractors concentrate on renovation and bespoke work",
+                    "contractor_retrofit_pivot"
+                ],
+                [
+                    66,
+                    "a few large factory groups with long developer frameworks dominate new-build; local contractors focus on renovation and bespoke work",
+                    "prefab_consolidation"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "A 40% fall in build costs mostly does not reach households where urban land is scarce. Much of the saving is bid into land prices. Completions rise only modestly and housing prices and rents barely fall. Prefabrication becomes mainstream, and a few large factory groups come to dominate new building. Real affordability gains show up mainly on cheaper land at the urban edge. Cities respond late with land-value levies. How much of the saving land captures is speculative.",
+            "basis": [
+                "d1",
+                "as1",
+                "as3",
+                "ev3",
+                "land_capitalization",
+                "modest_completion_rise",
+                "prefab_mainstream",
+                "prefab_consolidation",
+                "periurban_prefab_shift",
+                "land_value_scrutiny",
+                "v3",
+                "v4",
+                "v5"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Land prices rise while housing prices and rents fall only slightly, because developers bid their build-cost savings into scarce sites and landowners raise asking prices.",
+                "basis": [
+                    "land_capitalization",
+                    "land_equity_jv",
+                    "v3",
+                    "v4",
+                    "as1",
+                    "ev2",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "New completions rise modestly, not in proportion to the cost fall, because cheaper and faster builds make marginal and infill sites viable but land and unchanged zoning cap project starts.",
+                "basis": [
+                    "modest_completion_rise",
+                    "prefab_mainstream",
+                    "periurban_prefab_shift",
+                    "v5",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Prefabrication becomes the default method for repetitive mid-rise housing within about four years, because factory scale, framework orders and trained installer crews add up to a lasting cost and speed edge.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream",
+                    "module_installers",
+                    "v7"
+                ]
+            },
+            {
+                "text": "By the end of the period a few large factory groups dominate new-build, because subscale plants with lumpy orders sell out once cost declines level off.",
+                "basis": [
+                    "prefab_consolidation",
+                    "v9",
+                    "a3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Cheaper building raises what a developer can afford to pay for land, because with fixed land supply competition for sites passes savings to landowners rather than buyers.",
+                "basis": [
+                    "land_capitalization",
+                    "r6",
+                    "r7",
+                    "as1",
+                    "as3",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Factories need steady volume to justify fixed costs, because falling unit costs come from utilisation; this pushes multi-project frameworks with large developers and later consolidation.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Savings reach households mainly where land is not scarce, because cheaper edge land does not absorb the build-cost fall the way core land does.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "land_capitalization"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Landowners hold sites longer and increasingly swap land for equity in developer joint ventures, because equity lets them keep capturing ongoing build savings without fixing a sale price.",
+                "basis": [
+                    "land_capitalization",
+                    "land_equity_jv",
+                    "n_land_jv",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Larger developers sign long factory frameworks and gain a cost edge over smaller rivals, because steady volume earns better factory terms.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Conventional contractors pivot to renovation, retrofit and complex bespoke sites, because factory modules take repetitive new-build work but fit irregular sites and existing buildings poorly.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "a4"
+                ]
+            },
+            {
+                "text": "City governments add land-value levies on new approvals late in the period, because visible land gains alongside flat rents create political pressure; this response is the most uncertain.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a6"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "On-site construction jobs shrink gradually while a new module-installer trade grows, because factory work replaces general site labour; expect disputes over job classification and retraining needs.",
+                "basis": [
+                    "module_installers",
+                    "n_module_installer",
+                    "prefab_mainstream",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Renovation of existing urban housing becomes cheaper and easier to get done, because displaced contractor capacity moves into retrofit work.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Commuting and infrastructure demand rises at the urban edge, because households priced out of the core buy cheaper prefab homes on fringe land.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Land markets become less transparent and developers lose bargaining power with suppliers, because fewer sites trade openly and factory supply concentrates.",
+                "basis": [
+                    "land_equity_jv",
+                    "prefab_consolidation"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Transport limits on module size and lumpy demand idling factories cap how far prefab spreads, because modules travel poorly and plants need full order books.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream"
+                ]
+            },
+            {
+                "text": "Planning approval bottlenecks and unchanged zoning hold back completions, because permit queues lengthen as more marginal projects become viable.",
+                "basis": [
+                    "modest_completion_rise",
+                    "as4",
+                    "r5"
+                ]
+            },
+            {
+                "text": "Land-value levies may claw back some land gains, because cities can tax development value without changing zoning; landowner lobbying could block them.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Competition scrutiny and developers using more than one supplier may limit factory concentration, because both keep alternatives open.",
+                "basis": [
+                    "prefab_consolidation"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How much of the build saving land absorbs is unknown, because it depends on how large a share of housing cost land already is and on developer capital to bid.",
+                "basis": [
+                    "as3",
+                    "ev3",
+                    "land_capitalization",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether city levies pass and how much they recapture is highly uncertain, because landowner opposition and fears of slowing supply could weaken them.",
+                "basis": [
+                    "land_value_scrutiny"
+                ]
+            },
+            {
+                "text": "Whether prefab quality holds up at scale is untested, because early quality failures would stall adoption.",
+                "basis": [
+                    "prefab_mainstream",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "How far households accept the edge-area trade-off is unclear, because long commutes and weak fringe transport and services may deter them.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "as5"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Land captures the savings: prefab is mainstream, land prices climb, core housing costs barely move, and affordability gains appear only at the fringe; this is the central path described here.",
+                "basis": [
+                    "land_capitalization",
+                    "prefab_mainstream",
+                    "periurban_prefab_shift",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Policy recapture: land-value levies or added public land redirect some land gains into affordability programmes, so households share more of the saving, because cities act on visible land capture.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Stalled prefab: quality problems, transport limits or blocked land starve factories of orders, so adoption stays partial and costs fall less than hoped.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream",
+                    "as1"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Watch whether land price indices rise faster than housing prices and rents, because that is the clearest sign that savings flow to land.",
+                "basis": [
+                    "land_capitalization",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Track the prefab share of housing starts, new factory openings and factory acquisitions, because they show adoption and concentration.",
+                "basis": [
+                    "prefab_mainstream",
+                    "prefab_consolidation",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Monitor how many urban sites sell outright versus go into land partnerships, because a shift to joint ventures means landowners are taking an ongoing share of the savings.",
+                "basis": [
+                    "land_equity_jv",
+                    "n_land_jv"
+                ]
+            },
+            {
+                "text": "Watch the share of completions on the urban fringe and council debates on land-value charges, because both signal where affordability gains and policy pressure land.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "land_value_scrutiny"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Landowners and developers can structure land-for-equity partnerships, because they let developers with thin land banks get sites and let landowners share ongoing savings.",
+                "basis": [
+                    "land_equity_jv",
+                    "n_land_jv"
+                ]
+            },
+            {
+                "text": "Contractors and trainers can build renovation, retrofit and module-installation capabilities, because demand for those skills grows as new-build moves into factories.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "module_installers",
+                    "n_module_installer"
+                ]
+            },
+            {
+                "text": "Policymakers can capture part of the land gains with levies or land-value taxes to fund affordability, because cheaper construction makes the land windfall visible and large.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "land_capitalization"
+                ]
+            },
+            {
+                "text": "Firms can target edge-area prefab housing and its transport and services, because fringe land keeps more of the build saving.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Developers should lock in multi-year factory supply agreements early, with dual-sourcing clauses, because consolidation later weakens supplier choice and bargaining.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation"
+                ]
+            },
+            {
+                "text": "Do not assume lower build costs will cut housing prices in land-scarce cores; price land bids and affordability plans on the expectation that land absorbs much of the saving.",
+                "basis": [
+                    "land_capitalization",
+                    "v4",
+                    "as3"
+                ]
+            },
+            {
+                "text": "City governments can design land-value capture and faster approvals for factory-built projects now, because otherwise savings go to landowners and permit queues limit supply.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "modest_completion_rise",
+                    "prefab_mainstream"
+                ]
+            },
+            {
+                "text": "Contractors should decide now whether to specialise in renovation and bespoke work or partner with prefab firms, because repetitive new-build work moves to factories within a few years.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "prefab_mainstream"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "The analysis is wrong if land prices stay flat despite falling build costs, because the central claim is that land captures most of the saving.",
+                "basis": [
+                    "land_capitalization",
+                    "v3"
+                ]
+            },
+            {
+                "text": "It fails if zoning or land supply loosens, because more buildable land would let savings flow into many more homes and lower prices.",
+                "basis": [
+                    "as1",
+                    "as4",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "It is wrong if early prefab buildings suffer quality failures or developers refuse multi-project commitments, because adoption would then stall.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream"
+                ]
+            },
+            {
+                "text": "It is wrong if edge land also fully absorbs the savings, because then no affordability gain would appear anywhere.",
+                "basis": [
+                    "periurban_prefab_shift"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 43,
+        "with_basis": 43,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v1",
+                    "v3",
+                    "v4",
+                    "land_capitalization",
+                    "as3"
+                ],
+                "issue": "Build cost falls 40% but land rises only 8% and prices fall 2%. Those numbers cannot absorb most of the saving, yet the report says land captures 'much' of it. The rest is never accounted for.",
+                "severity": "high",
+                "revision": "Show where the saving goes: land, developer margin, factory margin, and buyers. Either raise v3 substantially or say that developer margins absorb a large share, at least for a time."
+            },
+            {
+                "category": "alternative_explanation",
+                "refs": [
+                    "v4",
+                    "v5",
+                    "modest_completion_rise",
+                    "land_capitalization"
+                ],
+                "issue": "Prices barely fall mainly because a few percent more completions is a small addition to the total stock. Market prices are set by stock and demand, not by build cost, so land capture is not the only explanation.",
+                "severity": "high",
+                "revision": "Say that prices stay near market-clearing levels because new supply is small relative to stock. Land capture is the result of that, not a separate cause."
+            },
+            {
+                "category": "missed_opportunity",
+                "refs": [
+                    "v8",
+                    "as4",
+                    "r5",
+                    "a2"
+                ],
+                "issue": "Cheaper construction per floor area makes building taller and redeveloping on the same land viable wherever zoning headroom exists. Density stays 'moderate' with no event, which ignores the main supply response when land is constrained.",
+                "severity": "medium",
+                "revision": "Add intensification and redevelopment of underused sites within existing zoning. Treat floor-area supply, not land area, as what limits completions."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "as1",
+                    "ev2"
+                ],
+                "issue": "An elastic supply of cheap edge land partly undercuts the constrained-land premise. Edge prefab housing is also the easiest early application, so it would appear well before month 70.",
+                "severity": "medium",
+                "revision": "Make clear that the constraint applies to the core only. Move the edge prefab shift earlier, and note that edge land prices also rise somewhat as demand arrives."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a2",
+                    "prefab_capacity_push",
+                    "prefab_mainstream"
+                ],
+                "issue": "The scenario leaves out lenders, valuers, insurers and building-code authorities. Financing for modular construction, mortgage eligibility, warranties and code approval for factory units are well-known barriers to adoption.",
+                "severity": "medium",
+                "revision": "Add finance and insurance acceptance as a gate on adoption, and as a counterforce that could delay prefab becoming mainstream."
+            },
+            {
+                "category": "ignored_incentive",
+                "refs": [
+                    "prefab_consolidation",
+                    "a3",
+                    "v9"
+                ],
+                "issue": "Once a few factory groups dominate, they have pricing power to keep part of the cost fall as margin instead of passing it to developers. The scenario treats the cost fall as fully passed through.",
+                "severity": "medium",
+                "revision": "Note that consolidated manufacturers may price above cost, so the build-price fall developers see could be smaller than 40% late in the horizon."
+            },
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "land_equity_jv",
+                    "v3"
+                ],
+                "issue": "Land-for-equity joint ventures reduce open land sales but are not shown to raise land prices by a further 3 points. The effect on the land index is asserted without a mechanism.",
+                "severity": "low",
+                "revision": "Treat joint ventures as changing how landowners capture value, with little extra effect on the price index, and note that the index becomes less observable."
+            },
+            {
+                "category": "reversal_condition",
+                "refs": [
+                    "land_value_scrutiny",
+                    "a6",
+                    "v5"
+                ],
+                "issue": "Levies tied to land value lower residual land value and can make marginal projects unviable. That would reduce completions, a feedback the scenario leaves out.",
+                "severity": "low",
+                "revision": "Note that levies could slow completions and marginal infill projects unless they are paired with faster approvals."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "Where urban land is scarce, a 40% fall in build costs mostly does not reach households. New supply stays small relative to existing stock, so prices stay near market levels. The saving is split among landowners, developer margins and, once factories consolidate, manufacturer margins. Completions rise modestly and prefabrication becomes mainstream. Clearer affordability gains appear on cheaper edge land. Cities respond late with land-value levies. How the saving divides is uncertain.",
+            "basis": [
+                "d1",
+                "as1",
+                "as3",
+                "ev3",
+                "land_capitalization",
+                "modest_completion_rise",
+                "prefab_mainstream",
+                "prefab_consolidation",
+                "periurban_prefab_shift",
+                "land_value_scrutiny",
+                "v1",
+                "v3",
+                "v4",
+                "v5"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Housing prices and rents in the core fall only slightly, because a modest rise in completions adds little to total housing stock, and prices are set by stock and demand rather than by build cost.",
+                "basis": [
+                    "modest_completion_rise",
+                    "v4",
+                    "v5",
+                    "as5"
+                ]
+            },
+            {
+                "text": "Land prices rise moderately and developer margins widen, at least for a time, because developers bid only part of their build-cost savings into scarce sites and keep the rest.",
+                "basis": [
+                    "land_capitalization",
+                    "v1",
+                    "v3",
+                    "r7",
+                    "as1",
+                    "ev2",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Prefabrication becomes the default for repetitive mid-rise housing within about four years, because factory scale, framework orders and trained installer crews add up to a lasting cost and speed edge.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream",
+                    "module_installers",
+                    "v7"
+                ]
+            },
+            {
+                "text": "By the end of the period a few large factory groups dominate new-build, because subscale plants with lumpy orders sell out once cost declines level off.",
+                "basis": [
+                    "prefab_consolidation",
+                    "v9",
+                    "a3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "New homes sell at the going market price, because they are a small addition to existing stock; so lower build costs mainly raise what developers can earn and what they can bid for land.",
+                "basis": [
+                    "modest_completion_rise",
+                    "land_capitalization",
+                    "v4",
+                    "r6",
+                    "r7",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Competition for fixed core land passes part of the saving to landowners, because rival developers outbid each other for sites; how much depends on developer capital and competition.",
+                "basis": [
+                    "land_capitalization",
+                    "as1",
+                    "ev3",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Factories need steady volume to cover fixed costs, because unit-cost falls come from utilisation; this drives framework deals and consolidation, after which large groups can keep part of the cost fall as margin.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation",
+                    "a3",
+                    "v9"
+                ]
+            },
+            {
+                "text": "Savings reach households more clearly on cheaper edge land, because the land constraint binds hardest in the core, though edge land prices also rise somewhat as demand arrives.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "as1"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Landowners hold sites longer and some swap land for equity in developer joint ventures, because equity lets them share ongoing build savings without fixing a sale price.",
+                "basis": [
+                    "land_capitalization",
+                    "land_equity_jv",
+                    "n_land_jv",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Larger developers sign long factory frameworks and gain a cost edge over smaller rivals, because steady volume earns better factory terms.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Conventional contractors pivot to renovation, retrofit and complex bespoke sites, because factory modules take repetitive new-build work but fit irregular sites and existing buildings poorly.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "a4"
+                ]
+            },
+            {
+                "text": "City governments add land-value levies on new approvals late in the period, because visible land gains alongside flat rents create political pressure; this response is the most uncertain.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a6"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "On-site construction jobs shrink gradually while a module-installer trade grows, because factory work replaces general site labour; expect disputes over job classification and retraining needs.",
+                "basis": [
+                    "module_installers",
+                    "n_module_installer",
+                    "prefab_mainstream",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Renovation of existing urban housing becomes cheaper and easier to get done, because displaced contractor capacity moves into retrofit work.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Commuting and infrastructure demand rises at the urban edge, because households priced out of the core buy cheaper prefab homes on fringe land.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "n_edge_prefab",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Land markets become harder to read and developers lose bargaining power with suppliers, because more sites move through partnerships rather than open sales and factory supply concentrates.",
+                "basis": [
+                    "land_equity_jv",
+                    "prefab_consolidation"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Lenders, valuers, insurers and building-code authorities can slow adoption, because financing, mortgage eligibility, warranties and approval of factory-built units are established barriers for modular construction.",
+                "basis": [
+                    "prefab_mainstream",
+                    "prefab_capacity_push",
+                    "a2",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Transport limits on module size and lumpy demand idling factories cap how far prefab spreads, because modules travel poorly and plants need full order books.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream"
+                ]
+            },
+            {
+                "text": "Planning bottlenecks and unchanged zoning hold back completions, because permit queues lengthen as more marginal projects become viable.",
+                "basis": [
+                    "modest_completion_rise",
+                    "as4",
+                    "r5"
+                ]
+            },
+            {
+                "text": "Land-value levies could recapture land gains but also slow completions, because they lower what marginal projects can afford unless paired with faster approvals; landowner lobbying may block them.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a1",
+                    "v5"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How the saving splits between landowners, developers, manufacturers and buyers is unknown, because it depends on land's share of cost, developer competition and factory pricing power.",
+                "basis": [
+                    "as3",
+                    "ev3",
+                    "land_capitalization",
+                    "prefab_consolidation",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether developers build taller or redevelop underused sites within existing zoning is unclear, because cheaper floor area makes this viable but how much zoning headroom exists is unknown.",
+                "basis": [
+                    "v8",
+                    "as4",
+                    "r5",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Whether prefab quality and finance acceptance hold up at scale is untested, because early quality failures or lender caution would stall adoption.",
+                "basis": [
+                    "prefab_mainstream",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Whether city levies pass and how they affect supply is highly uncertain, because landowner opposition and fears of slowing completions could weaken or reshape them.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "a6"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Market-priced capture: prefab is mainstream, new supply stays small, core prices barely move, and savings go to land, developers and consolidated factories; affordability gains appear mainly at the fringe. This is the central path.",
+                "basis": [
+                    "land_capitalization",
+                    "prefab_mainstream",
+                    "prefab_consolidation",
+                    "periurban_prefab_shift",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Intensification and recapture: developers use cheaper floor area to build taller where zoning allows, and levies paired with faster approvals redirect land gains, so households share more of the saving.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "v8",
+                    "a6",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Stalled prefab: quality problems, finance or insurance reluctance, transport limits or blocked land starve factories of orders, so adoption stays partial and costs fall less than hoped.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream",
+                    "as1",
+                    "ev4"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Compare land prices, developer margins and housing prices against build costs, because together they show who is capturing the saving.",
+                "basis": [
+                    "land_capitalization",
+                    "v1",
+                    "v3",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Track prefab share of housing starts, lender and insurer terms for factory-built homes, and factory acquisitions, because they show adoption barriers and concentration.",
+                "basis": [
+                    "prefab_mainstream",
+                    "prefab_consolidation",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Watch permits for taller buildings and redevelopment of underused sites, because they show whether cheaper floor area turns into more homes on the same land.",
+                "basis": [
+                    "v8",
+                    "modest_completion_rise"
+                ]
+            },
+            {
+                "text": "Watch fringe completions, edge land prices and council debates on land-value charges, because they signal where affordability gains and policy pressure land.",
+                "basis": [
+                    "periurban_prefab_shift",
+                    "land_value_scrutiny"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Developers can pursue taller builds and redevelopment of underused sites within current zoning, because cheaper floor area makes previously marginal schemes viable on scarce land.",
+                "basis": [
+                    "v8",
+                    "as4",
+                    "modest_completion_rise",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Lenders and insurers can design products for factory-built homes, because finance and warranty acceptance are gates on adoption and demand for them grows.",
+                "basis": [
+                    "prefab_mainstream",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Contractors and trainers can build renovation, retrofit and module-installation capabilities, because demand for those skills grows as new-build moves into factories.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "module_installers",
+                    "n_module_installer"
+                ]
+            },
+            {
+                "text": "Policymakers can capture part of land gains with levies paired with faster approvals, because cheaper construction makes the land windfall visible while approvals protect marginal projects.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "land_capitalization",
+                    "modest_completion_rise"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Developers should lock in multi-year factory supply agreements early, with dual-sourcing and price-review clauses, because consolidation later weakens supplier choice and lets factories keep more of the cost fall.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_consolidation"
+                ]
+            },
+            {
+                "text": "Do not assume lower build costs will cut core housing prices; plan land bids and affordability policy on the expectation that market prices hold and the saving goes elsewhere.",
+                "basis": [
+                    "land_capitalization",
+                    "modest_completion_rise",
+                    "v4",
+                    "as3"
+                ]
+            },
+            {
+                "text": "City governments can pair any land-value levy with faster approvals for factory-built and taller projects now, because levies alone risk slowing completions.",
+                "basis": [
+                    "land_value_scrutiny",
+                    "modest_completion_rise",
+                    "prefab_mainstream",
+                    "v8"
+                ]
+            },
+            {
+                "text": "Contractors should decide now whether to specialise in renovation and bespoke work or partner with prefab firms, because repetitive new-build work moves to factories within a few years.",
+                "basis": [
+                    "contractor_retrofit_pivot",
+                    "prefab_mainstream"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "The analysis is wrong if core housing prices fall substantially, because its central claim is that small new supply keeps prices near market levels.",
+                "basis": [
+                    "modest_completion_rise",
+                    "v4",
+                    "v5"
+                ]
+            },
+            {
+                "text": "It fails if zoning or land supply loosens, because more buildable land or floor area would let savings flow into many more homes and lower prices.",
+                "basis": [
+                    "as1",
+                    "as4",
+                    "ev2",
+                    "v8"
+                ]
+            },
+            {
+                "text": "It is wrong if quality failures, finance refusal or developer reluctance to commit stall prefab, because the cost fall would then not materialise at scale.",
+                "basis": [
+                    "prefab_capacity_push",
+                    "prefab_mainstream"
+                ]
+            },
+            {
+                "text": "It is wrong if edge land also fully absorbs the savings, because then no affordability gain would appear anywhere.",
+                "basis": [
+                    "periurban_prefab_shift"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "executive_answer",
+            "before": "Much of the saving is bid into land prices.",
+            "after": "Prices stay near market levels because new supply is small; the saving splits among landowners, developer margins and later factory margins.",
+            "issue": 0
+        },
+        {
+            "section": "mechanisms",
+            "before": "With fixed land supply competition passes savings to landowners rather than buyers.",
+            "after": "New homes sell at market prices set by stock and demand; lower costs raise developer earnings and land bids as a result.",
+            "issue": 1
+        },
+        {
+            "section": "opportunities",
+            "before": "No mention of building taller or redeveloping underused sites.",
+            "after": "Intensification within current zoning added as opportunity, uncertainty, indicator and part of an alternative future.",
+            "issue": 2
+        },
+        {
+            "section": "mechanisms",
+            "before": "Cheaper edge land does not absorb the build-cost fall.",
+            "after": "Land constraint binds hardest in the core; edge land prices also rise somewhat as demand arrives.",
+            "issue": 3
+        },
+        {
+            "section": "counterforces",
+            "before": "No finance, insurance or code-approval barrier.",
+            "after": "Lenders, valuers, insurers and code authorities added as a gate that can slow adoption.",
+            "issue": 4
+        },
+        {
+            "section": "mechanisms",
+            "before": "Cost fall treated as passed through to developers.",
+            "after": "Consolidated factory groups can keep part of the cost fall as margin.",
+            "issue": 5
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "Joint ventures presented as a further way landowners raise captured value.",
+            "after": "Joint ventures change how landowners capture value and make land markets harder to read, without a claimed extra price effect.",
+            "issue": 6
+        },
+        {
+            "section": "counterforces",
+            "before": "Levies may claw back land gains.",
+            "after": "Levies could also slow completions unless paired with faster approvals.",
+            "issue": 7
+        }
+    ],
+    "rejected_issues": [
+        {
+            "issue": 3,
+            "why": "Partly rejected: the timing of the edge-area shift is part of the fixed scenario history and is not moved, though the report now clarifies the constraint is a core one."
+        }
+    ],
+    "trace_D": {
+        "items": 44,
+        "with_basis": 44,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 10,
+        "proposals_rejected": 0,
+        "structural_changes": 3,
+        "emergence": {
+            "plausible": 3
+        },
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 7
+}

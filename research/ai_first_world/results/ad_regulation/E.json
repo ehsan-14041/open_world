@@ -1,0 +1,611 @@
+{
+    "arm": "E",
+    "scenario": "ad_regulation",
+    "report": {
+        "executive_answer": {
+            "text": "Ad revenue from behavioural targeting in consumer apps drops sharply at first. The loss is cushioned only if advertisers keep their app budgets: consented impressions then become scarce and pricier, and cheaper untargeted ads draw volume. If weaker measurement drives budgets out, both prices fall. Winners depend on the rule's scope and on each phone-system owner's business model. Small apps using independent ad tech, and independent ad-tech firms themselves, are hit hardest.",
+            "basis": []
+        },
+        "developments": [
+            {
+                "text": "Prices on untargetable impressions fall quickly, and consented impressions gain a scarcity premium only if advertisers keep app budgets, because weaker measurement may instead push spend elsewhere, lowering both prices.",
+                "basis": []
+            },
+            {
+                "text": "Small apps using independent ad tech lose revenue fastest, while apps inside large platforms' ad networks fare according to that network's scope and adaptation, because their yield depends on the network's consented audience and modelling.",
+                "basis": []
+            },
+            {
+                "text": "More apps add paid tiers or 'pay or consent' offers and some raise ad load, because they need replacement revenue, though regulators may treat paying to avoid tracking as coercion and users may switch to rivals.",
+                "basis": []
+            },
+            {
+                "text": "Budgets move toward search, unregulated channels and regions, and, if exempt, retail media and large platforms, because these still show intent; the earlier phone-level tracking prompt produced a similar shift toward firms holding their own data.",
+                "basis": []
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Targeting raises an impression's value by matching ads to likely buyers, so removing it lowers average yield; the scarcity premium offsets this only if advertisers still trust results enough to keep spending.",
+                "basis": []
+            },
+            {
+                "text": "Defaults drive behaviour, because most users accept whatever the screen presents; the earlier phone-level tracking prompt showed explicit opt-in leaves only a minority trackable unless consent is bundled into sign-up.",
+                "basis": []
+            },
+            {
+                "text": "Phone-system owners set prompt design, but their incentives differ, because owners earning mainly from hardware and store fees gain from strict prompts and subscriptions, while owners running large ad businesses gain from lenient prompts.",
+                "basis": []
+            },
+            {
+                "text": "Measurement weakens along with targeting, because conversion tracking uses the same identifiers, so advertisers cut spend where results cannot be verified, which can shrink the whole channel rather than just reprice it.",
+                "basis": []
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Large platforms redesign consent flows, bundle consent into sign-up and promote their own aggregated targeting tools, because they hold user relationships; if their own data use is covered, they face the largest absolute losses.",
+                "basis": []
+            },
+            {
+                "text": "Fee-focused phone-system owners likely impose strict system prompts, while ad-funded ones offer looser prompts or their own privacy-preserving targeting, because each protects its main revenue; both may draw competition scrutiny.",
+                "basis": []
+            },
+            {
+                "text": "Small developers and independent ad-tech firms consolidate, move to subscriptions, try fingerprinting or geofence the regulated market, because compliant tools are costly for them; apps inside large ad networks mostly follow those networks.",
+                "basis": []
+            },
+            {
+                "text": "Users show consent fatigue and some leave paywalled or ad-heavy apps, while privacy groups file complaints and lawsuits, because they feel the costs or want the rule enforced; this pushes regulators against coercive consent and covert tracking.",
+                "basis": []
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Concentration rises if platforms' own data is exempt, because holders of large consented audiences capture the scarcity premium, and app-store owners gain commissions as apps move to paid tiers; if platform data is covered, the field levels somewhat.",
+                "basis": []
+            },
+            {
+                "text": "Users get less tracking but may face heavier ad loads, higher prices and lost free features, because apps seek replacement revenue; a paywall backlash could weaken political support for the rule.",
+                "basis": []
+            },
+            {
+                "text": "Small direct-to-consumer brands face higher customer acquisition costs, because broad ads convert less efficiently and consented audiences become more expensive.",
+                "basis": []
+            },
+            {
+                "text": "If global apps apply one consent design worldwide, the effect spreads beyond the regulating jurisdiction, because running separate flows is costly; if they geofence instead, the effect stays confined and regional differences widen.",
+                "basis": []
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Consent design, incentives, bundled sign-up consent and lenient system prompts can push opt-in rates back up, because firms will test wording, timing and conditions to win agreement.",
+                "basis": []
+            },
+            {
+                "text": "Sanctioned privacy-preserving targeting, such as on-device interest groups, data clean rooms and aggregated platform tools, may sit outside the opt-in rule, because it avoids sharing individual data, recovering value legally, often under phone-system owners' control.",
+                "basis": []
+            },
+            {
+                "text": "Contextual and modelled targeting recover some value and cheap untargeted ads draw extra volume, because content and aggregate signals still carry worth, but only where advertisers can still measure results.",
+                "basis": []
+            },
+            {
+                "text": "Fingerprinting, server-side data sharing, legal challenges, weak enforcement and loose definitions of 'first-party' data may preserve targeting or soften the rule, because industry incentives are strong and similar workarounds followed earlier identifier limits.",
+                "basis": []
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "Whether platforms' and retailers' internal use of their own data, and privacy-preserving tools, count as behavioural targeting is unclear, and this decides whether large platforms and phone-system owners win or lose.",
+                "basis": []
+            },
+            {
+                "text": "Whether app ad budgets stay or leave is unknown, because the scarcity premium depends on advertisers trusting weaker measurement; this decides whether losses are cushioned or amplified.",
+                "basis": []
+            },
+            {
+                "text": "Whether 'pay or consent' and consent bundled into sign-up will be allowed is unknown, because regulators may judge them coercive, which would close quick recovery routes.",
+                "basis": []
+            },
+            {
+                "text": "Whether consented users are worth more or less, and whether covert tracking can be detected, is unknown, because opt-in users may differ in income or reward-seeking and fingerprinting leaves few traces.",
+                "basis": []
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Platform-advantage reset: strict enforcement keeps opt-in low, platforms' own data and their privacy-preserving tools are exempt, and large platforms and phone-system owners capture consented audiences and subscription fees while the open app ecosystem shrinks.",
+                "basis": []
+            },
+            {
+                "text": "Budget flight: weaker measurement pushes advertisers out of app advertising, so consented and untargeted prices both fall, losses exceed the targeting cut alone, and subscriptions, search and contextual channels grow fastest.",
+                "basis": []
+            },
+            {
+                "text": "Partial rebound: bundled consent, lenient system prompts, sanctioned privacy-preserving tools, covert tracking or geofencing recover much of the lost value within a couple of years, leaving modest losses borne mostly by smaller players.",
+                "basis": []
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Opt-in rates on iOS versus Android and across major apps, compared with regions outside the rule, because diverging system prompts would show whether phone-system owners' business models shape the outcome.",
+                "basis": []
+            },
+            {
+                "text": "Prices for consented versus untargeted inventory and total app ad spend versus search, web, TV and unregulated markets, because these show whether the scarcity premium holds or budgets are leaving.",
+                "basis": []
+            },
+            {
+                "text": "Rulings, enforcement and advocacy complaints on platforms' own data, 'pay or consent', bundled consent, privacy-preserving tools and fingerprinting, because these decide who bears losses and which recovery routes remain.",
+                "basis": []
+            },
+            {
+                "text": "Whether major apps roll out consent flows worldwide or only in the regulated region, plus subscription uptake, ad load and app exits, because these show how far the effect spreads and who bears it.",
+                "basis": []
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Firms with direct customer relationships can offer trusted, value-based consent, because consented audiences may command a premium, though value should be tested since reward-driven opt-ins may convert less well.",
+                "basis": []
+            },
+            {
+                "text": "Providers of contextual targeting, privacy-preserving targeting and measurement, consent tools and tracking detection gain demand, because apps, advertisers and regulators need compliant replacements and enforcement capacity.",
+                "basis": []
+            },
+            {
+                "text": "Advertisers who keep budgets in apps can buy cheaper untargeted inventory for reach and brand building, because its price may fall faster than its effectiveness in some categories.",
+                "basis": []
+            },
+            {
+                "text": "Policymakers can clarify scope for platforms' own data and privacy-preserving tools, and set neutral rules for system prompts and bundled consent, because uneven prompts and exemptions would entrench gatekeepers.",
+                "basis": []
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Audit how much revenue or customer acquisition depends on behavioural targeting, including through your ad network, and model both scope outcomes, because exposure and legal scope determine whether you need a quick replacement plan.",
+                "basis": []
+            },
+            {
+                "text": "Invest in first-party data, logged-in experiences and an honest consent offer that avoids 'pay or consent', bundling and covert tracking, because these routes are least likely to be ruled out or penalised.",
+                "basis": []
+            },
+            {
+                "text": "Test contextual campaigns, privacy-preserving targeting tools and new measurement methods now, comparing consenting with non-consenting users, because early evidence on audience value lets you defend budgets rather than cut them blindly.",
+                "basis": []
+            },
+            {
+                "text": "Decide whether to apply consent worldwide or only regionally, and whether to add paid tiers or raise ad load, because each choice carries different compliance, store-fee and engagement costs.",
+                "basis": []
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "If opt-in rates quickly recover near former levels through design, bundled consent, incentives or lenient system prompts, the revenue shock would be short-lived and much smaller than described.",
+                "basis": []
+            },
+            {
+                "text": "If contextual, modelled or privacy-preserving targeting prove nearly as effective and measurable as behavioural targeting, prices would barely fall and budgets would stay.",
+                "basis": []
+            },
+            {
+                "text": "If the rule is struck down, widely evaded, narrowly geofenced or not enforced, most effects described here would not materialise.",
+                "basis": []
+            },
+            {
+                "text": "If phone-system owners adopt similar prompts regardless of business model, the predicted platform divergence would not appear and gatekeeper effects would be more uniform.",
+                "basis": []
+            }
+        ]
+    },
+    "problems": [],
+    "calls": [
+        "01_draft",
+        "02_review1",
+        "03_revise1",
+        "04_review2",
+        "05_revise2",
+        "06_review3",
+        "07_revise3"
+    ],
+    "rounds": [
+        {
+            "critique": {
+                "accepted": [
+                    {
+                        "category": "contradiction",
+                        "refs": [
+                            "executive_answer[0]",
+                            "uncertainties[1]",
+                            "invalidation[2]"
+                        ],
+                        "issue": "The executive answer confidently says large platforms gain share, yet the report admits it is unclear whether their own data use counts as behavioural targeting. Large platforms are consumer apps too and could be hit hardest.",
+                        "severity": "high",
+                        "revision": "Make the platform winner claim conditional on how first-party use is treated, and state the opposite case: in-scope platforms lose the most absolute revenue."
+                    },
+                    {
+                        "category": "missing_stakeholder",
+                        "refs": [
+                            "actor_responses[0]",
+                            "counterforces[3]"
+                        ],
+                        "issue": "OS and app-store owners (Apple, Google) are missing. They control device identifiers and consent prompts, could standardise consent at OS level, and could favour their own ad businesses.",
+                        "severity": "high",
+                        "revision": "Add OS/app-store gatekeepers as an actor whose consent APIs and policies shape opt-in rates, measurement and competition, with possible antitrust scrutiny."
+                    },
+                    {
+                        "category": "missing_counterforce",
+                        "refs": [
+                            "developments[0]",
+                            "developments[3]"
+                        ],
+                        "issue": "Cheaper untargeted inventory draws budget through price elasticity. Advertisers may buy more volume rather than leave, which cushions publisher revenue. The report treats price falls only as losses and moves of spend.",
+                        "severity": "medium",
+                        "revision": "Note that lower CPMs attract performance and brand budgets, so the drop in total spend may be smaller than the drop in yield per impression."
+                    },
+                    {
+                        "category": "unsupported_causal_claim",
+                        "refs": [
+                            "developments[2]",
+                            "indicators[2]"
+                        ],
+                        "issue": "The report assumes 'pay or consent' is a viable workaround, but regulators may restrict or ban it as coercive consent. That would remove a key way of recovering revenue.",
+                        "severity": "medium",
+                        "revision": "Treat 'pay or consent' as legally contested. Add a branch where it is prohibited, which deepens losses for mid-sized apps."
+                    },
+                    {
+                        "category": "missing_stakeholder",
+                        "refs": [
+                            "indirect_consequences[1]",
+                            "opportunities[0]"
+                        ],
+                        "issue": "Consumer benefits are ignored: less tracking, lower data-breach and manipulation risk, and possibly more trust and engagement. Only consumer costs (paywalls) appear, which tilts the picture negative.",
+                        "severity": "medium",
+                        "revision": "Add the privacy and welfare gains to users and the trust they may build, weighed against higher direct prices and lost free features."
+                    },
+                    {
+                        "category": "alternative_explanation",
+                        "refs": [
+                            "indicators[0]",
+                            "indicators[3]"
+                        ],
+                        "issue": "Opt-in rates and spend concentration also move with macro ad cycles, OS changes and AI-driven ad products. Reading them as rule effects without a comparison group could mislead.",
+                        "severity": "low",
+                        "revision": "Compare apps or regions covered by the rule with those not covered, and adjust for macro ad-spend trends, before attributing changes to the regulation."
+                    },
+                    {
+                        "category": "reversal_condition",
+                        "refs": [
+                            "alternative_futures[0]",
+                            "decisions[0]"
+                        ],
+                        "issue": "The report misses that firms may geofence: they could exit, limit features in the regulated market, or route through out-of-scope entities. This changes who bears losses and how far the rule spreads.",
+                        "severity": "low",
+                        "revision": "Add jurisdictional arbitrage and market exit by small apps or ad-tech firms as a possible response and as a sign of the rule's real reach."
+                    }
+                ],
+                "dropped": [],
+                "no_significant_issue": false,
+                "malformed": false
+            },
+            "changed": [
+                {
+                    "section": "executive_answer",
+                    "before": "Large platforms with first-party data and logged-in users gain share.",
+                    "after": "Large platforms gain share only if their own data use is exempt; if covered, they lose the most absolute revenue.",
+                    "issue": 0
+                },
+                {
+                    "section": "actor_responses",
+                    "before": "No role for phone operating system and app-store owners.",
+                    "after": "Operating system and app-store owners may standardise consent prompts, shaping opt-in rates and possibly favouring their own ad businesses.",
+                    "issue": 1
+                },
+                {
+                    "section": "developments",
+                    "before": "Price falls treated only as lost revenue and budget shifting.",
+                    "after": "Cheaper untargeted inventory attracts extra volume, so total spend falls less than price per impression.",
+                    "issue": 2
+                },
+                {
+                    "section": "alternative_futures",
+                    "before": "'Pay or consent' treated as a viable workaround.",
+                    "after": "'Pay or consent' is legally contested; a branch where it is prohibited deepens losses for mid-sized apps.",
+                    "issue": 3
+                },
+                {
+                    "section": "indirect_consequences",
+                    "before": "Only consumer costs such as paywalls appeared.",
+                    "after": "Users gain less tracking, lower breach and manipulation risk and possibly more trust, weighed against higher prices.",
+                    "issue": 4
+                },
+                {
+                    "section": "indicators",
+                    "before": "Opt-in rates and spend concentration read directly as rule effects.",
+                    "after": "Compare covered and uncovered apps or regions and adjust for overall ad-market trends before attributing changes.",
+                    "issue": 5
+                },
+                {
+                    "section": "actor_responses",
+                    "before": "No market exit or jurisdictional arbitrage.",
+                    "after": "Small apps and ad-tech may limit features, exit, or route through out-of-scope entities, limiting the rule's reach.",
+                    "issue": 6
+                }
+            ],
+            "rejected_issues": [],
+            "revision_failed": null
+        },
+        {
+            "critique": {
+                "accepted": [
+                    {
+                        "category": "missing_counterforce",
+                        "refs": [
+                            "developments[0]",
+                            "mechanisms[0]"
+                        ],
+                        "issue": "Report ignores that the remaining 30% targetable inventory becomes scarce, so its price likely rises, partly offsetting revenue loss and favouring whoever holds consented users.",
+                        "severity": "high",
+                        "revision": "Add a development: consented, targetable impressions command a scarcity premium; net yield loss is smaller than 70% of the targeting uplift and concentrates gains among holders of opted-in audiences."
+                    },
+                    {
+                        "category": "ignored_incentive",
+                        "refs": [
+                            "actor_responses[1]",
+                            "developments[2]"
+                        ],
+                        "issue": "App-store owners earn commissions on subscriptions and in-app purchases, so a shift from ads to paid tiers directly benefits them; this incentive shapes their consent-prompt design.",
+                        "severity": "medium",
+                        "revision": "Note that OS/app-store owners gain store fees from the subscription shift, giving them reason to make consent prompts strict and to steer apps toward paid models."
+                    },
+                    {
+                        "category": "unsupported_causal_claim",
+                        "refs": [
+                            "opportunities[0]"
+                        ],
+                        "issue": "Claim that voluntary opt-in users become premium audiences is asserted; opt-in users may differ (e.g., less privacy-conscious, lower income, or incentive-driven), so value could be lower.",
+                        "severity": "medium",
+                        "revision": "Treat opt-in audience value as uncertain; selection effects or reward-driven consent may make them less valuable. Add an indicator comparing conversion rates of consenting versus non-consenting users."
+                    },
+                    {
+                        "category": "missing_counterforce",
+                        "refs": [
+                            "counterforces[3]",
+                            "invalidation[2]"
+                        ],
+                        "issue": "Covert workarounds such as device fingerprinting, probabilistic identity matching and server-side data sharing are not named, though they historically followed identifier restrictions and depend on detection capacity.",
+                        "severity": "medium",
+                        "revision": "Add fingerprinting and probabilistic matching as an evasion route, with regulator and OS detection capacity as a key uncertainty and indicator."
+                    },
+                    {
+                        "category": "missing_stakeholder",
+                        "refs": [
+                            "indirect_consequences[1]",
+                            "developments[0]"
+                        ],
+                        "issue": "User experience effects beyond privacy are omitted: apps may raise ad load or frequency to recover revenue, degrading engagement and possibly offsetting trust gains.",
+                        "severity": "medium",
+                        "revision": "Add that apps may increase ad density or intrusive formats to offset lower yield, with consequences for engagement, retention and perceived benefit of the rule."
+                    },
+                    {
+                        "category": "contradiction",
+                        "refs": [
+                            "developments[3]",
+                            "uncertainties[0]"
+                        ],
+                        "issue": "Budget is said to move to retail media and search, but those rely on first-party behavioural data and many run via consumer apps, so whether they escape the rule depends on the same scope question.",
+                        "severity": "medium",
+                        "revision": "Condition the retail-media and search shift on scope: they gain only if first-party or on-platform use is exempt; otherwise they share the losses."
+                    },
+                    {
+                        "category": "alternative_explanation",
+                        "refs": [
+                            "indicators[1]"
+                        ],
+                        "issue": "Spend shifts may reflect advertisers moving budgets outside apps entirely (web, CTV, offline, or out-of-scope regions), not only reallocation within apps; this route is absent.",
+                        "severity": "low",
+                        "revision": "Add cross-channel and cross-region budget leakage as a development and indicator, comparing total app ad spend with adjacent channels and unregulated markets."
+                    },
+                    {
+                        "category": "reversal_condition",
+                        "refs": [
+                            "alternative_futures[2]"
+                        ],
+                        "issue": "Bundled consent at sign-up (accept tracking as condition of service) by large logged-in platforms could restore opt-in quickly; this specific route and its legal status are not addressed.",
+                        "severity": "low",
+                        "revision": "Name bundled or service-conditional consent as a distinct recovery path and include its regulatory treatment among uncertainties and indicators."
+                    }
+                ],
+                "dropped": [],
+                "no_significant_issue": false,
+                "malformed": false
+            },
+            "changed": [
+                {
+                    "section": "developments",
+                    "before": "Prices on the non-targeted 70% fall; total spend falls less than price because cheaper inventory attracts volume.",
+                    "after": "Untargeted prices fall while consented impressions gain a scarcity premium, so net yield loss is smaller than a straight 70% cut and gains concentrate among holders of consented audiences.",
+                    "issue": 0
+                },
+                {
+                    "section": "mechanisms",
+                    "before": "Operating system owners control identifiers and prompts, so they set opt-in rates.",
+                    "after": "They also earn store fees when apps shift to subscriptions, giving them reason to favour strict prompts and paid models.",
+                    "issue": 1
+                },
+                {
+                    "section": "opportunities",
+                    "before": "Voluntary opt-in users are likely to become premium audiences.",
+                    "after": "Consented audiences may command a premium but their value is uncertain because of selection and reward-driven consent; added as an uncertainty and an indicator comparing conversion rates.",
+                    "issue": 2
+                },
+                {
+                    "section": "counterforces",
+                    "before": "Loopholes such as labelling data 'first-party' may preserve targeting.",
+                    "after": "Fingerprinting, probabilistic matching and server-side sharing named as a covert evasion route, with detection capacity added as an uncertainty and enforcement indicator.",
+                    "issue": 3
+                },
+                {
+                    "section": "indirect_consequences",
+                    "before": "Users gain less tracking, weighed against higher prices and lost free features.",
+                    "after": "Users may also face heavier ad loads and intrusive formats as apps recover yield, which could reduce engagement and perceived benefit; ad load added as an indicator.",
+                    "issue": 4
+                },
+                {
+                    "section": "developments",
+                    "before": "Budget moves toward search, retail media and large platforms with first-party signals.",
+                    "after": "Retail media and large platforms gain only if their first-party data is exempt; search stays relatively favoured because query intent needs no cross-app tracking.",
+                    "issue": 5
+                },
+                {
+                    "section": "indicators",
+                    "before": "Prices and total spend for targeted versus untargeted inventory, adjusted for market trends.",
+                    "after": "Also compare app ad spend with web, TV and unregulated markets to detect budget leakage outside the rule.",
+                    "issue": 6
+                },
+                {
+                    "section": "uncertainties",
+                    "before": "Whether 'pay or consent' models will be allowed is unknown.",
+                    "after": "Whether 'pay or consent' and consent bundled into sign-up will be allowed is unknown; bundled consent added as a recovery path and indicator.",
+                    "issue": 7
+                }
+            ],
+            "rejected_issues": [],
+            "revision_failed": null
+        },
+        {
+            "critique": {
+                "accepted": [
+                    {
+                        "category": "ignored_incentive",
+                        "refs": [
+                            "actor_responses[1]",
+                            "mechanisms[2]"
+                        ],
+                        "issue": "Treats OS owners as one group that gains from strict prompts and subscription fees. An OS owner that also runs a large ad business, as on Android, has the opposite incentive: lenient prompts. So the two platforms may diverge.",
+                        "severity": "high",
+                        "revision": "Split OS owners by business model. Expect stricter prompts where the owner earns mainly from hardware and fees, and looser ones where it earns from ads. Add an indicator comparing iOS and Android opt-in rates."
+                    },
+                    {
+                        "category": "too_optimistic",
+                        "refs": [
+                            "executive_answer[0]",
+                            "developments[0]",
+                            "counterforces[1]"
+                        ],
+                        "issue": "Says the scarcity premium and extra untargeted volume soften the loss. But mechanisms[3] says weaker measurement makes advertisers cut spend. If budgets leave the channel, consented prices may not rise and cheap inventory may go unsold.",
+                        "severity": "high",
+                        "revision": "Make the cushion conditional on app ad budgets staying put. Add a scenario where weaker measurement pushes budgets out, so both consented and untargeted prices fall."
+                    },
+                    {
+                        "category": "missed_opportunity",
+                        "refs": [
+                            "executive_answer[0]",
+                            "alternative_futures[0]"
+                        ],
+                        "issue": "Never uses the closest precedent: phone-level tracking opt-in prompts such as Apple's App Tracking Transparency. Its effects on opt-in rates, ad revenue, budget shifts and the platform owner's own ad growth could set the size of each effect.",
+                        "severity": "medium",
+                        "revision": "Anchor the expected opt-in rates, revenue loss, recovery time and gatekeeper gains on earlier opt-in prompt experience, and note how this rule's scope differs from it."
+                    },
+                    {
+                        "category": "missing_stakeholder",
+                        "refs": [
+                            "actor_responses[3]",
+                            "developments[2]"
+                        ],
+                        "issue": "Leaves out users' own reactions (consent fatigue, backlash against paywalls and heavier ad loads) and privacy advocacy groups, which bring complaints and push enforcement. Both shape opt-in rates and the political durability of the rule.",
+                        "severity": "medium",
+                        "revision": "Add user and civil-society responses: consent fatigue, switching to other apps, complaints and strategic litigation. Note that a paywall backlash could weaken political support for the rule."
+                    },
+                    {
+                        "category": "missing_counterforce",
+                        "refs": [
+                            "counterforces[1]",
+                            "opportunities[1]"
+                        ],
+                        "issue": "Misses privacy-preserving targeting that may sit outside the opt-in requirement: on-device cohorts, data clean rooms and aggregated platform APIs. These could recover value legally rather than covertly.",
+                        "severity": "medium",
+                        "revision": "Add sanctioned privacy-preserving targeting as a counterforce and an uncertainty, including whether regulators class it as behavioural targeting and who controls it (often the OS owners)."
+                    },
+                    {
+                        "category": "unsupported_causal_claim",
+                        "refs": [
+                            "developments[1]"
+                        ],
+                        "issue": "Says small apps lose fastest because they lack consented audiences. But many small apps buy ads through large platforms' ad networks, so their exposure depends on how those networks adapt and on scope, not only on their own consent rates.",
+                        "severity": "low",
+                        "revision": "Say that small apps' losses depend on their ad network's scope and its ability to adapt. Separate apps that monetise through platform networks from those that use independent ad tech."
+                    },
+                    {
+                        "category": "reversal_condition",
+                        "refs": [
+                            "invalidation[2]",
+                            "alternative_futures[2]"
+                        ],
+                        "issue": "Misses that the rule may cover only some jurisdictions. Global apps might give one consent design to everyone, which widens the effect, or geofence the rule, which shrinks it. Neither choice is analysed.",
+                        "severity": "low",
+                        "revision": "Add the choice between a global and a regional rollout as a driver of the outcome, with indicators tracking whether firms apply consent flows worldwide or only in the regulated region."
+                    }
+                ],
+                "dropped": [],
+                "no_significant_issue": false,
+                "malformed": false
+            },
+            "changed": [
+                {
+                    "section": "mechanisms",
+                    "before": "Phone-system and app-store owners gain from strict consent prompts and subscription fees.",
+                    "after": "Owners earning from hardware and fees favour strict prompts; owners with large ad businesses favour lenient ones, so platforms may diverge; indicator compares iOS and Android opt-in.",
+                    "issue": 0
+                },
+                {
+                    "section": "executive_answer",
+                    "before": "Loss is softened by a scarcity premium and extra untargeted volume.",
+                    "after": "The cushion holds only if app ad budgets stay; a budget-flight scenario where weaker measurement lowers both consented and untargeted prices is added.",
+                    "issue": 1
+                },
+                {
+                    "section": "mechanisms",
+                    "before": "Opt-in requirement removes most targetable audience, with no precedent cited.",
+                    "after": "Earlier phone-level tracking prompt cited qualitatively: explicit opt-in left a minority trackable and shifted spend toward firms holding their own data.",
+                    "issue": 2
+                },
+                {
+                    "section": "actor_responses",
+                    "before": "Users and civil society absent.",
+                    "after": "Added consent fatigue, switching, privacy-group complaints and litigation; paywall backlash may weaken political support for the rule.",
+                    "issue": 3
+                },
+                {
+                    "section": "counterforces",
+                    "before": "Recovery only via contextual, modelled or covert tracking.",
+                    "after": "Added sanctioned privacy-preserving targeting as a counterforce and an uncertainty over its classification and control by phone-system owners.",
+                    "issue": 4
+                },
+                {
+                    "section": "developments",
+                    "before": "Small apps lose fastest because they lack consented audiences.",
+                    "after": "Small apps on independent ad tech lose fastest; those inside large ad networks depend on the network's scope and adaptation.",
+                    "issue": 5
+                },
+                {
+                    "section": "indirect_consequences",
+                    "before": "Jurisdictional scope not analysed.",
+                    "after": "Global versus regional consent rollout added as a driver, with an indicator and a decision.",
+                    "issue": 6
+                }
+            ],
+            "rejected_issues": [
+                {
+                    "issue": 2,
+                    "why": "Partly rejected: the precedent is used qualitatively, but specific opt-in rates, revenue losses or recovery times are not stated because no figures are given and inventing them would be unsupported; the 70% cut is already fixed by the question."
+                }
+            ],
+            "revision_failed": null
+        }
+    ],
+    "runtime_ms_local": 3
+}

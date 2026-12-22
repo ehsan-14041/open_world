@@ -1,0 +1,3112 @@
+{
+    "arm": "CD",
+    "scenario": "ad_regulation",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "What happens if a new regulation requires explicit opt-in for behavioral ad targeting in consumer apps, cutting the share of ad impressions that can be behaviorally targeted by 70% immediately?",
+        "restated": "A regulation requires explicit opt-in for behavioral ad targeting in consumer apps, immediately cutting behaviorally targetable impressions by 70%; what happens?",
+        "industry": "consumer app advertising",
+        "geography": "not specified; assume one large regulated market",
+        "initial_conditions": [
+            "most consumer app ad impressions are behaviorally targeted",
+            "free ad-supported apps dominate consumer app usage",
+            "large platforms hold extensive first-party data"
+        ],
+        "drivers": [
+            {
+                "id": "d1",
+                "name": "Behaviorally targetable impression share",
+                "meaning": "share of consumer app ad impressions legally eligible for behavioral targeting, not ad prices or revenue",
+                "variable": "v1",
+                "direction": "down",
+                "magnitude_pct": 70,
+                "start_month": 0,
+                "duration_months": 0,
+                "shape": "step"
+            }
+        ],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 24,
+        "assumptions": [
+            "no change in total app usage is stated",
+            "no other regulatory change is stated"
+        ],
+        "exclusions": [
+            "general macroeconomic ad cycle",
+            "non-app web advertising rules",
+            "enforcement fines"
+        ],
+        "variables_of_interest": [
+            "v2",
+            "v3",
+            "v4",
+            "v6"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                8
+            ],
+            "proposed": 4,
+            "accepted": 4,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                8,
+                16
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                16,
+                24
+            ],
+            "proposed": 2,
+            "accepted": 2,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "budget_shift_to_platforms",
+            "event_type": "market_response",
+            "proposed_time": 2,
+            "time_range": [
+                1,
+                4
+            ],
+            "description": "Advertisers pull budget from ad-network app inventory toward large logged-in platforms whose first-party targeting still performs",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a1",
+                "a4",
+                "a2"
+            ],
+            "preconditions": [
+                "campaign results show untargeted network inventory converting worse"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Low-risk advertisers chase measurable returns; first-party logged-in data survives cross-app consent limits better than network identifiers",
+            "direct_effects": [
+                {
+                    "target": "v2",
+                    "change": -10
+                },
+                {
+                    "target": "v5",
+                    "change": -6
+                },
+                {
+                    "target": "v6",
+                    "text": "more concentrated: budgets consolidating on large first-party platforms; ad-network long tail shrinking"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "shift budget to first-party platform inventory, cut untargeted network buys"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v3",
+                    "change": -12,
+                    "delay_months": 2
+                },
+                "ad networks lose auction density and fill rates"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "logged-in user data",
+                    "min_level": "very_high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "as2",
+                "as3"
+            ],
+            "assumptions": [
+                "targeted impressions carry a price premium"
+            ],
+            "counterforces": [
+                "regulatory scrutiny of platform consent",
+                "annual media plans slow reallocation"
+            ],
+            "observable_indicators": [
+                "platform ad share rises",
+                "network CPMs fall"
+            ],
+            "invalidation_conditions": [
+                "platform consent rates fall as low as network rates"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "contextual_tools_rollout",
+            "event_type": "technology_adoption",
+            "proposed_time": 4,
+            "time_range": [
+                2,
+                7
+            ],
+            "description": "Ad-tech intermediaries ship contextual targeting and aggregated, modeled conversion measurement for app publishers",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "intermediaries' identifier-based volume declining"
+            ],
+            "caused_by": [
+                "d1",
+                "budget_shift_to_platforms"
+            ],
+            "mechanism": "Losing transaction volume forces pivot; existing auction data supports in-app context and modeled attribution without cross-app identifiers",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a4",
+                    "strategy": "sell contextual targeting and modeled aggregated measurement to small publishers"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v2",
+                    "change": 3,
+                    "delay_months": 3
+                },
+                "advertisers test contextual app buys cautiously"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "technology",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "budget_shift_to_platforms"
+            ],
+            "assumptions": [
+                "modeling partly replaces identifiers"
+            ],
+            "counterforces": [
+                "advertiser distrust of modeled metrics",
+                "weaker contextual signals in many apps"
+            ],
+            "observable_indicators": [
+                "contextual app ad products launched",
+                "modeled attribution adoption"
+            ],
+            "invalidation_conditions": [
+                "contextual buys show no conversion lift"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "small_dev_monetization_mix",
+            "event_type": "business_model_change",
+            "proposed_time": 6,
+            "time_range": [
+                4,
+                8
+            ],
+            "description": "Hit by falling payouts, many small developers add subscriptions, ad-free upgrades, and rewarded ads alongside free tiers",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a5",
+                "a4"
+            ],
+            "preconditions": [
+                "network payouts down noticeably"
+            ],
+            "caused_by": [
+                "budget_shift_to_platforms"
+            ],
+            "mechanism": "Thin margins and low cash force fast revenue diversification; consumers' low willingness to pay limits uptake",
+            "direct_effects": [
+                {
+                    "target": "v8",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a2",
+                    "strategy": "hybrid freemium: subscriptions, ad-free upgrades, rewarded and contextual ads"
+                }
+            ],
+            "indirect_effects": [
+                "some marginal apps stop updates or shut down",
+                "consumers notice more paywalls"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "low"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "as2",
+                "budget_shift_to_platforms"
+            ],
+            "assumptions": [
+                "users keep free apps when paywalls appear"
+            ],
+            "counterforces": [
+                "low consumer willingness to pay",
+                "app store fees"
+            ],
+            "observable_indicators": [
+                "more subscription offers in small apps",
+                "rewarded ad share rises"
+            ],
+            "invalidation_conditions": [
+                "network payouts recover quickly"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "consent_design_scrutiny",
+            "event_type": "institutional_reaction",
+            "proposed_time": 7,
+            "time_range": [
+                4,
+                8
+            ],
+            "description": "Regulator publishes consent-prompt guidance and opens reviews of repeated or nudging opt-in prompts by large apps",
+            "initiating_actors": [
+                "a6"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "complaints about repeated consent prompts"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Platforms push consent prompts aggressively; complaints and visible compliance incentives trigger guidance and audits",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "to": "very low"
+                },
+                {
+                    "target": "a1",
+                    "strategy": "redesign compliant consent flows; lean on logged-in first-party measurement"
+                }
+            ],
+            "indirect_effects": [
+                "consent prompt designs converge on neutral templates"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "enforcement capacity",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "ev2"
+            ],
+            "assumptions": [
+                "regulator prioritizes dark-pattern cases"
+            ],
+            "counterforces": [
+                "limited enforcement staff",
+                "platform legal challenges"
+            ],
+            "observable_indicators": [
+                "published consent guidance",
+                "audit announcements"
+            ],
+            "invalidation_conditions": [
+                "no complaints about prompt design"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "platform_pay_or_consent",
+            "event_type": "business_model_change",
+            "proposed_time": 10,
+            "time_range": [
+                9,
+                13
+            ],
+            "description": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a5",
+                "a6",
+                "a3"
+            ],
+            "preconditions": [
+                "consent guidance published",
+                "opt-in rates remain very low"
+            ],
+            "caused_by": [
+                "d1",
+                "consent_design_scrutiny"
+            ],
+            "mechanism": "A clear paid alternative frames consent as a value exchange without nudging, lifting opt-in modestly and adding subscription revenue",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "strategy": "offer paid ad-free tier or free tier with opt-in; guidance-compliant prompts; first-party measurement"
+                },
+                {
+                    "target": "v7",
+                    "to": "low"
+                },
+                {
+                    "target": "v8",
+                    "to": "high"
+                }
+            ],
+            "indirect_effects": [
+                "regulator examines whether subscription price makes consent freely given",
+                "small developers copy the ad-free tier pattern"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "engineering capacity",
+                    "min_level": "very_high"
+                },
+                {
+                    "actor": "a1",
+                    "resource": "logged-in user data",
+                    "min_level": "very_high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev4",
+                "as3",
+                "consent_design_scrutiny"
+            ],
+            "assumptions": [
+                "some users prefer opt-in over paying"
+            ],
+            "counterforces": [
+                "regulator deems pay-or-consent coercive",
+                "low consumer willingness to pay"
+            ],
+            "observable_indicators": [
+                "ad-free subscription offers in major apps",
+                "reported opt-in rates rise slightly"
+            ],
+            "invalidation_conditions": [
+                "regulator bans paid alternatives before launch"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "adnetwork_consolidation",
+            "event_type": "consolidation",
+            "proposed_time": 12,
+            "time_range": [
+                10,
+                15
+            ],
+            "description": "Weaker ad networks dependent on cross-app identifiers merge with or sell to contextual and measurement specialists; some exit",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "network transaction volume keeps falling"
+            ],
+            "caused_by": [
+                "budget_shift_to_platforms",
+                "contextual_tools_rollout"
+            ],
+            "mechanism": "Lost volume makes subscale networks unviable; scale in contextual data and modeled measurement favours fewer, larger intermediaries",
+            "direct_effects": [
+                {
+                    "target": "v6",
+                    "text": "concentrated: large first-party platforms dominate; fewer, larger contextual ad networks serve the small-app long tail"
+                },
+                {
+                    "target": "a4",
+                    "strategy": "consolidate into fewer scaled networks selling contextual targeting and modeled measurement"
+                }
+            ],
+            "indirect_effects": [
+                "small developers face fewer network choices and weaker payout bargaining",
+                "network take rates stabilise or rise"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "technology",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "budget_shift_to_platforms",
+                "contextual_tools_rollout",
+                "ev3"
+            ],
+            "assumptions": [
+                "subscale networks cannot fund contextual tooling alone"
+            ],
+            "counterforces": [
+                "competition review of mergers",
+                "platforms opening inventory to networks"
+            ],
+            "observable_indicators": [
+                "ad-tech mergers and shutdown announcements",
+                "fewer mediation partners in app SDK lists"
+            ],
+            "invalidation_conditions": [
+                "network volumes recover without identifiers"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "contextual_budget_return",
+            "event_type": "demand_shift",
+            "proposed_time": 15,
+            "time_range": [
+                13,
+                16
+            ],
+            "description": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a2",
+                "a4",
+                "a1"
+            ],
+            "preconditions": [
+                "modeled conversion results judged usable",
+                "platform inventory prices high"
+            ],
+            "caused_by": [
+                "contextual_tools_rollout",
+                "adnetwork_consolidation"
+            ],
+            "mechanism": "Rising platform costs and consolidated network measurement make cheaper contextual reach competitive for upper-funnel goals",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "to": "high"
+                },
+                {
+                    "target": "v5",
+                    "change": 2
+                },
+                {
+                    "target": "v2",
+                    "change": 1
+                },
+                {
+                    "target": "v3",
+                    "change": 2
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v3",
+                    "change": 1,
+                    "delay_months": 4
+                },
+                "platform share of budgets stops growing"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "ad budget",
+                    "amount": 4,
+                    "type": "commit",
+                    "until_month": 20
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "contextual_tools_rollout",
+                "as2",
+                "ev5"
+            ],
+            "assumptions": [
+                "modeled measurement is accurate enough for prospecting"
+            ],
+            "counterforces": [
+                "measurement distrust",
+                "advertiser risk aversion",
+                "annual plans lock budgets"
+            ],
+            "observable_indicators": [
+                "contextual campaign line items in media plans",
+                "network-reported spend growth"
+            ],
+            "invalidation_conditions": [
+                "contextual campaigns underperform in tests"
+            ],
+            "uncertainty": "high",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "regulator_free_option_ruling",
+            "event_type": "institutional_reaction",
+            "proposed_time": 19,
+            "time_range": [
+                17,
+                22
+            ],
+            "description": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking",
+            "initiating_actors": [
+                "a6"
+            ],
+            "affected_actors": [
+                "a1",
+                "a5",
+                "a3"
+            ],
+            "preconditions": [
+                "consent design reviews opened at month 7 have concluded",
+                "pay-or-consent tiers live since month 10"
+            ],
+            "caused_by": [
+                "consent_design_scrutiny",
+                "platform_pay_or_consent"
+            ],
+            "mechanism": "Regulator judges a paid-only alternative pressures consent; requiring a contextual-ads free option keeps consent genuinely voluntary",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "strategy": "paid ad-free tier plus free contextual-ads option; compliant opt-in prompts; first-party measurement"
+                },
+                {
+                    "target": "v7",
+                    "to": "very low"
+                }
+            ],
+            "indirect_effects": [
+                {
+                    "target": "v2",
+                    "change": -1,
+                    "delay_months": 3
+                },
+                "platforms shift more inventory to contextual and logged-in signals",
+                "advertisers see fewer behaviorally targeted platform impressions"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "enforcement capacity",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "consent_design_scrutiny",
+                "platform_pay_or_consent"
+            ],
+            "assumptions": [
+                "regulator treats paid-only alternative as pressure on consent"
+            ],
+            "counterforces": [
+                "platform legal appeals",
+                "limited enforcement staff"
+            ],
+            "observable_indicators": [
+                "published regulatory decision",
+                "platforms add free less-personalized ad setting"
+            ],
+            "invalidation_conditions": [
+                "regulator approves pay-or-consent as compliant"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "small_app_subscription_bundles",
+            "event_type": "business_model_change",
+            "proposed_time": 21,
+            "time_range": [
+                18,
+                24
+            ],
+            "description": "Consolidated ad networks launch shared subscription bundles letting users pay once for ad-free use across many small apps, splitting revenue by usage",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a2",
+                "a5"
+            ],
+            "preconditions": [
+                "consolidated networks reach scale across small-app inventory",
+                "many small apps already offer ad-free upgrades"
+            ],
+            "caused_by": [
+                "adnetwork_consolidation",
+                "small_dev_monetization_mix"
+            ],
+            "mechanism": "Single small-app subscriptions sell poorly to low willingness-to-pay users; one bundle price across many apps lowers friction and diversifies network revenue",
+            "direct_effects": [
+                {
+                    "target": "v3",
+                    "change": 2
+                },
+                {
+                    "target": "a4",
+                    "strategy": "scaled networks selling contextual ads, modeled measurement, and cross-app ad-free subscription bundles"
+                }
+            ],
+            "indirect_effects": [
+                "small developers depend further on a few network partners",
+                "bundle revenue splits become a negotiation issue"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "technology",
+                    "min_level": "high"
+                },
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "low"
+                }
+            ],
+            "new_entities": [
+                {
+                    "id": "n_app_bundle",
+                    "kind": "channel",
+                    "name": "Small-app subscription bundle",
+                    "description": "one subscription removing ads across many participating small apps, revenue shared by usage",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "adnetwork_consolidation",
+                        "small_dev_monetization_mix"
+                    ],
+                    "affects_assumptions": [
+                        "as2"
+                    ],
+                    "evidence_needed": "network-run bundle offers listing many participating apps"
+                }
+            ],
+            "supporting_evidence": [
+                "adnetwork_consolidation",
+                "small_dev_monetization_mix",
+                "as2"
+            ],
+            "assumptions": [
+                "users value one price over many small subscriptions"
+            ],
+            "counterforces": [
+                "low consumer willingness to pay",
+                "app store bundling rules",
+                "developer distrust of revenue splits"
+            ],
+            "observable_indicators": [
+                "bundle subscription launches",
+                "small apps advertising bundle membership"
+            ],
+            "invalidation_conditions": [
+                "bundle uptake negligible after launch"
+            ],
+            "uncertainty": "high",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "budget_shift_to_platforms",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "contextual_tools_rollout",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "small_dev_monetization_mix",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "consent_design_scrutiny",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "platform_pay_or_consent",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "adnetwork_consolidation",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "contextual_budget_return",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "regulator_free_option_ruling",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "small_app_subscription_bundles",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [
+        {
+            "t": 21,
+            "event": "small_app_subscription_bundles",
+            "entity": "n_app_bundle",
+            "kind": "channel",
+            "name": "Small-app subscription bundle",
+            "what_changed": "one subscription removing ads across many participating small apps, revenue shared by usage",
+            "why_possible": "Single small-app subscriptions sell poorly to low willingness-to-pay users; one bundle price across many apps lowers friction and diversifies network revenue",
+            "contributors": [
+                "adnetwork_consolidation",
+                "small_dev_monetization_mix"
+            ],
+            "assumptions_affected": [
+                "as2"
+            ],
+            "new_consequences": [
+                "small developers depend further on a few network partners",
+                "bundle revenue splits become a negotiation issue"
+            ],
+            "evidence_needed": "network-run bundle offers listing many participating apps",
+            "classification": "plausible"
+        }
+    ],
+    "notes": [
+        {
+            "t": 2,
+            "event": "budget_shift_to_platforms",
+            "text": "ad networks lose auction density and fill rates"
+        },
+        {
+            "t": 4,
+            "event": "contextual_tools_rollout",
+            "text": "advertisers test contextual app buys cautiously"
+        },
+        {
+            "t": 6,
+            "event": "small_dev_monetization_mix",
+            "text": "some marginal apps stop updates or shut down"
+        },
+        {
+            "t": 6,
+            "event": "small_dev_monetization_mix",
+            "text": "consumers notice more paywalls"
+        },
+        {
+            "t": 7,
+            "event": "consent_design_scrutiny",
+            "text": "consent prompt designs converge on neutral templates"
+        },
+        {
+            "t": 10,
+            "event": "platform_pay_or_consent",
+            "text": "regulator examines whether subscription price makes consent freely given"
+        },
+        {
+            "t": 10,
+            "event": "platform_pay_or_consent",
+            "text": "small developers copy the ad-free tier pattern"
+        },
+        {
+            "t": 12,
+            "event": "adnetwork_consolidation",
+            "text": "small developers face fewer network choices and weaker payout bargaining"
+        },
+        {
+            "t": 12,
+            "event": "adnetwork_consolidation",
+            "text": "network take rates stabilise or rise"
+        },
+        {
+            "t": 15,
+            "event": "contextual_budget_return",
+            "text": "platform share of budgets stops growing"
+        },
+        {
+            "t": 19,
+            "event": "regulator_free_option_ruling",
+            "text": "platforms shift more inventory to contextual and logged-in signals"
+        },
+        {
+            "t": 19,
+            "event": "regulator_free_option_ruling",
+            "text": "advertisers see fewer behaviorally targeted platform impressions"
+        },
+        {
+            "t": 21,
+            "event": "small_app_subscription_bundles",
+            "text": "small developers depend further on a few network partners"
+        },
+        {
+            "t": 21,
+            "event": "small_app_subscription_bundles",
+            "text": "bundle revenue splits become a negotiation issue"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            2,
+            "event budget_shift_to_platforms"
+        ],
+        [
+            4,
+            "scheduled_effect budget_shift_to_platforms"
+        ],
+        [
+            4,
+            "event contextual_tools_rollout"
+        ],
+        [
+            6,
+            "event small_dev_monetization_mix"
+        ],
+        [
+            7,
+            "scheduled_effect contextual_tools_rollout"
+        ],
+        [
+            7,
+            "event consent_design_scrutiny"
+        ],
+        [
+            8,
+            "window end"
+        ],
+        [
+            10,
+            "event platform_pay_or_consent"
+        ],
+        [
+            12,
+            "event adnetwork_consolidation"
+        ],
+        [
+            15,
+            "event contextual_budget_return"
+        ],
+        [
+            16,
+            "window end"
+        ],
+        [
+            19,
+            "scheduled_effect contextual_budget_return"
+        ],
+        [
+            19,
+            "event regulator_free_option_ruling"
+        ],
+        [
+            21,
+            "event small_app_subscription_bundles"
+        ],
+        [
+            22,
+            "scheduled_effect regulator_free_option_ruling"
+        ],
+        [
+            24,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 24,
+        "horizon_months": 24,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "Behaviorally targetable impression share",
+                "class": "exogenous",
+                "representation": "quantity",
+                "value": 30,
+                "unit": "index (start = 100)",
+                "driver": "d1",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "App ad prices",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 93,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v3",
+                "name": "Small app developer ad revenue",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 93,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "high"
+            },
+            {
+                "id": "v4",
+                "name": "Contextual and first-party targeting maturity",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v5",
+                "name": "Advertiser spend on consumer apps",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 96,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "App ad market structure",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "concentrated: large first-party platforms dominate; fewer, larger contextual ad networks serve the small-app long tail",
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v7",
+                "name": "User opt-in willingness",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "very low",
+                "scale": [
+                    "very low",
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Paid app model adoption",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "Large platforms with first-party data",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "protect ad revenue",
+                    "gain share"
+                ],
+                "incentives": [
+                    "first-party data less affected by cross-app tracking limits"
+                ],
+                "constraints": [
+                    "regulatory scrutiny",
+                    "consent rules apply to them too"
+                ],
+                "beliefs": [
+                    "scale and logged-in data remain valuable"
+                ],
+                "information": [
+                    "own ad performance",
+                    "own consent rates"
+                ],
+                "commitments": [
+                    "existing advertiser contracts"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "paid ad-free tier plus free contextual-ads option; compliant opt-in prompts; first-party measurement",
+                "adaptation": "high",
+                "resources": {
+                    "logged-in user data": "level very_high",
+                    "engineering capacity": "level very_high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 2,
+                        "role": "affected",
+                        "event": "budget_shift_to_platforms",
+                        "text": "Advertisers pull budget from ad-network app inventory toward large logged-in platforms whose first-party targeting still performs"
+                    },
+                    {
+                        "t": 7,
+                        "role": "affected",
+                        "event": "consent_design_scrutiny",
+                        "text": "Regulator publishes consent-prompt guidance and opens reviews of repeated or nudging opt-in prompts by large apps"
+                    },
+                    {
+                        "t": 10,
+                        "role": "initiated",
+                        "event": "platform_pay_or_consent",
+                        "text": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "contextual_budget_return",
+                        "text": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "regulator_free_option_ruling",
+                        "text": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Small and mid-size app developers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "stay solvent",
+                    "keep free users"
+                ],
+                "incentives": [
+                    "replace lost ad revenue"
+                ],
+                "constraints": [
+                    "little first-party data",
+                    "thin margins"
+                ],
+                "beliefs": [
+                    "ad networks will adapt"
+                ],
+                "information": [
+                    "own revenue",
+                    "network payouts"
+                ],
+                "commitments": [
+                    "free app business models"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "hybrid freemium: subscriptions, ad-free upgrades, rewarded and contextual ads",
+                "adaptation": "medium",
+                "resources": {
+                    "cash": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 4,
+                        "role": "affected",
+                        "event": "contextual_tools_rollout",
+                        "text": "Ad-tech intermediaries ship contextual targeting and aggregated, modeled conversion measurement for app publishers"
+                    },
+                    {
+                        "t": 6,
+                        "role": "initiated",
+                        "event": "small_dev_monetization_mix",
+                        "text": "Hit by falling payouts, many small developers add subscriptions, ad-free upgrades, and rewarded ads alongside free tiers"
+                    },
+                    {
+                        "t": 7,
+                        "role": "affected",
+                        "event": "consent_design_scrutiny",
+                        "text": "Regulator publishes consent-prompt guidance and opens reviews of repeated or nudging opt-in prompts by large apps"
+                    },
+                    {
+                        "t": 12,
+                        "role": "affected",
+                        "event": "adnetwork_consolidation",
+                        "text": "Weaker ad networks dependent on cross-app identifiers merge with or sell to contextual and measurement specialists; some exit"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "contextual_budget_return",
+                        "text": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting"
+                    },
+                    {
+                        "t": 21,
+                        "role": "affected",
+                        "event": "small_app_subscription_bundles",
+                        "text": "Consolidated ad networks launch shared subscription bundles letting users pay once for ad-free use across many small apps, splitting revenue by usage"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Advertisers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "efficient customer acquisition",
+                    "measurable returns"
+                ],
+                "incentives": [
+                    "shift budgets to channels with reliable targeting"
+                ],
+                "constraints": [
+                    "measurement gaps",
+                    "fixed budgets"
+                ],
+                "beliefs": [
+                    "untargeted impressions convert worse"
+                ],
+                "information": [
+                    "campaign results",
+                    "reported metrics"
+                ],
+                "commitments": [
+                    "annual media plans"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "shift budget to first-party platform inventory, cut untargeted network buys",
+                "adaptation": "high",
+                "resources": {
+                    "ad budget": "96 hypothetical budget units"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 2,
+                        "role": "initiated",
+                        "event": "budget_shift_to_platforms",
+                        "text": "Advertisers pull budget from ad-network app inventory toward large logged-in platforms whose first-party targeting still performs"
+                    },
+                    {
+                        "t": 4,
+                        "role": "affected",
+                        "event": "contextual_tools_rollout",
+                        "text": "Ad-tech intermediaries ship contextual targeting and aggregated, modeled conversion measurement for app publishers"
+                    },
+                    {
+                        "t": 10,
+                        "role": "affected",
+                        "event": "platform_pay_or_consent",
+                        "text": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance"
+                    },
+                    {
+                        "t": 12,
+                        "role": "affected",
+                        "event": "adnetwork_consolidation",
+                        "text": "Weaker ad networks dependent on cross-app identifiers merge with or sell to contextual and measurement specialists; some exit"
+                    },
+                    {
+                        "t": 15,
+                        "role": "initiated",
+                        "event": "contextual_budget_return",
+                        "text": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "regulator_free_option_ruling",
+                        "text": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Ad-tech intermediaries",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "preserve transaction volume"
+                ],
+                "incentives": [
+                    "sell contextual and modeling tools"
+                ],
+                "constraints": [
+                    "depend on cross-app identifiers"
+                ],
+                "beliefs": [
+                    "modeling can partly replace identifiers"
+                ],
+                "information": [
+                    "auction data across apps"
+                ],
+                "commitments": [
+                    "publisher partnerships"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "scaled networks selling contextual ads, modeled measurement, and cross-app ad-free subscription bundles",
+                "adaptation": "medium",
+                "resources": {
+                    "technology": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 2,
+                        "role": "affected",
+                        "event": "budget_shift_to_platforms",
+                        "text": "Advertisers pull budget from ad-network app inventory toward large logged-in platforms whose first-party targeting still performs"
+                    },
+                    {
+                        "t": 4,
+                        "role": "initiated",
+                        "event": "contextual_tools_rollout",
+                        "text": "Ad-tech intermediaries ship contextual targeting and aggregated, modeled conversion measurement for app publishers"
+                    },
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "small_dev_monetization_mix",
+                        "text": "Hit by falling payouts, many small developers add subscriptions, ad-free upgrades, and rewarded ads alongside free tiers"
+                    },
+                    {
+                        "t": 12,
+                        "role": "initiated",
+                        "event": "adnetwork_consolidation",
+                        "text": "Weaker ad networks dependent on cross-app identifiers merge with or sell to contextual and measurement specialists; some exit"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "contextual_budget_return",
+                        "text": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting"
+                    },
+                    {
+                        "t": 21,
+                        "role": "initiated",
+                        "event": "small_app_subscription_bundles",
+                        "text": "Consolidated ad networks launch shared subscription bundles letting users pay once for ad-free use across many small apps, splitting revenue by usage"
+                    }
+                ]
+            },
+            {
+                "id": "a5",
+                "name": "Consumers",
+                "kind": "consumer group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "free apps",
+                    "privacy"
+                ],
+                "incentives": [
+                    "decline tracking when asked clearly"
+                ],
+                "constraints": [
+                    "limited attention to prompts"
+                ],
+                "beliefs": [
+                    "tracking is intrusive"
+                ],
+                "information": [
+                    "consent prompts",
+                    "app prices"
+                ],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "mostly decline tracking, keep using free apps",
+                "adaptation": "medium",
+                "resources": {
+                    "willingness to pay": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 6,
+                        "role": "affected",
+                        "event": "small_dev_monetization_mix",
+                        "text": "Hit by falling payouts, many small developers add subscriptions, ad-free upgrades, and rewarded ads alongside free tiers"
+                    },
+                    {
+                        "t": 10,
+                        "role": "affected",
+                        "event": "platform_pay_or_consent",
+                        "text": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "regulator_free_option_ruling",
+                        "text": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking"
+                    },
+                    {
+                        "t": 21,
+                        "role": "affected",
+                        "event": "small_app_subscription_bundles",
+                        "text": "Consolidated ad networks launch shared subscription bundles letting users pay once for ad-free use across many small apps, splitting revenue by usage"
+                    }
+                ]
+            },
+            {
+                "id": "a6",
+                "name": "Regulator",
+                "kind": "public authority",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "enforce genuine consent"
+                ],
+                "incentives": [
+                    "visible compliance",
+                    "limit dark patterns"
+                ],
+                "constraints": [
+                    "limited enforcement staff"
+                ],
+                "beliefs": [
+                    "opt-in protects users"
+                ],
+                "information": [
+                    "complaints",
+                    "audits"
+                ],
+                "commitments": [
+                    "the new opt-in rule"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "monitor consent design and penalize violations",
+                "adaptation": "low",
+                "resources": {
+                    "enforcement capacity": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 7,
+                        "role": "initiated",
+                        "event": "consent_design_scrutiny",
+                        "text": "Regulator publishes consent-prompt guidance and opens reviews of repeated or nudging opt-in prompts by large apps"
+                    },
+                    {
+                        "t": 10,
+                        "role": "affected",
+                        "event": "platform_pay_or_consent",
+                        "text": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance"
+                    },
+                    {
+                        "t": 19,
+                        "role": "initiated",
+                        "event": "regulator_free_option_ruling",
+                        "text": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking"
+                    }
+                ]
+            },
+            {
+                "id": "n_app_bundle",
+                "name": "Small-app subscription bundle",
+                "kind": "channel",
+                "status": "active",
+                "origin": "small_app_subscription_bundles",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "one subscription removing ads across many participating small apps, revenue shared by usage",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": []
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a3",
+                "to": "v5",
+                "type": "controls",
+                "description": "advertisers set app ad budgets",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "v1",
+                "to": "v2",
+                "type": "influences",
+                "description": "fewer targetable impressions pressure average ad prices",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "a4",
+                "to": "a2",
+                "type": "serves",
+                "description": "ad networks monetize small app inventory",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a1",
+                "to": "a3",
+                "type": "sells_to",
+                "description": "platforms sell targeted inventory to advertisers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "a5",
+                "to": "v7",
+                "type": "determines",
+                "description": "users decide whether to opt in",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "a6",
+                "to": "a1",
+                "type": "regulates",
+                "description": "regulator polices consent prompt design",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r7",
+                "from": "v2",
+                "to": "v3",
+                "type": "influences",
+                "description": "ad prices drive small developer revenue",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r8",
+                "from": "a2",
+                "to": "v8",
+                "type": "influences",
+                "description": "developers may shift to paid models",
+                "origin": "initial",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "The 70% cut applies immediately at month 0",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Behaviorally targeted impressions currently earn a price premium over untargeted ones",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Large platforms' first-party data partly offsets the loss for them",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "Total app usage is unchanged at month 0",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "Ad price and revenue indices are relative hypothetical scales",
+                "status": "hypothetical",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "The question states an immediate 70% cut in behaviorally targetable impressions",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "Apple's App Tracking Transparency made cross-app tracking opt-in; most users declined",
+                "kind": "general_knowledge",
+                "as_of": "2021-2022"
+            },
+            {
+                "id": "ev3",
+                "text": "After ATT, Meta reported significant ad revenue headwinds",
+                "kind": "general_knowledge",
+                "as_of": "2022"
+            },
+            {
+                "id": "ev4",
+                "text": "GDPR requires a lawful basis such as consent for much personal data processing",
+                "kind": "general_knowledge",
+                "as_of": "2018"
+            },
+            {
+                "id": "ev5",
+                "text": "Precise ad price premium of targeted impressions is assumed, not measured",
+                "kind": "assumption",
+                "as_of": "assumption"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "budget_shift_to_platforms",
+                "time": 2,
+                "type": "market_response",
+                "description": "Advertisers pull budget from ad-network app inventory toward large logged-in platforms whose first-party targeting still performs",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "contextual_tools_rollout",
+                "time": 4,
+                "type": "technology_adoption",
+                "description": "Ad-tech intermediaries ship contextual targeting and aggregated, modeled conversion measurement for app publishers",
+                "initiating_actors": [
+                    "a4"
+                ]
+            },
+            {
+                "event_id": "small_dev_monetization_mix",
+                "time": 6,
+                "type": "business_model_change",
+                "description": "Hit by falling payouts, many small developers add subscriptions, ad-free upgrades, and rewarded ads alongside free tiers",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "consent_design_scrutiny",
+                "time": 7,
+                "type": "institutional_reaction",
+                "description": "Regulator publishes consent-prompt guidance and opens reviews of repeated or nudging opt-in prompts by large apps",
+                "initiating_actors": [
+                    "a6"
+                ]
+            },
+            {
+                "event_id": "platform_pay_or_consent",
+                "time": 10,
+                "type": "business_model_change",
+                "description": "Large platforms offer paid ad-free tiers beside free tiers that ask for opt-in, redesigning prompts to meet published guidance",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "adnetwork_consolidation",
+                "time": 12,
+                "type": "consolidation",
+                "description": "Weaker ad networks dependent on cross-app identifiers merge with or sell to contextual and measurement specialists; some exit",
+                "initiating_actors": [
+                    "a4"
+                ]
+            },
+            {
+                "event_id": "contextual_budget_return",
+                "time": 15,
+                "type": "demand_shift",
+                "description": "After testing modeled measurement, advertisers return a modest budget slice to contextual app inventory for prospecting",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "regulator_free_option_ruling",
+                "time": 19,
+                "type": "institutional_reaction",
+                "description": "Regulator concludes its reviews, ruling that pay-or-consent offers must include a free, less-personalized ad option without behavioral tracking",
+                "initiating_actors": [
+                    "a6"
+                ]
+            },
+            {
+                "event_id": "small_app_subscription_bundles",
+                "time": 21,
+                "type": "business_model_change",
+                "description": "Consolidated ad networks launch shared subscription bundles letting users pay once for ad-free use across many small apps, splitting revenue by usage",
+                "initiating_actors": [
+                    "a4"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "budget_shift_to_platforms",
+            "contextual_tools_rollout",
+            "small_dev_monetization_mix",
+            "consent_design_scrutiny",
+            "platform_pay_or_consent",
+            "adnetwork_consolidation",
+            "contextual_budget_return",
+            "regulator_free_option_ruling",
+            "small_app_subscription_bundles"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "Behaviorally targetable impression share",
+            "definition": "Index of share of app impressions eligible for behavioral targeting",
+            "class": "exogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": "d1",
+            "external": 30,
+            "endogenous": 0,
+            "value": 30,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    30,
+                    "initial"
+                ],
+                [
+                    2,
+                    30,
+                    "contract path"
+                ],
+                [
+                    4,
+                    30,
+                    "contract path"
+                ],
+                [
+                    6,
+                    30,
+                    "contract path"
+                ],
+                [
+                    7,
+                    30,
+                    "contract path"
+                ],
+                [
+                    8,
+                    30,
+                    "contract path"
+                ],
+                [
+                    10,
+                    30,
+                    "contract path"
+                ],
+                [
+                    12,
+                    30,
+                    "contract path"
+                ],
+                [
+                    15,
+                    30,
+                    "contract path"
+                ],
+                [
+                    16,
+                    30,
+                    "contract path"
+                ],
+                [
+                    19,
+                    30,
+                    "contract path"
+                ],
+                [
+                    21,
+                    30,
+                    "contract path"
+                ],
+                [
+                    22,
+                    30,
+                    "contract path"
+                ],
+                [
+                    24,
+                    30,
+                    "contract path"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "App ad prices",
+            "definition": "Index of average price advertisers pay per thousand app impressions",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 93,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    2,
+                    90,
+                    "budget_shift_to_platforms"
+                ],
+                [
+                    7,
+                    93,
+                    "contextual_tools_rollout (delayed)"
+                ],
+                [
+                    15,
+                    94,
+                    "contextual_budget_return"
+                ],
+                [
+                    22,
+                    93,
+                    "regulator_free_option_ruling (delayed)"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Small app developer ad revenue",
+            "definition": "Index of ad revenue of independent app developers",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 93,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "high",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    4,
+                    88,
+                    "budget_shift_to_platforms (delayed)"
+                ],
+                [
+                    15,
+                    90,
+                    "contextual_budget_return"
+                ],
+                [
+                    19,
+                    91,
+                    "contextual_budget_return (delayed)"
+                ],
+                [
+                    21,
+                    93,
+                    "small_app_subscription_bundles"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Contextual and first-party targeting maturity",
+            "definition": "Maturity of non-behavioral targeting alternatives",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    4,
+                    "moderate",
+                    "contextual_tools_rollout"
+                ],
+                [
+                    15,
+                    "high",
+                    "contextual_budget_return"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "Advertiser spend on consumer apps",
+            "definition": "Index of advertiser budgets allocated to consumer app inventory",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 96,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    2,
+                    94,
+                    "budget_shift_to_platforms"
+                ],
+                [
+                    15,
+                    96,
+                    "contextual_budget_return"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "App ad market structure",
+            "definition": "Who captures most app ad spend",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "concentrated: large first-party platforms dominate; fewer, larger contextual ad networks serve the small-app long tail",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "concentrated in a few large platforms, with a long tail via ad networks",
+                    "initial"
+                ],
+                [
+                    2,
+                    "more concentrated: budgets consolidating on large first-party platforms; ad-network long tail shrinking",
+                    "budget_shift_to_platforms"
+                ],
+                [
+                    12,
+                    "concentrated: large first-party platforms dominate; fewer, larger contextual ad networks serve the small-app long tail",
+                    "adnetwork_consolidation"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "User opt-in willingness",
+            "definition": "How readily users grant behavioral tracking consent",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "very low",
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "very low",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    7,
+                    "very low",
+                    "consent_design_scrutiny"
+                ],
+                [
+                    10,
+                    "low",
+                    "platform_pay_or_consent"
+                ],
+                [
+                    19,
+                    "very low",
+                    "regulator_free_option_ruling"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Paid app model adoption",
+            "definition": "Use of subscriptions or paid tiers instead of ads",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    6,
+                    "moderate",
+                    "small_dev_monetization_mix"
+                ],
+                [
+                    10,
+                    "high",
+                    "platform_pay_or_consent"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "Expect a moderate, not catastrophic, contraction: app ad prices and small-developer ad revenue fall somewhat and stay lower, while budgets consolidate on large logged-in platforms. Ad networks pivot to contextual targeting and modeled measurement and consolidate. Small apps shift toward subscriptions, rewarded ads and shared bundles. Regulators keep tightening consent design, so opt-in stays very low. The size of revenue losses is speculative because the targeting price premium is assumed, not measured.",
+            "basis": [
+                "d1",
+                "budget_shift_to_platforms",
+                "contextual_tools_rollout",
+                "adnetwork_consolidation",
+                "small_dev_monetization_mix",
+                "regulator_free_option_ruling",
+                "v2",
+                "v3",
+                "v6",
+                "v7",
+                "as2",
+                "ev5"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Within months, advertisers move budget from ad-network app inventory to large logged-in platforms, because first-party data survives the consent rule better than cross-app identifiers.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "a3",
+                    "a1",
+                    "as3",
+                    "ev2",
+                    "v6"
+                ]
+            },
+            {
+                "text": "App ad prices and small-developer ad revenue fall early and only partly recover, ending modestly below starting levels, because fewer impressions carry the assumed targeting premium.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_budget_return",
+                    "v2",
+                    "v3",
+                    "as2",
+                    "ev5"
+                ]
+            },
+            {
+                "text": "Weaker ad networks merge, sell or exit within about a year, leaving fewer, larger contextual networks, because lost volume makes subscale identifier-dependent networks unviable.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "a4",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Paid and hybrid models become widespread, including platform ad-free tiers and shared small-app subscription bundles, because ad revenue alone no longer covers costs.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "platform_pay_or_consent",
+                    "small_app_subscription_bundles",
+                    "v8",
+                    "n_app_bundle"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Most users decline tracking when asked clearly, because they see tracking as intrusive; the precedent of app tracking opt-in prompts points the same way.",
+                "basis": [
+                    "a5",
+                    "v7",
+                    "ev2",
+                    "ev1"
+                ]
+            },
+            {
+                "text": "Risk-averse advertisers chase measurable returns, because logged-in platforms can still target and measure while network inventory loses identifiers, so spending concentrates.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "a3",
+                    "as3",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Contextual targeting and modeled measurement partly replace identifiers, because networks already hold auction data across apps and need to restore transaction volume.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a4",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Regulatory scrutiny keeps opt-in low, because guidance against nudging prompts and the ruling requiring a free non-tracking option remove pressure on users to consent.",
+                "basis": [
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "a6",
+                    "v7"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Large platforms redesign consent prompts, add paid ad-free tiers, and later a free contextual-ads option, because regulators rejected nudging and paid-only alternatives.",
+                "basis": [
+                    "platform_pay_or_consent",
+                    "regulator_free_option_ruling",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Ad-tech intermediaries pivot to contextual ads, modeled measurement and cross-app subscription bundles, because their identifier-based business shrinks.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "adnetwork_consolidation",
+                    "small_app_subscription_bundles",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Small developers adopt hybrid freemium with subscriptions, ad-free upgrades and rewarded ads, because thin margins and low cash force fast diversification.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Advertisers first cut network buys, then return a modest slice to contextual app inventory for prospecting, because platform costs rise and modeled measurement proves workable.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_budget_return",
+                    "a3"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Market power concentrates in large platforms and a few scaled networks, because consolidation leaves small developers fewer partners and weaker payout bargaining.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "small_app_subscription_bundles",
+                    "v6",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Some marginal apps stop updating or shut down, and consumers meet more paywalls, because ad payouts fall faster than paid revenue can replace them.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "a5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Network take rates may stabilise or rise and bundle revenue splits become contested, because fewer intermediaries control both ad demand and subscription channels.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "small_app_subscription_bundles",
+                    "n_app_bundle"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Contextual budgets returning limit the decline in network inventory, because cheaper contextual reach competes on upper-funnel goals as platform costs rise.",
+                "basis": [
+                    "contextual_budget_return",
+                    "v5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Low consumer willingness to pay and app store fees cap how much subscriptions replace ad revenue, because most users prefer free apps.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "small_app_subscription_bundles",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Limited enforcement staff and platform legal appeals could slow consent rulings, because the regulator has only moderate capacity.",
+                "basis": [
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Competition review of ad-tech mergers could slow consolidation, because concentration concerns grow as networks combine.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "v6"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How much revenue is really lost is unknown, because the price premium of behaviorally targeted impressions is assumed rather than measured.",
+                "basis": [
+                    "as2",
+                    "ev5",
+                    "v2",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether contextual targeting delivers lasting conversion performance is uncertain, because advertiser trust in modeled metrics is untested over time.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Uptake of small-app subscription bundles is highly uncertain, because users have low willingness to pay and bundle rules and revenue splits are unresolved.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "n_app_bundle",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Whether platform appeals overturn the free-option ruling is unknown, because legal challenges were expected but not resolved.",
+                "basis": [
+                    "regulator_free_option_ruling",
+                    "a1",
+                    "a6"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Platform consolidation: contextual ads underperform, budgets keep concentrating on logged-in platforms, and many small apps exit, because only first-party data delivers measurable returns.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_tools_rollout",
+                    "as3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Contextual rebalancing: modeled measurement earns trust, contextual app inventory regains meaningful budget, and small-developer revenue recovers further, because cheaper reach beats rising platform prices.",
+                "basis": [
+                    "contextual_budget_return",
+                    "v4",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Subscription shift: bundles and ad-free tiers gain real uptake, making paid revenue central for small apps, because shared pricing lowers user friction; this remains speculative.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "platform_pay_or_consent",
+                    "v8",
+                    "n_app_bundle"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Platform share of app ad budgets versus network share, because continued platform growth signals concentration while a plateau signals contextual recovery.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_budget_return",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Reported opt-in rates after prompt redesigns, because rising consent would reduce the effective impact of the rule.",
+                "basis": [
+                    "platform_pay_or_consent",
+                    "consent_design_scrutiny",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Ad-tech merger and shutdown announcements and fewer mediation partners in app SDKs, because they show how fast consolidation proceeds.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Subscription bundle launches and the number of participating small apps, because uptake decides whether paid models can offset ad losses.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "n_app_bundle"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Ad-tech firms can sell contextual targeting and privacy-safe modeled measurement to small publishers, because advertisers need measurable non-identifier inventory.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Firms can build or join cross-app subscription bundles, because single small-app subscriptions sell poorly while one bundle price lowers user friction.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "n_app_bundle"
+                ]
+            },
+            {
+                "text": "Policymakers can publish neutral consent templates and guidance on paid alternatives early, because clear rules reduce disputes and appeals later.",
+                "basis": [
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "a6"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Small developers should add subscriptions, ad-free upgrades and rewarded ads now, because ad payouts fall early and diversification takes months.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "budget_shift_to_platforms",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Advertisers should run controlled contextual app tests with modeled measurement, because early testers can capture cheaper reach once platform costs rise.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Platforms should design consent flows with a free non-tracking option from the start, because regulators ruled paid-only alternatives coercive.",
+                "basis": [
+                    "regulator_free_option_ruling",
+                    "platform_pay_or_consent",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Regulators should prepare competition reviews of ad-tech consolidation, because the rule pushes concentration among platforms and networks.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "v6",
+                    "a6"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "If opt-in rates turn out moderate or high, the analysis overstates the impact, because it assumes users mostly decline tracking as in past opt-in prompts.",
+                "basis": [
+                    "v7",
+                    "ev2",
+                    "a5"
+                ]
+            },
+            {
+                "text": "If platform consent rates fall as low as network rates, budgets would not concentrate on platforms, because their first-party advantage would vanish.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "as3"
+                ]
+            },
+            {
+                "text": "If behaviorally targeted impressions carry little price premium, revenue effects would be small, because the premium is assumed rather than measured.",
+                "basis": [
+                    "as2",
+                    "ev5"
+                ]
+            },
+            {
+                "text": "If total app usage changes or other regulations arrive, conclusions may not hold, because the analysis assumes stable usage and no other rule changes.",
+                "basis": [
+                    "as4",
+                    "d1"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 42,
+        "with_basis": 42,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "as3",
+                    "budget_shift_to_platforms",
+                    "a1",
+                    "v6"
+                ],
+                "issue": "The rule covers consumer apps generally, and a1 is bound by the same opt-in. It is not shown that logged-in first-party behavioral targeting escapes it, yet as3 drives the whole budget shift and the concentration conclusion.",
+                "severity": "high",
+                "revision": "State that the platform advantage depends on whether first-party, in-app behavioral use is exempt or consented. If it is not, the shift will be smaller and concentration rests on scale and measurement, not exemption."
+            },
+            {
+                "category": "too_optimistic",
+                "refs": [
+                    "v3",
+                    "v5",
+                    "budget_shift_to_platforms",
+                    "adnetwork_consolidation",
+                    "ev3"
+                ],
+                "issue": "Small-developer ad revenue ends only 7% down. Yet budgets leave network inventory, networks consolidate, take rates rise and consumers decline tracking. The ATT precedent (ev3) caused large losses with a narrower rule.",
+                "severity": "high",
+                "revision": "Present the small-developer revenue loss as a wide range, plausibly well above 7%, with the long tail hit hardest. Note that 93 is a hypothetical index built on the assumed premium."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a1",
+                    "a4",
+                    "small_app_subscription_bundles",
+                    "n_app_bundle"
+                ],
+                "issue": "App store and OS owners are missing. They control consent prompts, SDK rules, subscription billing fees and bundling policy, and they run their own ad networks. They would shape bundles and contextual measurement decisively.",
+                "severity": "high",
+                "revision": "Add app store and OS operators as an actor whose fees, bundling rules and own ad products can enable, tax or block network bundles and measurement."
+            },
+            {
+                "category": "too_optimistic",
+                "refs": [
+                    "v8",
+                    "platform_pay_or_consent",
+                    "a5",
+                    "v7"
+                ],
+                "issue": "Paid app model adoption jumps to 'high' at month 10, even though consumers' willingness to pay is low and the event lifts opt-in only modestly. This contradicts the stated counterforces.",
+                "severity": "medium",
+                "revision": "Say that paid tiers become widely offered but take-up stays limited. Subscription revenue covers only a small share of the lost ad revenue for most apps."
+            },
+            {
+                "category": "ignored_incentive",
+                "refs": [
+                    "a1",
+                    "a4",
+                    "a2",
+                    "adnetwork_consolidation"
+                ],
+                "issue": "Large platforms have a strong incentive to extend their own audience networks into small-app inventory using their measurement. They would compete directly with consolidating networks, which the report ignores.",
+                "severity": "medium",
+                "revision": "Add that platform-run networks may absorb part of the small-app long tail. That would deepen small developers' dependence on a1, not only on a few independent networks."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "v5",
+                    "a3",
+                    "budget_shift_to_platforms"
+                ],
+                "issue": "The report does not consider budget substitution out of apps to search, retail media or CTV, which hold intent or first-party data. The small v5 decline may understate how much money leaves app inventory.",
+                "severity": "medium",
+                "revision": "Note that some budget may leave consumer apps for search and retail media. This would amplify the decline in app spending beyond the 4% shown."
+            },
+            {
+                "category": "alternative_explanation",
+                "refs": [
+                    "v7",
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "ev2",
+                    "a5"
+                ],
+                "issue": "The report attributes persistently low opt-in to regulatory tightening, but ev2 and a5 suggest users' intrinsic reluctance is the main cause. Regulation mainly removes nudges.",
+                "severity": "low",
+                "revision": "Say that low opt-in mainly reflects user preferences seen after ATT. Regulatory design rulings mostly prevent platforms from raising consent through nudging."
+            },
+            {
+                "category": "reversal_condition",
+                "refs": [
+                    "d1",
+                    "regulator_free_option_ruling",
+                    "a6",
+                    "as4"
+                ],
+                "issue": "The report omits that the rule itself could be challenged, amended or enforced weakly. Limited enforcement staff may also let non-compliant tracking persist, which would shrink the effective 70% cut.",
+                "severity": "medium",
+                "revision": "Add as invalidation: court or legislative rollback, or weak enforcement against non-compliant SDK tracking, would reduce the effective cut and the downstream effects."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "Expect a lasting contraction in app advertising that falls hardest on small apps. Budgets move to large logged-in platforms, but how far depends on whether their in-app first-party use also needs opt-in. Ad networks pivot to contextual ads and consolidate. Paid tiers spread widely but replace only a small part of lost ad revenue. Opt-in stays very low because most users decline tracking. Loss sizes are uncertain because the targeting price premium is assumed.",
+            "basis": [
+                "d1",
+                "budget_shift_to_platforms",
+                "as3",
+                "adnetwork_consolidation",
+                "small_dev_monetization_mix",
+                "platform_pay_or_consent",
+                "v3",
+                "v7",
+                "a5",
+                "as2",
+                "ev2",
+                "ev5"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Within months, advertisers move budget from ad-network app inventory to large logged-in platforms, because their own measurement and logged-in signals hold up better than cross-app identifiers, though the rule binds them too.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "a3",
+                    "a1",
+                    "as3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Small-developer ad revenue falls early and only partly recovers; the loss could be considerably larger than a modest dip, with the long tail hit hardest, because budgets leave networks and a past opt-in rule caused large losses.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "adnetwork_consolidation",
+                    "v3",
+                    "ev3",
+                    "as2",
+                    "ev5"
+                ]
+            },
+            {
+                "text": "Weaker ad networks merge, sell or exit within about a year, leaving fewer, larger contextual networks, because lost volume makes subscale identifier-dependent networks unviable.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "a4",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Paid options become widely offered, including platform ad-free tiers and shared small-app bundles, but take-up stays limited, because consumers' willingness to pay is low.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "platform_pay_or_consent",
+                    "small_app_subscription_bundles",
+                    "a5",
+                    "v8"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Low opt-in mainly reflects user preference, because most users declined tracking under the earlier app tracking prompts; consent-design rules mostly stop platforms from raising consent through nudging.",
+                "basis": [
+                    "a5",
+                    "v7",
+                    "ev2",
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling"
+                ]
+            },
+            {
+                "text": "Risk-averse advertisers chase measurable returns, because logged-in platforms can still measure results with first-party data and scale, so spending concentrates even if their behavioral targeting is also limited.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "a3",
+                    "as3",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Contextual targeting and modeled measurement partly replace identifiers, because networks already hold cross-app auction data and need to restore transaction volume.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a4",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Subscriptions cannot fill the gap for most apps, because users resist paying and app store fees take a cut of what they do pay.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "small_app_subscription_bundles",
+                    "a5",
+                    "v8"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Large platforms redesign consent prompts, add paid ad-free tiers, and later a free contextual-ads option, because regulators rejected nudging and paid-only alternatives.",
+                "basis": [
+                    "platform_pay_or_consent",
+                    "regulator_free_option_ruling",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Large platforms may also extend their own ad networks into small-app inventory using their measurement, because that captures the long tail and competes directly with consolidating independent networks.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "a1",
+                    "a4",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Ad-tech intermediaries pivot to contextual ads, modeled measurement and cross-app subscription bundles, because their identifier-based business shrinks.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "adnetwork_consolidation",
+                    "small_app_subscription_bundles",
+                    "a4"
+                ]
+            },
+            {
+                "text": "App store and operating system owners can enable, tax or block network bundles and measurement tools, because they control billing fees, bundling rules and app software rules.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "small_dev_monetization_mix",
+                    "n_app_bundle"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Small developers grow dependent on a few partners, whether platform-run or independent networks, because consolidation leaves fewer choices and weaker payout bargaining.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "small_app_subscription_bundles",
+                    "v6",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Some marginal apps stop updating or shut down, and consumers meet more paywalls, because ad payouts fall faster than paid revenue can replace them.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "a5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Some budget may leave consumer apps for search, retail media or connected TV, because those channels carry intent or first-party data; app ad spending could then fall more than expected.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "a3",
+                    "v5"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Contextual budgets returning limit the decline in network inventory, because cheaper contextual reach competes on upper-funnel goals as platform costs rise.",
+                "basis": [
+                    "contextual_budget_return",
+                    "v5",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Limited enforcement staff and platform legal appeals could slow consent rulings, because the regulator has only moderate capacity.",
+                "basis": [
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Competition review of ad-tech mergers could slow consolidation, because concentration concerns grow as networks combine.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "v6"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "Whether platforms' in-app first-party behavioral use is exempt or must be consented is unclear; if it needs consent, the budget shift and concentration would be smaller and rest on scale and measurement.",
+                "basis": [
+                    "as3",
+                    "a1",
+                    "budget_shift_to_platforms",
+                    "d1"
+                ]
+            },
+            {
+                "text": "How much revenue is lost is unknown, because the price premium of behaviorally targeted impressions is assumed and the revenue figures are relative illustrations.",
+                "basis": [
+                    "as2",
+                    "ev5",
+                    "as5",
+                    "v2",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether contextual targeting delivers lasting conversion performance is uncertain, because advertiser trust in modeled metrics is untested over time.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Uptake of small-app bundles is highly uncertain, because users pay little and app store bundling rules and revenue splits are unresolved.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "n_app_bundle",
+                    "a5"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Platform consolidation: contextual ads underperform, budgets keep concentrating on logged-in platforms and their networks absorb the long tail, and many small apps exit, because only first-party measurement delivers reliable returns.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_tools_rollout",
+                    "as3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Contextual rebalancing: modeled measurement earns trust, contextual app inventory regains meaningful budget, and small-developer revenue recovers further, because cheaper reach beats rising platform prices.",
+                "basis": [
+                    "contextual_budget_return",
+                    "v4",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Budget flight: platforms' first-party use also needs consent, so no app channel targets well and advertisers move money to search and retail media, because those keep intent signals.",
+                "basis": [
+                    "as3",
+                    "budget_shift_to_platforms",
+                    "v5",
+                    "a3"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Regulatory guidance on whether in-app first-party personalization needs opt-in, because it decides how much platforms gain.",
+                "basis": [
+                    "as3",
+                    "consent_design_scrutiny",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Platform versus network share of app ad budgets, and app share of total digital budgets, because they show concentration and whether money leaves apps.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "contextual_budget_return",
+                    "v5",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Ad-tech merger and shutdown announcements and platform networks entering small-app inventory, because they show who will serve the long tail.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "a4",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Actual subscriber take-up of ad-free tiers and bundles, not just launches, because take-up decides whether paid models offset ad losses.",
+                "basis": [
+                    "platform_pay_or_consent",
+                    "small_app_subscription_bundles",
+                    "v8"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Ad-tech firms can sell contextual targeting and privacy-safe modeled measurement to small publishers, because advertisers need measurable non-identifier inventory.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Firms can build or join cross-app subscription bundles, because single small-app subscriptions sell poorly, though success depends on app store bundling rules and fees.",
+                "basis": [
+                    "small_app_subscription_bundles",
+                    "n_app_bundle"
+                ]
+            },
+            {
+                "text": "Policymakers can clarify early whether in-app first-party use needs consent and publish neutral templates, because clear rules reduce disputes and uneven advantages.",
+                "basis": [
+                    "consent_design_scrutiny",
+                    "regulator_free_option_ruling",
+                    "as3",
+                    "a6"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Small developers should diversify now with rewarded ads, contextual ads and modest paid options, planning for a deep ad revenue drop, because payouts fall early and subscriptions replace little.",
+                "basis": [
+                    "small_dev_monetization_mix",
+                    "budget_shift_to_platforms",
+                    "a2",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Advertisers should run controlled contextual app tests and compare against search and retail media, because early testers can find the cheapest remaining measurable reach.",
+                "basis": [
+                    "contextual_tools_rollout",
+                    "contextual_budget_return",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Platforms should design consent flows with a free non-tracking option from the start, because regulators ruled paid-only alternatives coercive.",
+                "basis": [
+                    "regulator_free_option_ruling",
+                    "platform_pay_or_consent",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Regulators should prepare competition reviews covering both network mergers and platform networks entering small-app inventory, because the rule pushes concentration.",
+                "basis": [
+                    "adnetwork_consolidation",
+                    "v6",
+                    "a6"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "If opt-in rates turn out moderate or high, the analysis overstates the impact, because it assumes users mostly decline tracking as with past opt-in prompts.",
+                "basis": [
+                    "v7",
+                    "ev2",
+                    "a5"
+                ]
+            },
+            {
+                "text": "If court or legislative rollback, or weak enforcement against non-compliant tracking, shrinks the effective cut, downstream effects would be smaller, because the analysis assumes the full cut holds.",
+                "basis": [
+                    "d1",
+                    "a6",
+                    "regulator_free_option_ruling"
+                ]
+            },
+            {
+                "text": "If platform consent rates fall as low as network rates and platforms lack a measurement edge, budgets would not concentrate on platforms, because their advantage would vanish.",
+                "basis": [
+                    "budget_shift_to_platforms",
+                    "as3"
+                ]
+            },
+            {
+                "text": "If behaviorally targeted impressions carry little price premium, revenue effects would be small, because the premium is assumed rather than measured.",
+                "basis": [
+                    "as2",
+                    "ev5"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "developments",
+            "before": "Budgets move to platforms because first-party data survives the consent rule.",
+            "after": "Platform advantage depends on whether their in-app first-party use also needs consent; if so, the shift is smaller and rests on scale and measurement.",
+            "issue": 0
+        },
+        {
+            "section": "developments",
+            "before": "Small-developer ad revenue ends modestly below starting levels.",
+            "after": "The loss could be considerably larger, with the long tail hit hardest; figures are relative illustrations.",
+            "issue": 1
+        },
+        {
+            "section": "actor_responses",
+            "before": "No role for app store and operating system owners.",
+            "after": "App store and OS owners can enable, tax or block bundles and measurement through fees and rules.",
+            "issue": 2
+        },
+        {
+            "section": "developments",
+            "before": "Paid and hybrid models become widespread.",
+            "after": "Paid options are widely offered but take-up stays limited and replaces little lost ad revenue.",
+            "issue": 3
+        },
+        {
+            "section": "actor_responses",
+            "before": "Concentration among platforms and independent networks only.",
+            "after": "Platforms may extend their own networks into small-app inventory, deepening developer dependence on them.",
+            "issue": 4
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "Advertiser app spending declines only slightly.",
+            "after": "Some budget may leave apps for search, retail media or connected TV, amplifying the decline.",
+            "issue": 5
+        },
+        {
+            "section": "mechanisms",
+            "before": "Regulatory scrutiny keeps opt-in low.",
+            "after": "Low opt-in mainly reflects user preference; regulation mostly prevents nudging consent upward.",
+            "issue": 6
+        },
+        {
+            "section": "invalidation",
+            "before": "No condition about the rule itself weakening.",
+            "after": "Rollback or weak enforcement would shrink the effective cut and downstream effects.",
+            "issue": 7
+        }
+    ],
+    "rejected_issues": [],
+    "trace_D": {
+        "items": 41,
+        "with_basis": 41,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 9,
+        "proposals_rejected": 0,
+        "structural_changes": 1,
+        "emergence": {
+            "plausible": 1
+        },
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 12
+}

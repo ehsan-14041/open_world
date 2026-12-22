@@ -1,0 +1,2977 @@
+{
+    "arm": "CD",
+    "scenario": "supply_chain",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "What happens if a major supply-chain disruption raises shipping costs by 60% immediately across several industries?",
+        "restated": "A major supply-chain disruption raises shipping costs 60% immediately across several industries; what happens to firms, prices and customers?",
+        "industry": "several goods-shipping industries (manufacturing, retail, freight)",
+        "geography": "not specified; assume a typical import-dependent economy",
+        "initial_conditions": [
+            "goods move through global and domestic freight networks",
+            "firms hold normal inventory buffers",
+            "shipping is one component of landed cost"
+        ],
+        "drivers": [
+            {
+                "id": "d1",
+                "name": "Shipping cost",
+                "meaning": "cost to shippers of moving goods per unit, not the final price of goods",
+                "variable": "v1",
+                "direction": "up",
+                "magnitude_pct": 60,
+                "start_month": 0,
+                "duration_months": 0,
+                "shape": "step"
+            }
+        ],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 24,
+        "assumptions": [
+            "question does not state how long the disruption lasts",
+            "no other external shock is stated",
+            "duration of high cost after month 0 not specified; treat level as held"
+        ],
+        "exclusions": [
+            "changes in tariffs or trade policy",
+            "monetary policy changes",
+            "fuel price shocks beyond shipping cost"
+        ],
+        "variables_of_interest": [
+            "v2",
+            "v3",
+            "v4",
+            "v6",
+            "v7"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                8
+            ],
+            "proposed": 4,
+            "accepted": 4,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                8,
+                16
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                16,
+                24
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "landed_cost_surcharges",
+            "event_type": "market_response",
+            "proposed_time": 1,
+            "time_range": [
+                0,
+                2
+            ],
+            "description": "Carriers apply disruption surcharges; manufacturers and importers see landed input costs rise modestly as freight is a small cost share",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "shipping cost index at 160"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "60% freight rise times roughly 10% freight share of landed cost lifts input costs about 6%; margins squeezed before repricing",
+            "direct_effects": [
+                {
+                    "target": "v2",
+                    "change": 6
+                },
+                {
+                    "target": "v8",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a1",
+                    "strategy": "add disruption surcharges, prioritise contract and high-paying cargo"
+                }
+            ],
+            "indirect_effects": [
+                "bulky low-value goods hit hardest",
+                "manufacturers start renegotiating supplier terms"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "pricing power",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "as2",
+                "as3"
+            ],
+            "assumptions": [
+                "freight is about a tenth of landed cost on average"
+            ],
+            "counterforces": [
+                "long-term contracts delay rate resets"
+            ],
+            "observable_indicators": [
+                "surcharge notices",
+                "import price indices rise"
+            ],
+            "invalidation_conditions": [
+                "contract rates fully shield shippers for the window"
+            ],
+            "uncertainty": "low",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "precautionary_front_loading",
+            "event_type": "strategic_decision",
+            "proposed_time": 2,
+            "time_range": [
+                1,
+                4
+            ],
+            "description": "Retailers order earlier and build safety stock ahead of peak season, tying up working capital and adding port congestion",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "fear of further rate rises or delays"
+            ],
+            "caused_by": [
+                "d1",
+                "landed_cost_surcharges"
+            ],
+            "mechanism": "Stockout fear before peak season beats holding costs; simultaneous front-loading strains fixed capacity and slips schedules",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "change": 8
+                },
+                {
+                    "target": "v6",
+                    "to": "fair"
+                },
+                {
+                    "target": "a3",
+                    "resource": "working capital",
+                    "to": "low"
+                }
+            ],
+            "indirect_effects": [
+                "warehouse space tightens",
+                "later order lulls once buffers are full"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "working capital",
+                    "min_level": "moderate"
+                },
+                {
+                    "actor": "a3",
+                    "resource": "warehouse space",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "landed_cost_surcharges"
+            ],
+            "assumptions": [
+                "retailers expect disruption to persist into peak season"
+            ],
+            "counterforces": [
+                "thin margins",
+                "high financing costs"
+            ],
+            "observable_indicators": [
+                "import volumes spike",
+                "schedule reliability falls",
+                "inventory-to-sales ratios rise"
+            ],
+            "invalidation_conditions": [
+                "rates fall back within two months"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "partial_price_passthrough",
+            "event_type": "market_response",
+            "proposed_time": 4,
+            "time_range": [
+                3,
+                6
+            ],
+            "description": "Retailers pass part of higher landed costs to shelf prices; price-sensitive buyers trim and delay discretionary purchases",
+            "initiating_actors": [
+                "a3",
+                "a2"
+            ],
+            "affected_actors": [
+                "a4"
+            ],
+            "preconditions": [
+                "landed cost increase persists beyond one quarter"
+            ],
+            "caused_by": [
+                "landed_cost_surcharges"
+            ],
+            "mechanism": "Partial, lagged pass-through once inventory bought at old rates sells through; buyers substitute and postpone",
+            "direct_effects": [
+                {
+                    "target": "v3",
+                    "change": 3
+                },
+                {
+                    "target": "v7",
+                    "change": -2
+                },
+                {
+                    "target": "a4",
+                    "strategy": "trade down, delay discretionary and bulky purchases"
+                }
+            ],
+            "indirect_effects": [
+                "margin pressure persists on unpassed costs",
+                "bulky goods categories see largest demand drop"
+            ],
+            "resource_requirements": [],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "as2",
+                "landed_cost_surcharges"
+            ],
+            "assumptions": [
+                "competitors raise prices similarly"
+            ],
+            "counterforces": [
+                "promotional calendars",
+                "price-sensitive shoppers"
+            ],
+            "observable_indicators": [
+                "goods CPI ticks up",
+                "discretionary unit sales soften"
+            ],
+            "invalidation_conditions": [
+                "retailers absorb costs to hold share"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "carrier_pricing_scrutiny",
+            "event_type": "institutional_reaction",
+            "proposed_time": 5,
+            "time_range": [
+                3,
+                8
+            ],
+            "description": "Regulators open inquiry into carrier surcharges and fees and push port measures to ease congestion",
+            "initiating_actors": [
+                "a5"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3"
+            ],
+            "preconditions": [
+                "visible price rises and shipper complaints"
+            ],
+            "caused_by": [
+                "partial_price_passthrough",
+                "precautionary_front_loading"
+            ],
+            "mechanism": "Political pressure over prices and delays; limited levers favour inquiries and port throughput fixes over rate controls",
+            "direct_effects": [
+                {
+                    "target": "a5",
+                    "strategy": "investigate carrier surcharges, extend port hours, publish freight monitoring"
+                }
+            ],
+            "indirect_effects": [
+                "carriers moderate the most visible surcharges",
+                "little effect on base rates"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a5",
+                    "resource": "policy levers",
+                    "min_level": "low"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "partial_price_passthrough"
+            ],
+            "assumptions": [
+                "inquiries follow visible consumer price rises"
+            ],
+            "counterforces": [
+                "global carriers outside jurisdiction"
+            ],
+            "observable_indicators": [
+                "inquiry announcements",
+                "port operating hour extensions"
+            ],
+            "invalidation_conditions": [
+                "prices barely move at retail"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "post_peak_destocking",
+            "event_type": "delayed_consequence",
+            "proposed_time": 9,
+            "time_range": [
+                8,
+                11
+            ],
+            "description": "Retailers with excess front-loaded stock and softer demand cut new orders to free working capital, easing port congestion",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "inventory buffers above normal",
+                "demand below baseline"
+            ],
+            "caused_by": [
+                "precautionary_front_loading",
+                "partial_price_passthrough"
+            ],
+            "mechanism": "Safety stock built early meets weaker sales; low working capital forces order cuts, so import volumes dip and terminals clear",
+            "direct_effects": [
+                {
+                    "target": "v4",
+                    "change": -4
+                },
+                {
+                    "target": "v6",
+                    "to": "good"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "run down excess stock, order closer to demand, promote slow-moving lines"
+                }
+            ],
+            "indirect_effects": [
+                "manufacturers see order gaps and shorter production runs",
+                "carriers face softer spot bookings on some lanes"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "warehouse space",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev4",
+                "precautionary_front_loading"
+            ],
+            "assumptions": [
+                "front-loaded stock exceeds post-peak sales"
+            ],
+            "counterforces": [
+                "renewed fear of shortages",
+                "shipping cost still elevated at 160"
+            ],
+            "observable_indicators": [
+                "import volumes fall year on year",
+                "retail inventory-to-sales ratios decline",
+                "clearance promotions rise"
+            ],
+            "invalidation_conditions": [
+                "demand rebounds above baseline"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "supplier_diversification",
+            "event_type": "strategic_decision",
+            "proposed_time": 12,
+            "time_range": [
+                10,
+                15
+            ],
+            "description": "Manufacturers in bulky, shipping-intensive goods add nearer or regional secondary suppliers to cut freight exposure",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3"
+            ],
+            "preconditions": [
+                "shipping cost held high for many months",
+                "switching lead time elapsed"
+            ],
+            "caused_by": [
+                "d1",
+                "landed_cost_surcharges"
+            ],
+            "mechanism": "Persistently high freight erodes the cost advantage of distant suppliers for heavy goods; dual sourcing trades unit cost for shorter, cheaper routes",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "text": "mostly distant suppliers, with regional second sources for bulky, freight-intensive goods"
+                },
+                {
+                    "target": "a2",
+                    "strategy": "dual-source bulky inputs regionally, reprice contracts, keep distant suppliers for light goods"
+                }
+            ],
+            "indirect_effects": [
+                "regional suppliers gain orders and raise prices modestly",
+                {
+                    "target": "v2",
+                    "change": 1,
+                    "delay_months": 3
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "as3",
+                "as4",
+                "ev3"
+            ],
+            "assumptions": [
+                "firms now treat high freight as lasting"
+            ],
+            "counterforces": [
+                "regional suppliers cost more per unit",
+                "freight rates may fall back as in 2022"
+            ],
+            "observable_indicators": [
+                "supplier qualification announcements",
+                "rising regional and short-sea cargo shares"
+            ],
+            "invalidation_conditions": [
+                "shipping costs fall sharply before month 12"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "surcharge_transparency_rules",
+            "event_type": "institutional_reaction",
+            "proposed_time": 14,
+            "time_range": [
+                12,
+                16
+            ],
+            "description": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates",
+            "initiating_actors": [
+                "a5"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "inquiry opened in month 5",
+                "political pressure over prices persists"
+            ],
+            "caused_by": [
+                "carrier_pricing_scrutiny"
+            ],
+            "mechanism": "Regulators lack power over global rates but can mandate fee transparency; disclosure limits opaque add-on charges more than base rates",
+            "direct_effects": [
+                {
+                    "target": "a5",
+                    "strategy": "enforce surcharge disclosure, publish freight monitoring, handle fee complaints"
+                },
+                {
+                    "target": "a1",
+                    "strategy": "shift surcharges into base contract rates, document fees, prioritise long-term contracts"
+                }
+            ],
+            "indirect_effects": [
+                "shippers dispute fewer but larger contract terms",
+                "carriers' pricing power persists through base rates"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a5",
+                    "resource": "policy levers",
+                    "min_level": "low"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "carrier_pricing_scrutiny",
+                "ev2"
+            ],
+            "assumptions": [
+                "regulators prefer disclosure over price controls"
+            ],
+            "counterforces": [
+                "carrier lobbying",
+                "limited jurisdiction over foreign carriers"
+            ],
+            "observable_indicators": [
+                "published fee disclosure rules",
+                "fewer separate surcharge line items on invoices"
+            ],
+            "invalidation_conditions": [
+                "inquiry closes without action"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "fixed_rate_contract_reset",
+            "event_type": "market_response",
+            "proposed_time": 18,
+            "time_range": [
+                16,
+                20
+            ],
+            "description": "At annual contract renewal, shippers lock multi-year fixed rates near the elevated level, using disclosed surcharge breakdowns to negotiate",
+            "initiating_actors": [
+                "a1",
+                "a3"
+            ],
+            "affected_actors": [
+                "a2",
+                "a3"
+            ],
+            "preconditions": [
+                "shipping cost still held near 160",
+                "surcharge disclosure rules in force"
+            ],
+            "caused_by": [
+                "d1",
+                "surcharge_transparency_rules"
+            ],
+            "mechanism": "Persistent high costs make budget certainty worth more than waiting; disclosure lets shippers contest padded fees, carriers secure volume",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "strategy": "sell multi-year fixed-rate contracts with itemised surcharges, reserve capacity for contract shippers"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "lock fixed freight rates, order closer to demand, keep lean but stable stock"
+                }
+            ],
+            "indirect_effects": [
+                "spot market thins and becomes more volatile",
+                "smaller importers without contracts pay spot premiums"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "shipping capacity",
+                    "amount": 40,
+                    "type": "commit",
+                    "until_month": 24
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "as4",
+                "surcharge_transparency_rules"
+            ],
+            "assumptions": [
+                "shippers now expect high costs to persist"
+            ],
+            "counterforces": [
+                "hope of rate falls delays signing",
+                "carriers fear locking low if disruption ends"
+            ],
+            "observable_indicators": [
+                "share of contract volume rises",
+                "longer average contract terms"
+            ],
+            "invalidation_conditions": [
+                "spot rates fall sharply before renewal"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "regional_sources_online",
+            "event_type": "delayed_consequence",
+            "proposed_time": 20,
+            "time_range": [
+                18,
+                23
+            ],
+            "description": "Regional second suppliers for bulky inputs reach volume, trimming freight exposure and landed costs slightly for those goods",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a3"
+            ],
+            "preconditions": [
+                "qualification of regional suppliers completed"
+            ],
+            "caused_by": [
+                "supplier_diversification"
+            ],
+            "mechanism": "Switching takes months; once qualified, shorter hauls replace part of long-distance freight for bulky inputs",
+            "direct_effects": [
+                {
+                    "target": "v5",
+                    "text": "distant suppliers for light goods; regional suppliers carry a growing share of bulky, freight-intensive inputs"
+                },
+                {
+                    "target": "v2",
+                    "change": -1
+                }
+            ],
+            "indirect_effects": [
+                "carriers lose some bulky long-haul volume",
+                "regional suppliers gain bargaining power"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "supplier_diversification",
+                "as2",
+                "as3"
+            ],
+            "assumptions": [
+                "regional suppliers can scale within months"
+            ],
+            "counterforces": [
+                "higher regional unit prices",
+                "quality qualification delays"
+            ],
+            "observable_indicators": [
+                "regional supplier order growth",
+                "shorter inbound routes for bulky goods"
+            ],
+            "invalidation_conditions": [
+                "regional unit cost premium exceeds freight savings"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "demand_settles_new_prices",
+            "event_type": "demand_shift",
+            "proposed_time": 21,
+            "time_range": [
+                19,
+                24
+            ],
+            "description": "Buyers adjust to the modestly higher price level; some delayed bulky purchases return while retailers hold leaner buffers",
+            "initiating_actors": [
+                "a4"
+            ],
+            "affected_actors": [
+                "a3",
+                "a2"
+            ],
+            "preconditions": [
+                "no further sharp price rises"
+            ],
+            "caused_by": [
+                "partial_price_passthrough",
+                "post_peak_destocking"
+            ],
+            "mechanism": "Small price rise becomes the new reference; postponed replacement purchases cannot wait indefinitely",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "change": 1
+                },
+                {
+                    "target": "v4",
+                    "change": -2
+                }
+            ],
+            "indirect_effects": [
+                "discount and trade-down lines keep a larger share"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a4",
+                    "resource": "spending budget",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "partial_price_passthrough",
+                "post_peak_destocking"
+            ],
+            "assumptions": [
+                "final price rise of about 3% is absorbable"
+            ],
+            "counterforces": [
+                "tight household budgets",
+                "lingering gouging perceptions"
+            ],
+            "observable_indicators": [
+                "bulky goods sales recover slightly",
+                "inventory-to-sales ratios fall toward normal"
+            ],
+            "invalidation_conditions": [
+                "demand keeps falling despite stable prices"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "landed_cost_surcharges",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "precautionary_front_loading",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "partial_price_passthrough",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "carrier_pricing_scrutiny",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "post_peak_destocking",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "supplier_diversification",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "surcharge_transparency_rules",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "fixed_rate_contract_reset",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "regional_sources_online",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "demand_settles_new_prices",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [],
+    "notes": [
+        {
+            "t": 1,
+            "event": "landed_cost_surcharges",
+            "text": "bulky low-value goods hit hardest"
+        },
+        {
+            "t": 1,
+            "event": "landed_cost_surcharges",
+            "text": "manufacturers start renegotiating supplier terms"
+        },
+        {
+            "t": 2,
+            "event": "precautionary_front_loading",
+            "text": "warehouse space tightens"
+        },
+        {
+            "t": 2,
+            "event": "precautionary_front_loading",
+            "text": "later order lulls once buffers are full"
+        },
+        {
+            "t": 4,
+            "event": "partial_price_passthrough",
+            "text": "margin pressure persists on unpassed costs"
+        },
+        {
+            "t": 4,
+            "event": "partial_price_passthrough",
+            "text": "bulky goods categories see largest demand drop"
+        },
+        {
+            "t": 5,
+            "event": "carrier_pricing_scrutiny",
+            "text": "carriers moderate the most visible surcharges"
+        },
+        {
+            "t": 5,
+            "event": "carrier_pricing_scrutiny",
+            "text": "little effect on base rates"
+        },
+        {
+            "t": 9,
+            "event": "post_peak_destocking",
+            "text": "manufacturers see order gaps and shorter production runs"
+        },
+        {
+            "t": 9,
+            "event": "post_peak_destocking",
+            "text": "carriers face softer spot bookings on some lanes"
+        },
+        {
+            "t": 12,
+            "event": "supplier_diversification",
+            "text": "regional suppliers gain orders and raise prices modestly"
+        },
+        {
+            "t": 14,
+            "event": "surcharge_transparency_rules",
+            "text": "shippers dispute fewer but larger contract terms"
+        },
+        {
+            "t": 14,
+            "event": "surcharge_transparency_rules",
+            "text": "carriers' pricing power persists through base rates"
+        },
+        {
+            "t": 18,
+            "event": "fixed_rate_contract_reset",
+            "text": "spot market thins and becomes more volatile"
+        },
+        {
+            "t": 18,
+            "event": "fixed_rate_contract_reset",
+            "text": "smaller importers without contracts pay spot premiums"
+        },
+        {
+            "t": 20,
+            "event": "regional_sources_online",
+            "text": "carriers lose some bulky long-haul volume"
+        },
+        {
+            "t": 20,
+            "event": "regional_sources_online",
+            "text": "regional suppliers gain bargaining power"
+        },
+        {
+            "t": 21,
+            "event": "demand_settles_new_prices",
+            "text": "discount and trade-down lines keep a larger share"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            1,
+            "event landed_cost_surcharges"
+        ],
+        [
+            2,
+            "event precautionary_front_loading"
+        ],
+        [
+            4,
+            "event partial_price_passthrough"
+        ],
+        [
+            5,
+            "event carrier_pricing_scrutiny"
+        ],
+        [
+            8,
+            "window end"
+        ],
+        [
+            9,
+            "event post_peak_destocking"
+        ],
+        [
+            12,
+            "event supplier_diversification"
+        ],
+        [
+            14,
+            "event surcharge_transparency_rules"
+        ],
+        [
+            15,
+            "scheduled_effect supplier_diversification"
+        ],
+        [
+            16,
+            "window end"
+        ],
+        [
+            18,
+            "event fixed_rate_contract_reset"
+        ],
+        [
+            20,
+            "event regional_sources_online"
+        ],
+        [
+            21,
+            "event demand_settles_new_prices"
+        ],
+        [
+            24,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 24,
+        "horizon_months": 24,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "Shipping cost",
+                "class": "exogenous",
+                "representation": "quantity",
+                "value": 160,
+                "unit": "index (start = 100)",
+                "driver": "d1",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "Landed input cost",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 106,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v3",
+                "name": "Final goods prices",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 103,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v4",
+                "name": "Inventory buffers",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 102,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v5",
+                "name": "Sourcing structure",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "distant suppliers for light goods; regional suppliers carry a growing share of bulky, freight-intensive inputs",
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "Delivery reliability",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "good",
+                "scale": [
+                    "poor",
+                    "fair",
+                    "good"
+                ],
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v7",
+                "name": "Customer demand volume",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 99,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Firm margin pressure",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "moderate",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high",
+                    "severe"
+                ],
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "Carriers and freight forwarders",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "maximise revenue per container",
+                    "keep key contracts"
+                ],
+                "incentives": [
+                    "high rates reward scarce capacity"
+                ],
+                "constraints": [
+                    "fleet and port capacity fixed short term"
+                ],
+                "beliefs": [
+                    "disruption may be temporary"
+                ],
+                "information": [
+                    "own bookings",
+                    "spot and contract rates"
+                ],
+                "commitments": [
+                    "existing long-term contracts"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "sell multi-year fixed-rate contracts with itemised surcharges, reserve capacity for contract shippers",
+                "adaptation": "medium",
+                "resources": {
+                    "shipping capacity": "60 hypothetical capacity units",
+                    "pricing power": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 5,
+                        "role": "affected",
+                        "event": "carrier_pricing_scrutiny",
+                        "text": "Regulators open inquiry into carrier surcharges and fees and push port measures to ease congestion"
+                    },
+                    {
+                        "t": 9,
+                        "role": "affected",
+                        "event": "post_peak_destocking",
+                        "text": "Retailers with excess front-loaded stock and softer demand cut new orders to free working capital, easing port congestion"
+                    },
+                    {
+                        "t": 12,
+                        "role": "affected",
+                        "event": "supplier_diversification",
+                        "text": "Manufacturers in bulky, shipping-intensive goods add nearer or regional secondary suppliers to cut freight exposure"
+                    },
+                    {
+                        "t": 14,
+                        "role": "affected",
+                        "event": "surcharge_transparency_rules",
+                        "text": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates"
+                    },
+                    {
+                        "t": 18,
+                        "role": "initiated",
+                        "event": "fixed_rate_contract_reset",
+                        "text": "At annual contract renewal, shippers lock multi-year fixed rates near the elevated level, using disclosed surcharge breakdowns to negotiate"
+                    },
+                    {
+                        "t": 20,
+                        "role": "affected",
+                        "event": "regional_sources_online",
+                        "text": "Regional second suppliers for bulky inputs reach volume, trimming freight exposure and landed costs slightly for those goods"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Manufacturers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "keep production running",
+                    "protect margins"
+                ],
+                "incentives": [
+                    "pass on costs or shorten supply chains"
+                ],
+                "constraints": [
+                    "supplier contracts",
+                    "switching suppliers takes months"
+                ],
+                "beliefs": [
+                    "competitors face same costs"
+                ],
+                "information": [
+                    "own costs",
+                    "supplier lead times"
+                ],
+                "commitments": [
+                    "customer delivery contracts"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "dual-source bulky inputs regionally, reprice contracts, keep distant suppliers for light goods",
+                "adaptation": "medium",
+                "resources": {
+                    "cash": "level moderate",
+                    "input inventory": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 9,
+                        "role": "affected",
+                        "event": "post_peak_destocking",
+                        "text": "Retailers with excess front-loaded stock and softer demand cut new orders to free working capital, easing port congestion"
+                    },
+                    {
+                        "t": 12,
+                        "role": "initiated",
+                        "event": "supplier_diversification",
+                        "text": "Manufacturers in bulky, shipping-intensive goods add nearer or regional secondary suppliers to cut freight exposure"
+                    },
+                    {
+                        "t": 14,
+                        "role": "affected",
+                        "event": "surcharge_transparency_rules",
+                        "text": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates"
+                    },
+                    {
+                        "t": 18,
+                        "role": "affected",
+                        "event": "fixed_rate_contract_reset",
+                        "text": "At annual contract renewal, shippers lock multi-year fixed rates near the elevated level, using disclosed surcharge breakdowns to negotiate"
+                    },
+                    {
+                        "t": 20,
+                        "role": "initiated",
+                        "event": "regional_sources_online",
+                        "text": "Regional second suppliers for bulky inputs reach volume, trimming freight exposure and landed costs slightly for those goods"
+                    },
+                    {
+                        "t": 21,
+                        "role": "affected",
+                        "event": "demand_settles_new_prices",
+                        "text": "Buyers adjust to the modestly higher price level; some delayed bulky purchases return while retailers hold leaner buffers"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Retailers and importers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "keep shelves stocked",
+                    "hold market share"
+                ],
+                "incentives": [
+                    "avoid stockouts before peak seasons"
+                ],
+                "constraints": [
+                    "thin margins",
+                    "price-sensitive shoppers"
+                ],
+                "beliefs": [
+                    "customers resist large price rises"
+                ],
+                "information": [
+                    "sales data",
+                    "freight quotes"
+                ],
+                "commitments": [
+                    "promotional calendars"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "lock fixed freight rates, order closer to demand, keep lean but stable stock",
+                "adaptation": "high",
+                "resources": {
+                    "working capital": "level low",
+                    "warehouse space": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 9,
+                        "role": "initiated",
+                        "event": "post_peak_destocking",
+                        "text": "Retailers with excess front-loaded stock and softer demand cut new orders to free working capital, easing port congestion"
+                    },
+                    {
+                        "t": 12,
+                        "role": "affected",
+                        "event": "supplier_diversification",
+                        "text": "Manufacturers in bulky, shipping-intensive goods add nearer or regional secondary suppliers to cut freight exposure"
+                    },
+                    {
+                        "t": 14,
+                        "role": "affected",
+                        "event": "surcharge_transparency_rules",
+                        "text": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates"
+                    },
+                    {
+                        "t": 18,
+                        "role": "initiated",
+                        "event": "fixed_rate_contract_reset",
+                        "text": "At annual contract renewal, shippers lock multi-year fixed rates near the elevated level, using disclosed surcharge breakdowns to negotiate"
+                    },
+                    {
+                        "t": 20,
+                        "role": "affected",
+                        "event": "regional_sources_online",
+                        "text": "Regional second suppliers for bulky inputs reach volume, trimming freight exposure and landed costs slightly for those goods"
+                    },
+                    {
+                        "t": 21,
+                        "role": "affected",
+                        "event": "demand_settles_new_prices",
+                        "text": "Buyers adjust to the modestly higher price level; some delayed bulky purchases return while retailers hold leaner buffers"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Consumers and business buyers",
+                "kind": "consumer group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "get goods at acceptable prices"
+                ],
+                "incentives": [
+                    "substitute or delay purchases when prices rise"
+                ],
+                "constraints": [
+                    "fixed budgets"
+                ],
+                "beliefs": [
+                    "price rises may be gouging"
+                ],
+                "information": [
+                    "posted prices",
+                    "availability"
+                ],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "trade down, delay discretionary and bulky purchases",
+                "adaptation": "high",
+                "resources": {
+                    "spending budget": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 4,
+                        "role": "affected",
+                        "event": "partial_price_passthrough",
+                        "text": "Retailers pass part of higher landed costs to shelf prices; price-sensitive buyers trim and delay discretionary purchases"
+                    },
+                    {
+                        "t": 21,
+                        "role": "initiated",
+                        "event": "demand_settles_new_prices",
+                        "text": "Buyers adjust to the modestly higher price level; some delayed bulky purchases return while retailers hold leaner buffers"
+                    }
+                ]
+            },
+            {
+                "id": "a5",
+                "name": "Governments and regulators",
+                "kind": "public body",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "contain inflation",
+                    "keep trade flowing"
+                ],
+                "incentives": [
+                    "political pressure over prices and shortages"
+                ],
+                "constraints": [
+                    "limited control over global shipping"
+                ],
+                "beliefs": [
+                    "disruption harms consumers"
+                ],
+                "information": [
+                    "published price and trade data"
+                ],
+                "commitments": [
+                    "existing trade rules"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "enforce surcharge disclosure, publish freight monitoring, handle fee complaints",
+                "adaptation": "low",
+                "resources": {
+                    "policy levers": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 5,
+                        "role": "initiated",
+                        "event": "carrier_pricing_scrutiny",
+                        "text": "Regulators open inquiry into carrier surcharges and fees and push port measures to ease congestion"
+                    },
+                    {
+                        "t": 14,
+                        "role": "initiated",
+                        "event": "surcharge_transparency_rules",
+                        "text": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates"
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a1",
+                "to": "v1",
+                "type": "exposed_to",
+                "description": "carriers' rates embody the shipping cost rise",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "a1",
+                "to": "a2",
+                "type": "serves",
+                "description": "carriers move manufacturers' inputs and outputs",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "a1",
+                "to": "a3",
+                "type": "serves",
+                "description": "carriers move imported goods for retailers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a2",
+                "to": "a3",
+                "type": "supplies",
+                "description": "manufacturers sell goods to retailers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "a3",
+                "to": "a4",
+                "type": "sells_to",
+                "description": "retailers sell goods to final buyers",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "a2",
+                "to": "v5",
+                "type": "controls",
+                "description": "manufacturers choose suppliers and routes",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r7",
+                "from": "a3",
+                "to": "v3",
+                "type": "sets",
+                "description": "retailers set final prices",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r8",
+                "from": "a5",
+                "to": "a1",
+                "type": "oversees",
+                "description": "regulators can scrutinise carrier pricing",
+                "origin": "initial",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "Shipping cost rises 60% immediately across several industries",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Shipping is a modest share of landed cost for most goods",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Industries differ in shipping intensity and bulkiness of goods",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "Disruption duration is not stated by the question",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "All starting levels are hypothetical relative indices",
+                "status": "hypothetical",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "The question states an immediate 60% shipping cost rise across several industries",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "Container rates spiked several-fold during 2021-22 disruptions, then fell back",
+                "kind": "general_knowledge",
+                "as_of": "2023"
+            },
+            {
+                "id": "ev3",
+                "text": "Red Sea diversions in 2024 lengthened routes and raised freight rates",
+                "kind": "general_knowledge",
+                "as_of": "2024"
+            },
+            {
+                "id": "ev4",
+                "text": "Shipping cost pass-through to consumer prices is typically partial and lagged",
+                "kind": "general_knowledge",
+                "as_of": "2024"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "landed_cost_surcharges",
+                "time": 1,
+                "type": "market_response",
+                "description": "Carriers apply disruption surcharges; manufacturers and importers see landed input costs rise modestly as freight is a small cost share",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "precautionary_front_loading",
+                "time": 2,
+                "type": "strategic_decision",
+                "description": "Retailers order earlier and build safety stock ahead of peak season, tying up working capital and adding port congestion",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "partial_price_passthrough",
+                "time": 4,
+                "type": "market_response",
+                "description": "Retailers pass part of higher landed costs to shelf prices; price-sensitive buyers trim and delay discretionary purchases",
+                "initiating_actors": [
+                    "a3",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "carrier_pricing_scrutiny",
+                "time": 5,
+                "type": "institutional_reaction",
+                "description": "Regulators open inquiry into carrier surcharges and fees and push port measures to ease congestion",
+                "initiating_actors": [
+                    "a5"
+                ]
+            },
+            {
+                "event_id": "post_peak_destocking",
+                "time": 9,
+                "type": "delayed_consequence",
+                "description": "Retailers with excess front-loaded stock and softer demand cut new orders to free working capital, easing port congestion",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "supplier_diversification",
+                "time": 12,
+                "type": "strategic_decision",
+                "description": "Manufacturers in bulky, shipping-intensive goods add nearer or regional secondary suppliers to cut freight exposure",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "surcharge_transparency_rules",
+                "time": 14,
+                "type": "institutional_reaction",
+                "description": "Inquiry concludes with rules requiring carriers to disclose and justify surcharges and detention fees, without capping rates",
+                "initiating_actors": [
+                    "a5"
+                ]
+            },
+            {
+                "event_id": "fixed_rate_contract_reset",
+                "time": 18,
+                "type": "market_response",
+                "description": "At annual contract renewal, shippers lock multi-year fixed rates near the elevated level, using disclosed surcharge breakdowns to negotiate",
+                "initiating_actors": [
+                    "a1",
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "regional_sources_online",
+                "time": 20,
+                "type": "delayed_consequence",
+                "description": "Regional second suppliers for bulky inputs reach volume, trimming freight exposure and landed costs slightly for those goods",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "demand_settles_new_prices",
+                "time": 21,
+                "type": "demand_shift",
+                "description": "Buyers adjust to the modestly higher price level; some delayed bulky purchases return while retailers hold leaner buffers",
+                "initiating_actors": [
+                    "a4"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "landed_cost_surcharges",
+            "precautionary_front_loading",
+            "partial_price_passthrough",
+            "carrier_pricing_scrutiny",
+            "post_peak_destocking",
+            "supplier_diversification",
+            "surcharge_transparency_rules",
+            "fixed_rate_contract_reset",
+            "regional_sources_online",
+            "demand_settles_new_prices"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "Shipping cost",
+            "definition": "Index of cost per unit shipped paid by shippers",
+            "class": "exogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": "d1",
+            "external": 160,
+            "endogenous": 0,
+            "value": 160,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    160,
+                    "initial"
+                ],
+                [
+                    1,
+                    160,
+                    "contract path"
+                ],
+                [
+                    2,
+                    160,
+                    "contract path"
+                ],
+                [
+                    4,
+                    160,
+                    "contract path"
+                ],
+                [
+                    5,
+                    160,
+                    "contract path"
+                ],
+                [
+                    8,
+                    160,
+                    "contract path"
+                ],
+                [
+                    9,
+                    160,
+                    "contract path"
+                ],
+                [
+                    12,
+                    160,
+                    "contract path"
+                ],
+                [
+                    14,
+                    160,
+                    "contract path"
+                ],
+                [
+                    15,
+                    160,
+                    "contract path"
+                ],
+                [
+                    16,
+                    160,
+                    "contract path"
+                ],
+                [
+                    18,
+                    160,
+                    "contract path"
+                ],
+                [
+                    20,
+                    160,
+                    "contract path"
+                ],
+                [
+                    21,
+                    160,
+                    "contract path"
+                ],
+                [
+                    24,
+                    160,
+                    "contract path"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "Landed input cost",
+            "definition": "Index of total delivered cost of inputs and goods to firms",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 106,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    1,
+                    106,
+                    "landed_cost_surcharges"
+                ],
+                [
+                    15,
+                    107,
+                    "supplier_diversification (delayed)"
+                ],
+                [
+                    20,
+                    106,
+                    "regional_sources_online"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Final goods prices",
+            "definition": "Index of prices firms charge customers",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 103,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    4,
+                    103,
+                    "partial_price_passthrough"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Inventory buffers",
+            "definition": "Index of stock held by firms relative to normal",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 102,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    2,
+                    108,
+                    "precautionary_front_loading"
+                ],
+                [
+                    9,
+                    104,
+                    "post_peak_destocking"
+                ],
+                [
+                    21,
+                    102,
+                    "demand_settles_new_prices"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "Sourcing structure",
+            "definition": "Where firms buy inputs and how goods are routed",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "distant suppliers for light goods; regional suppliers carry a growing share of bulky, freight-intensive inputs",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "mostly distant low-cost suppliers via long sea routes",
+                    "initial"
+                ],
+                [
+                    12,
+                    "mostly distant suppliers, with regional second sources for bulky, freight-intensive goods",
+                    "supplier_diversification"
+                ],
+                [
+                    20,
+                    "distant suppliers for light goods; regional suppliers carry a growing share of bulky, freight-intensive inputs",
+                    "regional_sources_online"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "Delivery reliability",
+            "definition": "How predictably shipments arrive on time",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "poor",
+                "fair",
+                "good"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "good",
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "good",
+                    "initial"
+                ],
+                [
+                    2,
+                    "fair",
+                    "precautionary_front_loading"
+                ],
+                [
+                    9,
+                    "good",
+                    "post_peak_destocking"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "Customer demand volume",
+            "definition": "Index of quantity of goods customers buy",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 99,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    4,
+                    98,
+                    "partial_price_passthrough"
+                ],
+                [
+                    21,
+                    99,
+                    "demand_settles_new_prices"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Firm margin pressure",
+            "definition": "How squeezed shipper firms' profit margins are",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high",
+                "severe"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "moderate",
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    1,
+                    "moderate",
+                    "landed_cost_surcharges"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "A 60% freight jump hurts less than it sounds for most goods, because freight is a small share of landed cost: input costs rise around 6% and shelf prices around 3%, with a lag. The bigger effects are behavioural. Retailers stock up early, then cut orders. Bulky goods lose the most demand. Manufacturers add regional suppliers. Shippers lock multi-year contracts at high rates. Small importers end up paying volatile spot prices. How long the shock lasts is the key unknown.",
+            "basis": [
+                "d1",
+                "as2",
+                "v2",
+                "v3",
+                "landed_cost_surcharges",
+                "partial_price_passthrough",
+                "precautionary_front_loading",
+                "supplier_diversification",
+                "fixed_rate_contract_reset",
+                "as4"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Landed input costs rise modestly, roughly 6%, within a month, because a 60% freight increase applies only to the small share of landed cost that freight represents.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "d1",
+                    "as2",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Shelf prices rise around 3% after a few months, because retailers first sell stock bought at old rates and then pass on only part of the higher cost.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "v3",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Inventories first swell and then shrink, because retailers front-load safety stock before peak season and later cut orders when demand turns out softer.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Sourcing for bulky, freight-heavy goods shifts partly to regional second suppliers over about 20 months, because high freight erodes the cost advantage of distant suppliers for heavy goods.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online",
+                    "v5",
+                    "as3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Cost dilution limits the price shock, because freight is only one component of landed cost, so a large freight increase becomes a single-digit input cost rise.",
+                "basis": [
+                    "as2",
+                    "landed_cost_surcharges",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Fear of stockouts makes the problem worse at first, because firms ordering early all at once strain fixed port and fleet capacity, which lowers delivery reliability.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "v6",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Pass-through is lagged and partial, because older inventory, promotional calendars and price-sensitive shoppers all slow how quickly retailers can reprice.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "ev4",
+                    "a3"
+                ]
+            },
+            {
+                "text": "When the cost looks persistent, firms value certainty, because budget predictability becomes worth more than waiting for rates to fall, which pushes shippers into fixed multi-year contracts.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "as4",
+                    "a3"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Carriers add surcharges, put contract and high-paying cargo first, and later sell multi-year fixed-rate contracts, because scarce capacity rewards high prices and locked volume protects them if the disruption ends.",
+                "basis": [
+                    "a1",
+                    "landed_cost_surcharges",
+                    "fixed_rate_contract_reset"
+                ]
+            },
+            {
+                "text": "Retailers front-load stock, then destock and order closer to demand, because a working-capital squeeze follows once sales disappoint.",
+                "basis": [
+                    "a3",
+                    "precautionary_front_loading",
+                    "post_peak_destocking"
+                ]
+            },
+            {
+                "text": "Manufacturers renegotiate supplier terms and dual-source bulky inputs regionally, because freight exposure is highest for heavy goods and switching suppliers takes months.",
+                "basis": [
+                    "a2",
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            },
+            {
+                "text": "Regulators investigate surcharges and later require fee disclosure without capping rates, because they have little power over global carriers but face political pressure over prices.",
+                "basis": [
+                    "a5",
+                    "carrier_pricing_scrutiny",
+                    "surcharge_transparency_rules"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Smaller importers without contracts pay spot premiums in a thinner, more volatile spot market, because carriers reserve capacity for contract shippers.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "a1",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Manufacturers face gaps in orders and shorter production runs after the peak, because retailers cut new orders to work through excess stock.",
+                "basis": [
+                    "post_peak_destocking",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Regional suppliers gain orders and bargaining power and raise their prices modestly, because they become the second source for freight-heavy inputs.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            },
+            {
+                "text": "Discount and trade-down product lines keep a larger share of sales, because buyers adjusted to higher prices by substituting cheaper options.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "demand_settles_new_prices",
+                    "a4"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Existing long-term freight contracts delay the full rate reset, because their rates hold until renewal.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Regional sourcing costs more per unit and needs quality qualification, because nearer suppliers rarely match distant ones on price, so the freight savings are only partly kept.",
+                "basis": [
+                    "regional_sources_online",
+                    "supplier_diversification"
+                ]
+            },
+            {
+                "text": "Freight rates could fall back as they did after 2021-22, because shocks to shipping capacity have often eased, which would leave fixed-rate contracts and regional suppliers expensive in hindsight.",
+                "basis": [
+                    "ev2",
+                    "as4",
+                    "fixed_rate_contract_reset"
+                ]
+            },
+            {
+                "text": "Regulation does little to lower base rates, because foreign carriers are outside regulators' jurisdiction and disclosure rules mostly shift surcharges into base contract prices.",
+                "basis": [
+                    "surcharge_transparency_rules",
+                    "a5"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How long high shipping costs last is unknown, because the question does not say; the analysis assumes the higher level holds for the full two years.",
+                "basis": [
+                    "as4",
+                    "d1"
+                ]
+            },
+            {
+                "text": "The exact sizes of the cost, price and demand changes are illustrative, because all starting levels are relative indices and the freight share of cost varies by industry.",
+                "basis": [
+                    "as5",
+                    "as3",
+                    "v2",
+                    "v3",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Whether retailers pass costs on or absorb them to hold market share is unclear, because margins are thin and shoppers are price sensitive.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "v8",
+                    "a3"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Persistent high cost: costs stay elevated, contracts lock in, regional sourcing grows and prices settle slightly higher, because firms adapt to the higher level as the new normal.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "regional_sources_online",
+                    "demand_settles_new_prices"
+                ]
+            },
+            {
+                "text": "Quick reversal: rates fall within months, like after 2022, because capacity recovers; front-loaded stock then becomes a glut and early fixed-rate signers overpay.",
+                "basis": [
+                    "ev2",
+                    "precautionary_front_loading",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Escalation: congestion and simultaneous front-loading feed on each other and reliability stays poor, because fixed capacity cannot absorb the surge; this is speculative and not the central path.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "v6",
+                    "ev3"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Watch carrier surcharge notices and import price indices, because they show how fast and how far freight costs feed into input costs.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Watch retail inventory-to-sales ratios and import volumes, because a spike signals front-loading and a later fall signals destocking.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Watch goods prices in consumer inflation data and unit sales of bulky goods, because they show pass-through and how demand responds.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "demand_settles_new_prices",
+                    "v3",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Watch the share of contract volume, average contract length and spot-rate swings, because they show whether high rates are becoming locked in.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "v1"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Regional and short-sea suppliers of bulky inputs can win qualified second-source business, because manufacturers are actively reducing long-haul freight exposure.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            },
+            {
+                "text": "Shippers can use the disclosed surcharge breakdowns to challenge padded fees at renewal, because the new transparency rules show itemised charges.",
+                "basis": [
+                    "surcharge_transparency_rules",
+                    "fixed_rate_contract_reset"
+                ]
+            },
+            {
+                "text": "Policymakers can extend port hours and publish freight monitoring at low cost, because throughput fixes and transparency are the levers they control.",
+                "basis": [
+                    "carrier_pricing_scrutiny",
+                    "a5"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Map freight exposure by product and treat bulky, low-value lines first, because those are hit hardest in both cost and demand.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "partial_price_passthrough",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Limit precautionary stock-building to what the business can clearly sell, because heavy front-loading later forced order cuts and clearance discounts.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking"
+                ]
+            },
+            {
+                "text": "Lock in part of your freight volume on fixed terms and keep some flexible, because full commitment overpays if rates fall, while staying entirely on spot exposes you to premiums.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "ev2",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Start qualifying regional second sources now for freight-heavy inputs, because qualification takes many months before it delivers savings.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "Wrong if shipping costs fall back sharply within a few months, because front-loading, diversification and fixed-rate locking all depend on the high cost lasting.",
+                "basis": [
+                    "as4",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Wrong if freight is a much larger share of landed cost in the relevant industries, because then input cost and price rises would be far bigger than modest.",
+                "basis": [
+                    "as2",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Wrong if retailers absorb costs entirely to hold market share, or if demand keeps falling despite stable prices, because the price and demand path depends on partial pass-through and later stabilisation.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "demand_settles_new_prices"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 41,
+        "with_basis": 41,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "ignored_incentive",
+                "refs": [
+                    "fixed_rate_contract_reset",
+                    "post_peak_destocking",
+                    "a1",
+                    "a3",
+                    "v1"
+                ],
+                "issue": "After destocking softens spot bookings and volumes, shippers have bargaining power; locking multi-year rates near the peak contradicts their incentive. The listed counterforce that carriers 'fear locking low' is backwards for an elevated level.",
+                "severity": "high",
+                "revision": "Say shippers sign shorter or indexed contracts at discounts to spot peaks, with carriers, not shippers, keenest to lock elevated multi-year rates; locking near 160 is one possible outcome, not the central one."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "v1",
+                    "as4",
+                    "a1",
+                    "d1"
+                ],
+                "issue": "Shipping cost is held at 160 for 24 months with no supply response: high carrier margins attract new vessel deliveries, idle capacity, rerouting and carrier competition that usually erode rates.",
+                "severity": "high",
+                "revision": "State that holding 160 is an assumption; carrier capacity additions and competition would likely pull rates down over 12-24 months, weakening contract locking and regional diversification."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "post_peak_destocking",
+                    "v6",
+                    "v1",
+                    "ev3"
+                ],
+                "issue": "Delivery reliability returns to 'good' by month 9 while the disruption that keeps freight costs 60% higher is still in force; a capacity or route disruption normally keeps transit times long.",
+                "severity": "medium",
+                "revision": "Say reliability improves from congestion relief but stays 'fair' while the underlying disruption persists; it returns to good only if the disruption itself ends."
+            },
+            {
+                "category": "too_optimistic",
+                "refs": [
+                    "as2",
+                    "as3",
+                    "landed_cost_surcharges",
+                    "v2"
+                ],
+                "issue": "A single ~10% freight share hides that bulky, low-value goods may have 20-40% freight shares, implying 12-24% input cost rises and sharper price and demand effects there.",
+                "severity": "medium",
+                "revision": "Give ranges by product class: about 2-6% for light high-value goods, double digits for bulky low-value goods; present the 6% figure as an average only."
+            },
+            {
+                "category": "alternative_explanation",
+                "refs": [
+                    "partial_price_passthrough",
+                    "v2",
+                    "v3",
+                    "ev4"
+                ],
+                "issue": "A 3% retail rise on a 6% landed-cost rise may be near-full pass-through, since landed input is only part of retail price; calling it 'partial' may misread margin absorption.",
+                "severity": "medium",
+                "revision": "Clarify that 3% may be close to full pass-through of the cost share, so margin pressure (v8) on retailers may be smaller than implied."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a2",
+                    "a3",
+                    "v5",
+                    "supplier_diversification"
+                ],
+                "issue": "Domestic producers and import-competing firms, which gain price advantage and share, are absent; so are logistics workers and alternative modes (rail, air, short-sea) that compete for diverted volume.",
+                "severity": "medium",
+                "revision": "Add domestic import-competing producers as winners gaining share, and note modal shifts and freight labour bargaining as part of the adjustment."
+            },
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "carrier_pricing_scrutiny",
+                    "a5",
+                    "v3"
+                ],
+                "issue": "A regulatory inquiry by month 5 is triggered by only a ~3% goods price rise; political pressure of that strength is not shown and the inquiry may not happen at all.",
+                "severity": "low",
+                "revision": "Make the inquiry conditional on visible shortages or larger price spikes; at a 3% rise, monitoring and port-hour measures are more likely than formal inquiry and rules."
+            },
+            {
+                "category": "reversal_condition",
+                "refs": [
+                    "precautionary_front_loading",
+                    "v4",
+                    "as4"
+                ],
+                "issue": "Front-loading 'ahead of peak season' assumes the shock lands before a peak; timing is unspecified, and front-loading at a 60% premium is costly if rates may fall.",
+                "severity": "low",
+                "revision": "Note front-loading depends on shock timing relative to peak season and on expected rate persistence; with no peak ahead, firms may defer orders instead."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "For most goods a 60% freight jump hurts less than it sounds: freight is a small share of landed cost, so input costs rise around 6% and shelf prices around 3%, with a lag. Bulky, low-value goods are hit far harder. Retailers may stock up and then cut orders, and manufacturers add regional suppliers. Whether high rates last is the key unknown. New ship capacity and competition between carriers would probably wear rates down within two years.",
+            "basis": [
+                "d1",
+                "as2",
+                "as3",
+                "v2",
+                "v3",
+                "landed_cost_surcharges",
+                "partial_price_passthrough",
+                "precautionary_front_loading",
+                "supplier_diversification",
+                "as4",
+                "ev2"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Landed input costs rise about 6% on average within a month, because a 60% freight increase applies only to freight's share of cost; bulky, low-value goods with much larger freight shares may face double-digit rises.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "d1",
+                    "as2",
+                    "as3",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Shelf prices rise around 3% after a few months, because retailers first sell stock bought at old rates; since landed cost is only part of retail price, this may be close to full pass-through.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "v3",
+                    "v2",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Inventories may swell and then shrink, because retailers front-load safety stock if a peak season is near and later cut orders when demand turns out softer.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Sourcing for bulky, freight-heavy goods shifts partly to regional second suppliers over about 20 months, because high freight erodes distant suppliers' cost advantage for heavy goods, provided rates stay high.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online",
+                    "v5",
+                    "as3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Cost dilution limits the average price shock, because freight is only one part of landed cost; the dilution is weakest for heavy, low-value goods where freight is a large share.",
+                "basis": [
+                    "as2",
+                    "as3",
+                    "landed_cost_surcharges",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Fear of stockouts makes things worse at first, because many firms ordering early at once strain fixed port and fleet capacity, which lowers delivery reliability.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "v6",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Price increases arrive late and step by step, because older inventory, promotional calendars and price-sensitive shoppers slow repricing; retailers' margin pressure may be smaller than it looks, because the eventual price rise roughly covers the cost share.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "ev4",
+                    "a3",
+                    "v8"
+                ]
+            },
+            {
+                "text": "High carrier margins invite a supply response, because new vessels, idle ships returning and rerouting add capacity and competition, which usually erodes elevated rates over one to two years.",
+                "basis": [
+                    "v1",
+                    "a1",
+                    "ev2",
+                    "as4"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Carriers add surcharges, put contract cargo first, and push to lock multi-year contracts at elevated rates, because they gain most from securing today's high prices before capacity and competition erode them.",
+                "basis": [
+                    "a1",
+                    "landed_cost_surcharges",
+                    "fixed_rate_contract_reset",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Shippers resist long locks near peak rates and favour shorter or index-linked contracts, because softer volumes after destocking give them bargaining power and rates may fall.",
+                "basis": [
+                    "a3",
+                    "post_peak_destocking",
+                    "fixed_rate_contract_reset",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Manufacturers renegotiate supplier terms and dual-source bulky inputs regionally, because freight exposure is highest for heavy goods and switching suppliers takes months.",
+                "basis": [
+                    "a2",
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            },
+            {
+                "text": "Regulators mostly monitor freight and extend port hours; formal inquiries and surcharge disclosure rules become likely only if shortages or price spikes become politically visible, because a small rise in goods prices creates limited pressure.",
+                "basis": [
+                    "a5",
+                    "carrier_pricing_scrutiny",
+                    "surcharge_transparency_rules",
+                    "v3"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "Domestic and nearby producers that compete with imports gain price advantage and market share, because distant rivals now carry higher freight costs, especially in bulky goods.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online",
+                    "as3",
+                    "v5"
+                ]
+            },
+            {
+                "text": "Smaller importers without contracts pay spot premiums in a thinner, more volatile spot market, because carriers reserve capacity for contract shippers.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "a1",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Manufacturers face order gaps and shorter production runs after any front-loading wave, because retailers cut new orders to work through excess stock.",
+                "basis": [
+                    "post_peak_destocking",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Some cargo shifts to rail, short-sea or air, and freight workers gain bargaining leverage, because diverted volume and congestion raise demand for alternative routes and labour.",
+                "basis": [
+                    "supplier_diversification",
+                    "precautionary_front_loading",
+                    "v5"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "New vessel capacity and carrier competition are likely to pull rates down over 12-24 months, because high margins attract supply, weakening the case for contract locking and regional sourcing.",
+                "basis": [
+                    "ev2",
+                    "as4",
+                    "a1",
+                    "v1"
+                ]
+            },
+            {
+                "text": "Existing long-term freight contracts delay the full rate reset, because their rates hold until renewal.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Regional sourcing costs more per unit and needs quality checks, because nearer suppliers rarely match distant ones on price, so only part of the freight savings is kept.",
+                "basis": [
+                    "regional_sources_online",
+                    "supplier_diversification"
+                ]
+            },
+            {
+                "text": "Any regulation does little to lower base rates, because foreign carriers sit outside national jurisdiction and disclosure rules mostly shift surcharges into base contract prices.",
+                "basis": [
+                    "surcharge_transparency_rules",
+                    "a5"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How long high shipping costs last is unknown, because the question does not say; holding them at the elevated level for two years is an assumption, and supply responses make it unlikely.",
+                "basis": [
+                    "as4",
+                    "d1",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "The size of cost, price and demand effects varies widely by product, because freight's share of cost differs sharply between light high-value goods and bulky low-value goods.",
+                "basis": [
+                    "as5",
+                    "as3",
+                    "v2",
+                    "v3",
+                    "v7"
+                ]
+            },
+            {
+                "text": "Whether delivery reliability fully recovers is unclear, because congestion relief helps but longer routes from the underlying disruption keep transit times extended while it lasts.",
+                "basis": [
+                    "post_peak_destocking",
+                    "v6",
+                    "ev3"
+                ]
+            },
+            {
+                "text": "Whether front-loading happens at all depends on timing, because it only makes sense if a peak season is near and firms expect high rates to persist.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "as4",
+                    "v4"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Gradual erosion (central): rates drift down over one to two years as capacity and competition return, because high margins attract supply; contracts stay shorter and regional sourcing stays limited to the bulkiest goods.",
+                "basis": [
+                    "ev2",
+                    "as4",
+                    "v1",
+                    "supplier_diversification"
+                ]
+            },
+            {
+                "text": "Persistent high cost: the disruption lasts, carriers lock multi-year contracts, regional sourcing grows and prices settle slightly higher, because firms treat the higher level as the new normal.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "regional_sources_online",
+                    "demand_settles_new_prices"
+                ]
+            },
+            {
+                "text": "Quick reversal or escalation: rates fall within months, leaving front-loaded stock as a glut, or congestion and front-loading feed each other and reliability stays poor, because fixed capacity cannot absorb the surge.",
+                "basis": [
+                    "ev2",
+                    "ev3",
+                    "precautionary_front_loading",
+                    "v6"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Watch carrier surcharge notices and import price indices by product type, because they show how far freight costs feed into input costs, especially for bulky goods.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "v2",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Watch new vessel deliveries, idle capacity and spot-rate trends, because these show whether supply is coming back to erode high rates.",
+                "basis": [
+                    "v1",
+                    "ev2",
+                    "a1"
+                ]
+            },
+            {
+                "text": "Watch retail inventory-to-sales ratios and import volumes, because a spike signals front-loading and a later fall signals destocking.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking",
+                    "v4"
+                ]
+            },
+            {
+                "text": "Watch contract length, use of index-linked terms and share of contract volume, because they show whether shippers or carriers are winning the contract negotiation.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "v1"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Domestic, regional and short-sea suppliers of bulky goods can win share and second-source business, because manufacturers are actively cutting long-haul freight exposure.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online"
+                ]
+            },
+            {
+                "text": "Shippers can negotiate shorter or index-linked freight contracts, because softer volumes after destocking and likely capacity growth strengthen their hand against carriers seeking long locks.",
+                "basis": [
+                    "post_peak_destocking",
+                    "fixed_rate_contract_reset",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Policymakers can extend port hours and publish freight monitoring at low cost, because throughput fixes and transparency are the levers they actually control.",
+                "basis": [
+                    "carrier_pricing_scrutiny",
+                    "a5"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Map freight exposure by product and act first on bulky, low-value lines, because their freight share makes them hit hardest in both cost and demand.",
+                "basis": [
+                    "landed_cost_surcharges",
+                    "partial_price_passthrough",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Front-load stock only if a peak season is near and the business can clearly sell it, because heavy front-loading at premium rates later forced order cuts and clearance discounts.",
+                "basis": [
+                    "precautionary_front_loading",
+                    "post_peak_destocking"
+                ]
+            },
+            {
+                "text": "Prefer shorter or index-linked freight contracts for part of volume and avoid long locks near peak rates, because capacity growth will probably lower rates while full spot exposure risks premiums.",
+                "basis": [
+                    "fixed_rate_contract_reset",
+                    "ev2",
+                    "as4"
+                ]
+            },
+            {
+                "text": "Qualify regional second sources only for the most freight-heavy inputs, because qualification takes many months and the savings disappear if rates fall back.",
+                "basis": [
+                    "supplier_diversification",
+                    "regional_sources_online",
+                    "ev2"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "Wrong if shipping costs fall back sharply within a few months, because front-loading, diversification and contract locking all depend on high costs lasting.",
+                "basis": [
+                    "as4",
+                    "ev2"
+                ]
+            },
+            {
+                "text": "Wrong if freight is a much larger share of landed cost in the relevant industries, because then input cost and price rises would be far bigger than modest.",
+                "basis": [
+                    "as2",
+                    "as3"
+                ]
+            },
+            {
+                "text": "Wrong if retailers absorb costs entirely to hold share, or demand keeps falling despite stable prices, because the price and demand path depends on pass-through and later stabilisation.",
+                "basis": [
+                    "partial_price_passthrough",
+                    "demand_settles_new_prices"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "actor_responses",
+            "before": "Carriers sell multi-year fixed-rate contracts and shippers lock rates near the elevated level",
+            "after": "Carriers push for long locks; shippers, with bargaining power after destocking, favour shorter or index-linked contracts",
+            "issue": 0
+        },
+        {
+            "section": "decisions",
+            "before": "Lock in part of freight volume on fixed terms and keep some flexible",
+            "after": "Prefer shorter or index-linked contracts and avoid long locks near peak rates",
+            "issue": 0
+        },
+        {
+            "section": "counterforces",
+            "before": "Freight rates could fall back as after 2021-22",
+            "after": "New capacity and carrier competition are likely to pull rates down over 12-24 months; holding the high level is an assumption",
+            "issue": 1
+        },
+        {
+            "section": "alternative_futures",
+            "before": "Persistent high cost presented as the main path",
+            "after": "Gradual erosion of rates is the central path; persistent high cost is an alternative",
+            "issue": 1
+        },
+        {
+            "section": "uncertainties",
+            "before": "No mention of reliability under continuing disruption",
+            "after": "Reliability improves with congestion relief but may stay extended while the underlying disruption lasts",
+            "issue": 2
+        },
+        {
+            "section": "developments",
+            "before": "Landed input costs rise roughly 6%",
+            "after": "About 6% on average, with double-digit rises possible for bulky, low-value goods",
+            "issue": 3
+        },
+        {
+            "section": "mechanisms",
+            "before": "Pass-through is lagged and partial",
+            "after": "Pass-through is lagged but may be close to full relative to the cost share, so retailer margin pressure may be smaller",
+            "issue": 4
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "No mention of import-competing producers, alternative modes or freight labour",
+            "after": "Domestic producers gain share; some cargo shifts to rail, short-sea or air; freight workers gain leverage",
+            "issue": 5
+        },
+        {
+            "section": "actor_responses",
+            "before": "Regulators investigate surcharges and later require disclosure",
+            "after": "Regulators mostly monitor; inquiries and disclosure rules only if shortages or price spikes become visible",
+            "issue": 6
+        },
+        {
+            "section": "uncertainties",
+            "before": "Front-loading treated as a given",
+            "after": "Front-loading depends on timing relative to peak season and expected rate persistence",
+            "issue": 7
+        }
+    ],
+    "rejected_issues": [],
+    "trace_D": {
+        "items": 42,
+        "with_basis": 42,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 10,
+        "proposals_rejected": 0,
+        "structural_changes": 0,
+        "emergence": [],
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 9
+}

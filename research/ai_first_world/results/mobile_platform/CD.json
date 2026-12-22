@@ -1,0 +1,3058 @@
+{
+    "arm": "CD",
+    "scenario": "mobile_platform",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "build_first_problems": [],
+    "corrections": 0,
+    "contract": {
+        "question": "What happens if a new distribution platform grows its share of mobile game sales by 80% over two years?",
+        "restated": "A new distribution platform's share of mobile game sales grows 80% over two years; what happens to stores, developers and players?",
+        "industry": "mobile game distribution",
+        "geography": "not specified; assume a large global mobile games market",
+        "initial_conditions": [
+            "two incumbent app stores dominate mobile game distribution",
+            "a new distribution platform holds a small share of sales"
+        ],
+        "drivers": [
+            {
+                "id": "d1",
+                "name": "New platform share of mobile game sales",
+                "meaning": "external growth in the new platform's share of game sales, relative to its starting share",
+                "variable": "v1",
+                "direction": "up",
+                "magnitude_pct": 80,
+                "start_month": 0,
+                "duration_months": 24,
+                "shape": "linear"
+            }
+        ],
+        "time_unit": "month",
+        "start_month": 0,
+        "horizon_months": 36,
+        "assumptions": [
+            "80% is a relative increase in the platform's own share, not 80 percentage points",
+            "no regulatory change is stated",
+            "no change in total player spending is stated"
+        ],
+        "exclusions": [
+            "console and PC game distribution",
+            "new hardware launches"
+        ],
+        "variables_of_interest": [
+            "v2",
+            "v3",
+            "v5",
+            "v8"
+        ]
+    },
+    "windows": [
+        {
+            "window": 1,
+            "months": [
+                0,
+                12
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 2,
+            "months": [
+                12,
+                24
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        },
+        {
+            "window": 3,
+            "months": [
+                24,
+                36
+            ],
+            "proposed": 3,
+            "accepted": 3,
+            "no_event_reason": "",
+            "malformed": false
+        }
+    ],
+    "events": [
+        {
+            "event_id": "publisher_multihoming",
+            "event_type": "strategic_decision",
+            "proposed_time": 4,
+            "time_range": [
+                2,
+                7
+            ],
+            "description": "Several large publishers list flagship live-service games on the new platform alongside incumbent stores, using it as fee leverage",
+            "initiating_actors": [
+                "a3"
+            ],
+            "affected_actors": [
+                "a1",
+                "a2",
+                "a5"
+            ],
+            "preconditions": [
+                "new platform share visibly rising",
+                "fee terms below incumbent tiers"
+            ],
+            "caused_by": [
+                "d1"
+            ],
+            "mechanism": "Rising rival share makes a second listing worth the support cost; dual listing strengthens publishers' bargaining position with incumbents",
+            "direct_effects": [
+                {
+                    "target": "v6",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a3",
+                    "strategy": "dual-list major titles; steer loyal players to lower-fee channel"
+                },
+                {
+                    "target": "a1",
+                    "resource": "catalogue reach",
+                    "change": 4
+                }
+            ],
+            "indirect_effects": [
+                "small developers watch publisher results before committing",
+                "players see same games in two places"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a3",
+                    "resource": "popular titles",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev1",
+                "ev5",
+                "as1"
+            ],
+            "assumptions": [
+                "publishers can keep account progress synced across channels"
+            ],
+            "counterforces": [
+                "incumbent discoverability penalties",
+                "cross-channel support cost"
+            ],
+            "observable_indicators": [
+                "major titles appear on new platform",
+                "publisher earnings calls cite channel mix"
+            ],
+            "invalidation_conditions": [
+                "incumbent contracts forbid parallel distribution"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "incumbent_game_fee_cut",
+            "event_type": "market_response",
+            "proposed_time": 9,
+            "time_range": [
+                6,
+                12
+            ],
+            "description": "Incumbent stores introduce reduced commission tiers for games meeting size or engagement thresholds, to slow publisher defection",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a3",
+                "a4",
+                "a1"
+            ],
+            "preconditions": [
+                "publisher multi-homing visible",
+                "incumbent share slipping"
+            ],
+            "caused_by": [
+                "d1",
+                "publisher_multihoming"
+            ],
+            "mechanism": "Selective fee concessions protect the largest revenue sources while keeping headline rates for most developers",
+            "direct_effects": [
+                {
+                    "target": "v2",
+                    "change": -6
+                },
+                {
+                    "target": "v3",
+                    "change": 3
+                },
+                {
+                    "target": "v7",
+                    "to": "moderate"
+                },
+                {
+                    "target": "a2",
+                    "strategy": "targeted game fee tiers for large publishers plus install friction for rivals"
+                }
+            ],
+            "indirect_effects": [
+                "small developers gain little from size-gated tiers",
+                {
+                    "target": "v3",
+                    "change": 1,
+                    "delay_months": 4
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "very_high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev2",
+                "ev3",
+                "ev4",
+                "publisher_multihoming"
+            ],
+            "assumptions": [
+                "incumbents prefer selective cuts over across-the-board reductions"
+            ],
+            "counterforces": [
+                "revenue loss concerns",
+                "regulators may object to discriminatory tiers"
+            ],
+            "observable_indicators": [
+                "new published commission tiers for games",
+                "publishers cite better incumbent terms"
+            ],
+            "invalidation_conditions": [
+                "incumbents keep rates unchanged through month 12"
+            ],
+            "uncertainty": "medium",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "regulator_friction_review",
+            "event_type": "institutional_reaction",
+            "proposed_time": 11,
+            "time_range": [
+                8,
+                12
+            ],
+            "description": "Competition regulators open inquiries into incumbent install warnings and steering friction affecting the new platform",
+            "initiating_actors": [
+                "a6"
+            ],
+            "affected_actors": [
+                "a2",
+                "a1"
+            ],
+            "preconditions": [
+                "complaints filed by platform or publishers"
+            ],
+            "caused_by": [
+                "publisher_multihoming"
+            ],
+            "mechanism": "Visible competition makes friction tactics salient; complaints give regulators an existing-rule enforcement path",
+            "direct_effects": [
+                {
+                    "target": "a6",
+                    "strategy": "investigate incumbent friction against alternative stores under existing rules"
+                }
+            ],
+            "indirect_effects": [
+                "incumbents soften install warnings pre-emptively",
+                "rulings unlikely before window ends"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "legal authority",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "publisher_multihoming"
+            ],
+            "assumptions": [
+                "complaints are filed publicly"
+            ],
+            "counterforces": [
+                "slow legal processes",
+                "security justification for warnings"
+            ],
+            "observable_indicators": [
+                "public request for information or formal inquiry notice"
+            ],
+            "invalidation_conditions": [
+                "no complaints filed"
+            ],
+            "uncertainty": "high",
+            "window": 0,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "timed_exclusive_windows",
+            "event_type": "strategic_decision",
+            "proposed_time": 15,
+            "time_range": [
+                13,
+                18
+            ],
+            "description": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a3",
+                "a5",
+                "a2"
+            ],
+            "preconditions": [
+                "platform share visibly rising",
+                "publishers already dual-listing"
+            ],
+            "caused_by": [
+                "d1",
+                "publisher_multihoming",
+                "incumbent_game_fee_cut"
+            ],
+            "mechanism": "Incumbent fee tiers narrowed the fee gap, so the platform competes on exclusivity and early access to pull players, not only on price",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "resource": "catalogue reach",
+                    "change": 4
+                },
+                {
+                    "target": "v6",
+                    "to": "high"
+                },
+                {
+                    "target": "v5",
+                    "change": -2
+                },
+                {
+                    "target": "a1",
+                    "strategy": "undercut fees plus funded timed exclusives to pull players onto its store"
+                }
+            ],
+            "indirect_effects": [
+                "players install the platform to get early access to new seasons",
+                {
+                    "target": "v5",
+                    "change": -1,
+                    "delay_months": 4
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "funding",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev5",
+                "publisher_multihoming",
+                "incumbent_game_fee_cut"
+            ],
+            "assumptions": [
+                "exclusive windows move some player installs"
+            ],
+            "counterforces": [
+                "install friction",
+                "publishers fear losing incumbent featuring",
+                "funding limits"
+            ],
+            "observable_indicators": [
+                "games launching first on the new platform",
+                "platform install counts rise"
+            ],
+            "invalidation_conditions": [
+                "publishers decline exclusives to protect incumbent featuring"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "incumbent_broad_fee_cut",
+            "event_type": "market_response",
+            "proposed_time": 19,
+            "time_range": [
+                16,
+                22
+            ],
+            "description": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure",
+            "initiating_actors": [
+                "a2"
+            ],
+            "affected_actors": [
+                "a3",
+                "a4",
+                "a1"
+            ],
+            "preconditions": [
+                "targeted tiers failed to halt dual-listing",
+                "regulatory inquiry ongoing"
+            ],
+            "caused_by": [
+                "incumbent_game_fee_cut",
+                "regulator_friction_review",
+                "timed_exclusive_windows"
+            ],
+            "mechanism": "Narrow tiers left mid-size and small developers exposed to rival offers; a broad cut is cheaper than losing share under regulator scrutiny",
+            "direct_effects": [
+                {
+                    "target": "v2",
+                    "change": -5
+                },
+                {
+                    "target": "v3",
+                    "change": 2
+                },
+                {
+                    "target": "a2",
+                    "strategy": "broad game fee reductions plus featuring and trust messaging to retain developers"
+                }
+            ],
+            "indirect_effects": [
+                "small developers see modest margin relief but stay on incumbent stores",
+                "new platform's fee advantage shrinks further",
+                {
+                    "target": "v3",
+                    "change": 1,
+                    "delay_months": 3
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a2",
+                    "resource": "cash",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev3",
+                "incumbent_game_fee_cut",
+                "regulator_friction_review"
+            ],
+            "assumptions": [
+                "incumbents prefer revenue loss to share loss"
+            ],
+            "counterforces": [
+                "shareholder pressure on commission revenue",
+                "incumbents may rely on friction instead"
+            ],
+            "observable_indicators": [
+                "revised published commission schedules",
+                "developer statements on margins"
+            ],
+            "invalidation_conditions": [
+                "incumbent share holds steady without broader cuts"
+            ],
+            "uncertainty": "medium",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "friction_commitments",
+            "event_type": "institutional_reaction",
+            "proposed_time": 22,
+            "time_range": [
+                19,
+                24
+            ],
+            "description": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens",
+            "initiating_actors": [
+                "a6",
+                "a2"
+            ],
+            "affected_actors": [
+                "a1",
+                "a5"
+            ],
+            "preconditions": [
+                "inquiry reaches preliminary stage"
+            ],
+            "caused_by": [
+                "regulator_friction_review"
+            ],
+            "mechanism": "Settling via commitments avoids fines and lengthy litigation; regulators gain a visible win for contestability",
+            "direct_effects": [
+                {
+                    "target": "v7",
+                    "to": "high"
+                },
+                {
+                    "target": "v8",
+                    "text": "incumbent duopoly facing a growing alternative store with eased install access"
+                }
+            ],
+            "indirect_effects": [
+                "player install friction for the new platform falls over following months",
+                {
+                    "target": "v5",
+                    "change": -2,
+                    "delay_months": 5
+                }
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "legal authority",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "ev4",
+                "regulator_friction_review"
+            ],
+            "assumptions": [
+                "incumbents prefer negotiated commitments to formal rulings"
+            ],
+            "counterforces": [
+                "slow legal processes",
+                "security arguments for warnings"
+            ],
+            "observable_indicators": [
+                "published commitment texts",
+                "simpler install flows on devices"
+            ],
+            "invalidation_conditions": [
+                "incumbents contest findings in court"
+            ],
+            "uncertainty": "high",
+            "window": 1,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "binding_install_commitments",
+            "event_type": "institutional_reaction",
+            "proposed_time": 27,
+            "time_range": [
+                25,
+                30
+            ],
+            "description": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting",
+            "initiating_actors": [
+                "a6"
+            ],
+            "affected_actors": [
+                "a2",
+                "a1",
+                "a5"
+            ],
+            "preconditions": [
+                "preliminary findings accepted",
+                "incumbents keep commitments offer"
+            ],
+            "caused_by": [
+                "friction_commitments"
+            ],
+            "mechanism": "Binding commitments close the case faster than litigation while locking in easier alternative-store installs",
+            "direct_effects": [
+                {
+                    "target": "a6",
+                    "strategy": "monitor compliance with binding install commitments rather than pursue new cases"
+                },
+                {
+                    "target": "v8",
+                    "text": "incumbent duopoly under binding install commitments facing an established alternative store"
+                }
+            ],
+            "indirect_effects": [
+                "incumbents avoid fines but lose friction as a defence",
+                "new platform cites commitments in marketing"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a6",
+                    "resource": "legal authority",
+                    "min_level": "high"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "friction_commitments",
+                "ev4"
+            ],
+            "assumptions": [
+                "regulators prefer commitments to prolonged litigation"
+            ],
+            "counterforces": [
+                "incumbent security arguments",
+                "slow legal processes"
+            ],
+            "observable_indicators": [
+                "published commitment decision",
+                "compliance reports"
+            ],
+            "invalidation_conditions": [
+                "regulators reject commitments as insufficient"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "platform_margin_shift",
+            "event_type": "business_model_change",
+            "proposed_time": 29,
+            "time_range": [
+                26,
+                32
+            ],
+            "description": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards",
+            "initiating_actors": [
+                "a1"
+            ],
+            "affected_actors": [
+                "a3",
+                "a4",
+                "a5"
+            ],
+            "preconditions": [
+                "share growth trend has ended",
+                "incumbent fee gap has narrowed"
+            ],
+            "caused_by": [
+                "incumbent_broad_fee_cut",
+                "timed_exclusive_windows"
+            ],
+            "mechanism": "Narrower fee gap makes subsidies costly per share point; platform needs sustainable margins and player retention instead",
+            "direct_effects": [
+                {
+                    "target": "a1",
+                    "strategy": "modest standard fees plus cross-game player loyalty rewards; fewer funded exclusives"
+                },
+                {
+                    "target": "v3",
+                    "change": -1
+                }
+            ],
+            "indirect_effects": [
+                "some mid-size publishers return exclusives to simultaneous multi-store launches",
+                "players keep accounts for rewards"
+            ],
+            "resource_requirements": [
+                {
+                    "actor": "a1",
+                    "resource": "funding",
+                    "min_level": "moderate"
+                }
+            ],
+            "new_entities": [],
+            "supporting_evidence": [
+                "timed_exclusive_windows",
+                "incumbent_broad_fee_cut",
+                "ev3"
+            ],
+            "assumptions": [
+                "exclusive subsidies were costly relative to moderate funding"
+            ],
+            "counterforces": [
+                "player churn after exclusives end",
+                "publisher pushback"
+            ],
+            "observable_indicators": [
+                "fewer announced exclusives",
+                "loyalty program launch"
+            ],
+            "invalidation_conditions": [
+                "new funding round lets platform keep subsidising"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        },
+        {
+            "event_id": "multistore_publishing_services",
+            "event_type": "new_profession",
+            "proposed_time": 31,
+            "time_range": [
+                28,
+                35
+            ],
+            "description": "Specialist services emerge handling multi-store listing, billing and compliance for small developers",
+            "initiating_actors": [
+                "n_multistore_ops"
+            ],
+            "affected_actors": [
+                "a4",
+                "a1",
+                "a2"
+            ],
+            "preconditions": [
+                "alternative store share stable",
+                "install friction reduced"
+            ],
+            "caused_by": [
+                "binding_install_commitments",
+                "incumbent_broad_fee_cut"
+            ],
+            "mechanism": "Small studios lack capacity for several channels; shared services make multi-homing cheap enough to try",
+            "direct_effects": [
+                {
+                    "target": "a4",
+                    "strategy": "list on incumbent and alternative stores via outsourced multi-store services"
+                },
+                {
+                    "target": "v7",
+                    "to": "high"
+                }
+            ],
+            "indirect_effects": [
+                "new platform catalogue of small games widens",
+                "service fees absorb part of commission savings"
+            ],
+            "resource_requirements": [],
+            "new_entities": [
+                {
+                    "id": "n_multistore_ops",
+                    "kind": "profession",
+                    "name": "Multi-store publishing specialists",
+                    "description": "agencies and freelancers managing listings, payments and compliance across stores",
+                    "emergence": "plausible",
+                    "enabled_by": [
+                        "binding_install_commitments",
+                        "publisher_multihoming"
+                    ],
+                    "affects_assumptions": [
+                        "as3"
+                    ],
+                    "evidence_needed": "job postings and agencies offering multi-store game publishing"
+                }
+            ],
+            "supporting_evidence": [
+                "publisher_multihoming",
+                "ev5"
+            ],
+            "assumptions": [
+                "small developers want reach but lack capacity"
+            ],
+            "counterforces": [
+                "low small-game sales on new platform",
+                "service costs"
+            ],
+            "observable_indicators": [
+                "agency listings for multi-store publishing",
+                "more small games on new platform"
+            ],
+            "invalidation_conditions": [
+                "small developers see negligible sales outside incumbents"
+            ],
+            "uncertainty": "medium",
+            "window": 2,
+            "validation": "VALID",
+            "warnings": []
+        }
+    ],
+    "rejected": [],
+    "validation_log": [
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "publisher_multihoming",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "incumbent_game_fee_cut",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 0,
+            "round": "first",
+            "event_id": "regulator_friction_review",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "timed_exclusive_windows",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "incumbent_broad_fee_cut",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 1,
+            "round": "first",
+            "event_id": "friction_commitments",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "binding_install_commitments",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "platform_margin_shift",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        },
+        {
+            "window": 2,
+            "round": "first",
+            "event_id": "multistore_publishing_services",
+            "status": "VALID",
+            "hard": [],
+            "revise": [],
+            "warnings": []
+        }
+    ],
+    "structural": [
+        {
+            "t": 31,
+            "event": "multistore_publishing_services",
+            "entity": "n_multistore_ops",
+            "kind": "profession",
+            "name": "Multi-store publishing specialists",
+            "what_changed": "agencies and freelancers managing listings, payments and compliance across stores",
+            "why_possible": "Small studios lack capacity for several channels; shared services make multi-homing cheap enough to try",
+            "contributors": [
+                "binding_install_commitments",
+                "publisher_multihoming",
+                "incumbent_broad_fee_cut"
+            ],
+            "assumptions_affected": [
+                "as3"
+            ],
+            "new_consequences": [
+                "new platform catalogue of small games widens",
+                "service fees absorb part of commission savings"
+            ],
+            "evidence_needed": "job postings and agencies offering multi-store game publishing",
+            "classification": "plausible"
+        }
+    ],
+    "notes": [
+        {
+            "t": 4,
+            "event": "publisher_multihoming",
+            "text": "small developers watch publisher results before committing"
+        },
+        {
+            "t": 4,
+            "event": "publisher_multihoming",
+            "text": "players see same games in two places"
+        },
+        {
+            "t": 9,
+            "event": "incumbent_game_fee_cut",
+            "text": "small developers gain little from size-gated tiers"
+        },
+        {
+            "t": 11,
+            "event": "regulator_friction_review",
+            "text": "incumbents soften install warnings pre-emptively"
+        },
+        {
+            "t": 11,
+            "event": "regulator_friction_review",
+            "text": "rulings unlikely before window ends"
+        },
+        {
+            "t": 15,
+            "event": "timed_exclusive_windows",
+            "text": "players install the platform to get early access to new seasons"
+        },
+        {
+            "t": 19,
+            "event": "incumbent_broad_fee_cut",
+            "text": "small developers see modest margin relief but stay on incumbent stores"
+        },
+        {
+            "t": 19,
+            "event": "incumbent_broad_fee_cut",
+            "text": "new platform's fee advantage shrinks further"
+        },
+        {
+            "t": 22,
+            "event": "friction_commitments",
+            "text": "player install friction for the new platform falls over following months"
+        },
+        {
+            "t": 27,
+            "event": "binding_install_commitments",
+            "text": "incumbents avoid fines but lose friction as a defence"
+        },
+        {
+            "t": 27,
+            "event": "binding_install_commitments",
+            "text": "new platform cites commitments in marketing"
+        },
+        {
+            "t": 29,
+            "event": "platform_margin_shift",
+            "text": "some mid-size publishers return exclusives to simultaneous multi-store launches"
+        },
+        {
+            "t": 29,
+            "event": "platform_margin_shift",
+            "text": "players keep accounts for rewards"
+        },
+        {
+            "t": 31,
+            "event": "multistore_publishing_services",
+            "text": "new platform catalogue of small games widens"
+        },
+        {
+            "t": 31,
+            "event": "multistore_publishing_services",
+            "text": "service fees absorb part of commission savings"
+        }
+    ],
+    "clock": [
+        [
+            0,
+            "start"
+        ],
+        [
+            4,
+            "event publisher_multihoming"
+        ],
+        [
+            6,
+            "milestone d1"
+        ],
+        [
+            9,
+            "event incumbent_game_fee_cut"
+        ],
+        [
+            11,
+            "event regulator_friction_review"
+        ],
+        [
+            12,
+            "window end"
+        ],
+        [
+            13,
+            "scheduled_effect incumbent_game_fee_cut"
+        ],
+        [
+            15,
+            "event timed_exclusive_windows"
+        ],
+        [
+            19,
+            "scheduled_effect timed_exclusive_windows"
+        ],
+        [
+            19,
+            "event incumbent_broad_fee_cut"
+        ],
+        [
+            22,
+            "scheduled_effect incumbent_broad_fee_cut"
+        ],
+        [
+            22,
+            "event friction_commitments"
+        ],
+        [
+            24,
+            "window end"
+        ],
+        [
+            27,
+            "scheduled_effect friction_commitments"
+        ],
+        [
+            27,
+            "event binding_install_commitments"
+        ],
+        [
+            29,
+            "event platform_margin_shift"
+        ],
+        [
+            31,
+            "event multistore_publishing_services"
+        ],
+        [
+            36,
+            "window end"
+        ]
+    ],
+    "final_state": {
+        "month": 36,
+        "horizon_months": 36,
+        "variables": [
+            {
+                "id": "v1",
+                "name": "New platform sales share",
+                "class": "mixed",
+                "representation": "quantity",
+                "value": 180,
+                "unit": "index (start = 100)",
+                "driver": "d1",
+                "status": "observed",
+                "uncertainty": "low"
+            },
+            {
+                "id": "v2",
+                "name": "Incumbent store commission",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 89,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v3",
+                "name": "Developer net revenue per sale",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 106,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v4",
+                "name": "Consumer price of games and in-game items",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 100,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v5",
+                "name": "Incumbent store share",
+                "class": "endogenous",
+                "representation": "quantity",
+                "value": 95,
+                "unit": "index (start = 100)",
+                "status": "hypothetical",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v6",
+                "name": "Developer multi-homing",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v7",
+                "name": "Distribution competition intensity",
+                "class": "endogenous",
+                "representation": "ordinal",
+                "value": "high",
+                "scale": [
+                    "low",
+                    "moderate",
+                    "high"
+                ],
+                "status": "inferred",
+                "uncertainty": "medium"
+            },
+            {
+                "id": "v8",
+                "name": "Distribution market structure",
+                "class": "endogenous",
+                "representation": "descriptive",
+                "value": "incumbent duopoly under binding install commitments facing an established alternative store",
+                "status": "inferred",
+                "uncertainty": "low"
+            }
+        ],
+        "actors_and_entities": [
+            {
+                "id": "a1",
+                "name": "New distribution platform",
+                "kind": "firm",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "grow sales share",
+                    "reach sustainable margins"
+                ],
+                "incentives": [
+                    "lower fees and exclusives attract developers"
+                ],
+                "constraints": [
+                    "smaller user base",
+                    "dependence on device access rules"
+                ],
+                "beliefs": [
+                    "developers want lower fees"
+                ],
+                "information": [
+                    "own sales data",
+                    "public fee schedules"
+                ],
+                "commitments": [
+                    "announced fee terms"
+                ],
+                "risk_tolerance": "high",
+                "strategy": "modest standard fees plus cross-game player loyalty rewards; fewer funded exclusives",
+                "adaptation": "high",
+                "resources": {
+                    "funding": "level moderate",
+                    "catalogue reach": "28 hypothetical relative units"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 15,
+                        "role": "initiated",
+                        "event": "timed_exclusive_windows",
+                        "text": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "incumbent_broad_fee_cut",
+                        "text": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure"
+                    },
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "friction_commitments",
+                        "text": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens"
+                    },
+                    {
+                        "t": 27,
+                        "role": "affected",
+                        "event": "binding_install_commitments",
+                        "text": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting"
+                    },
+                    {
+                        "t": 29,
+                        "role": "initiated",
+                        "event": "platform_margin_shift",
+                        "text": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards"
+                    },
+                    {
+                        "t": 31,
+                        "role": "affected",
+                        "event": "multistore_publishing_services",
+                        "text": "Specialist services emerge handling multi-store listing, billing and compliance for small developers"
+                    }
+                ]
+            },
+            {
+                "id": "a2",
+                "name": "Incumbent app store operators",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "protect share and commission revenue"
+                ],
+                "incentives": [
+                    "fee cuts cost revenue; inaction loses share"
+                ],
+                "constraints": [
+                    "regulatory scrutiny",
+                    "platform security commitments"
+                ],
+                "beliefs": [
+                    "convenience and trust keep players loyal"
+                ],
+                "information": [
+                    "own store sales",
+                    "device-level usage data"
+                ],
+                "commitments": [
+                    "existing developer agreements",
+                    "published commission tiers"
+                ],
+                "risk_tolerance": "low",
+                "strategy": "broad game fee reductions plus featuring and trust messaging to retain developers",
+                "adaptation": "medium",
+                "resources": {
+                    "installed user base": "level very_high",
+                    "cash": "level very_high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 11,
+                        "role": "affected",
+                        "event": "regulator_friction_review",
+                        "text": "Competition regulators open inquiries into incumbent install warnings and steering friction affecting the new platform"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "timed_exclusive_windows",
+                        "text": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store"
+                    },
+                    {
+                        "t": 19,
+                        "role": "initiated",
+                        "event": "incumbent_broad_fee_cut",
+                        "text": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "friction_commitments",
+                        "text": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens"
+                    },
+                    {
+                        "t": 27,
+                        "role": "affected",
+                        "event": "binding_install_commitments",
+                        "text": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting"
+                    },
+                    {
+                        "t": 31,
+                        "role": "affected",
+                        "event": "multistore_publishing_services",
+                        "text": "Specialist services emerge handling multi-store listing, billing and compliance for small developers"
+                    }
+                ]
+            },
+            {
+                "id": "a3",
+                "name": "Large game publishers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "maximise net revenue",
+                    "own player relationships"
+                ],
+                "incentives": [
+                    "lower fees raise margins"
+                ],
+                "constraints": [
+                    "discoverability depends on incumbents"
+                ],
+                "beliefs": [
+                    "incumbent fees are too high"
+                ],
+                "information": [
+                    "own sales by channel"
+                ],
+                "commitments": [
+                    "live-service games on incumbent stores"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "dual-list major titles; steer loyal players to lower-fee channel",
+                "adaptation": "high",
+                "resources": {
+                    "popular titles": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 4,
+                        "role": "initiated",
+                        "event": "publisher_multihoming",
+                        "text": "Several large publishers list flagship live-service games on the new platform alongside incumbent stores, using it as fee leverage"
+                    },
+                    {
+                        "t": 9,
+                        "role": "affected",
+                        "event": "incumbent_game_fee_cut",
+                        "text": "Incumbent stores introduce reduced commission tiers for games meeting size or engagement thresholds, to slow publisher defection"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "timed_exclusive_windows",
+                        "text": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "incumbent_broad_fee_cut",
+                        "text": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure"
+                    },
+                    {
+                        "t": 29,
+                        "role": "affected",
+                        "event": "platform_margin_shift",
+                        "text": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards"
+                    }
+                ]
+            },
+            {
+                "id": "a4",
+                "name": "Small independent developers",
+                "kind": "firm group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "get discovered",
+                    "survive financially"
+                ],
+                "incentives": [
+                    "lower fees help but reach matters more"
+                ],
+                "constraints": [
+                    "little marketing budget",
+                    "limited capacity to support many channels"
+                ],
+                "beliefs": [
+                    "incumbent stores bring most players"
+                ],
+                "information": [
+                    "own sales",
+                    "store policies"
+                ],
+                "commitments": [],
+                "risk_tolerance": "low",
+                "strategy": "list on incumbent and alternative stores via outsourced multi-store services",
+                "adaptation": "medium",
+                "resources": {
+                    "cash": "level low"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 9,
+                        "role": "affected",
+                        "event": "incumbent_game_fee_cut",
+                        "text": "Incumbent stores introduce reduced commission tiers for games meeting size or engagement thresholds, to slow publisher defection"
+                    },
+                    {
+                        "t": 19,
+                        "role": "affected",
+                        "event": "incumbent_broad_fee_cut",
+                        "text": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure"
+                    },
+                    {
+                        "t": 29,
+                        "role": "affected",
+                        "event": "platform_margin_shift",
+                        "text": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards"
+                    },
+                    {
+                        "t": 31,
+                        "role": "affected",
+                        "event": "multistore_publishing_services",
+                        "text": "Specialist services emerge handling multi-store listing, billing and compliance for small developers"
+                    }
+                ]
+            },
+            {
+                "id": "a5",
+                "name": "Mobile players",
+                "kind": "consumer group",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "cheap, safe, convenient games"
+                ],
+                "incentives": [
+                    "switch for discounts or exclusives"
+                ],
+                "constraints": [
+                    "install friction",
+                    "habit"
+                ],
+                "beliefs": [
+                    "default stores are safer"
+                ],
+                "information": [
+                    "prices and offers they see"
+                ],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "buy where convenient",
+                "adaptation": "medium",
+                "resources": {
+                    "game spending": "level moderate"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 4,
+                        "role": "affected",
+                        "event": "publisher_multihoming",
+                        "text": "Several large publishers list flagship live-service games on the new platform alongside incumbent stores, using it as fee leverage"
+                    },
+                    {
+                        "t": 15,
+                        "role": "affected",
+                        "event": "timed_exclusive_windows",
+                        "text": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store"
+                    },
+                    {
+                        "t": 22,
+                        "role": "affected",
+                        "event": "friction_commitments",
+                        "text": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens"
+                    },
+                    {
+                        "t": 27,
+                        "role": "affected",
+                        "event": "binding_install_commitments",
+                        "text": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting"
+                    },
+                    {
+                        "t": 29,
+                        "role": "affected",
+                        "event": "platform_margin_shift",
+                        "text": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards"
+                    }
+                ]
+            },
+            {
+                "id": "a6",
+                "name": "Competition regulators",
+                "kind": "government",
+                "status": "active",
+                "origin": "initial",
+                "objectives": [
+                    "contestable app distribution"
+                ],
+                "incentives": [
+                    "visible competition validates intervention"
+                ],
+                "constraints": [
+                    "slow legal processes"
+                ],
+                "beliefs": [
+                    "incumbent stores hold gatekeeper power"
+                ],
+                "information": [
+                    "public filings",
+                    "complaints"
+                ],
+                "commitments": [
+                    "existing enforcement cases"
+                ],
+                "risk_tolerance": "medium",
+                "strategy": "monitor compliance with binding install commitments rather than pursue new cases",
+                "adaptation": "low",
+                "resources": {
+                    "legal authority": "level high"
+                },
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 11,
+                        "role": "initiated",
+                        "event": "regulator_friction_review",
+                        "text": "Competition regulators open inquiries into incumbent install warnings and steering friction affecting the new platform"
+                    },
+                    {
+                        "t": 22,
+                        "role": "initiated",
+                        "event": "friction_commitments",
+                        "text": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens"
+                    },
+                    {
+                        "t": 27,
+                        "role": "initiated",
+                        "event": "binding_install_commitments",
+                        "text": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting"
+                    }
+                ]
+            },
+            {
+                "id": "n_multistore_ops",
+                "name": "Multi-store publishing specialists",
+                "kind": "profession",
+                "status": "active",
+                "origin": "multistore_publishing_services",
+                "objectives": [],
+                "incentives": [],
+                "constraints": [],
+                "beliefs": [],
+                "information": [],
+                "commitments": [],
+                "risk_tolerance": "medium",
+                "strategy": "agencies and freelancers managing listings, payments and compliance across stores",
+                "adaptation": "medium",
+                "resources": [],
+                "reserved": [],
+                "memory": [
+                    {
+                        "t": 31,
+                        "role": "initiated",
+                        "event": "multistore_publishing_services",
+                        "text": "Specialist services emerge handling multi-store listing, billing and compliance for small developers"
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "a1",
+                "to": "v1",
+                "type": "influences",
+                "description": "platform offers drive its share beyond the external trend",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r2",
+                "from": "a2",
+                "to": "v2",
+                "type": "sets",
+                "description": "incumbents set commission rates",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r3",
+                "from": "v1",
+                "to": "v5",
+                "type": "pressures",
+                "description": "rival share growth reduces incumbent share",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r4",
+                "from": "a3",
+                "to": "v6",
+                "type": "influences",
+                "description": "publishers decide whether to list on several channels",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r5",
+                "from": "v2",
+                "to": "v3",
+                "type": "affects",
+                "description": "commission level shapes developer net revenue",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r6",
+                "from": "a3",
+                "to": "v4",
+                "type": "sets",
+                "description": "publishers set player prices",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r7",
+                "from": "a6",
+                "to": "a2",
+                "type": "constrains",
+                "description": "regulators limit incumbent defensive tactics",
+                "origin": "initial",
+                "status": "active"
+            },
+            {
+                "id": "r8",
+                "from": "a5",
+                "to": "a1",
+                "type": "buys from",
+                "description": "players purchase through the new platform",
+                "origin": "initial",
+                "status": "active"
+            }
+        ],
+        "assumptions": [
+            {
+                "id": "as1",
+                "text": "The 80% growth is relative to the platform's starting share",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as2",
+                "text": "Growth is gradual and linear over 24 months",
+                "status": "explicit",
+                "origin": "build"
+            },
+            {
+                "id": "as3",
+                "text": "Incumbents start with a dominant combined share",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as4",
+                "text": "Total mobile game spending is not stated to change",
+                "status": "inferred",
+                "origin": "build"
+            },
+            {
+                "id": "as5",
+                "text": "Starting index levels are hypothetical relative scales",
+                "status": "hypothetical",
+                "origin": "build"
+            }
+        ],
+        "evidence": [
+            {
+                "id": "ev1",
+                "text": "Question states 80% share growth over two years",
+                "kind": "question",
+                "as_of": "question"
+            },
+            {
+                "id": "ev2",
+                "text": "Two incumbent app stores have long dominated mobile app distribution",
+                "kind": "general_knowledge",
+                "as_of": "2026"
+            },
+            {
+                "id": "ev3",
+                "text": "Standard incumbent store commissions have been around 15-30%",
+                "kind": "general_knowledge",
+                "as_of": "2026"
+            },
+            {
+                "id": "ev4",
+                "text": "EU Digital Markets Act requires gatekeepers to allow alternative app distribution",
+                "kind": "general_knowledge",
+                "as_of": "2024"
+            },
+            {
+                "id": "ev5",
+                "text": "Large publishers have launched or backed alternative game stores and web shops",
+                "kind": "general_knowledge",
+                "as_of": "2025"
+            }
+        ],
+        "recent_events": [
+            {
+                "event_id": "publisher_multihoming",
+                "time": 4,
+                "type": "strategic_decision",
+                "description": "Several large publishers list flagship live-service games on the new platform alongside incumbent stores, using it as fee leverage",
+                "initiating_actors": [
+                    "a3"
+                ]
+            },
+            {
+                "event_id": "incumbent_game_fee_cut",
+                "time": 9,
+                "type": "market_response",
+                "description": "Incumbent stores introduce reduced commission tiers for games meeting size or engagement thresholds, to slow publisher defection",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "regulator_friction_review",
+                "time": 11,
+                "type": "institutional_reaction",
+                "description": "Competition regulators open inquiries into incumbent install warnings and steering friction affecting the new platform",
+                "initiating_actors": [
+                    "a6"
+                ]
+            },
+            {
+                "event_id": "timed_exclusive_windows",
+                "time": 15,
+                "type": "strategic_decision",
+                "description": "New platform funds timed launch windows and fee holidays for mid-size publishers, securing early-access exclusives on its store",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "incumbent_broad_fee_cut",
+                "time": 19,
+                "type": "market_response",
+                "description": "Incumbents extend reduced game commission to most game developers, including small studios, to blunt platform exclusives and regulatory pressure",
+                "initiating_actors": [
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "friction_commitments",
+                "time": 22,
+                "type": "institutional_reaction",
+                "description": "Regulators issue preliminary findings; incumbents offer commitments to simplify alternative-store installs and soften warning screens",
+                "initiating_actors": [
+                    "a6",
+                    "a2"
+                ]
+            },
+            {
+                "event_id": "binding_install_commitments",
+                "time": 27,
+                "type": "institutional_reaction",
+                "description": "Regulators make incumbent install-simplification commitments binding, with compliance monitoring and periodic reporting",
+                "initiating_actors": [
+                    "a6"
+                ]
+            },
+            {
+                "event_id": "platform_margin_shift",
+                "time": 29,
+                "type": "business_model_change",
+                "description": "New platform winds down funded fee holidays and timed exclusives, shifting to modest fees plus player loyalty rewards",
+                "initiating_actors": [
+                    "a1"
+                ]
+            },
+            {
+                "event_id": "multistore_publishing_services",
+                "time": 31,
+                "type": "new_profession",
+                "description": "Specialist services emerge handling multi-store listing, billing and compliance for small developers",
+                "initiating_actors": [
+                    "n_multistore_ops"
+                ]
+            }
+        ],
+        "earlier_event_ids": [
+            "publisher_multihoming",
+            "incumbent_game_fee_cut",
+            "regulator_friction_review",
+            "timed_exclusive_windows",
+            "incumbent_broad_fee_cut",
+            "friction_commitments",
+            "binding_install_commitments",
+            "platform_margin_shift",
+            "multistore_publishing_services"
+        ],
+        "scheduled_effects": [],
+        "recently_rejected": []
+    },
+    "variables": {
+        "v1": {
+            "id": "v1",
+            "name": "New platform sales share",
+            "definition": "Index of the new platform's share of mobile game sales",
+            "class": "mixed",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": "d1",
+            "external": 180,
+            "endogenous": 0,
+            "value": 180,
+            "source": "question",
+            "observed": "",
+            "status": "observed",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    4,
+                    113.3333,
+                    "contract path"
+                ],
+                [
+                    6,
+                    120,
+                    "contract path"
+                ],
+                [
+                    9,
+                    130,
+                    "contract path"
+                ],
+                [
+                    11,
+                    136.6667,
+                    "contract path"
+                ],
+                [
+                    12,
+                    140,
+                    "contract path"
+                ],
+                [
+                    13,
+                    143.3333,
+                    "contract path"
+                ],
+                [
+                    15,
+                    150,
+                    "contract path"
+                ],
+                [
+                    19,
+                    163.3333,
+                    "contract path"
+                ],
+                [
+                    22,
+                    173.3333,
+                    "contract path"
+                ],
+                [
+                    24,
+                    180,
+                    "contract path"
+                ],
+                [
+                    27,
+                    180,
+                    "contract path"
+                ],
+                [
+                    29,
+                    180,
+                    "contract path"
+                ],
+                [
+                    31,
+                    180,
+                    "contract path"
+                ],
+                [
+                    36,
+                    180,
+                    "contract path"
+                ]
+            ]
+        },
+        "v2": {
+            "id": "v2",
+            "name": "Incumbent store commission",
+            "definition": "Index of the effective commission incumbent stores take on game sales",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 89,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    9,
+                    94,
+                    "incumbent_game_fee_cut"
+                ],
+                [
+                    19,
+                    89,
+                    "incumbent_broad_fee_cut"
+                ]
+            ]
+        },
+        "v3": {
+            "id": "v3",
+            "name": "Developer net revenue per sale",
+            "definition": "Index of what developers keep per sale after distribution fees",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 106,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    9,
+                    103,
+                    "incumbent_game_fee_cut"
+                ],
+                [
+                    13,
+                    104,
+                    "incumbent_game_fee_cut (delayed)"
+                ],
+                [
+                    19,
+                    106,
+                    "incumbent_broad_fee_cut"
+                ],
+                [
+                    22,
+                    107,
+                    "incumbent_broad_fee_cut (delayed)"
+                ],
+                [
+                    29,
+                    106,
+                    "platform_margin_shift"
+                ]
+            ]
+        },
+        "v4": {
+            "id": "v4",
+            "name": "Consumer price of games and in-game items",
+            "definition": "Index of prices players pay, set by developers",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 100,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ]
+            ]
+        },
+        "v5": {
+            "id": "v5",
+            "name": "Incumbent store share",
+            "definition": "Index of incumbent stores' combined share of mobile game sales",
+            "class": "endogenous",
+            "representation": "quantity",
+            "unit": "index (start = 100)",
+            "scale": null,
+            "min": 0,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": 95,
+            "source": "assumption",
+            "observed": "",
+            "status": "hypothetical",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    100,
+                    "initial"
+                ],
+                [
+                    15,
+                    98,
+                    "timed_exclusive_windows"
+                ],
+                [
+                    19,
+                    97,
+                    "timed_exclusive_windows (delayed)"
+                ],
+                [
+                    27,
+                    95,
+                    "friction_commitments (delayed)"
+                ]
+            ]
+        },
+        "v6": {
+            "id": "v6",
+            "name": "Developer multi-homing",
+            "definition": "Extent developers distribute through several channels",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    4,
+                    "moderate",
+                    "publisher_multihoming"
+                ],
+                [
+                    15,
+                    "high",
+                    "timed_exclusive_windows"
+                ]
+            ]
+        },
+        "v7": {
+            "id": "v7",
+            "name": "Distribution competition intensity",
+            "definition": "Intensity of competition among channels on fees and terms",
+            "class": "endogenous",
+            "representation": "ordinal",
+            "unit": "",
+            "scale": [
+                "low",
+                "moderate",
+                "high"
+            ],
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "high",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "medium",
+            "history": [
+                [
+                    0,
+                    "low",
+                    "initial"
+                ],
+                [
+                    9,
+                    "moderate",
+                    "incumbent_game_fee_cut"
+                ],
+                [
+                    22,
+                    "high",
+                    "friction_commitments"
+                ],
+                [
+                    31,
+                    "high",
+                    "multistore_publishing_services"
+                ]
+            ]
+        },
+        "v8": {
+            "id": "v8",
+            "name": "Distribution market structure",
+            "definition": "Who controls most mobile game distribution",
+            "class": "endogenous",
+            "representation": "descriptive",
+            "unit": "",
+            "scale": null,
+            "min": null,
+            "driver": null,
+            "external": null,
+            "endogenous": 0,
+            "value": "incumbent duopoly under binding install commitments facing an established alternative store",
+            "source": "general knowledge",
+            "observed": "",
+            "status": "inferred",
+            "uncertainty": "low",
+            "history": [
+                [
+                    0,
+                    "incumbent app store duopoly with small alternative channels",
+                    "initial"
+                ],
+                [
+                    22,
+                    "incumbent duopoly facing a growing alternative store with eased install access",
+                    "friction_commitments"
+                ],
+                [
+                    27,
+                    "incumbent duopoly under binding install commitments facing an established alternative store",
+                    "binding_install_commitments"
+                ]
+            ]
+        }
+    },
+    "report_C": {
+        "executive_answer": {
+            "text": "The new store becomes an established third channel, but the two incumbents keep a dominant, only modestly reduced share. The main effect is pressure on fees: incumbents cut game commissions, first for big publishers, then broadly, and regulators force easier alternative-store installs. Developers gain modest margin relief and publish in more places. Player prices probably stay flat. Subsidised exclusives prove too costly, so the new store moves to modest fees and loyalty rewards.",
+            "basis": [
+                "d1",
+                "v1",
+                "v2",
+                "v3",
+                "v4",
+                "v5",
+                "v8",
+                "incumbent_game_fee_cut",
+                "incumbent_broad_fee_cut",
+                "binding_install_commitments",
+                "platform_margin_shift"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Large publishers list flagship live-service games on the new store alongside incumbents early on, because its rising share makes a second listing worth the support cost and strengthens fee bargaining.",
+                "basis": [
+                    "publisher_multihoming",
+                    "d1",
+                    "a3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Incumbent game commissions fall moderately in two steps, size-gated tiers first and then broad cuts, because each step answered rival gains and regulatory scrutiny.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "v2",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Alternative-store installs become simpler under binding regulatory commitments, because friction tactics drew competition inquiries that incumbents chose to settle rather than litigate.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "v7",
+                    "a6"
+                ]
+            },
+            {
+                "text": "The market settles as an incumbent duopoly facing an established alternative store, with incumbents' share only modestly lower, because the new store started from a small base.",
+                "basis": [
+                    "v8",
+                    "v5",
+                    "v1",
+                    "as1",
+                    "as3"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Publishers dual-list mainly as leverage, because a credible rival channel lets them extract fee concessions from incumbents without giving up incumbent reach.",
+                "basis": [
+                    "publisher_multihoming",
+                    "a3",
+                    "incumbent_game_fee_cut"
+                ]
+            },
+            {
+                "text": "Incumbent fee cuts narrow the new store's price advantage, because they push the newcomer to compete on funded exclusives and later on loyalty rewards rather than price.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "timed_exclusive_windows",
+                    "incumbent_broad_fee_cut",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Visible competition makes incumbent install friction a regulatory target, because complaints give regulators an enforcement path under existing rules, as with gatekeeper obligations already in force.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "ev4",
+                    "a6"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbents defend with targeted then broad commission cuts plus featuring and trust messaging, because they have very large user bases and cash but face regulatory limits on friction.",
+                "basis": [
+                    "a2",
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "r7"
+                ]
+            },
+            {
+                "text": "The new store first funds timed exclusives and fee holidays, then winds them down for modest fees and cross-game loyalty rewards, because subsidies grew costly per share point.",
+                "basis": [
+                    "a1",
+                    "timed_exclusive_windows",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Small developers mostly stay on incumbents, then multi-list through outsourced services, because reach matters more to them than fees and they lack capacity to run several channels.",
+                "basis": [
+                    "a4",
+                    "incumbent_broad_fee_cut",
+                    "multistore_publishing_services",
+                    "n_multistore_ops"
+                ]
+            },
+            {
+                "text": "Players install the new store for early access and keep accounts for rewards, because exclusives and loyalty points offset habit and safety concerns about non-default stores.",
+                "basis": [
+                    "a5",
+                    "timed_exclusive_windows",
+                    "platform_margin_shift"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "A new profession of multi-store publishing specialists emerges, because easier installs and lower fees make multi-homing worthwhile but small studios cannot manage several channels alone.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "n_multistore_ops",
+                    "binding_install_commitments"
+                ]
+            },
+            {
+                "text": "Part of developers' commission savings goes to service fees and cross-channel support, because multi-store listing adds billing, compliance and support costs.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "publisher_multihoming",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Player prices likely stay roughly flat, because publishers set prices and fee savings appear to stay in developer margins; this is speculative.",
+                "basis": [
+                    "v4",
+                    "r6",
+                    "v3",
+                    "as4"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Incumbent discoverability and featuring keep developers loyal, because publishers fear losing incumbent promotion if they favour the rival with exclusives.",
+                "basis": [
+                    "a3",
+                    "a4",
+                    "timed_exclusive_windows",
+                    "publisher_multihoming"
+                ]
+            },
+            {
+                "text": "Security arguments and slow legal processes limit how fast install friction falls, because incumbents can defend warnings as user protection.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "binding_install_commitments"
+                ]
+            },
+            {
+                "text": "The new store's funding limits cap subsidised growth, because exclusives and fee holidays became too costly once incumbent cuts narrowed the fee gap.",
+                "basis": [
+                    "a1",
+                    "platform_margin_shift",
+                    "incumbent_broad_fee_cut"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How far commissions and developer net revenue actually move is unknown, because the levels here are relative illustrations, not measured figures.",
+                "basis": [
+                    "as5",
+                    "v2",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether players stay after exclusives end is unclear, because loyalty rewards are untested as a retention tool against habit and default-store trust.",
+                "basis": [
+                    "platform_margin_shift",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Regulatory outcomes are uncertain, because incumbents could contest findings in court and the scenario assumes no new regulation.",
+                "basis": [
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Whether total player spending grows or merely shifts between stores is unknown, because the question does not state any change in spending.",
+                "basis": [
+                    "as4",
+                    "ev1"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Contested oligopoly: the new store keeps a stable minority share through rewards and easy installs while incumbents keep lower fees, because binding commitments remove friction as a defence.",
+                "basis": [
+                    "v8",
+                    "binding_install_commitments",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Incumbent recapture: once subsidies end, players and mid-size publishers drift back, because incumbent fee cuts erased most of the price gap.",
+                "basis": [
+                    "incumbent_broad_fee_cut",
+                    "platform_margin_shift",
+                    "v5"
+                ]
+            },
+            {
+                "text": "Deeper fragmentation: fresh funding or tougher rules let the new store keep exclusives and widen its catalogue, because multi-store services make listing cheap for small studios.",
+                "basis": [
+                    "platform_margin_shift",
+                    "multistore_publishing_services",
+                    "a1"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Revised incumbent commission schedules, especially whether cuts extend beyond large publishers, because broad cuts signal incumbents see real share risk.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Major games launching first or simultaneously on the new store, and its install counts, because these show whether players follow content to it.",
+                "basis": [
+                    "timed_exclusive_windows",
+                    "publisher_multihoming",
+                    "v1"
+                ]
+            },
+            {
+                "text": "Regulator inquiry notices, commitment texts and compliance reports, because they show whether install friction is actually falling.",
+                "basis": [
+                    "regulator_friction_review",
+                    "binding_install_commitments"
+                ]
+            },
+            {
+                "text": "Agencies and job postings for multi-store game publishing, because they show whether small developers can afford to multi-home.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "n_multistore_ops"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Publishers can negotiate better incumbent terms by credibly dual-listing, because incumbents cut fees specifically to slow publisher defection.",
+                "basis": [
+                    "publisher_multihoming",
+                    "incumbent_game_fee_cut",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Service firms can build multi-store listing, billing and compliance offerings for small studios, because those studios want reach on several stores but lack capacity.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "n_multistore_ops",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Policymakers can secure contestability through binding install commitments rather than long litigation, because settlement delivered visible results faster.",
+                "basis": [
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "a6"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Developers: prepare titles and billing for multi-store release now, because lower fees and easier installs make additional channels cheaper as the market opens.",
+                "basis": [
+                    "v6",
+                    "binding_install_commitments",
+                    "multistore_publishing_services"
+                ]
+            },
+            {
+                "text": "Incumbents: decide early between broad fee cuts and friction defences, because friction draws regulatory action and narrow tiers left smaller developers open to rivals.",
+                "basis": [
+                    "incumbent_broad_fee_cut",
+                    "regulator_friction_review",
+                    "a2"
+                ]
+            },
+            {
+                "text": "New store: budget exclusives as a time-limited launch tactic and invest early in retention, because subsidies become uneconomic once incumbents cut fees.",
+                "basis": [
+                    "timed_exclusive_windows",
+                    "platform_margin_shift",
+                    "a1"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "Incumbent contracts or device rules block parallel distribution, because publisher dual-listing is what starts the chain of fee cuts.",
+                "basis": [
+                    "publisher_multihoming",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Incumbents keep commissions unchanged and still hold share, because the analysis assumes fee concessions are their cheapest defence.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "v5"
+                ]
+            },
+            {
+                "text": "The 80% growth means percentage points rather than relative growth, because that would make the new store a near-equal rival, not a challenger.",
+                "basis": [
+                    "as1",
+                    "ev1",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Regulators reject commitments or incumbents win in court, because easier installs and the rise of multi-store services depend on those commitments.",
+                "basis": [
+                    "binding_install_commitments",
+                    "friction_commitments",
+                    "multistore_publishing_services"
+                ]
+            }
+        ]
+    },
+    "report_C_problems": [],
+    "trace_C": {
+        "items": 39,
+        "with_basis": 39,
+        "unknown_ids": []
+    },
+    "critique": {
+        "accepted": [
+            {
+                "category": "ignored_incentive",
+                "refs": [
+                    "incumbent_broad_fee_cut",
+                    "a2",
+                    "v5",
+                    "v2"
+                ],
+                "issue": "Incumbents cut commission for most developers at month 19 while their share index is still about 97. A broad cut gives up far more revenue than the small share at risk, which conflicts with a2's low risk tolerance.",
+                "severity": "high",
+                "revision": "Present the broad cut as conditional, mainly driven by regulation or limited to the regions under scrutiny. Give targeted tiers plus featuring deals as the likelier incumbent defence when the rival's share is this small."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "a6"
+                ],
+                "issue": "The inquiry at month 11 says rulings are unlikely before the window ends, yet preliminary findings come at month 22 and binding commitments at month 27. That pace is fast for competition cases.",
+                "severity": "medium",
+                "revision": "Treat the month 22 to 27 commitments as an optimistic regulatory path. State that a slower outcome, with no binding remedy before month 36, is at least as likely, and that friction would then fall less."
+            },
+            {
+                "category": "contradiction",
+                "refs": [
+                    "v4",
+                    "a3",
+                    "publisher_multihoming",
+                    "r6"
+                ],
+                "issue": "Publishers are said to steer loyal players to the lower-fee channel, which usually means discounts or bonus currency there. Yet the report says player prices stay flat.",
+                "severity": "medium",
+                "revision": "Say that the effective price falls for players on the new store through discounts and bonuses, while headline incumbent prices stay roughly flat. The size of the pass-through is uncertain."
+            },
+            {
+                "category": "missing_counterforce",
+                "refs": [
+                    "ev5",
+                    "a3",
+                    "a1",
+                    "v1"
+                ],
+                "issue": "Publishers' own web shops and direct-payment links compete with the new store for the same fee savings. The report ignores that publishers may prefer direct sales over a third-party store.",
+                "severity": "medium",
+                "revision": "Add direct-to-consumer web shops as a counterforce and an alternative channel. The new store's growth could stall if large publishers move their fee savings to their own payment flows instead."
+            },
+            {
+                "category": "unsupported_causal_claim",
+                "refs": [
+                    "d1",
+                    "v1",
+                    "timed_exclusive_windows",
+                    "platform_margin_shift"
+                ],
+                "issue": "v1 is set externally by d1, yet the report credits exclusives and loyalty rewards for the share growth. It also holds share at 180 through month 36 after subsidies end, with no explanation.",
+                "severity": "medium",
+                "revision": "State that share growth is assumed, not explained by platform tactics. Flag that share after month 29 may fall back once exclusives end; that is an open question, not a stable outcome."
+            },
+            {
+                "category": "missing_stakeholder",
+                "refs": [
+                    "a5",
+                    "a2",
+                    "binding_install_commitments"
+                ],
+                "issue": "Payment, fraud and child-safety stakeholders (payment processors, parents, consumer protection bodies) are missing. Easier side-loading raises scam and refund risks that incumbents will publicise to justify friction.",
+                "severity": "low",
+                "revision": "Add consumer-protection and parental concerns as a counterforce on install simplification, and an indicator: fraud or refund incidents tied to alternative stores."
+            },
+            {
+                "category": "reversal_condition",
+                "refs": [
+                    "ev4",
+                    "binding_install_commitments",
+                    "v8"
+                ],
+                "issue": "The geography is global, but enforcement paths like the DMA are regional. Commitments may only apply in some jurisdictions, so the new store's install advantage stays partial elsewhere.",
+                "severity": "low",
+                "revision": "Say that the eased installs probably apply only in jurisdictions with gatekeeper rules. Outside them, friction stays in place, which limits how established the alternative store becomes."
+            }
+        ],
+        "dropped": [],
+        "no_significant_issue": false,
+        "malformed": false
+    },
+    "report_D": {
+        "executive_answer": {
+            "text": "If the growth happens, the new store becomes a third channel while the two incumbents keep a dominant, modestly reduced share. The main effect is fee pressure: incumbents cut game commissions for big publishers, with broader cuts likely mainly where regulators are watching. Developers gain modest margin relief and multi-list. Players on the new store may pay less through discounts. Easier installs depend on regulation that may be slow and regional, and the new store's share after subsidies end is uncertain.",
+            "basis": [
+                "d1",
+                "v1",
+                "v2",
+                "v3",
+                "v4",
+                "v5",
+                "v8",
+                "incumbent_game_fee_cut",
+                "incumbent_broad_fee_cut",
+                "binding_install_commitments",
+                "platform_margin_shift",
+                "ev4"
+            ]
+        },
+        "developments": [
+            {
+                "text": "Large publishers list flagship live-service games on the new store alongside incumbents early on, because its rising share makes a second listing worth the support cost and strengthens fee bargaining.",
+                "basis": [
+                    "publisher_multihoming",
+                    "d1",
+                    "a3",
+                    "v6"
+                ]
+            },
+            {
+                "text": "Incumbents first cut commissions for games above size or engagement thresholds, because that protects their biggest revenue sources; broader cuts for small studios are likely mainly where regulators are scrutinising them, given the small share at risk.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "regulator_friction_review",
+                    "v2",
+                    "v5",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Alternative-store installs probably become simpler, but mainly in jurisdictions with gatekeeper rules and possibly not within three years, because competition inquiries move slowly and settlement by commitments is the faster, optimistic path.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "ev4",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Incumbents keep a dominant, only modestly lower share beside an established alternative store, because the new store starts from a small base; its share may slip back once subsidised exclusives end.",
+                "basis": [
+                    "v8",
+                    "v5",
+                    "v1",
+                    "as1",
+                    "as3",
+                    "platform_margin_shift"
+                ]
+            }
+        ],
+        "mechanisms": [
+            {
+                "text": "Publishers dual-list mainly as leverage, because a credible rival channel lets them extract fee concessions from incumbents without giving up incumbent reach.",
+                "basis": [
+                    "publisher_multihoming",
+                    "a3",
+                    "incumbent_game_fee_cut"
+                ]
+            },
+            {
+                "text": "Incumbent fee cuts narrow the new store's price advantage, which pushes it to compete on funded exclusives and later loyalty rewards, because price alone no longer pulls publishers or players.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "timed_exclusive_windows",
+                    "incumbent_broad_fee_cut",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Visible competition makes install friction a regulatory target where gatekeeper rules exist, because complaints give regulators an enforcement path under existing law; elsewhere friction faces little challenge.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "ev4",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Publishers steer loyal players to the cheaper channel with discounts or bonus currency, because the lower fee there leaves room to share part of the savings with players.",
+                "basis": [
+                    "publisher_multihoming",
+                    "a3",
+                    "r6",
+                    "v4"
+                ]
+            }
+        ],
+        "actor_responses": [
+            {
+                "text": "Incumbents defend first with size-gated tiers, featuring and trust messaging, extending cuts broadly mostly under regulatory pressure, because they are risk-averse and broad cuts give up revenue far beyond the share at risk.",
+                "basis": [
+                    "a2",
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "r7",
+                    "v5"
+                ]
+            },
+            {
+                "text": "The new store first funds timed exclusives and fee holidays, then winds them down for modest fees and cross-game loyalty rewards, because subsidies grow costly per share point once fees converge.",
+                "basis": [
+                    "a1",
+                    "timed_exclusive_windows",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Small developers mostly stay on incumbents, then multi-list through outsourced services, because reach matters more to them than fees and they lack capacity to run several channels.",
+                "basis": [
+                    "a4",
+                    "incumbent_broad_fee_cut",
+                    "multistore_publishing_services",
+                    "n_multistore_ops"
+                ]
+            },
+            {
+                "text": "Players install the new store for early access and keep accounts for rewards, because exclusives and loyalty points offset habit and safety concerns about non-default stores.",
+                "basis": [
+                    "a5",
+                    "timed_exclusive_windows",
+                    "platform_margin_shift"
+                ]
+            }
+        ],
+        "indirect_consequences": [
+            {
+                "text": "A new profession of multi-store publishing specialists emerges, because easier installs and lower fees make multi-homing worthwhile but small studios cannot manage several channels alone.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "n_multistore_ops",
+                    "binding_install_commitments"
+                ]
+            },
+            {
+                "text": "Part of developers' commission savings goes to service fees and cross-channel support, because multi-store listing adds billing, compliance and support costs.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "publisher_multihoming",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Players on the new store likely pay less in effect through discounts and bonus currency while headline incumbent prices stay roughly flat, because publishers set prices and steer players to cheaper channels; pass-through size is uncertain.",
+                "basis": [
+                    "v4",
+                    "r6",
+                    "a3",
+                    "publisher_multihoming"
+                ]
+            }
+        ],
+        "counterforces": [
+            {
+                "text": "Incumbent discoverability and featuring keep developers loyal, because publishers fear losing incumbent promotion if they favour the rival with exclusives.",
+                "basis": [
+                    "a3",
+                    "a4",
+                    "timed_exclusive_windows",
+                    "publisher_multihoming"
+                ]
+            },
+            {
+                "text": "Fraud, refund and child-safety concerns plus slow legal processes limit how fast install friction falls, because incumbents can publicise scams on alternative stores to justify warnings to parents and consumer-protection bodies.",
+                "basis": [
+                    "regulator_friction_review",
+                    "friction_commitments",
+                    "a5",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Publishers' own web shops and direct-payment links compete for the same fee savings, because large publishers may prefer owning player relationships over paying a third-party store.",
+                "basis": [
+                    "ev5",
+                    "a3",
+                    "a1",
+                    "v1"
+                ]
+            },
+            {
+                "text": "The new store's funding limits cap subsidised growth, because exclusives and fee holidays become too costly once incumbent cuts narrow the fee gap.",
+                "basis": [
+                    "a1",
+                    "platform_margin_shift",
+                    "incumbent_broad_fee_cut"
+                ]
+            }
+        ],
+        "uncertainties": [
+            {
+                "text": "How far commissions and developer net revenue actually move is unknown, because the levels here are relative illustrations, not measured figures.",
+                "basis": [
+                    "as5",
+                    "v2",
+                    "v3"
+                ]
+            },
+            {
+                "text": "Whether the new store holds its share after exclusives end is open, because the growth itself is assumed rather than explained by its tactics, and loyalty rewards are untested against habit.",
+                "basis": [
+                    "d1",
+                    "v1",
+                    "platform_margin_shift",
+                    "a5"
+                ]
+            },
+            {
+                "text": "Regulatory timing and reach are uncertain, because a slower outcome with no binding remedy within three years is at least as likely, and gatekeeper rules apply only in some regions.",
+                "basis": [
+                    "regulator_friction_review",
+                    "binding_install_commitments",
+                    "ev4",
+                    "a6"
+                ]
+            },
+            {
+                "text": "Whether total player spending grows or merely shifts between stores is unknown, because the question does not state any change in spending.",
+                "basis": [
+                    "as4",
+                    "ev1"
+                ]
+            }
+        ],
+        "alternative_futures": [
+            {
+                "text": "Contested oligopoly: the new store keeps a stable minority share through rewards and easy installs while incumbents keep lower fees, because binding commitments remove friction as a defence where they apply.",
+                "basis": [
+                    "v8",
+                    "binding_install_commitments",
+                    "platform_margin_shift"
+                ]
+            },
+            {
+                "text": "Incumbent recapture: once subsidies end and regulation stalls or stays regional, players and mid-size publishers drift back, because incumbent fee cuts erased most of the price gap.",
+                "basis": [
+                    "incumbent_broad_fee_cut",
+                    "platform_margin_shift",
+                    "v5",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Deeper fragmentation: fresh funding or tougher rules let the new store keep exclusives and widen its catalogue, while publishers also grow direct web shops, because multi-store services make extra channels cheap.",
+                "basis": [
+                    "platform_margin_shift",
+                    "multistore_publishing_services",
+                    "a1",
+                    "ev5"
+                ]
+            }
+        ],
+        "indicators": [
+            {
+                "text": "Revised incumbent commission schedules, especially whether cuts reach small studios and only in regulated regions, because broad or regional cuts show whether incumbents fear share loss or regulators.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "v2"
+                ]
+            },
+            {
+                "text": "Major games launching first or simultaneously on the new store, and its share after exclusives end, because these show whether players follow content and stay.",
+                "basis": [
+                    "timed_exclusive_windows",
+                    "publisher_multihoming",
+                    "platform_margin_shift",
+                    "v1"
+                ]
+            },
+            {
+                "text": "Regulator inquiry notices, commitment texts and compliance reports, and which jurisdictions they cover, because they show whether and where install friction actually falls.",
+                "basis": [
+                    "regulator_friction_review",
+                    "binding_install_commitments",
+                    "ev4"
+                ]
+            },
+            {
+                "text": "Reported fraud, scam or refund incidents tied to alternative stores, because incumbents will use them to justify keeping install friction.",
+                "basis": [
+                    "a5",
+                    "a2",
+                    "friction_commitments"
+                ]
+            }
+        ],
+        "opportunities": [
+            {
+                "text": "Publishers can negotiate better incumbent terms by credibly dual-listing, because incumbents cut fees specifically to slow publisher defection.",
+                "basis": [
+                    "publisher_multihoming",
+                    "incumbent_game_fee_cut",
+                    "a3"
+                ]
+            },
+            {
+                "text": "Service firms can build multi-store listing, billing and compliance offerings for small studios, because those studios want reach on several stores but lack capacity.",
+                "basis": [
+                    "multistore_publishing_services",
+                    "n_multistore_ops",
+                    "a4"
+                ]
+            },
+            {
+                "text": "Policymakers with gatekeeper rules can secure contestability through binding install commitments rather than long litigation, because settlement can deliver visible results faster if incumbents cooperate.",
+                "basis": [
+                    "friction_commitments",
+                    "binding_install_commitments",
+                    "ev4",
+                    "a6"
+                ]
+            }
+        ],
+        "decisions": [
+            {
+                "text": "Developers: prepare titles and billing for multi-store release now, because lower fees and easier installs make additional channels cheaper as markets open.",
+                "basis": [
+                    "v6",
+                    "binding_install_commitments",
+                    "multistore_publishing_services"
+                ]
+            },
+            {
+                "text": "Incumbents: rely on targeted tiers and featuring deals while the rival is small, and plan broad cuts for regions under scrutiny, because friction draws regulatory action and broad cuts give up revenue.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "regulator_friction_review",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Large publishers: weigh the new store against their own web shops, because both capture fee savings but direct sales keep the player relationship.",
+                "basis": [
+                    "ev5",
+                    "a3",
+                    "publisher_multihoming"
+                ]
+            },
+            {
+                "text": "New store: budget exclusives as a time-limited launch tactic and invest early in retention, because subsidies become uneconomic once incumbents cut fees.",
+                "basis": [
+                    "timed_exclusive_windows",
+                    "platform_margin_shift",
+                    "a1"
+                ]
+            }
+        ],
+        "invalidation": [
+            {
+                "text": "Incumbent contracts or device rules block parallel distribution, because publisher dual-listing is what starts the chain of fee cuts.",
+                "basis": [
+                    "publisher_multihoming",
+                    "a2"
+                ]
+            },
+            {
+                "text": "Incumbents keep commissions unchanged and still hold share, because the analysis assumes fee concessions are their cheapest defence.",
+                "basis": [
+                    "incumbent_game_fee_cut",
+                    "incumbent_broad_fee_cut",
+                    "v5"
+                ]
+            },
+            {
+                "text": "The 80% growth means percentage points rather than relative growth, because that would make the new store a near-equal rival, not a challenger.",
+                "basis": [
+                    "as1",
+                    "ev1",
+                    "d1"
+                ]
+            },
+            {
+                "text": "Large publishers shift fee savings mainly to their own web shops, because the new store's growth then stalls and its role as fee leverage fades.",
+                "basis": [
+                    "ev5",
+                    "a3",
+                    "v1"
+                ]
+            }
+        ]
+    },
+    "report_D_problems": [],
+    "changed_conclusions": [
+        {
+            "section": "developments",
+            "before": "Incumbent game commissions fall moderately in two steps, size-gated tiers first and then broad cuts.",
+            "after": "Size-gated tiers are the likelier defence; broad cuts are likely mainly where regulators are scrutinising incumbents, given the small share at risk.",
+            "issue": 0
+        },
+        {
+            "section": "uncertainties",
+            "before": "Regulatory outcomes are uncertain because incumbents could contest findings in court.",
+            "after": "Binding commitments within the window are an optimistic path; a slower outcome with no binding remedy within three years is at least as likely.",
+            "issue": 1
+        },
+        {
+            "section": "indirect_consequences",
+            "before": "Player prices likely stay roughly flat.",
+            "after": "Players on the new store likely pay less in effect through discounts and bonus currency, while headline incumbent prices stay roughly flat.",
+            "issue": 2
+        },
+        {
+            "section": "counterforces",
+            "before": "No mention of publishers' own direct channels.",
+            "after": "Publishers' own web shops and direct-payment links compete with the new store for the same fee savings.",
+            "issue": 3
+        },
+        {
+            "section": "uncertainties",
+            "before": "Share growth implicitly credited to exclusives and loyalty rewards and treated as stable after subsidies end.",
+            "after": "Share growth is assumed, not explained by platform tactics; whether share holds after exclusives end is open.",
+            "issue": 4
+        },
+        {
+            "section": "counterforces",
+            "before": "Security arguments and slow legal processes limit how fast install friction falls.",
+            "after": "Fraud, refund and child-safety concerns plus slow legal processes limit install simplification; fraud incidents added as an indicator.",
+            "issue": 5
+        },
+        {
+            "section": "developments",
+            "before": "Alternative-store installs become simpler under binding regulatory commitments.",
+            "after": "Installs probably become simpler mainly in jurisdictions with gatekeeper rules, and possibly not within three years.",
+            "issue": 6
+        }
+    ],
+    "rejected_issues": [],
+    "trace_D": {
+        "items": 42,
+        "with_basis": 42,
+        "unknown_ids": []
+    },
+    "calls": [
+        "01_build",
+        "02_events_w1",
+        "03_events_w2",
+        "04_events_w3",
+        "05_synthesis",
+        "06_critique",
+        "07_revise"
+    ],
+    "engineering": {
+        "accepted_hard_violations": 0,
+        "max_exogenous_drift": 0,
+        "backwards_clock_steps": 0,
+        "stable_contract_ok": true,
+        "events_accepted": 9,
+        "proposals_rejected": 0,
+        "structural_changes": 1,
+        "emergence": {
+            "plausible": 1
+        },
+        "windows_without_events": 0
+    },
+    "runtime_ms_local": 8
+}

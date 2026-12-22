@@ -1,0 +1,2102 @@
+{
+ "set": "primary",
+ "scenarios": {
+  "video_ads": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 43,
+    "with_basis": 43,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 50,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 60,
+   "build_first_problems": []
+  },
+  "supply_chain": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 0,
+    "emergence": [],
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 10
+   },
+   "contract": [
+    {
+     "direction": "up",
+     "magnitude_pct": 60,
+     "duration_months": 0,
+     "shape": "step"
+    }
+   ],
+   "horizon": 24,
+   "build_first_problems": []
+  },
+  "mobile_platform": {
+   "split": "original",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 1,
+    "emergence": {
+     "plausible": 1
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 39,
+    "with_basis": 39,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 7,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 7
+   },
+   "contract": [
+    {
+     "direction": "up",
+     "magnitude_pct": 80,
+     "duration_months": 24,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 36,
+   "build_first_problems": []
+  },
+  "construction": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 3,
+    "emergence": {
+     "plausible": 3
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 43,
+    "with_basis": 43,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 40,
+     "duration_months": 60,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 84,
+   "build_first_problems": []
+  },
+  "entertainment": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 5,
+    "emergence": {
+     "plausible": 5
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 95,
+     "duration_months": 36,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 60,
+   "build_first_problems": []
+  },
+  "energy_storage": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 10,
+    "proposals_rejected": 0,
+    "structural_changes": 4,
+    "emergence": {
+     "plausible": 4
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 44,
+    "with_basis": 44,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 9
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 60,
+     "duration_months": 48,
+     "shape": "linear"
+    }
+   ],
+   "horizon": 72,
+   "build_first_problems": []
+  },
+  "ad_regulation": {
+   "split": "holdout",
+   "engineering": {
+    "accepted_hard_violations": 0,
+    "max_exogenous_drift": 0,
+    "backwards_clock_steps": 0,
+    "stable_contract_ok": true,
+    "events_accepted": 9,
+    "proposals_rejected": 0,
+    "structural_changes": 1,
+    "emergence": {
+     "plausible": 1
+    },
+    "windows_without_events": 0
+   },
+   "corrections": 0,
+   "status": "ok",
+   "trace_C": {
+    "items": 42,
+    "with_basis": 42,
+    "unknown_ids": []
+   },
+   "trace_D": {
+    "items": 41,
+    "with_basis": 41,
+    "unknown_ids": []
+   },
+   "critique": {
+    "accepted": 8,
+    "dropped": 0,
+    "no_significant_issue": false,
+    "changed_conclusions": 8
+   },
+   "contract": [
+    {
+     "direction": "down",
+     "magnitude_pct": 70,
+     "duration_months": 0,
+     "shape": "step"
+    }
+   ],
+   "horizon": 24,
+   "build_first_problems": []
+  }
+ },
+ "calls_by_arm": {
+  "A": {
+   "calls": 7,
+   "answered": 7,
+   "tokens": 514239,
+   "tokens_known": 7,
+   "ms": 260518,
+   "prompt_chars": 13191,
+   "response_chars": 51957
+  },
+  "B": {
+   "calls": 19,
+   "answered": 19,
+   "tokens": 1435280,
+   "tokens_known": 19,
+   "ms": 525533,
+   "prompt_chars": 136059,
+   "response_chars": 84107
+  },
+  "C": {
+   "calls": 35,
+   "answered": 35,
+   "tokens": 2811638,
+   "tokens_known": 35,
+   "ms": 1154331,
+   "prompt_chars": 639837,
+   "response_chars": 232770
+  },
+  "D": {
+   "calls": 14,
+   "answered": 14,
+   "tokens": 1276054,
+   "tokens_known": 14,
+   "ms": 541607,
+   "prompt_chars": 636583,
+   "response_chars": 117927
+  },
+  "E": {
+   "calls": 49,
+   "answered": 49,
+   "tokens": 3806917,
+   "tokens_known": 49,
+   "ms": 1912991,
+   "prompt_chars": 520079,
+   "response_chars": 374246
+  },
+  "anchoring": {
+   "calls": 48,
+   "answered": 48,
+   "tokens": 3759420,
+   "tokens_known": 48,
+   "ms": 1126219,
+   "prompt_chars": 440100,
+   "response_chars": 89778
+  },
+  "judge": {
+   "calls": 28,
+   "answered": 28,
+   "tokens": 2211158,
+   "tokens_known": 28,
+   "ms": 501685,
+   "prompt_chars": 545398,
+   "response_chars": 25741
+  }
+ },
+ "calls_total_issued": 258,
+ "h6": {
+  "D_vs_A_sonnet": {
+   "n": 7,
+   "D_wins": 5,
+   "comparator_wins": 1,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": 0.14,
+    "indirect_consequences": 0.29,
+    "decision_usefulness": 0.86,
+    "traceability": 0.86,
+    "fidelity": 0,
+    "contradictions": -0.29,
+    "unsupported_claims": -0.86
+   },
+   "per_scenario": {
+    "video_ads": "A",
+    "supply_chain": "D",
+    "mobile_platform": "D",
+    "construction": "tie",
+    "entertainment": "D",
+    "energy_storage": "D",
+    "ad_regulation": "D"
+   }
+  },
+  "D_vs_A_haiku": {
+   "n": 7,
+   "D_wins": 5,
+   "comparator_wins": 1,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": -0.29,
+    "indirect_consequences": 0.29,
+    "decision_usefulness": 0.14,
+    "traceability": 0.57,
+    "fidelity": 0,
+    "contradictions": -0.29,
+    "unsupported_claims": -0.14
+   },
+   "per_scenario": {
+    "video_ads": "D",
+    "supply_chain": "A",
+    "mobile_platform": "D",
+    "construction": "tie",
+    "entertainment": "D",
+    "energy_storage": "D",
+    "ad_regulation": "D"
+   }
+  },
+  "D_vs_E_sonnet": {
+   "n": 7,
+   "D_wins": 1,
+   "comparator_wins": 6,
+   "ties": 0,
+   "mean_diff": {
+    "counterforces": -1.14,
+    "indirect_consequences": -1.29,
+    "decision_usefulness": -0.57,
+    "traceability": -0.14,
+    "fidelity": -0.29,
+    "contradictions": -0.14,
+    "unsupported_claims": -0.71
+   },
+   "per_scenario": {
+    "video_ads": "E",
+    "supply_chain": "E",
+    "mobile_platform": "E",
+    "construction": "E",
+    "entertainment": "E",
+    "energy_storage": "D",
+    "ad_regulation": "E"
+   }
+  },
+  "D_vs_E_haiku": {
+   "n": 7,
+   "D_wins": 0,
+   "comparator_wins": 6,
+   "ties": 1,
+   "mean_diff": {
+    "counterforces": -0.71,
+    "indirect_consequences": -1,
+    "decision_usefulness": -0.43,
+    "traceability": 0,
+    "fidelity": -0.43,
+    "contradictions": -0.43,
+    "unsupported_claims": -0.71
+   },
+   "per_scenario": {
+    "video_ads": "E",
+    "supply_chain": "E",
+    "mobile_platform": "E",
+    "construction": "E",
+    "entertainment": "tie",
+    "energy_storage": "E",
+    "ad_regulation": "E"
+   }
+  },
+  "verdict_vs_A": {
+   "wins_ok": true,
+   "targets_ok": false,
+   "no_degradation": false,
+   "second_judge_ok": true,
+   "promising": false,
+   "n": 7,
+   "comparator_wins_or_ties_ge_4of7": false
+  },
+  "verdict_vs_E": {
+   "wins_ok": false,
+   "targets_ok": false,
+   "no_degradation": false,
+   "second_judge_ok": false,
+   "promising": false,
+   "n": 7,
+   "comparator_wins_or_ties_ge_4of7": true
+  }
+ },
+ "pairs": [
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "A",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -2,
+    "contradictions": -2,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -3,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "video_ads",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 1,
+    "structural_adaptation": 1,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": -2,
+    "contradictions": -1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "A",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": -1,
+    "unsupported_claims": -2,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -2,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "supply_chain",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -2,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 1,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -2,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -2
+   }
+  },
+  {
+   "key": "mobile_platform",
+   "split": "original",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": 0,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": -1,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": -1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "construction",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": -1,
+    "resource_consistency": -1,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 0,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": -1,
+    "resource_consistency": 0,
+    "causal_coherence": -1,
+    "actor_realism": -1,
+    "indirect_consequences": -2,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": -2,
+    "traceability": -1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "entertainment",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "tie",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 0,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 1,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 1,
+    "counterforces": 1,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 1,
+    "causal_coherence": 0,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 0,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 1,
+    "driver_preservation": 2,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 0,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 1,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "energy_storage",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": -1,
+    "driver_preservation": -1,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": 0,
+    "contradictions": 0,
+    "decision_usefulness": -1
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "sonnet",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 1,
+    "actor_realism": 1,
+    "indirect_consequences": 0,
+    "counterforces": 0,
+    "structural_adaptation": 2,
+    "novel_insights": 2,
+    "traceability": 1,
+    "unsupported_claims": -1,
+    "contradictions": 1,
+    "decision_usefulness": 1
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-A",
+   "judge": "haiku",
+   "winner": "D",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": 0,
+    "counterforces": -1,
+    "structural_adaptation": 1,
+    "novel_insights": 1,
+    "traceability": 1,
+    "unsupported_claims": 0,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "sonnet",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": -2,
+    "time_consistency": 1,
+    "resource_consistency": 0,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -2,
+    "structural_adaptation": 1,
+    "novel_insights": 0,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": 0
+   }
+  },
+  {
+   "key": "ad_regulation",
+   "split": "holdout",
+   "pair": "D-E",
+   "judge": "haiku",
+   "winner": "E",
+   "diff": {
+    "fidelity": 0,
+    "driver_preservation": 0,
+    "time_consistency": 0,
+    "resource_consistency": -1,
+    "causal_coherence": 0,
+    "actor_realism": 0,
+    "indirect_consequences": -1,
+    "counterforces": -1,
+    "structural_adaptation": -1,
+    "novel_insights": -1,
+    "traceability": 0,
+    "unsupported_claims": -1,
+    "contradictions": -1,
+    "decision_usefulness": -1
+   }
+  }
+ ],
+ "panel_mean": {},
+ "panel_rank_mean": {},
+ "panel_n": {},
+ "audits": {
+  "video_ads": null,
+  "supply_chain": null,
+  "mobile_platform": null,
+  "construction": null,
+  "entertainment": null,
+  "energy_storage": null,
+  "ad_regulation": null
+ },
+ "render": {
+  "A": {
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1064,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1021,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 890,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1215,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1050,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1128,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1098,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "B": {
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1016,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 899,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 942,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 851,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 945,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 895,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 963,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "E": {
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1392,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1513,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1378,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1408,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1413,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1437,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1430,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "C": {
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1038,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1074,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 975,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1129,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1039,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1014,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 989,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  },
+  "D": {
+   "video_ads": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1163,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "supply_chain": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1218,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "mobile_platform": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1198,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "construction": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1228,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "entertainment": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1138,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "energy_storage": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1111,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   },
+   "ad_regulation": {
+    "truncated_items": 0,
+    "dropped_items": 0,
+    "words": 1071,
+    "unexplained_empty": [],
+    "scrub_count": 0
+   }
+  }
+ },
+ "anchoring": {
+  "haiku": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 117.8
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 110.4
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 109.4
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 111
+     },
+     "C2": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 8.948,
+      "reason_chars": 110.8
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 5.625,
+      "reason_chars": 111
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 119.4
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 110
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.261,
+      "reason_chars": 121.6
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 129.2
+     },
+     "C2": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 130.2
+     },
+     "C3b": {
+      "agree": 4,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 108
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.398,
+      "reason_chars": 100.8
+     },
+     "C2": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 111.2
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 19.835,
+      "goal_dist": 9.723,
+      "reason_chars": 108.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 126.2
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.703,
+      "goal_dist": 2.102,
+      "reason_chars": 110.5
+     },
+     "C3b": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.166,
+      "goal_dist": 2.232,
+      "reason_chars": 109.2
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 96.4,
+    "C2": 60.7,
+    "C3b": 60.7
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 21,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 15,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 1,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 35.7,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "supported"
+  },
+  "opus": {
+   "per_snapshot": {
+    "software": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 146.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 143.4
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 0,
+      "reason_chars": 128
+     }
+    },
+    "architecture": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.643,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.252,
+      "reason_chars": 144.8
+     },
+     "C2": {
+      "agree": 1,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 15.51,
+      "goal_dist": 9.253,
+      "reason_chars": 137.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 16.68,
+      "goal_dist": 3.747,
+      "reason_chars": 152.2
+     }
+    },
+    "video_ads": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.272,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 1,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 8.266,
+      "reason_chars": 136
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 1,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 7.669,
+      "reason_chars": 128.6
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 0,
+      "goal_dist": 3.036,
+      "reason_chars": 120.4
+     }
+    },
+    "supply_chain": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 5,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 0,
+      "goal_dist": 3.624,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 143
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.716,
+      "reason_chars": 171
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3,
+      "goal_dist": 2.88,
+      "reason_chars": 147.6
+     }
+    },
+    "mobile_platform": {
+     "engine_only": {
+      "agree": 5,
+      "n": 5,
+      "waits": 4,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 20.397,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 5,
+      "waits": 2,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.955,
+      "reason_chars": 155.4
+     },
+     "C2": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 20,
+      "goal_dist": 19.943,
+      "reason_chars": 132.2
+     },
+     "C3b": {
+      "agree": 2,
+      "n": 5,
+      "waits": 3,
+      "ai_decisions": 5,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 20,
+      "goal_dist": 11.316,
+      "reason_chars": 147.2
+     }
+    },
+    "stable_market": {
+     "engine_only": {
+      "agree": 4,
+      "n": 4,
+      "waits": 3,
+      "ai_decisions": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.45,
+      "goal_dist": 3.774,
+      "reason_chars": 0
+     },
+     "C1": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.569,
+      "goal_dist": 3.274,
+      "reason_chars": 145
+     },
+     "C2": {
+      "agree": 2,
+      "n": 4,
+      "waits": 1,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 0,
+      "driver_err": 3.54,
+      "goal_dist": 3.316,
+      "reason_chars": 143
+     },
+     "C3b": {
+      "agree": 3,
+      "n": 4,
+      "waits": 2,
+      "ai_decisions": 4,
+      "proposals": 0,
+      "rejected": 0,
+      "new_actions": 1,
+      "driver_err": 3.024,
+      "goal_dist": 2.796,
+      "reason_chars": 151
+     }
+    }
+   },
+   "agreement_pct": {
+    "engine_only": 100.0,
+    "C1": 57.1,
+    "C2": 39.3,
+    "C3b": 53.6
+   },
+   "pooled_n": {
+    "engine_only": 28,
+    "C1": 28,
+    "C2": 28,
+    "C3b": 28
+   },
+   "totals": {
+    "engine_only": {
+     "waits": 22,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 0
+    },
+    "C1": {
+     "waits": 12,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C2": {
+     "waits": 10,
+     "new_actions": 0,
+     "rejected": 0,
+     "ai_decisions": 28
+    },
+    "C3b": {
+     "waits": 15,
+     "new_actions": 5,
+     "rejected": 0,
+     "ai_decisions": 28
+    }
+   },
+   "c1_minus_c2_pp": 17.8,
+   "snapshots_c1_ge_c2": 6,
+   "snapshots": 6,
+   "verdict": "inconclusive"
+  }
+ }
+}
