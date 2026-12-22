@@ -21,7 +21,7 @@ from the effect of extra reasoning.
 
 ## 2. Hypotheses (not established facts)
 
-Quality is the mean primary-judge rubric score on the 14 quality criteria in §6. The "gain" of a method is its quality
+Quality is the mean primary-judge rubric score on the 15 quality criteria in §6. The "gain" of a method is its quality
 minus E0's.
 
 | | hypothesis | test |
@@ -147,7 +147,7 @@ The rules:
 
 The judge also gives a full ranking, and ties are allowed. Latency and inference use are measured, not judged.
 
-**Primary metric:** mean quality, which is the mean of the 14 criteria averaged over the two Sonnet orders.
+**Primary metric:** mean quality, which is the mean of the 15 criteria averaged over the two Sonnet orders.
 
 **Secondary metrics:**
 
@@ -237,4 +237,5 @@ If the cap binds, sacrifices follow a fixed order:
 
 ## Amendment log
 
-(none)
+1. **2026-12-22, before any output, counting typo.** The rubric list in §6 has 15 criteria (unsupported claims and
+   contradictions are two). Two sentences said "14". They now say 15. No criterion was added or removed.
