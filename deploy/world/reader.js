@@ -61,7 +61,7 @@ function runError(e){
  if(!e.info?.code)return toast(e.message);
  const r=e.info,b=$('notice');
  b.innerHTML='<div class="spread"><strong>'+t('اجرا کامل نشد','Run incomplete')+'</strong>'+btn('dismiss',t('بستن','Close'))+'</div><p>'+esc(plainIssue(r))+'</p>'+
- (r.code==='invalid'?'<small>'+esc(e.message)+'</small>':'')+
+ (r.code==='invalid'?'<small>'+esc(lfSay(e.message))+'</small>':'')+
  ($('seed')?'<p>'+t('متن سناریو در این صفحه باقی مانده.','Your scenario is still here.')+'</p>':'')+
  '<div class="spread"><small>'+t('پیگیری ','Reference ')+esc(r.id?.slice(-8))+'</small>'+btn('runs',t('دیدن گزارش','View logs'))+'</div>';
  b.hidden=false;b.scrollIntoView({block:'start'});

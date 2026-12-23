@@ -15,7 +15,7 @@
 | D/E UI: Persian-first, mobile, claim actions, graph, all tabs | done | `f37c159` | browser-checked |
 | F default mode from research, docs, guide, ZIP | done | `a5015f3` | `LF_RECOMMENDED_MODE = deep`; 133 checks |
 | E5 evidence arms | done | research `bec3ab1` | grounding up, quality not better; default unchanged |
-| G UI 2.1 for ordinary users | done | this commit | front end only; backend, database and MCP unchanged |
+| G UI 2.1 for ordinary users | done | `7c223f7` and the next commit | front end only; backend, database and MCP unchanged |
 
 ## Tests (latest run)
 
@@ -39,7 +39,7 @@ These ran on the local PHP server with the offline demo and manual entries. No m
   - RTL SVG text anchoring was wrong;
   - "because because" appeared twice;
   - English status labels showed in the Persian UI.
-- **Screenshots:** `reports/living_foresight/screenshots/` (01 to 09 show the 2.0 UI, 10 to 14 the 2.1 UI).
+- **Screenshots:** `reports/living_foresight/screenshots/` (01 to 09 show the 2.0 UI, 10 to 15 the 2.1 UI).
 
 ### UI 2.1 check
 
@@ -51,8 +51,12 @@ These ran on the local PHP server with the offline demo and manual entries. No m
   home, waves, report and depth picker by eye at 1280 px; the dark theme on report and waves. No horizontal overflow.
 - **Run flow:** a full `deep` run used a scripted fake provider in a throwaway copy, including one simulated failure and
   "continue from here" (9 calls counted: 8 stages and 1 retry). No real model was called.
-- **Not checked:** a real phone, a screen reader, or a test with real users. Adding evidence, resolving a forecast and
-  recording a decision were not re-exercised by hand after the redesign; their backend is covered by the PHP checks.
+- **Forms:** a 20-step click-through in the browser covered adding, verifying and importing evidence, creating,
+  revising, committing and resolving a forecast, recording and reviewing a decision, adding and replacing an
+  assumption, the free refresh check, tracking a claim, following an opportunity, duplicating and archiving. All passed.
+- **Older pages** (worlds, hybrid simulation, lab, settings) now share the 2.1 palette. Nine of them and all 2.1 views
+  were scanned at 360 px in both themes: no overflow, no text below 4.4:1 contrast (SVG text not scanned).
+- **Not checked:** a real phone, a screen reader, a test with real users, or the paid update buttons against a model.
 
 ## Inference used
 

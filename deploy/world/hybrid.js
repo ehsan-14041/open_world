@@ -18,7 +18,7 @@ function hwRender(){
  view='hw';
  if(hw.world)return hwResult();
  const a=hw.advanced;
- app.innerHTML='<section class="hero build free hwStart"><span class="tag">OPEN WORLD / 1.8 · '+t('پژوهش ترکیبی','HYBRID RESEARCH')+'</span><h1>'+t('چه تغییری را می‌خواهی بررسی کنی؟','What change do you want to explore?')+'</h1>'+
+ app.innerHTML='<section class="hero build free hwStart"><h1>'+t('چه تغییری را می‌خواهی بررسی کنی؟','What change do you want to explore?')+'</h1>'+
  '<label class="sr">'+t('سؤال پژوهش','Research question')+'<textarea id="hwQ" rows="3" maxlength="3000" placeholder="'+t('مثلاً: اگر هزینهٔ تولید نرم‌افزار طی سه سال ۹۰ درصد کاهش یابد چه می‌شود؟','e.g. What if software production costs fall by 90% over three years?')+'">'+esc(hw.q)+'</textarea></label>'+
  detail(t('تنظیمات پیشرفته (اختیاری)','Advanced settings (optional)'),'<div class="hwFields">'+field('hwIndustry',t('صنعت','Industry'),'text',a.industry||'')+field('hwGeo',t('جغرافیا','Geography'),'text',a.geo||'')+sel('hwMode',t('عمق و هزینهٔ هوش مصنوعی','AI depth and cost'),HW_MODES(),hw.mode)+field('hwBudget',t('سقف فراخوان مدل (اختیاری)','Maximum model calls (optional)'),'number',a.budget||'')+'</div>'+hwArea('hwAssume',t('فرض‌ها (هر خط یکی)','Assumptions (one per line)'),a.assume||'')+hwArea('hwExclude',t('خارج از دامنه (هر خط یکی)','Exclusions (one per line)'),a.exclude||'')+hwArea('hwEvidence',t('شواهد اولیه (هر خط یکی، با منبع)','Initial evidence (one per line, with source)'),a.evidence||'')+'<small>'+t('شواهد بعد از ساخت جهان در بخش «شواهد» ثبت می‌شوند.','Evidence is registered in the Evidence view after the world exists.')+'</small>')+
  '<div class="row">'+btn('hwPreview',t('خواندن سؤال · رایگان','Read the question · free'),'primary')+'</div></section>'+
