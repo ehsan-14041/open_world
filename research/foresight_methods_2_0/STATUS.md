@@ -5,6 +5,6 @@
 - [x] Pilot: 3 scenarios generated, judged and analysed (`e28d0ec`)
 - [x] Expansion: 3 more scenarios (6 in total). Within budget: 103 of 120 calls.
 - [x] Reports: RESULTS, COSTS, FAILURES, SUMMARY_FA, and the blind comparison page
-- [ ] Evidence arms (E0+ev, E5): blocked until the owner approves web retrieval for evidence packets
+- [x] Evidence arms (E0+ev, E5): approved and run 2026-12-23; M5a and M5b not supported. 171 of 200 calls in total.
 - [ ] Reserve scenarios (6): not run; optional
 - [ ] Owner blind review in `compare.html`

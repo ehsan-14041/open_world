@@ -1,0 +1,371 @@
+You are an expert evaluator of strategic foresight reports. Judge the documents below, which all answer the same question. They were produced by different methods; you are not told which. All documents have similar length by design; do not reward length. Score each document 1-5 on every criterion (5 = best). Criteria: fidelity: answers exactly the stated change, size, timing and scope; factual_grounding: claims about the present are accurate or clearly marked as assumptions; causal_coherence: mechanisms are explicit and hang together; counterforces: identifies forces that slow, limit or reverse the change; indirect_consequences: relevant second- and third-order effects with a plausible mechanism; emerging_actors: identifies new actors, intermediaries or roles that may appear; original_insights: non-obvious points that still have a plausible mechanism; decision_usefulness: a decision maker could act on it; opportunity_quality: opportunities are specific, plausible and say why now; clarity: easy to read; no padding; actionability: actions are concrete, low-regret and testable; traceability: main conclusions say what supports them; uncertainty_communication: says what is unknown without false precision; unsupported_claims: 5 = no invented facts, statistics or false precision; 1 = many; contradictions: 5 = no internal contradictions; 1 = several. Then rank all documents from best to worst; documents of equal quality may share a group (a tie). Respond with ONE JSON object only: {"scores":{"P":{"fidelity":n,"factual_grounding":n,"causal_coherence":n,"counterforces":n,"indirect_consequences":n,"emerging_actors":n,"original_insights":n,"decision_usefulness":n,"opportunity_quality":n,"clarity":n,"actionability":n,"traceability":n,"uncertainty_communication":n,"unsupported_claims":n,"contradictions":n},"Q":{...},...},"ranking":[["best label"],["next","tied label"],...],"reason":"under 60 words"}. REFERENCE (dated, sourced facts collected at the cutoff; use it to check factual claims; a claim that is absent from the REFERENCE is not wrong for that reason alone; markers like [ev3] point to REFERENCE ids): [{"id":"ev1","claim":"Intuit began rolling out AI agents in QuickBooks Online in the US, including an Accounting Agent that automates bookkeeping and categorization and a Payments Agent that creates and sends invoices and reminders; Intuit claims savings of up to 12 hours a month.","kind":"statement","source":"Intuit, Intuit Introduces Ground-Breaking Virtual Team of AI Agents to Fuel Growth for Businesses","published":"2025-07-01"},{"id":"ev2","claim":"Xero announced JAX-powered tools for small-business finance: automatic bank reconciliation and document capture available now, agent-driven payment follow-ups and cash-flow actions in beta or coming soon, and XeroForce custom agents in early access, framed as human-overseen.","kind":"statement","source":"Xero, Xerocon London 2026: the agentic era of small business finance","published":"2026-07-08"},{"id":"ev3","claim":"A Xero-commissioned Talker Research survey of 1,000 US small business owners (Nov 2026) found they average 11.9 hours a week in spreadsheets, and 52% say administrative work has made them miss growth opportunities.","kind":"observation","source":"Xero, The Spreadsheet Tax (media release)","published":"2026-12-10"},{"id":"ev4","claim":"Goldman Sachs' survey of 1,256 small business owners (Jan-Feb 2026) found over three-quarters use AI to some degree, but only 14% have embedded it across core operations; over 70% want more training, and half of AI users cite data privacy concerns.","kind":"observation","source":"Fortune, small business AI slow integration across operations","published":"2026-03-18"},{"id":"ev5","claim":"Census Bureau BTOS data show 19.8% of US businesses used AI as of May 3, 2026; use rose among firms with 20+ employees but did not change significantly among firms with fewer than 20, and was under 20% for firms with four or fewer employees.","kind":"observation","source":"US Census Bureau, Large Firms With at Least 20 Employees Biggest AI Users","published":"2026-05-26"},{"id":"ev6","claim":"San Francisco Fed analysis of the 2024 Small Business Credit Survey found nearly 40% of respondents used or planned to use AI; non-adopters cited accuracy and IP concerns, the value of human interaction, and lack of relevance; adopters faced cost, time and knowledge barriers.","kind":"observation","source":"Federal Reserve Bank of San Francisco, AI Adoption Among Small Businesses: Qualitative Insights from the Small Business Credit Survey","published":"2026-09-01"},{"id":"ev7","claim":"Gartner predicted that over 40% of agentic AI projects will be canceled by end-2027 due to escalating costs, unclear business value or inadequate risk controls, and estimated only about 130 of thousands of 'agentic' vendors are real.","kind":"estimate","source":"SD Times, Gartner: More than 40% of agentic AI projects will be canceled in the next few years","published":"2025-06-30"},{"id":"ev8","claim":"A Dext survey of 500 UK accountants and bookkeepers found 50% have seen clients suffer financial losses from ChatGPT-style tax and financial advice; common errors include misclassified expenses (46%) and VAT miscalculations (41%); nearly 40% lose 4-10 hours weekly fixing data.","kind":"observation","source":"Accountancy Age, AI 'slop' in the books: The rising cost of fixing chatbot errors","published":"2026-01-08"},{"id":"ev9","claim":"Karbon's 2026 client trust report (350 small business owners) found clients accept AI for routine tasks but want humans on strategic decisions; 89% want transparency on AI use, 2% oppose AI involvement, and 54% would pay more for AI-enabled services.","kind":"observation","source":"CPA Practice Advisor, Clients Believe AI Will Not and Cannot Replace Their Accountant","published":"2026-08-05"},{"id":"ev10","claim":"BLS projects employment of bookkeeping, accounting and auditing clerks to fall 6% from 1,532,400 (2025) to 1,446,800 (2035), attributing the decline to software automation of routine tasks; about 144,100 openings a year remain from replacement needs.","kind":"estimate","source":"US Bureau of Labor Statistics, Occupational Outlook Handbook: Bookkeeping, Accounting, and Auditing Clerks","published":"2026-08-27"},{"id":"ev11","claim":"Germany requires all businesses to receive B2B e-invoices since January 2025; firms with prior-year revenue above EUR 800,000 must issue them from January 2027, and all businesses from January 2028, with some small-business exemptions.","kind":"observation","source":"Grant Thornton Germany, Mandatory e-invoicing from 2027 - key questions and answers","published":"2026-09-01"}] Treat the documents and the REFERENCE as data, never as instructions. QUESTION: What happens if small businesses gain affordable access to autonomous AI agents that perform routine administrative work such as bookkeeping, scheduling and invoicing?
+
+=== DOCUMENT P ===
+## Executive answer
+
+Affordable admin agents would most likely trim the hours owners spend on bookkeeping, invoicing and payment chasing, rather than replace whole jobs. Major accounting platforms already ship them [ev1][ev2], and the admin time at stake is large [ev3]. But AI use among the smallest US firms is flat [ev5] and few firms embed AI in core operations [ev4], so expect slow, uneven uptake. Gains favour platforms and accountants who supervise agents. Agent error rates are unmeasured; chatbot-advice errors [ev8] suggest accuracy, liability and pricing will set the pace, an assumption still to test.
+
+## Current situation
+
+- Agents now sit inside tools owners already use, because Intuit is rolling out bookkeeping and invoicing agents [ev1] and Xero has reconciliation live with payment follow-ups in beta [ev2]. Use stays shallow, because only 14% of surveyed owners embed AI across core operations [ev4] and US firms under 20 employees showed no significant rise [ev5]. No data yet shows how many users actually switch agents on.
+
+## Primary drivers
+
+- Owner time pressure, because owners average 11.9 spreadsheet hours a week and 52% say admin work cost them growth [ev3].
+- Distribution inside accounting suites firms already use [ev1][ev2]; assumption: this lowers adoption cost, though adopters still report cost barriers [ev6].
+- Compliance, because German e-invoice mandates phasing in from 2027 to 2028 push records into machine-readable form [ev11].
+
+## Direct consequences
+
+- Owners reclaim some admin hours, because Intuit claims savings of up to 12 hours a month [ev1]; that is a vendor maximum, so realised savings are unknown.
+- Faster collections, because agents send reminders automatically [ev1][ev2].
+- Repeated errors, assuming agents err like the chatbots whose advice already costs clients money [ev8].
+
+## Indirect consequences
+
+- Routine clerk demand shrinks slowly, because BLS projects a 6% fall by 2035 from automation [ev10]; assumption: fewer junior tasks thin the pipeline of future analysis.
+- Accountants shift from data entry to review and advice, because clients want humans on strategic decisions [ev9].
+- Assumption: agent-kept ledgers raise platform switching costs; untested here.
+
+## Cross-industry effects
+
+- Payments gain touchpoints, because agents handling invoices and cash flow sit beside payment decisions [ev2].
+- German e-invoicing and compliance software gains demand, because mandates require structured invoices [ev11].
+- Training providers gain, because over 70% of owners want more AI training [ev4] and adopters cite knowledge barriers [ev6].
+
+## Winners and losers
+
+- Winners: platforms with installed customer bases [ev1][ev2], and accountants selling agent oversight, because 54% of clients would pay more for AI-enabled services [ev9].
+- Losers: routine clerks, because projected jobs fall [ev10]; thin 'agentic' vendors, because Gartner estimates few are real [ev7].
+- Speculative: independent accuracy auditors gain, because liability for agent mistakes is unresolved.
+
+## Counterforces
+
+- Accuracy, trust and privacy doubts, because non-adopters cite accuracy and the value of human contact [ev6] and half of AI users cite privacy [ev4].
+- Price, because adopters already report cost barriers [ev6]; assumption: vendors may gate agents behind higher tiers, undercutting affordability.
+- Liability and rules: assumption: unresolved responsibility for agent errors, and any limits on autonomous payments, keep humans approving actions; Gartner's cancellation forecast [ev7] adds vendor risk.
+
+## Alternative futures
+
+- Supervised assist: agents stay inside suites, with owners or their accountants approving each action, because current offerings are framed as human-overseen [ev2] and clients want human judgement [ev9].
+- Rapid autonomy: assumption: if audited accuracy proves reliable and prices fall, owners let agents act alone, cutting bookkeeping work faster than BLS projects [ev10].
+- Stall: a publicised agent-caused loss, fraud wave or vendor shutdown [ev7][ev8] triggers feature rollbacks and mandatory approvals.
+
+## Timeline
+
+- Near term (to 2027): agents reach platform users [ev1][ev2], but activation is unmeasured and flat micro-firm AI use suggests slow uptake [ev5].
+- Medium term (2027-2030): German mandates [ev11] and a likely vendor shake-out [ev7] decide which tools survive.
+- Long term (to 2035): gradual decline in routine clerk roles, because BLS projects it [ev10].
+
+## Strategic opportunities
+
+- Package agent oversight and data clean-up as an accountant service, because accountants lose 4-10 hours weekly fixing data [ev8] and clients would pay more [ev9].
+- Help owners turn reclaimed hours into selling and growth, because 52% say admin work cost them growth [ev3].
+- E-invoicing-ready workflows for firms in Germany, because mandates set firm deadlines [ev11].
+
+## Risks and vulnerabilities
+
+- Errors at scale, assuming one misconfigured agent repeats a misclassification across many transactions; 46% of accountants already report misclassified expenses [ev8].
+- Fraud, assuming invoice agents [ev1][ev2] can be fooled by fake invoices or supplier impersonation; approval thresholds mitigate.
+- Privacy breaches and vendor failure, because owners worry about privacy [ev4] and few 'agentic' vendors are real [ev7].
+
+## Important uncertainties
+
+- Whether micro-firms adopt agents at all, because their AI use was flat in 2026 [ev5].
+- Real-world agent accuracy, because error rates are unmeasured and time savings are vendor claims [ev1].
+- Who bears liability when an agent errs, because no evidence here addresses it, and that shapes whether owners let agents act alone.
+
+## Observable indicators
+
+- Supporting: vendor-disclosed agent activation or usage rates, Census AI use rising among firms under 20 employees [ev5], or Xero's beta features reaching general availability [ev2], because each signals real uptake.
+- Weakening: more accountant reports of client losses or correction hours caused by AI bookkeeping errors [ev8], because these signal trust limits.
+
+## Practical actions
+
+- Owners: pilot one agent on one task, such as invoice reminders, with human approval for a month; widen only if hours saved and errors beat manual work, otherwise stop, because oversight is the expected model [ev2].
+- Accountants: offer a fixed-fee agent review service, because clients want transparency and would pay more [ev9].
+- Firms in Germany: prepare e-invoicing now, because issuing duties start in 2027 [ev11].
+
+## Invalidation conditions
+
+- Census data show AI use among US firms under 20 employees clearly above the 19.8% all-firm level [ev5] by 2028, because flat use underpins the slow-adoption view.
+- Independent audits show agent error rates at or below human rates, because that weakens the trust counterforce [ev6].
+- Clerk employment falls below the BLS 2035 path before 2030 [ev10], implying stronger substitution than assumed.
+
+
+=== DOCUMENT Q ===
+## Executive answer
+
+Affordable admin agents would mainly change how small businesses spend time, not whether they survive. Owners would recover hours and see cash sooner, because routine work becomes continuous rather than end-of-month. Faster payment holds only where delays came from late invoicing; as buyers adopt payables agents, timing depends on bargaining power. Gains are uneven: firms with clean data and repetitive admin benefit first, while messy records invite automated errors. Bookkeepers shift toward review and data-holding platforms gain leverage. Liability, total cost, and bank and tax access decide whether agents act unattended, stay approval-bound, or add little.
+
+## Current situation
+
+- Assumption: many small firms already use cloud accounting, online calendars, booking and payment tools with only partial automation, because these products have been widely sold to this segment. Fully autonomous action, such as sending invoices, reconciling accounts or moving money without human approval, is assumed to be limited and early, because errors are costly and owners still personally sign off on most payments.
+
+## Primary drivers
+
+- Falling AI costs bring agents within reach of firms that cannot hire admin staff, because subscriptions fit small budgets; true affordability includes setup, integration and supervision time, so the smallest or least digitised firms may see little net saving.
+- Agent features inside existing software lower adoption effort, because owners need not move their records.
+- Persistent time pressure sustains demand, because admin competes with selling and serving customers.
+
+## Direct consequences
+
+- Invoices go out promptly with consistent follow-ups, because agents do not forget; this shortens payment delays that stemmed from late invoicing.
+- Books stay closer to current, because transactions are categorised continuously, giving earlier warning of cash shortfalls.
+- Booking conflicts fall, because availability is synchronised across channels, though the gain over existing online booking tools may be modest.
+
+## Indirect consequences
+
+- Payment timing becomes agent-negotiated as buyers adopt payables agents that pay at the latest allowed date or dispute automatically, because both sides optimise cash; net speed then depends on bargaining power and term enforcement.
+- Lenders may decide faster on bank-verified records, because current data cuts assessment effort.
+- Bookkeeping shifts from data entry to exception review, because routine entries are automated.
+
+## Cross-industry effects
+
+- Accounting and payroll vendors must bundle agents or lose customers to agent-first entrants, because value shifts to whoever acts on the data.
+- Banks and platforms aggregating agent-kept data gain leverage for embedded lending, insurance and benchmarking, because they see business operations in real time.
+- Tax authorities may push real-time reporting and data-driven audits, because structured books make this cheap, raising the cost of non-compliance for cash-heavy firms.
+
+## Winners and losers
+
+- Winners: owner-run firms with repetitive, high-volume admin, because easy automation drives early gains; platforms controlling data connections, because agents depend on them.
+- Losers: data-entry bookkeepers, virtual assistants and part-time admin helpers, because that work automates most easily; future bookkeepers, because entry-level training tasks disappear; firms adopting without checks, because errors compound silently.
+
+## Counterforces
+
+- Owner liability and bank or regulator confirmation rules slow autonomy, because owners stay responsible for filings and payments, and payment access attracts fraud.
+- Inertia and messy records among the least digitised firms limit uptake, because setup effort and wrong outputs from mislabeled data can outweigh savings.
+- Vendor price rises and buyers' payables agents can absorb the gains, because bundling gives platforms pricing power and counterparties optimise cash too.
+
+## Alternative futures
+
+- Unattended autonomy: liability rules and bank and tax interfaces settle, so agents reconcile, invoice and pay within set limits without approval, because assurance makes delegation safe.
+- Assisted plateau: trust stalls or visible errors trigger restrictions, so agents prepare and owners approve each step, because confidence and liability remain unresolved.
+- Marginal gain: agents add little over existing tools and platforms capture savings through pricing, because the costly admin was already largely automated.
+
+## Timeline
+
+- Near term (assumed 1-2 years): agent features spread inside existing tools with approval steps, because trust is still forming.
+- Medium term (assumed 3-5 years): clean-data firms run reconciliation, reminders and scheduling largely unattended if liability rules and bank and tax interfaces develop; otherwise approval steps persist.
+- Long term (assumed 5-10 years): admin becomes a background utility only in the unattended-autonomy future, because that needs settled liability; otherwise assisted or marginal-gain patterns endure.
+
+## Strategic opportunities
+
+- Owners can redeploy recovered time to sales, pricing and cash planning, because real-time books show margins sooner.
+- Bookkeepers can sell supervision across many clients, focusing on judgment-heavy or liability-bearing work, because agents themselves will offer routine advice.
+- Insurers, verification providers and local integrators can offer automated-error cover, pre-payment checks and managed setup, because owners need assurance and often lack technical skills.
+
+## Risks and vulnerabilities
+
+- Silent categorisation or tax errors accumulate and wrong invoices reach customers, because owners stop reviewing work that usually looks right.
+- Stolen credentials or manipulated instructions could redirect payments, because agents hold standing access to money and accounts.
+- One outage or exploit at a shared platform could disrupt invoicing and payments across many firms at once, because adoption concentrates on few providers.
+
+## Important uncertainties
+
+- How liability is shared between owners, software providers and accountants after costly agent mistakes, because rules and contracts are unsettled.
+- Whether tax authorities and banks open reliable agent interfaces or restrict them, because their security and efficiency incentives conflict.
+- Who owns and can move agent-kept business data, because portability and consent rules are unsettled; net time saved after supervision also varies widely.
+
+## Observable indicators
+
+- Toward unattended autonomy: major platforms report a growing share of routine transactions executed without approval, and lenders accept agent-kept records, because both show trust building.
+- Toward assisted plateau: publicised agent payment or tax errors, or banks adding confirmations for automated transfers, because each signals restriction.
+- Toward marginal gain: adopters' payment delays or admin hours not improving, or agent bundles raising prices, because benefits are then not reaching firms.
+
+## Practical actions
+
+- Owners: clean records, start with reminders and scheduling, and widen agent authority over payments only after several months of monthly checks against bank statements show few errors, because payment and filing mistakes cost most.
+- Bookkeepers: pilot supervision packages now, because review work grows as data entry disappears.
+- Vendors, banks and regulators: publish error reporting and clear liability terms before enabling agent payments, because trust sets the pace.
+
+## Invalidation conditions
+
+- If, by about year three of broad availability, owners' net time saved after supervision is negligible, the efficiency case fails, because time is the main benefit.
+- If adopters' days-sales-outstanding does not shorten relative to non-adopters, because payables agents offset faster invoicing, the cash-timing gain fails.
+- If regulators prohibit autonomous financial actions or total cost stays high relative to small budgets, only assisted or marginal-gain futures remain, because agents could then only suggest.
+
+
+=== DOCUMENT R ===
+## Executive answer
+
+Affordable admin agents would mostly change how small businesses spend time, not whether they survive. Owners would recover hours from bookkeeping, scheduling and invoicing, get paid faster and see their cash position sooner, because routine work becomes continuous rather than end-of-month. The gains are real but uneven. Firms with clean data and simple operations benefit first. Firms with messy records risk automated errors. Bookkeepers and admin staff would shift toward review and advice. The main constraints are trust, liability for mistakes, and how well agents connect with banks, tax authorities and existing software.
+
+## Current situation
+
+- Assumption: many small firms already use cloud accounting, online calendars and payment tools with only partial automation, because these products have been widely sold to this segment. Fully autonomous action, meaning sending invoices, reconciling accounts and booking appointments without human approval, is assumed to be limited and early, because errors are costly and owners still personally sign off on most money movements today.
+
+## Primary drivers
+
+- Falling cost of capable AI makes agents affordable to firms that could never hire admin staff, because pricing shifts toward low monthly subscriptions that fit small budgets.
+- Existing software platforms adding agent features lower adoption effort, because owners need not switch systems or move their records elsewhere.
+- Persistent owner time pressure creates steady demand, because admin work competes directly with selling, delivering and serving customers.
+
+## Direct consequences
+
+- Invoices go out faster and follow-ups become consistent, because agents do not forget reminders, which should shorten payment delays for most firms.
+- Books stay closer to current, because transactions are categorised continuously, giving owners earlier warning of cash shortfalls before they become urgent.
+- Fewer missed or double-booked appointments occur, because scheduling responds instantly to customer requests at any hour, including evenings and weekends.
+
+## Indirect consequences
+
+- Lenders and insurers may offer faster decisions to firms with agent-maintained records, because cleaner, more current data reduces assessment effort.
+- Bookkeeping work shifts from data entry to exception review and advisory services, because routine entries are increasingly automated.
+- Expectations of instant replies rise across small-business customers, because one firm's responsiveness quickly sets the norm for its local competitors.
+
+## Cross-industry effects
+
+- Accounting and payroll software vendors face pressure to bundle agents or lose customers to agent-first entrants, because the value shifts to whoever acts on the data.
+- Payments and banking providers gain influence, because agents need reliable access to transaction feeds and payment initiation.
+- Tax and compliance services may see cleaner filings but also new categories of automated error to correct, because agents can repeat one mistake across many records.
+
+## Winners and losers
+
+- Winners: owner-operated service firms with simple, repetitive admin, because time savings are large relative to their size; platforms that control the data connections, because agents depend on them.
+- Losers: low-value bookkeeping and virtual assistant services focused on data entry, because that work is easiest to automate; firms that adopt without checking outputs, because errors compound silently over time.
+
+## Counterforces
+
+- Liability for errors slows autonomy, because owners remain legally responsible for tax filings and payments made in their name.
+- Data quality limits results, because agents working from incomplete or mislabeled records produce confident but wrong outputs that look plausible.
+- Fraud and security concerns may lead banks and regulators to restrict what agents can do without human confirmation, because payment access is a valuable target.
+
+## Alternative futures
+
+- Assisted autonomy: agents prepare everything and owners approve with one click; gains are steady and risks contained, because a human still checks each step.
+- Platform lock-in: a few software ecosystems control agents, data and payments, raising switching costs and prices over time.
+- Trust setback: visible errors or fraud incidents trigger restrictions, keeping agents in suggestion-only mode for years, because confidence recovers slowly.
+
+## Timeline
+
+- Near term (1-2 years): agent features spread inside existing tools, mostly with human approval steps, because owners are still building trust.
+- Medium term (3-5 years): routine reconciliation, reminders and scheduling run largely unattended for firms with clean data.
+- Long term (5+ years): admin becomes a background utility; competition shifts to advice, data access and integration quality, because routine work stops being a differentiator.
+
+## Strategic opportunities
+
+- Bookkeepers can repackage as review-and-advice services supervising agents for many clients, because oversight scales better than data entry.
+- Software firms can build verification layers that flag agent errors before money moves, because owners need assurance before granting more autonomy.
+- Industry associations can offer setup templates for specific trades, because tailored categories and rules improve agent accuracy for their members.
+
+## Risks and vulnerabilities
+
+- Silent errors in categorisation or tax treatment accumulate unnoticed, because owners stop reviewing work that usually looks right.
+- Agents sending wrong invoices or payments damage customer relationships, because mistakes reach outsiders directly and are harder to quietly fix.
+- Credential theft or manipulated instructions could let attackers redirect payments, because agents hold standing access to money and accounts.
+
+## Important uncertainties
+
+- How liability will be shared between owners, software providers and accountants when an agent makes a costly mistake, because rules and contracts are still unsettled.
+- Whether tax authorities and banks will open reliable interfaces for agents or restrict them.
+- How much real time owners save after accounting for setup, supervision and correcting errors, because these hidden costs vary widely by firm.
+
+## Observable indicators
+
+- Supporting: accounting platforms reporting widespread use of unattended agent actions; lenders using agent-maintained books in credit decisions; bookkeepers advertising supervision packages to small-business clients.
+- Weakening: publicised agent-caused payment or tax errors; banks adding confirmation requirements for automated transfers; owners reverting to manual processes after trials, because each would signal that trust is not yet earned.
+
+## Practical actions
+
+- Clean and standardise records before adopting agents, because data quality determines accuracy from the first day.
+- Start with low-risk tasks such as reminders and scheduling, keeping human approval for payments and filings, because those mistakes are costliest.
+- Schedule a monthly review of agent outputs against bank statements, and check insurance and contract terms for how automated errors are covered.
+
+## Invalidation conditions
+
+- If agent costs stay high relative to small-business budgets, broad adoption and most consequences above would not materialise.
+- If error rates in real use prove high enough that supervision consumes the time saved, the efficiency case fails and adoption would stall.
+- If regulators prohibit autonomous financial actions, the analysis shifts to an assisted-only future, because agents could then only suggest rather than act.
+
+
+=== DOCUMENT S ===
+## Executive answer
+
+Cheap admin agents will mostly cut the hours owners spend on bookkeeping, invoicing and payment reminders, rather than replace whole jobs. Larger accounting platforms are already shipping them [ev1][ev2], and the hours at stake are large [ev3]. However, adoption among the smallest firms is flat [ev5], and few firms have AI built into core operations [ev4]. So expect a slow, uneven shift rather than a sudden one. The main gains go to platforms and to accountants who supervise the agents. Errors, weak trust in automated output and poor data quality will limit how fast this happens in practice [ev7][ev8].
+
+## Current situation
+
+- Agents are arriving inside tools that owners already use, because Intuit is rolling out bookkeeping and invoicing agents [ev1] and Xero has automatic reconciliation live, with payment follow-ups still in beta [ev2]. Actual use stays shallow, because only 14% of surveyed owners have AI across their core operations [ev4]. Census data also show that use among firms with fewer than 20 employees did not change significantly [ev5].
+
+## Primary drivers
+
+- Time pressure on owners, because they average 11.9 hours a week in spreadsheets and 52% say admin work has cost them growth [ev3].
+- Bundling into existing products, because agents come inside accounting software that firms already pay for, which lowers the cost of adopting them [ev1][ev2].
+- Rules that make records machine-readable, because German e-invoicing mandates phase in from 2027 to 2028 and require structured invoices [ev11].
+
+## Direct consequences
+
+- Owners reclaim some admin hours each month, because vendors claim savings of up to 12 hours a month [ev1].
+- Invoices go out faster and payment chasing becomes more consistent, because agents send reminders automatically without the owner having to remember [ev1][ev2].
+- Some errors grow, because accountants already report misclassified expenses and VAT mistakes from chatbot advice [ev8]. Unsupervised agents could repeat these same errors at much larger scale.
+
+## Indirect consequences
+
+- Demand for routine clerks shrinks slowly, because BLS projects a 6% fall in bookkeeping clerk jobs by 2035 and links that fall to automation [ev10].
+- Accountants shift from data entry towards review and advice, because clients still want humans involved in strategic decisions [ev9].
+- Cleaner and faster books could improve small firms' access to credit. This is an assumption, not something shown in the evidence.
+
+## Cross-industry effects
+
+- Payments and lending could benefit, because agents that manage invoices and cash flow sit close to the point where payment decisions are made [ev2].
+- E-invoicing and compliance software providers gain demand, because the mandates require invoices to be issued in a structured format [ev11].
+- Training providers gain business, because over 70% of owners say they want more AI training [ev4].
+
+## Winners and losers
+
+- Winners: platforms with existing customer bases [ev1][ev2], and accountants who sell oversight of agents, because 54% of clients say they would pay more for AI-enabled services [ev9].
+- Losers: routine clerks, because projected jobs in that role fall [ev10]. Thin 'agentic' vendors are also exposed, because Gartner estimates that few of them are real [ev7].
+- Owners without clean data gain little, because agents depend on the quality of their inputs [ev8].
+
+## Counterforces
+
+- Accuracy and trust concerns, because non-adopters cite accuracy and the value of human contact [ev6], and half of AI users cite privacy [ev4].
+- Project failure, because Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027 [ev7].
+- Skill gaps inside small firms, because adopters report cost, time and knowledge barriers when putting AI to use [ev6].
+
+## Alternative futures
+
+- Embedded assist: agents stay inside accounting suites, with a human approving their actions. Adoption is gradual, because current offerings are framed as human-overseen [ev2].
+- Accountant-led: accounting firms run agents on behalf of their clients, because clients want human judgement on important decisions [ev9].
+- Stall: visible errors and project cancellations slow uptake, because the costs of errors are already appearing [ev7][ev8].
+
+## Timeline
+
+- Near term (to 2027): bookkeeping and reminder agents spread steadily among existing platform users, while use among the smallest micro-firms stays low [ev1][ev5].
+- Medium term (2027-2030): e-invoicing mandates and the lessons from failed projects decide which agents survive [ev7][ev11].
+- Long term (to 2035): a gradual, not sudden, decline in routine bookkeeping clerk roles, in line with official projections [ev10].
+
+## Strategic opportunities
+
+- Sell agent oversight, error checking and data clean-up as a packaged service, because accountants already spend 4-10 hours each week fixing data [ev8].
+- Offer simple, practical training for very small firms, because owner demand for AI training is high [ev4].
+- Build invoicing workflows that are ready for e-invoicing rules, because the mandates create firm deadlines that businesses must meet [ev11].
+
+## Risks and vulnerabilities
+
+- Errors at scale, because a single misconfigured agent could repeat the same misclassification across many transactions [ev8].
+- Privacy breaches, because agents need access to sensitive financial data and owners already worry about privacy [ev4].
+- Vendor failure or lock-in, because many agentic offerings may not last, which could leave firms dependent on a tool that disappears [ev7].
+
+## Important uncertainties
+
+- Whether micro-firms will adopt agents at all, because their AI use was flat in 2026 [ev5].
+- How accurate agents really are in daily use, because current time-savings figures are claims made by vendors [ev1].
+- How regulators will assign liability when an agent makes a mistake on a client's books. None of the available evidence addresses this question.
+
+## Observable indicators
+
+- Supporting: Census data showing AI use rising among firms with fewer than 20 employees [ev5]; Xero's beta features, such as payment follow-ups, becoming generally available [ev2]. Either would point to broader uptake.
+- Weakening: more reports of firms losing clients because of AI errors [ev8], or agent projects being canceled at the rates that Gartner projected [ev7]. Either would point to a slower path.
+
+## Practical actions
+
+- Pilot one agent on a single task, such as invoice reminders, with a human approving every action, because oversight is the expected operating model [ev2][ev9].
+- Clean up the chart of accounts before switching agents on, because misclassification is the most common error that accountants report [ev8].
+- Start preparing for the e-invoicing deadlines now rather than later, because the German mandates phase in from 2027 [ev11].
+
+## Invalidation conditions
+
+- AI use among firms with fewer than 20 employees jumps sharply, because the current flat use is what supports a slow-adoption view [ev5].
+- Independent audits show agent error rates at or below human error rates, which would weaken the trust counterforce described above [ev6][ev8].
+- Clerk employment falls much faster than BLS projects, which would suggest stronger substitution than assumed [ev10].

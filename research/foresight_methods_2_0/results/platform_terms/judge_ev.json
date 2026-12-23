@@ -1,0 +1,323 @@
+{
+    "scenario": "platform_terms",
+    "words": {
+        "E0": 931,
+        "E4": 1023,
+        "E0ev": 937,
+        "E5": 987
+    },
+    "citations": {
+        "E0": {
+            "citations": 0,
+            "distinct": 0,
+            "invalid": 0,
+            "sections_cited_share": 0
+        },
+        "E4": {
+            "citations": 0,
+            "distinct": 0,
+            "invalid": 0,
+            "sections_cited_share": 0
+        },
+        "E0ev": {
+            "citations": 43,
+            "distinct": 11,
+            "invalid": 0,
+            "sections_cited_share": 1
+        },
+        "E5": {
+            "citations": 53,
+            "distinct": 11,
+            "invalid": 0,
+            "sections_cited_share": 0.94
+        }
+    },
+    "panels": {
+        "sonnet_a": {
+            "model": "claude-sonnet-5-5",
+            "order": [
+                "E0",
+                "E0ev",
+                "E5",
+                "E4"
+            ],
+            "map": {
+                "P": "E0",
+                "Q": "E0ev",
+                "R": "E5",
+                "S": "E4"
+            },
+            "scores": {
+                "E0": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 3,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 2,
+                    "original_insights": 2,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 5,
+                    "actionability": 3,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E0ev": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 3,
+                    "counterforces": 4,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 2,
+                    "original_insights": 3,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 3,
+                    "traceability": 4,
+                    "uncertainty_communication": 3,
+                    "unsupported_claims": 3,
+                    "contradictions": 4
+                },
+                "E5": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 5,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 4,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 3,
+                    "actionability": 4,
+                    "traceability": 5,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E4": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 5,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 3,
+                    "original_insights": 5,
+                    "decision_usefulness": 5,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                }
+            },
+            "rank": {
+                "E4": 1,
+                "E5": 2,
+                "E0ev": 3,
+                "E0": 4
+            },
+            "reason": "S has the sharpest mechanisms, conditionals and indicators. R is well sourced and calibrated but slightly stretches proposed or analogous rates. Q over-leans on Etsy and analogies. P is clear and safe but generic.",
+            "calls": [
+                "judge_ev/platform_terms/panel_sonnet_a"
+            ]
+        },
+        "sonnet_b": {
+            "model": "claude-sonnet-5-5",
+            "order": [
+                "E4",
+                "E5",
+                "E0ev",
+                "E0"
+            ],
+            "map": {
+                "P": "E4",
+                "Q": "E5",
+                "R": "E0ev",
+                "S": "E0"
+            },
+            "scores": {
+                "E4": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 4,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 3,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                },
+                "E5": {
+                    "fidelity": 5,
+                    "factual_grounding": 5,
+                    "causal_coherence": 4,
+                    "counterforces": 5,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 4,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 3,
+                    "actionability": 4,
+                    "traceability": 5,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 5
+                },
+                "E0ev": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 3,
+                    "original_insights": 3,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 3,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E0": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 3,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 2,
+                    "original_insights": 2,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 5,
+                    "actionability": 3,
+                    "traceability": 2,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 5,
+                    "contradictions": 5
+                }
+            },
+            "rank": {
+                "E5": 1,
+                "E4": 2,
+                "E0ev": 3,
+                "E0": 4
+            },
+            "reason": "Q is best sourced and most candid about evidence limits, though dense. P has the strongest mechanisms (price parity, self-preferencing, fee segmentation) without citations. R is solid but leans more on Etsy analogy. S is clear but generic.",
+            "calls": [
+                "judge_ev/platform_terms/panel_sonnet_b"
+            ]
+        },
+        "haiku": {
+            "model": "claude-haiku-5-5",
+            "order": [
+                "E0",
+                "E0ev",
+                "E5",
+                "E4"
+            ],
+            "map": {
+                "P": "E0",
+                "Q": "E0ev",
+                "R": "E5",
+                "S": "E4"
+            },
+            "scores": {
+                "E0": {
+                    "fidelity": 4,
+                    "factual_grounding": 3,
+                    "causal_coherence": 4,
+                    "counterforces": 3,
+                    "indirect_consequences": 3,
+                    "emerging_actors": 2,
+                    "original_insights": 2,
+                    "decision_usefulness": 3,
+                    "opportunity_quality": 3,
+                    "clarity": 4,
+                    "actionability": 3,
+                    "traceability": 2,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 5
+                },
+                "E0ev": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 4,
+                    "counterforces": 4,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 5,
+                    "uncertainty_communication": 4,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E5": {
+                    "fidelity": 5,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 5,
+                    "indirect_consequences": 4,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 4,
+                    "actionability": 4,
+                    "traceability": 4,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 4,
+                    "contradictions": 4
+                },
+                "E4": {
+                    "fidelity": 4,
+                    "factual_grounding": 4,
+                    "causal_coherence": 5,
+                    "counterforces": 4,
+                    "indirect_consequences": 5,
+                    "emerging_actors": 3,
+                    "original_insights": 4,
+                    "decision_usefulness": 4,
+                    "opportunity_quality": 4,
+                    "clarity": 3,
+                    "actionability": 4,
+                    "traceability": 2,
+                    "uncertainty_communication": 5,
+                    "unsupported_claims": 5,
+                    "contradictions": 4
+                }
+            },
+            "rank": {
+                "E5": 1,
+                "E0ev": 2,
+                "E4": 3,
+                "E0": 4
+            },
+            "reason": "R best: tight fidelity, flagged assumptions, tiering and pass-through counterforces. Q is well sourced and accurate. S is mechanistically strong but cites nothing. P is generic and unsourced.",
+            "calls": [
+                "judge_ev/platform_terms/panel_haiku"
+            ]
+        }
+    },
+    "pending": []
+}

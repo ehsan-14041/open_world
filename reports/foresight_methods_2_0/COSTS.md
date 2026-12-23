@@ -32,3 +32,20 @@ wrote one response file.
   drafts. It also allows at most 2 retries per job.
 
 Source: `research/foresight_methods_2_0/usage.jsonl`, one row per call (id, tokens, ms, tool uses).
+
+## Evidence arms (amendment 2)
+
+Also Claude Code session subagents: **$0 additional paid API, non-zero session inference.** The cap was raised to 200
+calls in amendment 2g before the run. **171 of 200** were used in total.
+
+| | calls | subagent tokens | wall time (summed) |
+|---|---|---|---|
+| Generation (Opus) | 50 | 4,166,786 | 31.4 min |
+| Judges, Sonnet | 12 | 1,069,907 | 2.2 min |
+| Judges, Haiku | 6 | 543,730 | 1.1 min |
+| **Counted calls** | **68** | **5,780,423** | **34.7 min** |
+| Packet collectors (web) | 6 agents | 663,229 | not recorded |
+| Spot-check fetches (web) | 3 agents | 137,159 | not recorded |
+
+Generation is 42 nominal calls plus 5 length fixes and 3 format retries. The collector and spot-check agents are not
+part of the call cap.

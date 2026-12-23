@@ -75,7 +75,7 @@ Two criteria moved the other way:
 | M2 | E2 captures ≥ 80% of the E3 gain | **Supported** (83%) |
 | M3 | E4 above E3 in ≥ 2/3 of scenarios **and** discovery criteria +0.25 | **Not supported**: E4 above E3 in only 3/6, although the discovery gain was +0.29 |
 | M4 | E3 − E0 ≥ +0.25 at equal length, in ≥ 2/3 of scenarios | **Supported**: +0.92, 6/6 |
-| M5 | effect of an evidence packet | **Not tested**: retrieving sources needs the owner's approval (PROTOCOL §4) |
+| M5 | effect of an evidence packet | Tested later under amendment 2: **not supported** (see the last section) |
 
 ## Reliability
 
@@ -118,4 +118,44 @@ Two criteria moved the other way:
   blind review ([compare.html](compare.html)) is the planned check.
 - **Not accuracy.** Judged quality is not forecast accuracy. No outcome data exists for these scenarios.
 - **Small length confound.** Length is controlled within a band, but E4 averaged 1036 words against 965 for E0.
-- **No evidence arm.** The evidence arm (E5) did not run.
+- **Evidence arm.** It ran after this section was written; see the next section.
+
+## Evidence arms (amendment 2, run 2026-12-23)
+
+The owner approved web retrieval on 2026-12-23. Each of the 6 scenarios got a frozen packet of 10–12 dated public
+items. Two arms used it: **E0+ev** (direct answer with the packet) and **E5** (the E4 critique chain with the packet).
+A new blind panel scored E0, E0+ev, E4 and E5 together. Full tables: [analysis_ev.md](analysis_ev.md).
+
+| method | quality | mean rank | factual grounding | unsupported claims | contradictions | Haiku quality |
+|---|---|---|---|---|---|---|
+| E0 | 3.44 | 3.92 | 3.33 | 4.42 | 4.67 | 3.24 |
+| E0+ev | 3.51 | 3.08 | 4.00 | 3.92 | 3.83 | 3.87 |
+| E4 | **4.14** | 1.63 | 3.50 | **4.42** | **4.42** | 3.70 |
+| E5 | 4.13 | **1.38** | **4.67** | 4.08 | 4.17 | **4.10** |
+
+Higher is better in every column except rank.
+
+| | rule | outcome |
+|---|---|---|
+| M5a | E0+ev beats E0 on grounding by ≥ 0.25 **and** on quality in ≥ 4/6 | **Not supported**: grounding +0.67, but quality higher in only 3/6 |
+| M5b | E5 beats E4 on quality by ≥ 0.25 **and** ranks above it in ≥ 4/6 | **Not supported**: −0.02, 3/6 |
+| M5c | E5 against E0+ev (descriptive) | +0.62: critique helps with the packet too |
+| Failure check | an evidence arm worse by ≥ 0.25 on unsupported claims or contradictions | **Triggered on all four comparisons** |
+
+What this means:
+
+1. **Evidence made reports look better grounded, not better overall.** Grounding rose by 0.67 without critique and
+   1.17 with it. Overall quality did not move.
+2. **It came with a cost.** Judges saw more unsupported claims and more contradictions in both evidence arms. One
+   possible reason is that a cited document gives a judge something concrete to check it against. This was not tested.
+3. **The judges disagree here.** Haiku scored both evidence arms higher than their counterparts (+0.63 and +0.40).
+   It chose the same best method as Sonnet in only 2/6 scenarios. The pre-registered rule uses Sonnet.
+4. **Citations were mechanically clean.** No invalid ids, and about 56–63 citations per report. Valid ids do not show
+   that an item supports the sentence that cites it.
+
+**Product decision (rule 2f):** Deep (E4) stays the default. Evidence mode stays optional and is labelled as not shown
+to improve quality. The value of evidence in the product is that a reader can check a claim, not a better score.
+
+Limits specific to this part: about 1 in 6 spot-checked packet items had a material error (both found were removed);
+the judges saw the packet; E0 and E4 were scored again in a new four-document panel, so their numbers differ from the
+tables above and should not be mixed with them.

@@ -57,8 +57,8 @@ $P("- M5c (reasoning given the same information, descriptive): E5−E0ev quality
 $fails = [];
 foreach ([['E0ev', 'E0'], ['E5', 'E4']] as [$x, $y]) foreach (['unsupported_claims', 'contradictions'] as $c) {
     $d = $C($c, $x) - $C($c, $y);
-    $P("- $c $x−$y: {$f2($d)}" . ($d <= -0.25 ? '  ← FAILURE (amendment 2e: evidence arm worse by ≥ 0.25)' : ''));
-    if ($d <= -0.25) $fails[] = "$c $x−$y";
+    $P("- $c {$x}−{$y}: {$f2($d)}" . ($d <= -0.25 ? '  ← FAILURE (amendment 2e: evidence arm worse by ≥ 0.25)' : ''));
+    if ($d <= -0.25) $fails[] = "$c {$x}−{$y}";
 }
 $P();
 $P('## Reliability');

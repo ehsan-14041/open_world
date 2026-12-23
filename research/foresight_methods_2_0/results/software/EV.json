@@ -1,0 +1,407 @@
+{
+    "scenario": "software",
+    "chain": "EV",
+    "model": "claude-opus-5-5",
+    "calls": [
+        "software/EV/draft",
+        "software/EV/E0ev_lenfix",
+        "software/EV/critique1",
+        "software/EV/revise1",
+        "software/EV/critique2",
+        "software/EV/revise2",
+        "software/EV/critique3",
+        "software/EV/revise3"
+    ],
+    "finals": {
+        "E0ev": {
+            "method": "E0ev",
+            "words_before_fix": 792,
+            "length_fix": true,
+            "words": 959,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 98,
+                "current_situation": 65,
+                "primary_drivers": 62,
+                "direct_consequences": 56,
+                "indirect_consequences": 62,
+                "cross_industry_effects": 49,
+                "winners_and_losers": 52,
+                "counterforces": 54,
+                "alternative_futures": 60,
+                "timeline": 66,
+                "strategic_opportunities": 49,
+                "risks": 61,
+                "uncertainties": 52,
+                "indicators": 62,
+                "practical_actions": 61,
+                "invalidation_conditions": 50
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A 90% fall in software production cost would mostly move the bottleneck rather than remove it. Writing code takes a small share of developer time [ev7], and measured speedups range from large on narrow tasks [ev1] to negative for experienced developers on real codebases [ev2]. Reaching 90% would therefore mean automating review, testing, security and operations as well. If that happens, expect far more custom software, cheaper commodity applications, pressure on per-seat vendors and on junior hiring [ev9], and more value in verification, security [ev6], data, distribution and domain judgment. Treat this as a stress scenario, not a forecast.",
+                "current_situation": [
+                    "Assumption: today's cost reductions are partial and uneven across tasks and organisations. Adoption of AI coding tools is close to universal [ev3][ev5], and Google says most of its new code is AI-generated, although that claim is hard to verify independently [ev4]. Controlled results conflict: one well-defined task was finished 55.8% faster [ev1], while experienced developers were 19% slower when working on their own codebases [ev2]."
+                ],
+                "primary_drivers": [
+                    "Code generation keeps getting cheaper and faster, because AI tools are already in wide everyday use [ev3][ev5] and the claimed share of AI-written code inside large firms is rising [ev4].",
+                    "Automation spreads beyond coding into testing, deployment and monitoring, because that is where most developer time actually goes [ev7]. Without that wider spread, a 90% cut in total production cost cannot be reached."
+                ],
+                "direct_consequences": [
+                    "Much more software gets built, because cost, not ideas, was the main limit. Internal tools, one-off apps and long-postponed modernisation projects become affordable for many more teams and budgets.",
+                    "The volume of change outpaces quality control, because higher throughput already comes with rising delivery instability [ev5] and a large share of generated code fails security tests [ev6]."
+                ],
+                "indirect_consequences": [
+                    "Prices for commodity software fall and per-seat pricing weakens, because customers can cheaply build adequate replacements themselves instead of paying recurring licence fees.",
+                    "Entry-level hiring shrinks while senior oversight becomes more valuable, because hiring of young workers in exposed roles is already lower [ev9] (a descriptive finding). The maintenance burden also grows with the total amount of code that must be kept running."
+                ],
+                "cross_industry_effects": [
+                    "Firms in finance, health, manufacturing and government can build bespoke systems suited to their own processes rather than adapting to generic products, because building in-house becomes cheaper than licensing. Demand for compute, cloud and security services rises as a result, because spending is already shifting toward AI-driven software [ev10]."
+                ],
+                "winners_and_losers": [
+                    "Winners: owners of proprietary data, distribution channels, regulated trust and verification tools, because these remain scarce and hard to copy when code itself is cheap.",
+                    "Losers: commodity SaaS vendors, outsourcing firms priced by headcount, and junior developers, because much of their value depended on code being expensive and slow to produce [ev9]."
+                ],
+                "counterforces": [
+                    "Verification, security and liability costs push back against the fall, because many developers still distrust AI output [ev3] and much of it is insecure [ev6].",
+                    "Requirements, coordination and legacy integration are organisational limits that coding tools barely touch [ev7]. Growing demand for software may also keep total spending high even as unit costs drop [ev10]."
+                ],
+                "alternative_futures": [
+                    "Bottleneck shift: code becomes nearly free, but overall delivery costs fall much less, because review, testing and operations dominate the work [ev7].",
+                    "Full-stack automation: agents build, test and operate systems, software becomes a cheap utility, and value moves to data and distribution.",
+                    "Quality backlash: serious breaches tied to insecure generated code [ev6] trigger new regulation and slow adoption across sensitive sectors."
+                ],
+                "timeline": [
+                    "Near term (0-1 year): coding costs fall fast in new projects and prototypes, with little change yet in regulated or legacy systems [ev2].",
+                    "Medium term (1-3 years): automation of testing and operations decides whether the 90% figure is reached, and shifts in pricing and hiring become clearly visible [ev9].",
+                    "Long term (3+ years): the industry reorganises around data, trust and distribution rather than around code production."
+                ],
+                "strategic_opportunities": [
+                    "Build products for verification, testing, security and observability, because these become the binding constraint once generating code is no longer the expensive step [ev5][ev6].",
+                    "Where the domain is well understood, replace costly licensed or outsourced software with tools built in-house, because building becomes cheaper than buying in those areas."
+                ],
+                "risks": [
+                    "Security debt builds up from unreviewed generated code, because failure rates in security tests are high and did not improve with larger models [ev6].",
+                    "False productivity leads to wrong staffing cuts, because developers in one trial believed they were faster when they were actually slower [ev2]. Cutting junior hiring also shrinks the pool of future senior developers needed for oversight [ev9]."
+                ],
+                "uncertainties": [
+                    "It is unclear whether gains on narrow, well-defined tasks carry over to large, mature codebases, because controlled studies disagree [ev1][ev2].",
+                    "It is also unclear whether demand is elastic enough to keep employment and spending up as costs fall [ev8][ev10], and whether company claims about the share of AI-written code are accurate [ev4]."
+                ],
+                "indicators": [
+                    "Supporting, because these would show savings reaching customers without quality loss: software prices fall, seat-based vendors move to usage pricing, and delivery stays stable even as throughput rises [ev5].",
+                    "Weakening, because these would show the gains are smaller than assumed: new trials show slowdowns on real codebases [ev2], incidents linked to AI-generated code increase, or junior hiring recovers despite high exposure [ev9]."
+                ],
+                "practical_actions": [
+                    "Measure real cycle time and defect rates before and after adopting AI tools, rather than relying on how fast people feel they are working, because perception and reality diverged in one trial [ev2].",
+                    "Invest first in automated testing, security scanning and review capacity [ev6]. Pilot replacing one licensed tool with an in-house build, and keep a funded junior hiring track [ev9]."
+                ],
+                "invalidation_conditions": [
+                    "Rigorous studies showing end-to-end delivery costs, not just coding time, falling sharply on mature systems would mean this analysis is too cautious about the bottleneck shift.",
+                    "Sustained slowdowns on real work, or a major security crisis tied to generated code [ev6], would make a 90% fall within three years unlikely."
+                ]
+            }
+        },
+        "E5": {
+            "method": "E5",
+            "words_before_fix": 1008,
+            "length_fix": false,
+            "words": 1008,
+            "in_range": true,
+            "section_words": {
+                "executive_answer": 92,
+                "current_situation": 57,
+                "primary_drivers": 53,
+                "direct_consequences": 57,
+                "indirect_consequences": 65,
+                "cross_industry_effects": 47,
+                "winners_and_losers": 64,
+                "counterforces": 72,
+                "alternative_futures": 69,
+                "timeline": 70,
+                "strategic_opportunities": 49,
+                "risks": 66,
+                "uncertainties": 45,
+                "indicators": 65,
+                "practical_actions": 72,
+                "invalidation_conditions": 65
+            },
+            "scrubs": 0,
+            "report": {
+                "executive_answer": "A 90% fall in software production cost would mostly move the bottleneck, not remove it. Writing code takes about 16% of developer time [ev7], so even free coding cuts total cost by roughly that much (assuming cost tracks developer time); reaching 90% within three years requires automating most testing, security, operations and requirements work, which is unlikely. Partial versions are plausible: more custom software, cheaper commodity applications, pressure on per-seat vendors and outsourcers, and more value in verification [ev6], data and domain judgment. Treat 90% as a stress scenario, not a forecast.",
+                "current_situation": [
+                    "Assumption: today's cost reductions are partial and uneven. Adoption of AI coding tools is near universal [ev3][ev5], and Google says about 75% of its new code is AI-generated, though this is hard to verify [ev4]. Controlled results conflict, because one well-defined task was finished 55.8% faster [ev1] while experienced developers were 19% slower on their own codebases [ev2]."
+                ],
+                "primary_drivers": [
+                    "Code generation keeps getting cheaper, because AI tools are in wide everyday use [ev3][ev5] and the claimed share of AI-written code in large firms is rising [ev4].",
+                    "Automation must spread into testing, deployment and monitoring, because coding is only about 16% of developer time [ev7]; without that, total cost falls far less than 90%."
+                ],
+                "direct_consequences": [
+                    "More software gets built where coding cost was the binding limit, because internal tools and postponed modernisation become affordable; where requirements and integration dominate, volume rises less [ev7].",
+                    "Change volume may outpace quality control, because AI adoption is associated with rising delivery instability [ev5], though causation is not established, and many generated samples fail security tests [ev6]."
+                ],
+                "indirect_consequences": [
+                    "Rebound effect: cheap creation multiplies systems, so total maintenance, integration and cloud spending may rise and offset savings, because operational work already dominates developer time [ev7] and software spending keeps growing [ev10].",
+                    "By reasoning, much of the saving may flow to a few AI platform providers through usage pricing, because every build depends on them. Entry-level hiring may shrink, as seen descriptively in exposed roles [ev9]."
+                ],
+                "cross_industry_effects": [
+                    "Assumption: finance, health and government build more bespoke systems, because building gets cheaper. By reasoning, headcount-priced IT services exporters, coding bootcamps and computer-science courses face pressure as entry-level coding work shrinks [ev9], while compute and security demand may rise, with generative AI already lifting software spending [ev10]."
+                ],
+                "winners_and_losers": [
+                    "Winners, by reasoning: AI platform providers, owners of proprietary data and distribution, and verification and assurance firms, because these stay scarce when code is cheap.",
+                    "Losers, by reasoning: commodity SaaS vendors and headcount-priced outsourcers, whose value depended on expensive code. Junior developers lose only if demand is inelastic, because hiring in exposed roles is lower [ev9] yet developer jobs are projected to grow 10% [ev8]."
+                ],
+                "counterforces": [
+                    "Verification, security and liability costs push back, because many developers distrust AI output [ev3], much generated code is insecure [ev6], and, by reasoning, copyright and licensing exposure for generated code is unsettled.",
+                    "Requirements, coordination and legacy integration barely respond to coding tools [ev7], and organisations adapt slowly, because instability rises alongside adoption [ev5].",
+                    "Assumption: AI usage prices could rise if vendors stop subsidising them, because current pricing may not cover compute costs."
+                ],
+                "alternative_futures": [
+                    "Bottleneck shift: code becomes nearly free but delivery cost falls far less, because review, testing and operations dominate [ev7]; a security backlash [ev6] would deepen this.",
+                    "Platform capture: agents automate most delivery, but a few platforms keep the savings through usage pricing, because every build depends on them.",
+                    "Commoditised abundance: automation spreads and competition passes savings to customers; prices collapse and total software spending falls despite volume, because demand saturates."
+                ],
+                "timeline": [
+                    "Near term (0-1 year): coding costs fall fastest on new projects and prototypes, because gains on mature codebases are uncertain [ev2].",
+                    "Medium term (1-3 years): checkpoint at year two; if testing and operations automation has not roughly halved delivery cost, plan for bottleneck shift, because coding alone saves about 16% [ev7].",
+                    "Long term (3+ years), assumption: value reorganises around data, trust, platforms and distribution, because code itself stops being scarce."
+                ],
+                "strategic_opportunities": [
+                    "Build verification, testing, security and observability products, because these become the binding constraint once generating code is cheap [ev5][ev6].",
+                    "Offer legacy modernisation for banks and government, and governed tools that let domain experts build their own software, because cheaper code makes postponed migrations affordable, provided checking is included [ev6][ev7]."
+                ],
+                "risks": [
+                    "Security debt and a wider attack surface, because generated code often fails security tests [ev6]; by reasoning, cheaper code also cuts attackers' costs.",
+                    "Wrong staffing cuts, because developers believed they were faster when actually slower [ev2]; by reasoning, dependence on a few AI vendors exposes firms to price rises.",
+                    "By reasoning, open-source maintainers may be flooded with low-quality generated contributions, because producing them costs almost nothing."
+                ],
+                "uncertainties": [
+                    "Whether gains on narrow tasks carry over to large, mature codebases, because controlled studies disagree [ev1][ev2].",
+                    "Whether demand is elastic enough to keep employment and spending up [ev8][ev10], and whether company claims about AI-written code are accurate [ev4], because this evidence is projected or self-reported."
+                ],
+                "indicators": [
+                    "Supporting, because they would show large gains passing through: published studies show end-to-end delivery cost per feature down by half or more by 2028, seat-based vendors shift to usage pricing, and delivery stays stable as throughput rises [ev5].",
+                    "Weakening, because gains would be smaller: new randomized trials again show slowdowns on real codebases [ev2], or the 19% early-career employment gap [ev9] closes while exposure stays high."
+                ],
+                "practical_actions": [
+                    "Buyers: measure cycle time and defect rates before and after AI adoption, because perceived and actual speed diverged [ev2]; renegotiate contracts if seat vendors move to usage pricing.",
+                    "SaaS vendors and outsourcers: pilot outcome-based pricing now, because headcount and seat pricing lose value if delivery costs halve.",
+                    "Training providers: shift curricula toward review, testing and security, because generated code often fails security tests [ev6] and entry-level hiring in exposed roles is weaker [ev9]."
+                ],
+                "invalidation_conditions": [
+                    "If several randomized studies show end-to-end delivery cost on mature codebases falling 60% or more within two years, the bottleneck-shift baseline is too cautious, because it rests on non-coding work resisting automation [ev7].",
+                    "If repeated trials show slowdowns on real work [ev2], or a major breach is traced to generated code [ev6], a 90% fall within three years becomes very unlikely, because adoption would stall."
+                ]
+            }
+        }
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "focus": "S1",
+            "issues": [
+                {
+                    "refs": [
+                        "direct_consequences[0]"
+                    ],
+                    "issue": "Claim that cost, not ideas, was the main limit is uncited and conflicts with the report's own thesis that requirements, coordination and integration are binding constraints [ev7].",
+                    "severity": "medium",
+                    "revision": "Frame higher volume as conditional: more software gets built where coding cost was binding; where requirements, integration or review dominate [ev7], volume rises less."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]",
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "Per-seat pricing collapse assumes customers can cheaply build adequate replacements, ignoring maintenance, security and operations costs the report itself stresses [ev6][ev7]; no evidence cited.",
+                    "severity": "medium",
+                    "revision": "Mark as assumption; note self-built replacements carry ongoing verification and maintenance costs, so displacement likely hits simple, low-risk tools first."
+                },
+                {
+                    "refs": [
+                        "cross_industry_effects[0]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "ev10 is a one-year 2026 spending forecast; it does not show demand elasticity or that cheaper building causes compute and security demand. Vendors' costs also fall, weakening the build-beats-buy logic.",
+                    "severity": "medium",
+                    "revision": "Cite ev10 only as context for current spending growth; label elasticity and build-versus-buy shifts as assumptions, noting vendors also get cheaper."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[1]"
+                    ],
+                    "issue": "ev9 concerns young workers in AI-exposed occupations; it does not support claims about commodity SaaS vendors or headcount-priced outsourcing firms losing.",
+                    "severity": "low",
+                    "revision": "Restrict the [ev9] citation to junior developers; mark vendor and outsourcing losses as uncited reasoning."
+                },
+                {
+                    "refs": [
+                        "timeline[0]"
+                    ],
+                    "issue": "ev2 studied experienced open-source developers, not regulated or legacy systems; it does not support the claim about little change there. It also undercuts 'coding costs fall fast'.",
+                    "severity": "low",
+                    "revision": "Drop [ev2] here or restate: gains on mature codebases are uncertain [ev2]; regulated-system lag is an assumption."
+                },
+                {
+                    "refs": [
+                        "direct_consequences[1]"
+                    ],
+                    "issue": "ev5 reports a correlation between AI adoption and instability; the report states it as an established causal effect of higher throughput.",
+                    "severity": "low",
+                    "revision": "Say adoption is associated with rising delivery instability [ev5], and that causation is not established."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[1]",
+                        "practical_actions[1]"
+                    ],
+                    "issue": "Recommending in-house replacement of licensed tools sits uneasily with the report's warning that maintenance burden grows with total code (indirect_consequences[1]) and high security failure rates [ev6].",
+                    "severity": "low",
+                    "revision": "Add that in-house builds should be costed including maintenance and security review, and limited to low-risk, well-understood domains."
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "focus": "S2",
+            "issues": [
+                {
+                    "refs": [
+                        "winners_and_losers[0]",
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Misses emerging intermediaries: AI model and agent-platform providers could capture much of the cost saving through usage pricing, creating new dependence and concentration that the report never names.",
+                    "severity": "high",
+                    "revision": "Add model/agent platform providers as likely winners and gatekeepers; name lock-in to a few AI vendors and their pricing power as an indirect consequence and a risk."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]",
+                        "cross_industry_effects[0]"
+                    ],
+                    "issue": "Labor effects are limited to junior hiring. It omits second-order effects on IT outsourcing economies, offshore service exporters, bootcamps and computer-science education pipelines.",
+                    "severity": "high",
+                    "revision": "Add effects on headcount-based IT services exporters and on education and training markets, framed as reasoning, plus possible redeployment of developers into domain, verification and operations roles."
+                },
+                {
+                    "refs": [
+                        "risks[0]"
+                    ],
+                    "issue": "Security risk covers only defenders' insecure code. Cheaper code also lowers attackers' cost of producing malware and exploits, and the far larger volume of software widens the attack surface.",
+                    "severity": "high",
+                    "revision": "Add an attacker-side mechanism: cheaper offensive tooling and a larger attack surface. Present it as reasoning, since the evidence [ev6] covers defensive code quality only."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[0]"
+                    ],
+                    "issue": "Missing rebound mechanism: cheap creation multiplies the number of systems, so integration sprawl, maintenance, data governance and compute costs may rise in total even as unit costs fall.",
+                    "severity": "medium",
+                    "revision": "Spell out the Jevons-type mechanism: proliferating bespoke tools raise total maintenance, integration and cloud spending, which may offset the savings [ev7][ev10]."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[2]",
+                        "winners_and_losers[0]"
+                    ],
+                    "issue": "New assurance intermediaries are absent: code auditors, cyber insurers, certification bodies and liability regimes could become gatekeepers that set the real cost of shipping software.",
+                    "severity": "medium",
+                    "revision": "Add insurers, auditors and standards or certification bodies as emerging actors whose pricing and rules govern adoption, especially in regulated sectors."
+                },
+                {
+                    "refs": [
+                        "strategic_opportunities[0]",
+                        "strategic_opportunities[1]"
+                    ],
+                    "issue": "Missed opportunities: large-scale legacy modernisation in banks and government, and non-developer domain experts building their own software, are both strong opportunities from cheaper code.",
+                    "severity": "medium",
+                    "revision": "Add legacy-system migration services and tools that let domain experts build and govern software as opportunities, with verification included."
+                },
+                {
+                    "refs": [
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "Open-source effects are ignored: maintainers may be flooded with low-quality generated contributions, while cheap code also makes forks and reimplementations easy, which changes the economics of the commons.",
+                    "severity": "low",
+                    "revision": "Add a consequence for open source: review burden on maintainers, more forks, and possible new funding or curation intermediaries for the commons."
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "focus": "S3",
+            "issues": [
+                {
+                    "refs": [
+                        "executive_answer",
+                        "primary_drivers[1]"
+                    ],
+                    "issue": "Feasibility is not quantified. If coding is about 16% of developer time [ev7], free coding alone saves roughly 16%. The report never says how far short of 90% that leaves the scenario.",
+                    "severity": "high",
+                    "revision": "State the arithmetic: free coding cuts total cost by about 16% [ev7]. Reaching 90% needs most testing, operations and requirements work automated too. Judge whether that is plausible within three years."
+                },
+                {
+                    "refs": [
+                        "practical_actions[0]",
+                        "practical_actions[1]"
+                    ],
+                    "issue": "The actions are generic good practice. They are not tied to scenario triggers, decision owners or timing. They also give nothing to vendors, outsourcers or educators, the groups the report says are most exposed.",
+                    "severity": "high",
+                    "revision": "Tie each action to an indicator threshold, e.g. 'if seat vendors move to usage pricing, renegotiate contracts'. Add one action each for SaaS vendors, IT outsourcers and training providers."
+                },
+                {
+                    "refs": [
+                        "alternative_futures[0]",
+                        "alternative_futures[2]"
+                    ],
+                    "issue": "Bottleneck shift and quality backlash both describe the same thing: smaller gains than claimed. No future has demand saturating or prices collapsing so that the savings flow to customers rather than platforms.",
+                    "severity": "medium",
+                    "revision": "Make the futures differ on two axes: how much automation spreads, and who captures the value (customers vs platforms). Add a 'commoditised abundance' future in which prices collapse and spending falls despite volume."
+                },
+                {
+                    "refs": [
+                        "counterforces[0]",
+                        "counterforces[1]"
+                    ],
+                    "issue": "Several counterforces are missing: copyright, licensing and IP liability for generated code; rising AI compute or usage prices; and organisational change lag, shown by delivery instability rising with adoption [ev5].",
+                    "severity": "medium",
+                    "revision": "Add counterforces for legal and IP liability, for AI usage costs rising as vendors stop subsidising prices, and for slow organisational adaptation [ev5]."
+                },
+                {
+                    "refs": [
+                        "indicators[0]",
+                        "indicators[1]"
+                    ],
+                    "issue": "The indicators have no thresholds or time windows. 'Software prices fall' and 'junior hiring recovers' cannot be decided by any observer.",
+                    "severity": "medium",
+                    "revision": "Give measurable thresholds and dates, e.g. an end-to-end delivery cost per feature down at least 50% by 2028 in published studies, or a 22-25 employment gap closing below 10% [ev9]."
+                },
+                {
+                    "refs": [
+                        "invalidation_conditions[0]"
+                    ],
+                    "issue": "'Falling sharply' and 'sustained slowdowns' are vague. Nothing says what magnitude or timing would overturn the analysis.",
+                    "severity": "medium",
+                    "revision": "Specify numbers, e.g. multiple randomized studies showing an end-to-end cost reduction of 60% or more on mature codebases within two years would invalidate the bottleneck-shift baseline."
+                },
+                {
+                    "refs": [
+                        "winners_and_losers[1]",
+                        "indirect_consequences[1]"
+                    ],
+                    "issue": "The report treats junior job loss as settled. It ignores BLS projecting 10% developer job growth [ev8] and the fact that the Stanford finding is descriptive [ev9]. Demand elasticity is a real counterforce here.",
+                    "severity": "low",
+                    "revision": "Present junior-hiring pressure as conditional, and set the BLS growth projection [ev8] against it as a counterforce. Name elastic demand as the condition under which juniors are not losers."
+                },
+                {
+                    "refs": [
+                        "timeline[1]"
+                    ],
+                    "issue": "The medium-term step does not say what failure looks like or what decision point it creates if testing and operations automation stalls.",
+                    "severity": "low",
+                    "revision": "Add a checkpoint: if testing and operations automation has not cut delivery cost by about half by year two, plan for the bottleneck-shift future."
+                }
+            ]
+        }
+    ]
+}

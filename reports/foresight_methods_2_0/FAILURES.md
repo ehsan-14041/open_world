@@ -30,7 +30,19 @@ Recorded as they happened. Nothing was discarded or re-run selectively.
 
 ## Not done
 
-10. **Evidence arms (E0+ev, E5)** were not run. They need web retrieval, which needs the owner's approval under the
-    project rules. The harness supports them; the `evidence/` folder is empty.
+10. **Evidence arms (E0+ev, E5)** were not run in the first phase. They ran on 2026-12-23 after the owner approved
+    web retrieval; see below.
 11. **The 6 reserve scenarios** were not run, to stay well under the 120-call cap.
 12. **No human judgement yet.** `compare.html` is ready for the owner's blind review.
+
+## Evidence arms (amendment 2)
+
+13. **Both evidence hypotheses failed** (M5a, M5b). Better grounding did not become better overall quality.
+14. **The pre-registered failure check triggered on all four comparisons.** Both evidence arms scored at least 0.25
+    worse on unsupported claims and on contradictions.
+15. **2 of 12 spot-checked packet items were wrong** (a sign error and a misattributed cost). Both were removed before
+    generation. The 55 items that were not sampled probably contain similar errors.
+16. **Sonnet and Haiku disagree** about whether evidence helps, and agree on the best method in only 2/6 scenarios.
+17. **3 format retries**: two drafts had too many actions, and one length fix was not a JSON object. All succeeded once.
+18. **A label bug in `analyze_ev.php`** dropped a method name from four output lines. It was fixed after the scores were
+    known. It changed text only, not numbers or rules.
