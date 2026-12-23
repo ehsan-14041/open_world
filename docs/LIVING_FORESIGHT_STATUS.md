@@ -13,7 +13,9 @@
 | Research expansion (6 scenarios) + reports | done | research `9e6fcce` | 103 of 120 calls; E4 selected |
 | C backend: projects, versions, pipeline, assumptions, evidence, ledger, decisions, monitoring, exports, MCP | done | `1f790d6` | 131 offline checks at the time |
 | D/E UI: Persian-first, mobile, claim actions, graph, all tabs | done | `f37c159` | browser-checked |
-| F default mode from research, docs, guide, ZIP | done | this commit | `LF_RECOMMENDED_MODE = deep`; 133 checks |
+| F default mode from research, docs, guide, ZIP | done | `a5015f3` | `LF_RECOMMENDED_MODE = deep`; 133 checks |
+| E5 evidence arms | done | research `bec3ab1` | grounding up, quality not better; default unchanged |
+| G UI 2.1 for ordinary users | done | this commit | front end only; backend, database and MCP unchanged |
 
 ## Tests (latest run)
 
@@ -21,7 +23,7 @@
 |---|---|
 | tests/world_php/living.php (new) | PASS, 133 checks |
 | dynamics, foresight, general, hybrid, reactions, runs, sensitivity, strategy (existing) | PASS, unchanged |
-| research/foresight_methods_2_0/tests/run.php | PASS, 25 checks |
+| research/foresight_methods_2_0/tests/run.php | PASS, 37 checks (research branch) |
 
 ## Browser checks
 
@@ -37,12 +39,26 @@ These ran on the local PHP server with the offline demo and manual entries. No m
   - RTL SVG text anchoring was wrong;
   - "because because" appeared twice;
   - English status labels showed in the Persian UI.
-- **Screenshots:** `reports/living_foresight/screenshots/`.
+- **Screenshots:** `reports/living_foresight/screenshots/` (01 to 09 show the 2.0 UI, 10 to 14 the 2.1 UI).
+
+### UI 2.1 check
+
+- **What changed:** one question box as the home page; five places instead of nine tabs; the short answer, first step,
+  top opportunity and top risk come first and the full report is collapsed; one "look into this" button per claim
+  instead of seven; a bar that counts sourced, assumed and model-only claims; consequences drawn as waves; plain
+  labels; in-app dialogs instead of browser prompts; due forecasts on the home page.
+- **Checked:** home and all nine views at 360 px in Persian and English, with every section open; six views at 768 px;
+  home, waves, report and depth picker by eye at 1280 px; the dark theme on report and waves. No horizontal overflow.
+- **Run flow:** a full `deep` run used a scripted fake provider in a throwaway copy, including one simulated failure and
+  "continue from here" (9 calls counted: 8 stages and 1 retry). No real model was called.
+- **Not checked:** a real phone, a screen reader, or a test with real users. Adding evidence, resolving a forecast and
+  recording a decision were not re-exercised by hand after the redesign; their backend is covered by the PHP checks.
 
 ## Inference used
 
 - **Product code:** 0 model calls. All tests use fixtures, and the browser check used the offline demo.
-- **Research:** 103 session-subagent calls (8.13M subagent tokens). There were **0 additional paid API calls**.
+- **Research:** 171 of 200 budgeted session-subagent calls, 68 of them for the evidence arms. There were **0 additional
+  paid API calls**. Token totals are in the research branch, `reports/foresight_methods_2_0/COSTS.md`.
 
 ## Known problems and limits
 
@@ -50,7 +66,8 @@ These ran on the local PHP server with the offline demo and manual entries. No m
   approval. The provider transport is the existing, previously tested `llm()`.
 - **Adapters.** Data Scout, AtlasCore and DashNews adapters are placeholders marked *unverified*, because their
   endpoints and formats are unknown. Only the generic JSON feed is implemented and tested with an injected transport.
-- **Evidence-based mode.** It works, but its benefit is unmeasured: research arm E5 was not run.
+- **Evidence-based mode.** Measured in E5: grounding rose (3.50 to 4.67), judged quality did not (4.14 to 4.13), over six
+  scenarios with model judges. It stays optional.
 - **PDF export.** PDF comes from the printable HTML through the browser's print dialog. There is no server-side PDF
   library.
 - **Model and research text.** Model output and research documents are in English unless the project language is
@@ -60,4 +77,4 @@ These ran on the local PHP server with the offline demo and manual entries. No m
 ## Next exact step
 
 With the owner's approval, run one live `deep` analysis on a real question with the configured provider. Check the
-call count, stage resumption and output parsing against real model replies. Then decide on the evidence arm (E5).
+call count, stage resumption and output parsing against real model replies.

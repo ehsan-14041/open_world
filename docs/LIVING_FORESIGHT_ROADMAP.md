@@ -6,8 +6,8 @@ This roadmap is ordered by the evidence needed, not by the size of the features.
    - calls per completed project;
    - failure and retry rates;
    - which claim actions people actually use.
-2. **Measure the evidence arm (E5).** The research protocol pre-registered it. It needs owner approval to retrieve
-   public sources. Until then, the Evidence-based mode is shipped but its benefit is unmeasured.
+2. **Evidence arm (E5): done.** It improved grounding but not judged quality, so Deep stays the default and the
+   evidence mode stays optional. Details are on the research branch.
 3. **Forecast track record.** Projects create forecasts; real resolutions over months are the only way to know
    whether the analysis helps prediction. The ledger is ready, but there is no data yet.
 4. **Adapters.** Data Scout, AtlasCore and DashNews need documented endpoints and response formats before they

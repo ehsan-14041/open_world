@@ -28,10 +28,10 @@ async function api(name,args={}){
 }
 function layout(){
  document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';
- nav.innerHTML=(home?btn('lfHome',t('آینده‌نگاری','Foresight'))+btn('hwHome',t('پژوهش تازه','New research'))+btn('home',t('جهان‌ها','Worlds'))+btn('runs',t('گزارش‌ها','Runs'))+(home.admin?btn('settings',t('تنظیمات','Settings')):'')+btn('logout',t('خروج','Sign out')):'')+btn('lang',t('EN','فارسی'));
+ nav.innerHTML=(home?btn('lfHome',t('سؤال‌های من','My questions'))+lfMenu(t('بیشتر','More'),btn('hwHome',t('شبیه‌سازی هیبرید','Hybrid simulation'))+btn('home',t('جهان‌ها','Worlds'))+btn('runs',t('گزارش خطاها و اجراها','Run history'))+(home.admin?btn('settings',t('تنظیمات','Settings')):'')+btn('lfTheme',t('روشن یا تیره','Light or dark'))+btn('logout',t('خروج','Sign out'))):'')+btn('lang',t('English','فارسی'));
 }
 function login(){
- fsReset();home=null;layout();app.innerHTML='<div class="login"><div class="hero"><span class="tag">OPEN WORLD / 1.8.0</span><h1>'+t('اگر مسیر عوض شود؟','What if things change?')+'</h1><p>'+t('فرض‌ها را تغییر بده، زمان را جلو ببر و مسیرها را مقایسه کن.','Change assumptions, advance time and compare scenarios.')+'</p></div>'+panel(field('pass',t('رمز مدیر یا کد آزمایش','Admin password or tester code'),'password')+btn('login',t('ورود به آزمایشگاه','Enter the lab'),'primary'))+'</div>';
+ fsReset();home=null;layout();app.innerHTML='<div class="login"><div class="hero"><h1>'+t('اگر چیزی عوض شود، بعدش چه می‌شود؟','If something changes, what happens next?')+'</h1><p>'+t('یک تغییر را بنویس و پیامدهایش را قدم‌به‌قدم ببین.','Describe a change and see its consequences step by step.')+'</p></div>'+panel(field('pass',t('رمز ورود','Password'),'password')+btn('login',t('ورود','Sign in'),'primary'))+'</div>';
 }
 function art(i){
  const [bg,ink,accent]=[['#113947','#66cdb4','#ffcb71'],['#253058','#aaa9fb','#f6ac91'],['#14494a','#80d7cb','#d7ec82']][i];
@@ -130,7 +130,7 @@ async function action(op){
  if(k.startsWith('story'))return storyAction(k,v);
  switch(k){
  case 'guestAI':if(v==='yes'&&!confirm(t('هزینهٔ مدل مهمان از حساب تو کم می‌شود. فعال شود؟','Guest calls use your paid account. Enable?')))return;await api('guest_story',{enable:v==='yes'});return settings();
- case 'lang':en=!en;localStorage.setItem('ow-lang',en?'en':'fa');layout();if(!home)return login();if(view==='lf')return lf.p?lfRender():lfHome();if(view==='worldHome')return worldHome();if(view==='hw')return hwRender();if(view==='universe')return gwRender();if(view==='edit'){collect(false);return editor()}if(view==='lab')return inspect(lab);if(view==='story'){const text=$('decision').value;storyDraw();$('decision').value=text;return}if(view==='play')return draw();if(view==='setup')return setup(m.id);if(view==='settings')return settings();return labHome();
+ case 'lang':en=!en;localStorage.setItem('ow-lang',en?'en':'fa');layout();if(!home)return login();if(view==='lf')return lf.p?lfOpen(lf.p.id,true):lfHome();if(view==='worldHome')return worldHome();if(view==='hw')return hwRender();if(view==='universe')return gwRender();if(view==='edit'){collect(false);return editor()}if(view==='lab')return inspect(lab);if(view==='story'){const text=$('decision').value;storyDraw();$('decision').value=text;return}if(view==='play')return draw();if(view==='setup')return setup(m.id);if(view==='settings')return settings();return labHome();
  case 'login':await api('login',{password:$('pass').value});return lfHome();
  case 'logout':fsReset();universe=null;chosen={};sessionStorage.removeItem('ow-seed');sessionStorage.removeItem('ow-idea');story=null;await api('logout');b=null;return login();
  case 'home':return worldHome();
