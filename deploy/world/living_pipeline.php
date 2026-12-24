@@ -119,14 +119,20 @@ function lfPromptRevise(array $p,array $ctx,array $report,array $issues): string
  return lfHeader($p,$ctx).'Revise the report. Accept an issue only where it is right; keep what is good; do not grow the report, replace weaker content. '.lfReportRules()
   .' Return {"report":'.lfReportShape().',"changed":[{"section":"...","why":"max 20 words"}],"rejected":[{"issue":0,"why":"max 20 words"}]}. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report,'review'=>$issues]);
 }
-/** A forecast nobody can check later is worthless: every one needs an observable event, a source to look at and a date. */
+/** A forecast nobody can check later is worthless. Outside-world forecasts and the user's own trial are separate fields, so
+ *  the model cannot fill the list with "in your own trial ..." claims that say nothing about the future. */
 function lfForecastRules(array $p): string {
- $d=fn($m)=>gmdate('Y-m-d',strtotime("+$m months"));
- return 'FORECAST RULES: each statement names one observable event or change, who it concerns and where, so that two people checking it would agree on yes or no. Avoid "may", "could" and "if done well". '
-  .'resolution = the exact place or measurement to look at and what counts as yes. deadline is REQUIRED: the date on which to check, a real date after today'.(trim((string)$p['horizon'])!==''?' and inside the horizon of the question':'').'. '
-  .'It is a checking date you choose, not a claim of certainty. At least two deadlines must fall between '.$d(3).' and '.$d(12).' so the user can learn early. If the place or industry is unknown, forecast something the user can check in their own business or in a public source. '
-  .'Leave out a forecast that cannot be checked this way. ';
+ $d=fn($m)=>gmdate('Y-m-d',strtotime("+$m months"));$place=trim((string)$p['geography']);$ind=trim((string)$p['industry']);
+ return 'FORECAST RULES. "forecasts" = 3-5 claims about the OUTSIDE world: what companies, customers, regulators, prices, products or jobs will do'
+  .($place!==''?' in the place named in the question':' (name the place or market each claim is about)').($ind!==''?', in or around the named industry':'').'. They must stay checkable even if the user does nothing. '
+  .'Never write a forecast about the user, their business, or a trial they might run; that belongs only in "own_test". '
+  .'Each forecast names one observable event or a clear threshold (for example "at least two of the five best-known products offer X"), so that two people checking it would agree on yes or no. Avoid "may", "could" and claims that are almost certain or already true. Vary who the claims are about. '
+  .'resolution = the public place to look (product pages, price lists, job adverts, official announcements, laws, published statistics) and what counts as yes. You cannot browse: do not claim to know the present value; if a comparison with today is needed, tell the user to write down today\'s value first. '
+  .'deadline is REQUIRED: the date on which to check, a real date after today'.(trim((string)$p['horizon'])!==''?' and inside the horizon of the question':'').'. At least two deadlines must be on or before '.$d(11).' (and after '.$d(2).'), so the user learns early. '
+  .'"own_test" = one small trial the user could run themselves, with the result you expect, or null if none fits. ';
 }
+/** True when a claim is about the reader's own business or trial rather than the outside world. */
+function lfAboutUser(string $x): bool { return (bool)preg_match('/(?<!\p{L})(شما|خودتان|خودت|your|you)(?!\p{L})/iu',$x); }
 /** Model-given checking date: a real calendar date after today and at most 30 years ahead, else null (the user is asked for one). */
 function lfForecastDeadline(string $d): ?string {
  if(!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/',$d,$m)||!checkdate((int)$m[2],(int)$m[3],(int)$m[1]))return null;
@@ -138,8 +144,9 @@ function lfPromptExtract(array $p,array $ctx,array $report): string {
   .'"value_migration":[{"from":"who loses value","to":"who gains","why":"max 25 words"}],'
   .'"opportunities":[{'.implode(',',array_map(fn($f)=>"\"$f\":\"...\"",LF_OPPORTUNITY_FIELDS)).'}],'
   .'"forecasts":[{"statement":"checkable claim","kind":"conditional|falsifiable|qualitative|hypothesis","condition":"...","resolution":"how a person would check it","deadline":"YYYY-MM-DD"}],'
+  .'"own_test":{"statement":"expected result of the trial","condition":"...","resolution":"what to measure and what counts as yes","deadline":"YYYY-MM-DD"},'
   .'"new_assumptions":["assumptions the report relies on that are not in ASSUMPTIONS"]}. '
-  .'Limits: 6-14 consequences with order 1, 2 or 3 and "from" pointing to an earlier id or "driver"; 2-5 opportunities; 2-6 forecasts without probabilities; at most 5 new_assumptions. '
+  .'Limits: 6-14 consequences with order 1, 2 or 3 and "from" pointing to an earlier id or "driver"; 2-5 opportunities; 3-5 forecasts without probabilities; at most 5 new_assumptions. '
   .lfForecastRules($p).'No market sizes, no scores. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
 }
 
@@ -194,8 +201,16 @@ function lfParseExtras($j): array {
  $ids=array_column($cons,'id');foreach($cons as &$c)if($c['from']!=='driver'&&!in_array($c['from'],$ids,true))$c['from']='driver';unset($c);
  $ops=[];foreach(array_slice((array)($j['opportunities']??[]),0,6) as $o){if(!is_array($o)||$s($o['title']??'')==='')continue;$x=[];foreach(LF_OPPORTUNITY_FIELDS as $f)$x[$f]=$s($o[$f]??'',400);$ops[]=$x;}
  $vm=[];foreach(array_slice((array)($j['value_migration']??[]),0,6) as $v)if(is_array($v)&&$s($v['from']??'')!=='')$vm[]=['from'=>$s($v['from'],120),'to'=>$s($v['to']??'',120),'why'=>$s($v['why']??'')];
- $fc=[];foreach(array_slice((array)($j['forecasts']??[]),0,8) as $f){if(!is_array($f)||$s($f['statement']??'')==='')continue;$d=$s($f['deadline']??'',10);
-  $fc[]=['statement'=>$s($f['statement'],500),'kind'=>in_array($f['kind']??'',LF_FORECAST_KINDS,true)?$f['kind']:'hypothesis','condition'=>$s($f['condition']??''),'resolution'=>$s($f['resolution']??''),'deadline'=>lfForecastDeadline($d)];}
+ $fc=[];$own=null;
+ $one=fn($f,$kind)=>['statement'=>$s($f['statement'],500),'kind'=>$kind,'condition'=>$s($f['condition']??''),'resolution'=>$s($f['resolution']??''),'deadline'=>lfForecastDeadline($s($f['deadline']??'',10))];
+ $has=fn($f)=>is_array($f)&&$s($f['statement']??'')!=='';
+ if($has($j['own_test']??null))$own=$one($j['own_test'],'own_test');
+ foreach(array_slice((array)($j['forecasts']??[]),0,8) as $f){
+  if(!$has($f))continue;
+  if(lfAboutUser($f['statement'])){$own??=$one($f,'own_test');continue;}   // at most one claim about the user's own trial
+  $fc[]=$one($f,in_array($f['kind']??'',LF_FORECAST_KINDS,true)&&$f['kind']!=='own_test'?$f['kind']:'hypothesis');
+ }
+ if($own)$fc[]=$own;
  $na=array_values(array_filter(array_map(fn($x)=>$s($x,400),array_slice((array)($j['new_assumptions']??[]),0,5))));
  if(!$cons)return [null,['no consequences']];
  return [['consequences'=>$cons,'opportunities'=>$ops,'value_migration'=>$vm,'forecasts'=>$fc,'new_assumptions'=>$na],[]];

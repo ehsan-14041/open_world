@@ -18,12 +18,13 @@
 | G UI 2.1 for ordinary users | done | `7c223f7` and the next commit | front end only; backend, database and MCP unchanged |
 | H temporary test connection, longer model replies | done | this commit | `tools/site_test.py`; model timeout 40 to 110 s, output limit 3000 to 8000 tokens |
 | I dated forecasts, plain wording (2.1.1) | done | this commit | prompts changed after the 2.0 study; not re-evaluated against it |
+| J outside-world forecasts, own trial kept apart (2.1.2) | done | this commit | no schema change; new forecast kind `own_test` |
 
 ## Tests (latest run)
 
 | suite | result |
 |---|---|
-| tests/world_php/living.php (new) | PASS, 153 checks |
+| tests/world_php/living.php (new) | PASS, 156 checks |
 | dynamics, foresight, general, hybrid, reactions, runs, sensitivity, strategy (existing) | PASS, unchanged |
 | research/foresight_methods_2_0/tests/run.php | PASS, 37 checks (research branch) |
 
@@ -96,6 +97,9 @@ One question, one run per mode, on the owner's host (PHP 8.3, LiteSpeed) with `g
 
 - Both runs finished without errors or retries. The discovery critic raised five points and all five appear in the final report.
 - Weak points: none of the forecasts had a date, and the wording was dense. Version 2.1.1 addresses both in the prompts.
-- 2.1.1 asks the model for a dated, checkable forecast, drops impossible or past dates, and asks the user for a date
-  before an undated forecast is committed. Its effect with a real model is not yet measured.
-- One question is a functional check, not evidence about quality or forecast accuracy.
+- 2.1.1, two more deep runs of the same question (6 and 8 calls, 3 and 5 min): the average sentence fell from 23 to 11-12 words
+  and every forecast had a date. But all six forecasts were about a trial in the user's own office, even when the country,
+  industry and horizon were given, so the prompt was at fault, not the question.
+- 2.1.2 makes outside-world forecasts and the single own trial separate fields, and the parser moves or drops misplaced
+  claims. Checked offline with two Claude models on the demo report, not yet with the hosted model.
+- One question, run a few times, is a functional check, not evidence about quality or forecast accuracy.

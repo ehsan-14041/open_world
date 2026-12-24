@@ -22,7 +22,7 @@ function lfSiteCheck(): array {
  global $config,$privateDir;
  $o=lfOwner();check($o==='admin'||lfIsTester($o),'Admin only');
  $p=kv('default');$ext=[];foreach(['pdo_sqlite','curl','mbstring','json','openssl'] as $e)$ext[$e]=extension_loaded($e);
- return ['version'=>'2.1.1-beta','php'=>PHP_VERSION,'extensions'=>$ext,'https'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off',
+ return ['version'=>'2.1.2-beta','php'=>PHP_VERSION,'extensions'=>$ext,'https'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off',
   'storage_writable'=>is_string($privateDir??null)&&is_writable($privateDir),'max_execution_time'=>(int)ini_get('max_execution_time'),
   'model_connected'=>$p!==''&&kv($p)!=='','provider'=>$p?:null,'model'=>$p?kv($p.'_model'):null,
   'daily_limit'=>lfDailyLimit(),'used_today'=>lfUsedToday(),

@@ -4,7 +4,7 @@
 // Performance uses real resolutions only.
 declare(strict_types=1);
 
-const LF_FORECAST_KINDS=['conditional','falsifiable','qualitative','hypothesis'];
+const LF_FORECAST_KINDS=['conditional','falsifiable','qualitative','hypothesis','own_test'];
 const LF_FORECAST_STATES=['DRAFT','OPEN','UNDER_REVIEW','RESOLVED_TRUE','RESOLVED_FALSE','PARTIALLY_RESOLVED','UNRESOLVABLE','EXPIRED','SUPERSEDED'];
 
 function lfForecastInsert(array $p,?string $version,array $f,?string $model,?string $mode,?float $prob=null): string {
