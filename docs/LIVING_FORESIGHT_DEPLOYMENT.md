@@ -12,7 +12,7 @@ Nothing in this branch has been deployed. These are the steps for the owner.
 
 1. Build the package from the commit you want, without development files:
    ```powershell
-   git archive --format=zip -o open-world-2.0.zip HEAD:deploy/world
+   git -c core.autocrlf=false archive --format=zip -o open-world-2.0.zip HEAD:deploy/world
    ```
    The archive contains only tracked files under `deploy/world`. It excludes `config.php`, databases, tests,
    research data and reports.
