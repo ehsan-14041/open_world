@@ -1,7 +1,7 @@
 # Living Foresight 2.0: MCP
 
 The endpoint is `mcp.php` (Streamable HTTP, JSON-RPC 2.0), as in 1.8. Authenticate with the bearer token from Settings.
-The server version is `2.1.2-beta`.
+The server version is `2.1.3-beta`.
 
 ## Temporary test connection
 

@@ -19,6 +19,7 @@
 | H temporary test connection, longer model replies | done | this commit | `tools/site_test.py`; model timeout 40 to 110 s, output limit 3000 to 8000 tokens |
 | I dated forecasts, plain wording (2.1.1) | done | this commit | prompts changed after the 2.0 study; not re-evaluated against it |
 | J outside-world forecasts, own trial kept apart (2.1.2) | done | this commit | no schema change; new forecast kind `own_test` |
+| K daily limit in Settings (2.1.3) | done | this commit | front end only; the tool existed |
 
 ## Tests (latest run)
 
@@ -101,5 +102,7 @@ One question, one run per mode, on the owner's host (PHP 8.3, LiteSpeed) with `g
   and every forecast had a date. But all six forecasts were about a trial in the user's own office, even when the country,
   industry and horizon were given, so the prompt was at fault, not the question.
 - 2.1.2 makes outside-world forecasts and the single own trial separate fields, and the parser moves or drops misplaced
-  claims. Checked offline with two Claude models on the demo report, not yet with the hosted model.
+  claims. Checked offline with two Claude models on the demo report, then on the host (next item).
+- 2.1.2 on the host (deep, 7 calls, 4.5 min): four forecasts about the Iranian market and one labelled own trial. Each
+  outside forecast still needs only "at least one" case to come true. The causal critic was empty in 3 of 4 deep runs.
 - One question, run a few times, is a functional check, not evidence about quality or forecast accuracy.

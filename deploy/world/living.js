@@ -26,7 +26,7 @@ const lfF=(id,label,control,hint='')=>`<div class="lf-field"><label for="${id}">
 function lfSay(m){
  m=String(m||'');let x;
  if(/^Evidence-based mode needs/.test(m))return t('برای این حالت اول دست‌کم یک منبع اضافه کن.','Add at least one source to use this mode.');
- if(x=m.match(/^Only (-?\d+) model calls left today; this run may need up to (\d+)/))return t(`سهمیهٔ امروز کافی نیست: ${lfN(x[1])} فراخوانی مانده و این حالت تا ${lfN(x[2])} فراخوانی لازم دارد. حالت سبک‌تری انتخاب کن یا فردا ادامه بده.`,`Not enough budget today: ${x[1]} calls left and this mode may need ${x[2]}. Choose a lighter mode or continue tomorrow.`);
+ if(x=m.match(/^Only (-?\d+) model calls left today; this run may need up to (\d+)/))return t(`سهمیهٔ امروز کافی نیست: ${lfN(x[1])} فراخوانی مانده و این حالت تا ${lfN(x[2])} فراخوانی لازم دارد. حالت سبک‌تری انتخاب کن یا سقف را در «تنظیمات» بالا ببر.`,`Not enough budget today: ${x[1]} calls left and this mode may need ${x[2]}. Choose a lighter mode or continue tomorrow.`);
  if(/^No model provider/.test(m))return t('هنوز هیچ هوش مصنوعی‌ای وصل نشده است. از «بیشتر ← تنظیمات» کلید را وارد کن.','No AI provider is connected yet. Add a key under More, Settings.');
  if(/^Daily model-call budget/.test(m))return t('سهمیهٔ امروز تمام شده است. فردا از همین مرحله ادامه بده.','Today’s budget is used up. Continue from this step tomorrow.');
  if(/^CSV needs title/.test(m))return t('سطر اول باید نام ستون‌ها باشد و ستون‌های title و content را داشته باشد.','The first line must name the columns, including title and content.');
