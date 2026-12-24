@@ -16,12 +16,13 @@
 | F default mode from research, docs, guide, ZIP | done | `a5015f3` | `LF_RECOMMENDED_MODE = deep`; 133 checks |
 | E5 evidence arms | done | research `bec3ab1` | grounding up, quality not better; default unchanged |
 | G UI 2.1 for ordinary users | done | `7c223f7` and the next commit | front end only; backend, database and MCP unchanged |
+| H temporary test connection, longer model replies | done | this commit | `tools/site_test.py`; model timeout 40 to 110 s, output limit 3000 to 8000 tokens |
 
 ## Tests (latest run)
 
 | suite | result |
 |---|---|
-| tests/world_php/living.php (new) | PASS, 133 checks |
+| tests/world_php/living.php (new) | PASS, 144 checks |
 | dynamics, foresight, general, hybrid, reactions, runs, sensitivity, strategy (existing) | PASS, unchanged |
 | research/foresight_methods_2_0/tests/run.php | PASS, 37 checks (research branch) |
 

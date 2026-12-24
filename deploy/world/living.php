@@ -206,11 +206,12 @@ function lfSpec(): array {
  'decision_record'=>['Free. Record a decision with rationale, assumptions, expected outcome, risks and a review date.',['project'=>'id','decision'=>'text','rationale?'=>'long','assumption_ids?'=>'array','expected?'=>'text','risks?'=>'text','review_date?'=>'text']],
  'decision_review'=>['Free. Add the observed outcome and lessons to a decision.',['id'=>'id','outcome'=>'text','lessons?'=>'text']],
  'decision_list'=>['Free. Decisions for a project, with due reviews first.',['project'=>'id']],
+ 'site_check'=>['Free. Installation health for the owner or a test connection: PHP, extensions, storage, HTTPS, whether a model is connected, and remaining calls. Never shows keys.',[]],
  'foresight_settings'=>['Admin. Read or set the daily call budget and the default mode. Never shows keys.',['daily_calls?'=>'int','default_mode?'=>'lfmode']],
  ];
 }
 const LF_PAID=['research_interpret','research_run','research_continue','research_counterfactual','research_reverse','opportunity_discover','research_refresh'];
-const LF_READONLY=['research_preview','research_get','research_list','research_compare','research_export','research_explain_claim','research_consequences','research_changes','opportunity_list','opportunity_compare','evidence_search','evidence_list','forecast_list','forecast_performance','decision_list'];
+const LF_READONLY=['research_preview','site_check','research_get','research_list','research_compare','research_export','research_explain_claim','research_consequences','research_changes','opportunity_list','opportunity_compare','evidence_search','evidence_list','forecast_list','forecast_performance','decision_list'];
 
 /** Extra schema types for Living Foresight fields. */
 function lfSchemaType(string $type): ?array {
@@ -315,6 +316,7 @@ function lfTool(string $name,array $a){
  case 'decision_list':
   $p=lfProject($a['project']);
   return sql("SELECT * FROM lf_decisions WHERE owner=? AND project=? ORDER BY (outcome='' AND review_date IS NOT NULL AND review_date<=?) DESC,created DESC",lfOwner(),$p['id'],gmdate('Y-m-d'))->fetchAll(PDO::FETCH_ASSOC);
+ case 'site_check': return lfSiteCheck();
  case 'foresight_settings':
   check(lfOwner()==='admin','Admin only');
   if(isset($a['daily_calls'])){check($a['daily_calls']<=500,'At most 500 calls a day');putkv('lf_daily_calls',(string)$a['daily_calls']);}

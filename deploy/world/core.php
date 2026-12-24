@@ -41,7 +41,7 @@ function limitCalls($key,$max,$period){
  }
 }
 require_once __DIR__.'/story.php';
-function llm($provider,$prompt,$json=false,$max=null){
+function llm($provider,$prompt,$json=false,$max=null,$timeout=40){
  check(in_array($provider,['avalai','gemini'],true),'Select a provider.');
  check(function_exists('curl_init'),'Enable PHP curl');
  $key=kv($provider);$model=kv($provider.'_model');
@@ -56,7 +56,7 @@ function llm($provider,$prompt,$json=false,$max=null){
   else $body['max_tokens']=max(2400,(int)$max);
  }
  $ch=curl_init($url);
- curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json',($google?'x-goog-api-key: ':'Authorization: Bearer ').$key],CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>40,CURLOPT_RETURNTRANSFER=>true,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
+ curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json',($google?'x-goog-api-key: ':'Authorization: Bearer ').$key],CURLOPT_POSTFIELDS=>json_encode($body,JSON_UNESCAPED_UNICODE),CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>$timeout,CURLOPT_RETURNTRANSFER=>true,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
  runStage('provider');
  $raw=curl_exec($ch);
  runLlmDiagnostics($ch,$raw,$provider,$model);
@@ -80,6 +80,7 @@ require_once __DIR__.'/lab.php';
 require_once __DIR__.'/generative.php';
 require_once __DIR__.'/foresight.php';
 require_once __DIR__.'/living.php';
+require_once __DIR__.'/living_access.php';
 function toolspec(){
  return lfSpec()+gwSpec()+labSpecs()+storySpec()+[
  'world_foresight'=>['Paid. Compare three conditional industry futures without live data. Include market and changes in question.',['question'=>'long','years'=>'years','context?'=>'text','lang'=>'lang','provider?'=>'provider']],

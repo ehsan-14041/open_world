@@ -36,19 +36,20 @@ function lfDailyLimit(): int { $v=kv('lf_daily_calls'); return $v===''?30:(int)$
 function lfUsedToday(): int { return (int)sql('SELECT COUNT(*) FROM lf_calls WHERE created>=?',strtotime(gmdate('Y-m-d').' 00:00:00 UTC'))->fetchColumn(); }
 function lfPaidAllowed(): void {
  $o=lfOwner();
- if($o==='admin')return;
+ if($o==='admin'||lfIsTester($o))return; // tester calls are capped in lfCall
  check(kv('lf_guest_paid')==='yes','Model calls are admin only on this installation.');
  limitCalls('lf-guest-'.$o,12,86400);
 }
 
 /** The only place a model is called. Budget first, then call, then log (success or failure). */
-function lfCall(array $ctx,string $prompt,int $max=3000): string {
+function lfCall(array $ctx,string $prompt,int $max=8000): string {
  global $lfProvider;
  check(lfUsedToday()<lfDailyLimit(),'Daily model-call budget reached ('.lfDailyLimit().'). Nothing was called.');
+ lfTesterBudget();
  $t0=microtime(true);$provider=null;$model=null;$text='';$err=null;
  try{
   if(is_callable($lfProvider)){$r=($lfProvider)($ctx['stage'],$prompt);$provider='fixture';$model='fixture';$text=(string)$r;}
-  else{$r=llm($ctx['provider']??kv('default'),$prompt,true,$max);$provider=$r['provider'];$model=$r['model'];$text=$r['text'];}
+  else{@set_time_limit(180);$pv=$ctx['provider']??kv('default');$r=llm($pv,$prompt,true,$pv==='gemini'?$max*2:$max,110);/* Gemini counts its thinking in the output limit */$provider=$r['provider'];$model=$r['model'];$text=$r['text'];}
  }catch(Throwable $e){$err=mb_substr($e->getMessage(),0,300);}
  sql('INSERT INTO lf_calls(owner,project,job,stage,provider,model,prompt_chars,response_chars,ms,ok,error,created) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
   lfOwner(),$ctx['project']??null,$ctx['job']??null,$ctx['stage'],$provider??($ctx['provider']??kv('default')),$model,mb_strlen($prompt),mb_strlen($text),(int)round((microtime(true)-$t0)*1000),$err===null?1:0,$err,lfNow());

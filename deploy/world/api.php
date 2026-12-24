@@ -32,11 +32,13 @@ if(isset(toolspec()[$n])){
  limitCalls('web'.$owner,180,60);output(dispatch($n,$a));}
 check($owner==='admin','Admin only');
 if($n==='guest_story'){putkv('guest_story',($a['enable']??false)===true?'yes':'no');output(true);}
-if($n==='settings')output(['guest_story'=>kv('guest_story')==='yes','avalai'=>!!kv('avalai'),'gemini'=>!!kv('gemini'),'avalai_model'=>kv('avalai_model'),'gemini_model'=>kv('gemini_model'),'default'=>kv('default'),'token'=>!!kv('token'),'invite'=>!!kv('invite'),'curl'=>extension_loaded('curl')]);
+if($n==='settings')output(['test_until'=>kv('test')!==''&&(int)kv('test_until')>time()?(int)kv('test_until'):0,'guest_story'=>kv('guest_story')==='yes','avalai'=>!!kv('avalai'),'gemini'=>!!kv('gemini'),'avalai_model'=>kv('avalai_model'),'gemini_model'=>kv('gemini_model'),'default'=>kv('default'),'token'=>!!kv('token'),'invite'=>!!kv('invite'),'curl'=>extension_loaded('curl')]);
 if($n==='rotate'){
- $k=$a['kind'];check(in_array($k,['token','invite'],true));
+ $k=$a['kind'];check(in_array($k,['token','invite','test'],true));
  $secret=empty($a['disable'])?bin2hex(random_bytes(24)):'';
- putkv($k,$secret?hash('sha256',$secret):'');output(['secret'=>$secret]);
+ putkv($k,$secret?hash('sha256',$secret):'');
+ if($k==='test')putkv('test_until',$secret?(string)(time()+LF_TEST_HOURS*3600):'');
+ output(['secret'=>$secret]+($k==='test'&&$secret?['until'=>(int)kv('test_until')]:[]));
 }
 if($n==='save'){
  $provider=$a['provider'];check(in_array($provider,['avalai','gemini'],true));

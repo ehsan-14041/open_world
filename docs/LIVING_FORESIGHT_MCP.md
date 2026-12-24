@@ -1,7 +1,20 @@
 # Living Foresight 2.0: MCP
 
 The endpoint is `mcp.php` (Streamable HTTP, JSON-RPC 2.0), as in 1.8. Authenticate with the bearer token from Settings.
-The server version is `2.0.0-beta`.
+The server version is `2.1.0-beta`.
+
+## Temporary test connection
+
+In Settings, "Let Claude test this site" downloads `open-world-test.json` (address, token, expiry). It is meant for a tester
+who should not hold the admin token:
+
+- it expires after 24 hours, and creating a new file or revoking it ends the old one at once;
+- it works in its own empty workspace and cannot read the owner's projects;
+- it can use the research, evidence, opportunity, forecast and decision tools plus `site_check`, but not settings, keys or
+  the older engines;
+- it can make at most 10 model calls in total, failed calls included, inside the normal daily budget.
+
+`python tools/site_test.py open-world-test.json` runs the free checks. `--deep "question"` adds one real deep analysis.
 
 ## Conventions
 
@@ -74,4 +87,5 @@ The server version is `2.0.0-beta`.
 | `decision_record` | free | Free. Record a decision with rationale, assumptions, expected outcome, risks and a review date. |
 | `decision_review` | free | Free. Add the observed outcome and lessons to a decision. |
 | `decision_list` | free | Free. Decisions for a project, with due reviews first. |
+| `site_check` | free | Installation health for the owner or a test connection. Never shows keys. |
 | `foresight_settings` | free | Admin. Read or set the daily call budget and the default mode. Never shows keys. |

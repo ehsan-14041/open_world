@@ -231,6 +231,29 @@ $owner = 'guest1';
 rejects(fn() => $T('foresight_settings', []), 'settings are admin only', 'Admin only');
 $owner = 'admin';
 putkv('lf_default_mode', '');
+
+// ---------------------------------------------------------------- temporary test connection
+$tok = hash('sha256', 'abc'); putkv('test', $tok); putkv('test_until', (string)(time() + 100));
+$to = lfTesterOwner($tok);
+ok(lfIsTester($to) && lfTesterOwner(hash('sha256', 'other')) === '', 'test token maps to its own workspace; a wrong one is refused');
+putkv('test_until', (string)(time() - 1)); ok(lfTesterOwner($tok) === '', 'expired test token is refused');
+putkv('test_until', (string)(time() + 100)); putkv('test', ''); ok(lfTesterOwner('') === '' && lfTesterOwner($tok) === '', 'revoked or empty test token is refused');
+$allowed = lfAllowedTools($to);
+ok(isset($allowed['research_run'], $allowed['site_check']) && !isset($allowed['foresight_settings']) && !isset($allowed['world_create']) && !isset($allowed['list_branches']) && !isset($allowed['start_story']), 'test tools exclude settings and the older engines');
+ok(count(lfAllowedTools('admin')) === count(toolspec()), 'admin tool list is unchanged');
+$secretProject = $T('research_create', ['question' => 'What if my private plan changes everything?'])['id'];
+putkv('gemini', 'KEY-MUST-NOT-LEAK'); putkv('gemini_model', 'm1'); $wasDefault = kv('default'); putkv('default', 'gemini');
+$owner = $to;
+ok($T('research_list', [])['projects'] === [], 'tester sees none of the owner projects');
+rejects(fn() => $T('research_get', ['project' => $secretProject]), 'tester cannot open an owner project');
+$sc = $T('site_check', []);
+ok($sc['model_connected'] && $sc['test']['calls_left'] === LF_TEST_CALLS && !str_contains(json_encode($sc), 'KEY-MUST'), 'site check reports health and never the key');
+putkv('lf_daily_calls', '500'); $n0 = count($seen);
+for ($i = 0; $i < LF_TEST_CALLS; $i++) { $queue[] = ['x' => 1]; lfCall(['stage' => 'analysis'], 'p'); }
+rejects(fn() => lfCall(['stage' => 'analysis'], 'p'), 'tester is stopped at the call cap', 'model calls');
+ok(count($seen) === $n0 + LF_TEST_CALLS, 'nothing is called beyond the cap');
+$owner = 'guest1'; rejects(fn() => $T('site_check', []), 'guests cannot read site health', 'Admin only');
+$owner = 'admin'; putkv('default', $wasDefault); putkv('gemini', ''); putkv('lf_daily_calls', '25');
 ok(lfDefaultMode() === 'deep', 'default mode is the research-recommended E4 pipeline when unset');
 $pvd = $T('research_preview', ['project' => $T('research_create', ['question' => 'What if desalinated water became cheap?'])['id']]);
 ok($pvd['default_mode'] === 'deep' && count(array_filter($pvd['modes'], fn($m) => $m['recommended'])) === 1, 'preview marks exactly one recommended mode');
