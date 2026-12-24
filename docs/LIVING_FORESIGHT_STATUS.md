@@ -17,12 +17,13 @@
 | E5 evidence arms | done | research `bec3ab1` | grounding up, quality not better; default unchanged |
 | G UI 2.1 for ordinary users | done | `7c223f7` and the next commit | front end only; backend, database and MCP unchanged |
 | H temporary test connection, longer model replies | done | this commit | `tools/site_test.py`; model timeout 40 to 110 s, output limit 3000 to 8000 tokens |
+| I dated forecasts, plain wording (2.1.1) | done | this commit | prompts changed after the 2.0 study; not re-evaluated against it |
 
 ## Tests (latest run)
 
 | suite | result |
 |---|---|
-| tests/world_php/living.php (new) | PASS, 144 checks |
+| tests/world_php/living.php (new) | PASS, 153 checks |
 | dynamics, foresight, general, hybrid, reactions, runs, sensitivity, strategy (existing) | PASS, unchanged |
 | research/foresight_methods_2_0/tests/run.php | PASS, 37 checks (research branch) |
 
@@ -83,3 +84,18 @@ These ran on the local PHP server with the offline demo and manual entries. No m
 
 With the owner's approval, run one live `deep` analysis on a real question with the configured provider. Check the
 call count, stage resumption and output parsing against real model replies.
+
+### First hosted run with a real model (2026-12-24)
+
+One question, one run per mode, on the owner's host (PHP 8.3, LiteSpeed) with `gpt-6.1-sol` through AvalAI, version 2.1.0.
+
+| mode | calls | wall time | longest call |
+|---|---|---|---|
+| quick | 2 | about 2 min | 62 s |
+| deep | 7 (the causal critic found nothing, so one revision was skipped) | about 5 min | 77 s |
+
+- Both runs finished without errors or retries. The discovery critic raised five points and all five appear in the final report.
+- Weak points: none of the forecasts had a date, and the wording was dense. Version 2.1.1 addresses both in the prompts.
+- 2.1.1 asks the model for a dated, checkable forecast, drops impossible or past dates, and asks the user for a date
+  before an undated forecast is committed. Its effect with a real model is not yet measured.
+- One question is a functional check, not evidence about quality or forecast accuracy.

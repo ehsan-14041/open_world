@@ -91,8 +91,14 @@ function lfReportShape(): string {
  foreach(array_slice(array_keys(LF_SECTIONS),1) as $k)$parts[]="\"$k\":[{\"t\":\"...\",\"because\":\"...\",\"refs\":[\"A1\"]}]";
  return '{'.implode(',',$parts).'}';
 }
+/** Wording rules for ordinary readers. They change how a point is said, never how certain it is. */
+function lfPlainWords(): string {
+ return 'WRITING STYLE: write for a smart reader who is not an expert. Use short sentences (about 20 words or fewer), one idea per sentence, everyday words and active verbs. '
+  .'Say who does what. Do not use semicolons, stacked nouns or consultant jargon; if a technical word is needed, explain it in a few words. Prefer a concrete example (a shop, a clinic, an accountant) to an abstract category, and never present an example as a real case. '
+  .'State a condition or doubt once, where it matters, not in every sentence. In Persian use natural, simple written Persian, not translated English. ';
+}
 function lfReportRules(): string {
- return 'Each list has 1-4 items. t = one or two sentences (max 45 words); because = what supports it (max 25 words); refs = ids of ASSUMPTIONS or EVIDENCE it relies on (empty if none). '
+ return lfPlainWords().'Each list has 1-4 items. t = one to three short sentences (max 45 words); because = what supports it (max 25 words); refs = ids of ASSUMPTIONS or EVIDENCE it relies on (empty if none). '
   .'If a section genuinely has nothing, give one item whose t starts with "None identified" or «موردی شناسایی نشد». '
   .'situation = present context; drivers = main changes and mechanisms; direct = immediate effects; indirect = second/third-order effects; cross_industry = adjacent markets; winners_losers = who gains/loses and why; '
   .'counterforces = what slows or reverses it; futures = 2-3 structurally different developments; timeline = near/medium/long term; opportunities = practical openings; risks; uncertainties; '
@@ -113,14 +119,28 @@ function lfPromptRevise(array $p,array $ctx,array $report,array $issues): string
  return lfHeader($p,$ctx).'Revise the report. Accept an issue only where it is right; keep what is good; do not grow the report, replace weaker content. '.lfReportRules()
   .' Return {"report":'.lfReportShape().',"changed":[{"section":"...","why":"max 20 words"}],"rejected":[{"issue":0,"why":"max 20 words"}]}. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report,'review'=>$issues]);
 }
+/** A forecast nobody can check later is worthless: every one needs an observable event, a source to look at and a date. */
+function lfForecastRules(array $p): string {
+ $d=fn($m)=>gmdate('Y-m-d',strtotime("+$m months"));
+ return 'FORECAST RULES: each statement names one observable event or change, who it concerns and where, so that two people checking it would agree on yes or no. Avoid "may", "could" and "if done well". '
+  .'resolution = the exact place or measurement to look at and what counts as yes. deadline is REQUIRED: the date on which to check, a real date after today'.(trim((string)$p['horizon'])!==''?' and inside the horizon of the question':'').'. '
+  .'It is a checking date you choose, not a claim of certainty. At least two deadlines must fall between '.$d(3).' and '.$d(12).' so the user can learn early. If the place or industry is unknown, forecast something the user can check in their own business or in a public source. '
+  .'Leave out a forecast that cannot be checked this way. ';
+}
+/** Model-given checking date: a real calendar date after today and at most 30 years ahead, else null (the user is asked for one). */
+function lfForecastDeadline(string $d): ?string {
+ if(!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/',$d,$m)||!checkdate((int)$m[2],(int)$m[3],(int)$m[1]))return null;
+ return $d>gmdate('Y-m-d')&&$d<=gmdate('Y-m-d',strtotime('+30 years'))?$d:null;
+}
 function lfPromptExtract(array $p,array $ctx,array $report): string {
- return lfHeader($p,$ctx).'From the report, extract structured objects. Use only what the report states or directly implies. '
+ return lfHeader($p,$ctx).'From the report, extract structured objects. Use only what the report states or directly implies. '.lfPlainWords()
   .'Return {"consequences":[{"id":"c1","text":"max 25 words","order":1,"from":"driver or consequence id","domain":"...","mechanism":"max 20 words","timing":"near|medium|long"}],'
   .'"value_migration":[{"from":"who loses value","to":"who gains","why":"max 25 words"}],'
   .'"opportunities":[{'.implode(',',array_map(fn($f)=>"\"$f\":\"...\"",LF_OPPORTUNITY_FIELDS)).'}],'
-  .'"forecasts":[{"statement":"checkable claim","kind":"conditional|falsifiable|qualitative|hypothesis","condition":"...","resolution":"how a person would check it","deadline":"YYYY-MM-DD or empty"}],'
+  .'"forecasts":[{"statement":"checkable claim","kind":"conditional|falsifiable|qualitative|hypothesis","condition":"...","resolution":"how a person would check it","deadline":"YYYY-MM-DD"}],'
   .'"new_assumptions":["assumptions the report relies on that are not in ASSUMPTIONS"]}. '
-  .'Limits: 6-14 consequences with order 1, 2 or 3 and "from" pointing to an earlier id or "driver"; 2-5 opportunities; 2-6 forecasts without probabilities; at most 5 new_assumptions. No market sizes, no scores. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
+  .'Limits: 6-14 consequences with order 1, 2 or 3 and "from" pointing to an earlier id or "driver"; 2-5 opportunities; 2-6 forecasts without probabilities; at most 5 new_assumptions. '
+  .lfForecastRules($p).'No market sizes, no scores. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
 }
 
 // ---------------------------------------------------------------------------------------------------- validation
@@ -175,7 +195,7 @@ function lfParseExtras($j): array {
  $ops=[];foreach(array_slice((array)($j['opportunities']??[]),0,6) as $o){if(!is_array($o)||$s($o['title']??'')==='')continue;$x=[];foreach(LF_OPPORTUNITY_FIELDS as $f)$x[$f]=$s($o[$f]??'',400);$ops[]=$x;}
  $vm=[];foreach(array_slice((array)($j['value_migration']??[]),0,6) as $v)if(is_array($v)&&$s($v['from']??'')!=='')$vm[]=['from'=>$s($v['from'],120),'to'=>$s($v['to']??'',120),'why'=>$s($v['why']??'')];
  $fc=[];foreach(array_slice((array)($j['forecasts']??[]),0,8) as $f){if(!is_array($f)||$s($f['statement']??'')==='')continue;$d=$s($f['deadline']??'',10);
-  $fc[]=['statement'=>$s($f['statement'],500),'kind'=>in_array($f['kind']??'',LF_FORECAST_KINDS,true)?$f['kind']:'hypothesis','condition'=>$s($f['condition']??''),'resolution'=>$s($f['resolution']??''),'deadline'=>preg_match('/^\d{4}-\d{2}-\d{2}$/',$d)?$d:null];}
+  $fc[]=['statement'=>$s($f['statement'],500),'kind'=>in_array($f['kind']??'',LF_FORECAST_KINDS,true)?$f['kind']:'hypothesis','condition'=>$s($f['condition']??''),'resolution'=>$s($f['resolution']??''),'deadline'=>lfForecastDeadline($d)];}
  $na=array_values(array_filter(array_map(fn($x)=>$s($x,400),array_slice((array)($j['new_assumptions']??[]),0,5))));
  if(!$cons)return [null,['no consequences']];
  return [['consequences'=>$cons,'opportunities'=>$ops,'value_migration'=>$vm,'forecasts'=>$fc,'new_assumptions'=>$na],[]];

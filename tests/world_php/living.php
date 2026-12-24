@@ -74,6 +74,11 @@ ok(end($p['report']['extras']['consequences'])['from'] === 'driver', 'dangling c
 ok(!isset($p['report']['extras']['opportunities'][0]['market_size']), 'opportunity keeps only schema fields (no invented market size)');
 $fc = $T('forecast_list', ['project' => $p['id']])['forecasts'];
 ok(count($fc) === 1 && $fc[0]['status'] === 'DRAFT' && $fc[0]['probability'] === null, 'extracted forecast is DRAFT with no probability even if the model gave one');
+ok($fc[0]['deadline'] === '2027-12-31', 'extracted forecast keeps its checking date');
+$xp = lfPromptExtract(['horizon' => '5 years'] + lfRow('lf_projects', $p['id']), ['assumptions' => [], 'evidence' => []], rep());
+ok(str_contains($xp, 'deadline is REQUIRED') && str_contains($xp, 'inside the horizon') && str_contains($xp, gmdate('Y-m-d', strtotime('+3 months'))), 'extraction asks for a dated, checkable forecast');
+ok(str_contains($xp, 'WRITING STYLE') && str_contains($seen[0][1], 'WRITING STYLE'), 'report and extraction prompts ask for plain words');
+foreach (['2001-01-01', '2027-02-31', 'next year', '', '2999-01-01', gmdate('Y-m-d')] as $bad) ok(lfForecastDeadline($bad) === null, "unusable forecast date dropped: '$bad'");
 ok(count(array_filter($p['assumptions'], fn($x) => $x['origin'] === 'model' && $x['status'] === 'UNVERIFIED')) === 1, 'model assumption stored as UNVERIFIED');
 
 // ---------------------------------------------------------------- failure, retry and resume
