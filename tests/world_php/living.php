@@ -87,6 +87,29 @@ ok(str_contains($xp, 'WRITING STYLE') && str_contains($seen[0][1], 'WRITING STYL
 foreach (['2001-01-01', '2027-02-31', 'next year', '', '2999-01-01', gmdate('Y-m-d')] as $bad) ok(lfForecastDeadline($bad) === null, "unusable forecast date dropped: '$bad'");
 ok(count(array_filter($p['assumptions'], fn($x) => $x['origin'] === 'model' && $x['status'] === 'UNVERIFIED')) === 1, 'model assumption stored as UNVERIFIED');
 
+// ---------------------------------------------------------------- citation check (2.1.4)
+$ce = $T('research_create', ['question' => 'Citation case', 'assumptions' => ['Change is gradual']]);
+foreach (['one', 'two'] as $x) $T('evidence_add', ['project' => $ce['id'], 'kind' => 'news', 'title' => "Source $x", 'content' => "Content $x"]);
+$cr = lfProject($ce['id'])['revision'];
+$bad = fn(...$xs) => ['unsupported_refs' => array_map(fn($x) => ['at' => $x[0], 'ref' => $x[1], 'why' => 'off topic'], $xs)];
+$seen = [];
+$queue = [rep('d', ['E1', 'E2', 'A1']), ['issues' => [], 'no_significant_issue' => true] + $bad(['executive', 'E2']),
+    extras() + $bad(['situation[0]', 'E1'], ['situation[0]', 'A1'], ['situation[1]', 'E1'], ['situation[9]', 'E1'], ['nowhere[0]', 'E1'], ['executive[0]', 'E2'])];
+$r = $T('research_run', ['project' => $ce['id'], 'revision' => $cr, 'mode' => 'evidence']);
+while (!$r['done']) $r = $T('research_continue', ['project' => $ce['id']]);
+$c = $T('research_get', ['project' => $ce['id']])['report'];
+$al = lfContext(lfProject($ce['id']), true)['alias'];
+ok($c['report']['executive']['refs'] === [$al['E1'], $al['A1']] && $c['report']['executive']['unsupported'][0]['id'] === $al['E2'], 'critic: unsupported citation leaves the statement and is kept on record');
+ok($c['report']['situation'][0]['refs'] === [$al['E2'], $al['A1']], 'final check removes only the named evidence citation, never an assumption');
+ok($c['extras']['refs_check'] === ['checked' => true, 'removed' => 1], 'unknown places, absent and repeated citations are ignored');
+ok($c['usage']['calls'] === 3, 'citation check adds no model call');
+ok(str_contains($seen[1][1], 'CITATION CHECK') && str_contains($seen[2][1], 'CITATION CHECK') && !str_contains($xp, 'CITATION CHECK'), 'citations are checked only when evidence is in use');
+$queue = [rep('d', ['E1']), ['issues' => []], extras()];
+$r = $T('research_run', ['project' => $ce['id'], 'revision' => lfProject($ce['id'])['revision'], 'mode' => 'evidence']);
+while (!$r['done']) $r = $T('research_continue', ['project' => $ce['id']]);
+$c = $T('research_get', ['project' => $ce['id']])['report'];
+ok($c['extras']['refs_check']['checked'] === false && $c['report']['executive']['refs'] === [$al['E1']], 'missing check is recorded as not checked, and nothing is removed');
+
 // ---------------------------------------------------------------- failure, retry and resume
 $q = $T('research_create', ['question' => 'What happens if water declines by a third?']);
 $queue = ['not json', 'still not json'];

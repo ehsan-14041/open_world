@@ -110,10 +110,37 @@ function lfQuestionData(array $p): array { return ['question'=>$p['question'],'i
 function lfPromptAnalysis(array $p,array $ctx): string {
  return lfHeader($p,$ctx).'You are a strategic foresight analyst. Analyse the question. '.lfReportRules().' Return exactly: '.lfReportShape().' DATA: '.lfJ(lfQuestionData($p));
 }
+/** Ask for a check of every evidence citation. Rides on a call that happens anyway, so it costs no extra call. */
+function lfRefRules(): string {
+ return 'CITATION CHECK: go through every item whose refs contain an E id and compare its t with the content of that evidence item. List in "unsupported_refs" each citation where the content does not itself state or directly show the main point of t. '
+  .'Being about the same topic is not support. A source that supports only a side detail, or a vendor\'s claim about its own product used as a general fact, is not support. Keep citations that do support the point; the list may be empty. ';
+}
+const LF_REF_SHAPE='"unsupported_refs":[{"at":"section[index]","ref":"E1","why":"max 15 words"}]';
+/** Take unsupported evidence citations off their statements. Assumption refs, unknown places and refs the item does not carry are
+ *  ignored. Returns [report, number removed], or null for the number when the model gave no list (then nothing was checked). */
+function lfDropRefs(array $report,$list,array $alias): array {
+ if(!is_array($list))return [$report,null];
+ $n=0;
+ foreach(array_slice($list,0,80) as $x){
+  if(!is_array($x)||!is_string($x['at']??null)||!is_string($x['ref']??null)||!preg_match('/^E\d+$/',$x['ref'])||!isset($alias[$x['ref']]))continue;
+  if(!preg_match('/^([a-z_]+)(?:\[(\d+)\])?$/',trim($x['at']),$m)||!isset(LF_SECTIONS[$m[1]]))continue;
+  $id=$alias[$x['ref']];
+  if($m[1]==='executive')$it=&$report['executive'];
+  elseif(isset($m[2],$report[$m[1]][(int)$m[2]]))$it=&$report[$m[1]][(int)$m[2]];
+  else continue;
+  if(is_array($it)&&in_array($id,$it['refs'],true)){
+   $it['refs']=array_values(array_diff($it['refs'],[$id]));
+   $it['unsupported'][]=['id'=>$id,'why'=>mb_substr(trim(is_string($x['why']??null)?$x['why']:''),0,200)];$n++;
+  }
+  unset($it);
+ }
+ return [$report,$n];
+}
 function lfPromptCritique(array $p,array $ctx,array $report,string $focus): string {
  return lfHeader($p,$ctx).'You are an independent reviewer. Check the report ONLY for: '.LF_FOCUS[$focus].'. Cite locations as section[index], e.g. "counterforces[1]". '
   .'If nothing significant is wrong return "no_significant_issue":true and an empty list. At most 6 issues, most important first. '
-  .'Return {"issues":[{"refs":["section[index]"],"issue":"max 35 words","severity":"high|medium|low","fix":"max 35 words"}],"no_significant_issue":false}. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
+  .($ctx['evidence']?lfRefRules():'')
+  .'Return {"issues":[{"refs":["section[index]"],"issue":"max 35 words","severity":"high|medium|low","fix":"max 35 words"}],'.($ctx['evidence']?LF_REF_SHAPE.',':'').'"no_significant_issue":false}. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
 }
 function lfPromptRevise(array $p,array $ctx,array $report,array $issues): string {
  return lfHeader($p,$ctx).'Revise the report. Accept an issue only where it is right; keep what is good; do not grow the report, replace weaker content. '.lfReportRules()
@@ -145,9 +172,9 @@ function lfPromptExtract(array $p,array $ctx,array $report): string {
   .'"opportunities":[{'.implode(',',array_map(fn($f)=>"\"$f\":\"...\"",LF_OPPORTUNITY_FIELDS)).'}],'
   .'"forecasts":[{"statement":"checkable claim","kind":"conditional|falsifiable|qualitative|hypothesis","condition":"...","resolution":"how a person would check it","deadline":"YYYY-MM-DD"}],'
   .'"own_test":{"statement":"expected result of the trial","condition":"...","resolution":"what to measure and what counts as yes","deadline":"YYYY-MM-DD"},'
-  .'"new_assumptions":["assumptions the report relies on that are not in ASSUMPTIONS"]}. '
+  .'"new_assumptions":["assumptions the report relies on that are not in ASSUMPTIONS"]'.($ctx['evidence']?','.LF_REF_SHAPE:'').'}. '
   .'Limits: 6-14 consequences with order 1, 2 or 3 and "from" pointing to an earlier id or "driver"; 2-5 opportunities; 3-5 forecasts without probabilities; at most 5 new_assumptions. '
-  .lfForecastRules($p).'No market sizes, no scores. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
+  .lfForecastRules($p).($ctx['evidence']?lfRefRules():'').'No market sizes, no scores. DATA: '.lfJ(['question'=>lfQuestionData($p),'report'=>$report]);
 }
 
 // ---------------------------------------------------------------------------------------------------- validation
@@ -279,12 +306,21 @@ function lfRunContinue(array $p): array {
   };
   $rp=fn($x)=>array_slice(lfParseReport($x,$ctx['alias']),0,2);
   if($what==='analysis'){$st['report']=$attempt(lfPromptAnalysis($p,$ctx),$rp);}
-  elseif($what==='critique'){$st['issues']=$attempt(lfPromptCritique($p,$ctx,lfReportForModel($st['report'],$ctx['alias']),$focus),'lfParseIssues');$st['trace'][]=['focus'=>$focus,'issues'=>$st['issues']];}
+  elseif($what==='critique'){$raw=null;
+   $st['issues']=$attempt(lfPromptCritique($p,$ctx,lfReportForModel($st['report'],$ctx['alias']),$focus),function($x)use(&$raw){$raw=$x;return lfParseIssues($x);});
+   $tr=['focus'=>$focus,'issues'=>$st['issues']];
+   if($ctx['evidence']){[$st['report'],$n]=lfDropRefs($st['report'],$raw['unsupported_refs']??null,$ctx['alias']);$tr['refs_removed']=$n;}
+   $st['trace'][]=$tr;}
   elseif($what==='revise'){
    if(!$st['issues']){$st['trace'][]=['revise'=>'skipped: no issues']; /* no call needed */}
    else $st['report']=$attempt(lfPromptRevise($p,$ctx,lfReportForModel($st['report'],$ctx['alias']),$st['issues']),fn($x)=>is_array($x)?$rp($x['report']??null):[null,['not an object']]);
   }
-  elseif($what==='extract'){$st['extras']=$attempt(lfPromptExtract($p,$ctx,lfReportForModel($st['report'],$ctx['alias'])),'lfParseExtras');}
+  elseif($what==='extract'){$raw=null;
+   $st['extras']=$attempt(lfPromptExtract($p,$ctx,lfReportForModel($st['report'],$ctx['alias'])),function($x)use(&$raw){$raw=$x;return lfParseExtras($x);});
+   if($ctx['evidence']){ // last look at the final text: the revision may have added citations no critic saw
+    [$st['report'],$n]=lfDropRefs($st['report'],$raw['unsupported_refs']??null,$ctx['alias']);
+    $st['extras']['refs_check']=['checked'=>$n!==null,'removed'=>(int)$n];
+   }}
   $i++;
   sql('UPDATE lf_jobs SET stage=?,state=?,updated=? WHERE id=?',$i,lfJ($st),lfNow(),$j['id']);
   if($i>=count($stages)){
@@ -424,7 +460,7 @@ function lfRefresh(array $p,int $revision,bool $paid,bool $apply): array {
    $jid,$p['id'],lfOwner(),'update','standard',lfJ(['revise']),0,lfJ(['report'=>lfD($v['report']),'issues'=>$issues,'extras_keep'=>true,'trigger'=>'evidence_update','note'=>$c['classification'],'update_id'=>$uid,'with_evidence'=>true]),'running',0,1+LF_RETRY_ALLOWANCE,null,null,lfNow(),lfNow());
   $r=lfRunContinue($p);
   if(!empty($r['done'])){ // keep the previous extraction (no extra call); mark it as carried over
-   $nv=lfRow('lf_versions',$r['version']);$ex=lfD($v['extras']);$ex['carried_over_from']=$v['id'];$ex['critique_trace']=lfD($nv['extras'])['critique_trace']??[];
+   $nv=lfRow('lf_versions',$r['version']);$ex=lfD($v['extras']);unset($ex['refs_check']);/* new citations were not checked */$ex['carried_over_from']=$v['id'];$ex['critique_trace']=lfD($nv['extras'])['critique_trace']??[];
    sql('UPDATE lf_versions SET extras=? WHERE id=?',lfJ($ex),$nv['id']);
   }
   $out['applied']=$r;

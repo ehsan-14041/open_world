@@ -36,7 +36,7 @@ function lfMarkdown(array $p,?array $v,?array $r,array $extras,array $fc): strin
  if($r){
   foreach(LF_SECTIONS as $k=>$title){
    $o[]='## '.lfLabel($title,$L);
-   foreach(lfItems($r[$k]??[]) as $it){$o[]='- '.$it['t'].(lfBecause($it['because'])!==''?' _('.($fa?'زیرا ':'because ').lfBecause($it['because']).')_':'').($it['refs']?' ['.implode(', ',array_map(fn($x)=>substr($x,0,6),$it['refs'])).']':'');}
+   foreach(lfItems($r[$k]??[]) as $it){$o[]='- '.$it['t'].(lfBecause($it['because'])!==''?' _('.($fa?'زیرا ':'because ').lfBecause($it['because']).')_':'').($it['refs']?' ['.implode(', ',array_map(fn($x)=>substr($x,0,6),$it['refs'])).']':'').(!empty($it['unsupported'])?($fa?' (ارجاع نامرتبط برداشته شد)':' (unsupported citation removed)'):'');}
    $o[]='';
   }
  }else{$o[]=$fa?'_هنوز تحلیلی اجرا نشده است._':'_No analysis has been run yet._';$o[]='';}

@@ -145,9 +145,10 @@ function lfRender(){
 /** How much of the report rests on something checkable. A count, not a confidence score. */
 function lfTrust(r){
  const A=new Set((lf.p.assumptions||[]).map(a=>a.id)),all=Object.keys(LF_SECTIONS).flatMap(k=>k==='executive'?[r.executive]:(r[k]||[]));
- const src=all.filter(c=>(c.refs||[]).some(x=>lf.ev[x])).length,asm=all.filter(c=>!(c.refs||[]).some(x=>lf.ev[x])&&(c.refs||[]).some(x=>A.has(x))).length,none=all.length-src-asm,w=n=>(n/all.length*100).toFixed(1)+'%';
+ const src=all.filter(c=>(c.refs||[]).some(x=>lf.ev[x])).length,asm=all.filter(c=>!(c.refs||[]).some(x=>lf.ev[x])&&(c.refs||[]).some(x=>A.has(x))).length,none=all.length-src-asm,rm=all.reduce((n,c)=>n+(c.unsupported||[]).length,0),w=n=>(n/all.length*100).toFixed(1)+'%';
  return '<section class="lf-trust"><h2>'+t('این گزارش به چه چیزی تکیه دارد؟','What does this report rest on?')+'</h2><div class="lf-bar" aria-hidden="true"><i class="src" style="width:'+w(src)+'"></i><i class="asm" style="width:'+w(asm)+'"></i><i class="non" style="width:'+w(none)+'"></i></div>'
  +'<ul><li class="src">'+t(`${lfN(src)} نکته منبع دارد`,`${src} statements cite a source`)+'</li><li class="asm">'+t(`${lfN(asm)} نکته بر یک فرض تکیه دارد`,`${asm} rest on an assumption`)+'</li><li class="non">'+t(`${lfN(none)} نکته فقط استدلال هوش مصنوعی است`,`${none} are AI reasoning only`)+'</li></ul>'
+ +(rm?'<p>'+t(`${lfN(rm)} ارجاع برداشته شد، چون متن منبع از آن نکته پشتیبانی نمی‌کرد. این بررسی را هم هوش مصنوعی انجام داده است.`,`${rm} citations were removed because the source text did not support the point. This check was also done by AI.`)+'</p>':'')
  +'<p class="lf-muted">'+t('این گزارش می‌گوید «اگر این تغییر رخ دهد، احتمالاً چه می‌شود». پیش‌بینی قطعی نیست؛ برای تصمیم مهم، نکته‌های اصلی را خودت بررسی کن.','This report explores what may follow if the change happens. It is not a verified forecast; check the key points yourself before an important decision.')+'</p></section>';
 }
 
@@ -221,7 +222,8 @@ async function lfTabRender(){
 /** One statement: text, its reason, what it rests on, and a single button that opens everything else. */
 function lfClaim(sec,i,it){
  const key=sec+':'+i,x=lf.explain[key],A=Object.fromEntries((lf.p.assumptions||[]).map(a=>[a.id,a]));
- const refs=(it.refs||[]).map(id=>lf.ev[id]?`<button class="lf-ref src" data-do="lfRef:${id}">${t('منبع: ','Source: ')}${esc(lf.ev[id].title)}</button>`:A[id]?`<button class="lf-ref asm" data-do="lfRef:${id}">${t('بر پایهٔ یک فرض','Rests on an assumption')}</button>`:'').join('');
+ const refs=(it.refs||[]).map(id=>lf.ev[id]?`<button class="lf-ref src" data-do="lfRef:${id}">${t('منبع: ','Source: ')}${esc(lf.ev[id].title)}</button>`:A[id]?`<button class="lf-ref asm" data-do="lfRef:${id}">${t('بر پایهٔ یک فرض','Rests on an assumption')}</button>`:'').join('')
+  +((it.unsupported||[]).length&&!(it.refs||[]).some(id=>lf.ev[id])?'<span class="lf-ref nosrc">'+t('منبعی این را تأیید نمی‌کند','No source confirms this')+'</span>':'');
  return '<li class="lf-claim" id="claim-'+sec+'-'+i+'"><p dir="auto">'+esc(it.t)+'</p>'+(lfBc(it.because)?'<p class="lf-because" dir="auto">'+(lf.p.lang==='en'?'Because ':'چون ')+esc(lfBc(it.because))+'</p>':'')
  +'<div class="lf-claim-foot">'+refs+`<button class="lf-link" data-do="lfMore:${key}" aria-expanded="${!!x}">${x?t('بستن','Close'):t('بررسی این نکته','Look into this')}</button></div>`
  +(x?'<div class="lf-explain">'+x+'<div class="row">'+btn('lfCf:'+key,t('اگر درست نباشد؟ (۲ فراخوانی)','What if it is not true? (2 calls)'))+btn('lfOpp:'+key,t('چه فرصتی می‌سازد؟ (۱ فراخوانی)','What opportunity does it open? (1 call)'))+btn('lfTrack:'+key,t('بعداً بررسی کن','Check it later'))+(lf.p.versions.length>1?btn('lfPrev:'+sec,t('مقایسه با نسخهٔ قبلی','Compare with the previous version')):'')+'</div></div>':'')+'</li>';
@@ -235,6 +237,7 @@ async function lfMore(key){
   lf.explain[key]='<p><b>'+(x.evidence.length?t('این نکته به منبع وصل است.','This statement cites a source.'):x.assumptions.length?t('این نکته منبع ندارد و بر یک فرض تکیه دارد.','This statement has no source and rests on an assumption.'):t('این نکته منبع ندارد؛ استدلال هوش مصنوعی است.','This statement has no source; it is AI reasoning.'))+'</b></p>'
    +x.assumptions.map(a=>'<p dir="auto">'+t('فرض: ','Assumption: ')+esc(a.text)+' '+lfChip(a.status)+'</p>').join('')
    +(x.unresolved_refs.length?'<p class="lf-bad">'+t('به چیزی ارجاع داده که دیگر در این پروژه نیست.','It cites something that is no longer in this project.')+'</p>':'')
+   +(((sec==='executive'?lf.p.report.report.executive:lf.p.report.report[sec][+i]).unsupported)||[]).map(u=>'<p dir="auto">'+t('منبعی که برداشته شد: ','Source removed: ')+esc(lf.ev[u.id]?lf.ev[u.id].title:t('منبع حذف‌شده','deleted source'))+(u.why?t('؛ دلیل: ','. Reason: ')+esc(u.why):'')+'</p>').join('')
    +(w.invalidation.length?'<p dir="auto">'+t('چه چیزی نظر را عوض می‌کند: ','What would change this: ')+esc(w.invalidation[0])+'</p>':'');
  }
  const el=$('claim-'+sec+'-'+i),items=sec==='executive'?[lf.p.report.report.executive]:lf.p.report.report[sec];
